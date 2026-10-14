@@ -58,7 +58,7 @@ Six numbered sections, in this order: colours, fonts, font sizes, spacing, radii
 
 Section spacing: Hero top `--section-lg`; Boards top `--section-lg`, bottom `--section-xs`; Bento top and bottom `--section-md`; Views top `--section-md`, bottom `--section-xs`; Apps top and bottom `--section-md`; Closing top `--section-sm`, bottom `--section-xl`.
 
-Colours of text are the `stone-*` greys and the ink `#1F0D2C`; the `brand-*` lilac is for backgrounds only, never for text.
+Colours of text are the `stone-*` greys and the ink `#2C0D29`; the `brand-*` lilac is for backgrounds only, never for text.
 
 Two things to know:
 - A new `--text-*`, `--radius-*` or `--container-*` name must also be added to `lib/cn.ts`, otherwise `cn()` does not recognise it (a `text-body` next to a text colour would be dropped). `pnpm --filter web test` fails until it is.

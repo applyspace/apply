@@ -2,7 +2,7 @@ import { PLUME_PATH } from '@/site/components/ui/Plume';
 
 /* Device sketches of the Apps section (desktop, mobile, Chrome extension): inline SVG, decorative, 400x220. */
 
-const INK = '#1F0D2C';
+const INK = '#2C0D29';
 
 function Plume({ x, y, w }: { x: number; y: number; w: number }) {
   return (

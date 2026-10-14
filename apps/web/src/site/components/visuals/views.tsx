@@ -7,7 +7,7 @@ import { HOME_MAP, mapPoint } from '@/site/lib/homeMap';
  * straight on the page, fading into the background at the bottom. Inline SVG, server-rendered, same data in every view.
  */
 
-const INK = '#1F0D2C';
+const INK = '#2C0D29';
 const TONE = {
   saved: { fill: '#F1EDF5', dot: '#B9AEC4', label: 'Saved' },
   applied: { fill: '#DCE8FF', dot: '#8FB0F5', label: 'Applied' },

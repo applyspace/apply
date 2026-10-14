@@ -7,7 +7,7 @@ import type { BentoKey } from '@/site/content/types';
  * resting state is the "after" state.
  */
 
-const INK = '#1F0D2C';
+const INK = '#2C0D29';
 const CHIP = { lilac: '#EBDCFB', blue: '#DCE8FF', green: '#DDF3E6', butter: '#FFF0B8', peach: '#FFE1CF', pink: '#FFE0FD', stone: '#F1EDF5' };
 
 type Style = React.CSSProperties & Record<`--${string}`, string | number>;

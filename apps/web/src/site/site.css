@@ -31,9 +31,9 @@
   --color-stone-700: #4b3d5a;
   --color-stone-800: #33233f;
   --color-stone-900: #271733;
-  --color-stone-950: #1f0d2c;
+  --color-stone-950: #2c0d29;
 
-  --color-ink: #1f0d2c;
+  --color-ink: #2c0d29;
   --color-ink-2: #4b3d5a;
   --color-ink-3: #6b5f78;
 
@@ -58,19 +58,19 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1f0d2c;
+  --foreground: #2c0d29;
   --border: #ece7f1;
   --ring: #6b5f78;
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
-  --primary: #1f0d2c;
+  --primary: #2c0d29;
   --primary-foreground: #ffffff;
   --secondary: #f5f2f8;
-  --secondary-foreground: #1f0d2c;
+  --secondary-foreground: #2c0d29;
   --muted: #f5f2f8;
   --muted-foreground: #6b5f78;
   --accent: #efe6fa;
-  --accent-foreground: #1f0d2c;
+  --accent-foreground: #2c0d29;
   --input: #ece7f1;
   --destructive: #b42318;
 
