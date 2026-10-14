@@ -34,7 +34,9 @@ The toolbar exists in development only (`components/dev/DevToolbar.tsx`); it nev
 | Any word of the homepage | `content/fallback/home.ts` |
 | A word shared by header, footer and pages (Sign in, Soon, Cookie settings...) | `content/ui.ts` |
 | The header links (Product, Resources, Pricing), site name, footer links | `content/fallback/settings.ts` |
-| The header menus (Product mega menu, Resources) | `content/nav.ts` |
+| The header menus (the Features card's label and "All features" button, the Resources list) | `content/nav.ts` |
+| The three product areas (Search, Apply, Process) and their features: menu cards, area pages, `/features` | `content/fallback/areas.ts` |
+| The layout of the Search, Apply, Process and Features pages | `components/areas/*.tsx`, classes in `site.css` ("AREA PAGES") |
 | A page's tab title and search description | `content/fallback/pages.ts` (`home.seo`) |
 | A section's layout, or the order of the sections | `components/home/<Section>.tsx`, order in `app/(site)/site/[locale]/page.site.tsx` |
 | A product illustration (hero board, bento cards, views, devices) | `components/visuals/*.tsx` |
@@ -49,14 +51,17 @@ Six numbered sections, in this order: colours, fonts, font sizes, spacing, radii
 |---|---|
 | `--text-display-xl / -lg / -md / -closing` | Title sizes (hero, "Track your entire job search.", other sections, closing), each with its line height |
 | `--text-card-title`, `--text-body` | Bento card titles (19px), card text, buttons, menus, tabs (15px) |
-| `--radius-tile / -card / -panel` | 20px (header bar, small tiles), 28px (cards), 40px (closing panel) |
-| `--container-page` | Content width of the header, footer and home sections (1240px) |
-| `--gutter` | Side margin of the home sections and the footer (16px, 24px from 640px) |
+| `--radius-tile / -card / -panel` | 20px (small tiles), 28px (cards, feature tiles), 40px (closing panel) |
+| `--container-page` | Content width of the footer, the home sections and the product pages (1240px); the header spans the full width |
+| `--gutter` | Side margin of the home sections, the product pages and the footer (16px, 24px from 640px) |
 | `--section-xs / -sm / -md / -lg / -xl` | Vertical rhythm, mobile then from 640px (see below) |
 | `--tile-*`, `--page-gradient`, `--closing-gradient` | Pastel tile gradients, page background, closing panel |
-| `--display-weight / -tracking / -variation`, `--body-tracking` | Fraunces Italic for titles (`.font-display`), Geist SemiBold for the rest |
+| `--display-weight / -tracking / -variation`, `--body-tracking` | Fraunces Italic for the v3 titles (`.font-display`), Geist SemiBold for the rest |
+| `--font-wordmark`, `--wordmark-tracking`, `--font-mono`, `--mono-tracking` | Art direction v4: Exposure (`.font-wordmark`, -9 %) for the wordmark and the page titles, Geist Mono Medium (`.font-mono`, -3 %) for small labels |
 
 Section spacing: Hero top `--section-lg`; Boards top `--section-lg`, bottom `--section-xs`; Bento top and bottom `--section-md`; Views top `--section-md`, bottom `--section-xs`; Apps top and bottom `--section-md`; Closing top `--section-sm`, bottom `--section-xl`.
+
+The header has its own variables on `.site-header` (HEADER block of `site.css`, not in `@theme`): `--axis` (height of the line the plume, nav and buttons sit on), `--pad-l` / `--pad-r` (side margins), `--nav-gap`, and `--menu-width` (width of the Features card).
 
 Colours of text are the `stone-*` greys and the ink `#2C0D29`; the `brand-*` lilac is for backgrounds only, never for text.
 
@@ -64,7 +69,7 @@ Two things to know:
 - A new `--text-*`, `--radius-*` or `--container-*` name must also be added to `lib/cn.ts`, otherwise `cn()` does not recognise it (a `text-body` next to a text colour would be dropped). `pnpm --filter web test` fails until it is.
 - Pass such classes to shadcn components (`Badge`, `Button`) through `cn` from `@/site/lib/cn`, never `@/lib/utils`. `src/components/ui` is never edited.
 
-Left in the components on purpose, change them in the file: hero tile layout (`TILES` in `components/home/HomeHero.tsx`), text widths like `max-w-[620px]`, shadows, gaps inside a section, the header bar's height and padding.
+Left in the components on purpose, change them in the file: hero tile layout (`TILES` in `components/home/HomeHero.tsx`), text widths like `max-w-[620px]`, shadows, gaps inside a section.
 
 ### Copy: `content/fallback/home.ts`
 
@@ -73,6 +78,12 @@ All homepage text in reading order: hero, boards, bento, views, apps, closing. `
 The site is English only: `lib/i18n.ts` lists `en`, and only `content/ui.ts` and `content/nav.ts` hold one entry per language. The files of `content/fallback` (`home.ts`, `pages.ts`, `settings.ts`...) would need the same shape before `fr` can be added.
 
 If Sanity is configured, its `siteSettings` and `page` documents override the header links and tab titles; the header menus and the homepage text stay in code.
+
+### Copy: `content/fallback/areas.ts`
+
+The three product areas (Search, Apply, Process) and their features, in reading order. This one list feeds the Features menu card in the header, the three area pages (`/search`, `/apply`, `/process`) and `/features`. A feature is `{ key, title, description? }`: `key` is its anchor (`/search#job-alerts`), `title` its name, and its tile shows a description only when you write one (today there are names only). The page title is the area's name and the search description is the site description (change them in `components/areas`). The lists are always read from this file, never from Sanity.
+
+To add an area page: add its slug to `AreaSlug` in `content/types.ts` and its entry here, copy a route file from `app/(site)/site/[locale]/search/page.site.tsx`, then add the path to `PAGE_PREFIXES` in `apps/web/src/lib/site-routing.ts` (and its test) and to `STATIC_PATHS` in `app/sitemap.xml/route.site.ts`.
 
 ### Images and visuals
 

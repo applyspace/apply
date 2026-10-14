@@ -20,13 +20,15 @@ Titles below are the page part only: the template appends " | applyspace" (Home 
 |---|---|---|
 | `/` | Home, short | job search tracker, job application tracker |
 | `/product` | Features by theme, one anchor per feature | job application tracking software, job search app |
+| `/features` | Every feature grouped by area (Search, Apply, Process), one anchor per feature | to define with the SEO review (see Open items) |
+| `/search`, `/apply`, `/process` | One page per product area: its features as tiles, one anchor per feature | to define with the SEO review (see Open items) |
 | `/resources` | Article list (Sanity) | job search guides |
 | `/resources/[slug]` | Article template | long tail, per article |
 | `/pricing` | Free / Plus / Max + FAQ | job search app pricing |
 
 Routes are generated under `[locale]` (`en` only now, unprefixed URLs). Adding `fr` later means a new content set and `locales` entry; hreflang is generated from that list.
 
-Header: logo (left), nav centre (Product, Resources, Pricing), right: **Sign in** (secondary), **Start for free** (primary). Mobile: logo + menu button, panel with the same links and both buttons.
+Header (art direction v4: a static band across the full width, no bar): plume (left), nav centre (Product, Resources, Pricing), right: **Sign in** (secondary), **Start for free** (primary). **Product** opens the Features card: the label "Features" at the top left, an "All features" button to `/features` at the top right, then three cards Search, Apply, Process (illustration and name) linking to their pages. **Resources** opens a short list (Guides, plus What’s new and Help center marked Soon). Mobile: plume + menu button, panel with the same groups as an accordion and both buttons.
 Footer: Product / Resources / Pricing links, Sign in, copyright, privacy and terms placeholders (pages to write, see Open items).
 
 ## Home (`/`)
@@ -76,6 +78,23 @@ Plus (advanced filters, company insights, network connections, reply tracking, c
 Closing CTA: Start for free.
 JSON-LD: SoftwareApplication with featureList, BreadcrumbList.
 
+## Product pages (`/search`, `/apply`, `/process`, `/features`)
+
+Founder decision of 14 Oct 2026 (Notion spec "Website: Product pages (Search, Apply, Process)"). Names only for now: no description, no screenshot, no plan tag. The lists live in `apps/web/src/site/content/fallback/areas.ts` and feed the Features menu card, the three area pages and `/features`.
+
+- **Title**: the page name (Search, Apply, Process, Features) | **Meta**: the site description until the founder writes one per page.
+- **H1**: the area name, with a small "Features" label above it linking to `/features`. `/features` has the H1 "Features" and, per area, an H2 linking to the area page.
+- Each feature is a tile with an anchor (`/search#job-alerts`). No plan tags, no "Soon" label, no figure that depends on a plan.
+- JSON-LD: BreadcrumbList (Home > Features > area; Home > Features).
+
+| Area | Features |
+|---|---|
+| Search (6) | JobBoard Connection, Job Alerts, Advanced Filters, Company Insights, Network Connections, Custom Source |
+| Apply (3) | Resume Enhancer, Cover Letter Assistant, Application Autofill |
+| Process (4) | Application Tracking, Reply Tracking, Interview Preparation, Calendar Sync |
+
+Reply Tracking is in Process (founder, 14 Oct 2026). The AI interview simulation is removed everywhere, backlog included. Illustrations (a magnifier for Search, a paper plane for Apply, a microphone for Process) come later; the menu cards show provisional line drawings.
+
 ## Resources (`/resources`, `/resources/[slug]`)
 
 - **Title**: Resources: guides for a calmer job search | **H1**: Resources | Sub: Practical guides on searching, tracking and interviewing.
@@ -117,3 +136,5 @@ Unique title and description, one H1, logical H2/H3, canonical, Open Graph and T
 - Privacy policy and terms pages (legal text is not drafted here).
 - Homepage visuals are live demos (WEB-13), no screenshots. The /product page still has screenshot placeholders.
 - French copy.
+- Product pages: a description for every feature, a keyword intent and a search description for each of `/search`, `/apply`, `/process` and `/features` (they use the page name and the site description until then), the final illustrations, the order of the Process features (a proposal), and what happens to `/product` now that `/features` lists the features (proposal: redirect it; the footer's Features link still points to `/product`).
+- "Soon" labels: the Principles say none, while the home bento, the apps cards, `/product` and two Resources menu entries still show them (`soon: true`, see `apps/web/CLAUDE.md`); the new product pages show none.
