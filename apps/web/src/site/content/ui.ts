@@ -34,6 +34,8 @@ export type Ui = {
   backHome: string;
   copyright: (year: number) => string;
   featuresTitle: string;
+  /** Title of /features, label above the area titles and breadcrumb name. */
+  featuresHeading: string;
   soon: string;
   soonLegend: string;
   cookieSettings: string;
@@ -89,6 +91,7 @@ const en: Ui = {
   backHome: 'Back to home',
   copyright: (year) => `© ${year} apply · Made in France`,
   featuresTitle: 'Everything in applyspace.',
+  featuresHeading: 'Features',
   soon: 'Soon',
   soonLegend: 'On the roadmap, not in the app yet.',
   cookieSettings: 'Cookie settings',

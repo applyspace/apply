@@ -9,6 +9,13 @@ test('signed-out visitors get the website on / and the marketing pages, no login
   assert.deepEqual(siteRoute('/product', false), { kind: 'site', rewrite: '/site/en/product' });
 });
 
+test('the three product areas and the feature list are website pages', () => {
+  for (const p of ['/search', '/apply', '/process', '/features']) {
+    assert.deepEqual(siteRoute(p, false), { kind: 'site', rewrite: `/site/en${p}` }, p);
+    assert.deepEqual(siteRoute(p, true), { kind: 'redirect', to: '/' }, p);
+  }
+});
+
 test('signed-in users never see the website: / is the app, marketing pages go home', () => {
   assert.deepEqual(siteRoute('/', true), { kind: 'app' });
   assert.deepEqual(siteRoute('/pricing', true), { kind: 'redirect', to: '/' });
@@ -18,8 +25,10 @@ test('signed-in users never see the website: / is the app, marketing pages go ho
 
 test('one public URL per page: internal and default-locale URLs redirect', () => {
   assert.deepEqual(siteRoute('/site/en/pricing', false), { kind: 'redirect', to: '/pricing' });
+  assert.deepEqual(siteRoute('/site/en/search', false), { kind: 'redirect', to: '/search' });
   assert.deepEqual(siteRoute('/site', false), { kind: 'redirect', to: '/' });
   assert.deepEqual(siteRoute('/en/pricing', false), { kind: 'redirect', to: '/pricing' });
+  assert.deepEqual(siteRoute('/en/features', false), { kind: 'redirect', to: '/features' });
   assert.deepEqual(siteRoute('/en', false), { kind: 'redirect', to: '/' });
 });
 
@@ -31,7 +40,7 @@ test('SEO files and the CMS webhook are public for everyone', () => {
 });
 
 test('app paths stay in the app', () => {
-  for (const p of ['/login', '/auth/callback', '/offers', '/applications', '/productivity', '/pricings', '/sitemap']) {
+  for (const p of ['/login', '/auth/callback', '/offers', '/applications', '/productivity', '/pricings', '/sitemap', '/searching', '/processes', '/featured']) {
     assert.deepEqual(siteRoute(p, false), { kind: 'app' }, p);
     assert.deepEqual(siteRoute(p, true), { kind: 'app' }, p);
   }

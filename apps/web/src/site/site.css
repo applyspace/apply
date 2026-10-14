@@ -297,11 +297,11 @@
   letter-spacing: var(--mono-tracking);
 }
 
-/* Very light paper grain over the top of the page (decorative, under the content). */
+/* Very light paper grain over the top of the page (decorative, under the content). Never taller than the page, or a short page would scroll past its footer. */
 .site-grain {
   position: absolute;
   inset: 0 0 auto;
-  height: 1400px;
+  height: min(1400px, 100%);
   pointer-events: none;
   opacity: 0.16;
   mix-blend-mode: multiply;
@@ -580,7 +580,8 @@
   justify-content: space-between;
   padding: 2px 4px 12px 8px;
 }
-.site-menu-label {
+.site-menu-label,
+.site-areas-label {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 20px;
@@ -762,6 +763,102 @@
     --plume-width: 36px;
     height: 72px;
   }
+}
+
+/*
+ * AREA PAGES (components/areas): /search, /apply and /process, then /features with the three of them. The title is in
+ * Exposure; every feature is a tile on the pink of the Features menu card. Only the feature names exist so far, so a
+ * tile shows a description as soon as the content has one.
+ */
+/* The "Features" label above an area's title (a link back to /features); its font is shared with .site-menu-label. */
+.site-areas-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 150ms var(--ease-site);
+}
+.site-areas-label:hover {
+  text-decoration-color: currentColor;
+}
+/* Area titles on /features, each one a link to the area's page. */
+.site-areas-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-family: var(--font-wordmark);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: var(--wordmark-tracking);
+  color: var(--foreground);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 150ms var(--ease-site);
+}
+.site-areas-heading a:hover {
+  text-decoration-color: currentColor;
+}
+.site-areas-heading svg {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-areas-heading svg {
+    transition: transform 150ms var(--ease-site);
+  }
+  .site-areas-heading a:hover svg {
+    transform: translateX(4px);
+  }
+}
+.site-feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 40rem) {
+  .site-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .site-feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.site-feature {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 160px;
+  padding: 24px;
+  scroll-margin-top: 24px;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--pink) 18%, #fff);
+}
+.site-feature-name {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: -0.06em;
+  color: var(--foreground);
+}
+.site-feature-text {
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: -0.06em;
+  color: var(--muted-foreground);
 }
 
 /*
