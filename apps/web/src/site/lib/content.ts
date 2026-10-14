@@ -1,7 +1,7 @@
 import type { Locale } from './i18n';
 import { sanityFetch, sanityImageUrl } from './sanity';
 import * as fallback from '@/site/content/fallback';
-import { DEMO_KEYS, VIEW_KEYS, type Cta, type Demo, type DemoKey, type Feature, type HomeContent, type ImageRef, type PageContent, type PageSlug, type PricingPlan, type Resource, type Section, type SiteSettings, type TextLink, type ThemeKey, type ViewKey } from '@/site/content/types';
+import { DEMO_KEYS, VIEW_KEYS, type Cta, type Demo, type DemoKey, type Feature, type HomeContent, type ImageRef, type PageContent, type PageSlug, type PricingPlan, type ProductArea, type Resource, type Section, type SiteSettings, type TextLink, type ThemeKey, type ViewKey } from '@/site/content/types';
 import type { PortableTextBlock } from '@portabletext/react';
 
 /**
@@ -257,4 +257,13 @@ export async function getResource(slug: string, locale: Locale): Promise<Resourc
 export async function getHome(locale: Locale): Promise<HomeContent> {
   void locale;
   return fallback.home;
+}
+
+/**
+ * The product areas (Search, Apply, Process) and their features: the cards of the Features menu and the pages /search,
+ * /apply, /process and /features. Not modelled in Sanity yet: the list lives in content/fallback/areas.ts.
+ */
+export async function getAreas(locale: Locale): Promise<ProductArea[]> {
+  void locale;
+  return fallback.areas;
 }

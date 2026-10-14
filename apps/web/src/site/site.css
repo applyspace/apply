@@ -5,10 +5,12 @@
  * Components use these by name and hard-code none of them, so to restyle by hand change a value in this part of the
  * file. EDITING.md says which token drives what, and where the copy, menus, layouts and visuals live.
  *
- * Art direction v3 (11 Oct 2026, definitive): Fraunces Italic for titles, Geist SemiBold (600) for every other text,
- * aubergine ink, lilac-to-white page gradient, pastel tiles. The stone scale is re-tinted to aubergine neutrals so
- * every page (home, product, pricing, resources) follows the same palette; only 600 and 700 are loaded, so the
- * lighter weights resolve to 600.
+ * Art direction v4 (14 Oct 2026, in progress): plum ink #2C0D29, pink #FFB8EC, Exposure for the wordmark and the big
+ * titles, Geist Mono Medium for small labels, Geist SemiBold (600) for every other text, and a header with no bar
+ * (section "Header" below). Art direction v3 (11 Oct 2026) still draws the page content: Fraunces Italic titles,
+ * lilac-to-white page gradient, pastel tiles. The stone scale keeps its aubergine tint so every page (home, product,
+ * pricing, resources) follows the same palette; only 600 and 700 of Geist are loaded, so the lighter weights resolve
+ * to 600.
  *
  * A name declared in `@theme` is also a Tailwind class: --text-display-xl is text-display-xl, --radius-card is
  * rounded-card, --container-page is max-w-page, --color-hairline is border-hairline. `@theme static` makes Tailwind
@@ -61,6 +63,9 @@
   --foreground: #2c0d29;
   --border: #ece7f1;
   --ring: #6b5f78;
+
+  /* Art direction v4 pink: the Features menu cards and the hover of the header buttons. */
+  --pink: #ffb8ec;
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
   --primary: #2c0d29;
@@ -432,66 +437,330 @@
   }
 }
 
-/* Header navigation (components/layout/DesktopNav.tsx). Top items are quiet pills; no coloured text. */
+/*
+ * HEADER, art direction v4 (components/layout/Header.tsx, DesktopNav.tsx, NavPanel.tsx, MobileMenu.tsx).
+ * A static band across the full width, with no bar and no max width: plume left, navigation centred, "Sign in" and
+ * the pill right, all on one horizontal axis (--axis, from the top of the page). The numbers come from the founder's
+ * capture at 1512 px; the side margins shrink with the viewport below that. Under 900px the navigation gives way to a
+ * burger.
+ */
+.site-header {
+  --ink: var(--foreground);
+  --axis: 64px;
+  --pad-l: min(59px, 3.9vw);
+  --pad-r: min(65px, 4.3vw);
+  --nav-gap: clamp(24px, 4.32vw, 65.3px);
+  --plume-width: 40.8px;
+  --plume-ratio: 0.6495;
+  /* Width of the Features card under the nav (the Resources list is 340px wide). */
+  --menu-width: min(768px, calc(100vw - 48px));
+  position: relative;
+  z-index: 40;
+  height: 120px;
+  color: var(--ink);
+}
+
+/* The plume is stretched to the capture's proportions (preserveAspectRatio="none" in Header.tsx). */
+.site-plume {
+  position: absolute;
+  top: calc(var(--axis) - var(--plume-width) * var(--plume-ratio) / 2);
+  left: calc(var(--pad-l) + 0.45px);
+  width: var(--plume-width);
+  height: calc(var(--plume-width) * var(--plume-ratio));
+}
+.site-plume svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top items: Geist Mono Medium, 14px, -3 %, capitals. The triggers touch each other: the visible gap is --nav-gap. */
+.site-nav {
+  position: absolute;
+  top: calc(var(--axis) - 20px);
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+}
 .site-nav-trigger {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 4px;
   height: 40px;
-  padding: 0 14px;
-  border-radius: 9999px;
-  font-size: var(--text-body);
-  color: var(--color-stone-950);
-  transition: background-color 150ms var(--ease-site);
+  padding: 0 calc(var(--nav-gap) / 2);
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 150ms var(--ease-site);
 }
 .site-nav-trigger:hover,
 .site-nav-trigger[aria-expanded="true"] {
-  background: var(--color-stone-100);
-}
-.site-nav-chevron {
-  color: var(--color-stone-500);
-  transition: transform 150ms var(--ease-site);
-}
-.site-nav-trigger[aria-expanded="true"] .site-nav-chevron {
-  transform: rotate(180deg);
+  text-decoration-color: currentColor;
 }
 
-/* Panels: under the bar, centred on it (wide) or under their trigger (narrow). Hidden = out of the tab order too. */
+/*
+ * Panels: the Features card is centred under the nav, the list under its own trigger. The 14px of padding on top is
+ * invisible and keeps the pointer inside the item between the trigger and the card. Hidden = out of the tab order too.
+ */
+.site-nav-item[data-kind="list"] {
+  position: relative;
+}
 .site-nav-panel {
   position: absolute;
   top: 100%;
+  left: 50%;
   z-index: 50;
-  padding-top: 8px;
+  width: var(--menu-width);
+  padding-top: 14px;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translate(-50%, -4px);
   transition:
-    opacity 150ms var(--ease-site),
-    transform 150ms var(--ease-site),
-    visibility 0s linear 150ms;
+    opacity 160ms var(--ease-site),
+    transform 160ms var(--ease-site),
+    visibility 0s linear 160ms;
 }
-.site-nav-panel-wide {
-  left: 50%;
-  width: min(1140px, calc(100vw - 32px));
-  margin-left: calc(min(1140px, calc(100vw - 32px)) / -2);
-}
-.site-nav-panel-narrow {
-  left: 50%;
+.site-nav-panel[data-kind="list"] {
   width: 340px;
-  margin-left: -170px;
 }
 .site-nav-panel[data-open],
 .site-nav:not([data-ready]) .site-nav-item:hover > .site-nav-panel,
 .site-nav:not([data-ready]) .site-nav-item:focus-within > .site-nav-panel {
   visibility: visible;
   opacity: 1;
-  transform: none;
+  transform: translate(-50%, 0);
   transition-delay: 0s;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-nav-panel {
-    transform: none;
+    transform: translate(-50%, 0);
     transition: none;
+  }
+}
+
+/* The white card of a menu. */
+.site-menu {
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 30px;
+  background: #fff;
+  box-shadow:
+    0 28px 64px -16px color-mix(in srgb, var(--ink) 22%, transparent),
+    0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.site-menu-list {
+  padding: 8px;
+  border-radius: 24px;
+}
+.site-menu-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pink) 28%, #fff);
+  color: var(--ink);
+}
+
+/* Features card: the label top left, "All features" top right, then one card per product area. */
+.site-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 12px 8px;
+}
+.site-menu-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: var(--mono-tracking);
+  color: var(--muted-foreground);
+}
+.site-menu-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+  transition:
+    background-color 150ms var(--ease-site),
+    border-color 150ms var(--ease-site);
+}
+.site-menu-cta:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--pink) 45%, #fff);
+}
+.site-menu-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.site-menu-cards > li {
+  display: flex;
+}
+.site-menu-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--pink) 18%, #fff);
+  transition: background-color 150ms var(--ease-site);
+}
+.site-menu-card:hover,
+.site-menu-card:focus-visible {
+  background: color-mix(in srgb, var(--pink) 34%, #fff);
+}
+.site-menu-art {
+  display: grid;
+  place-items: center;
+  height: 148px;
+  color: var(--ink);
+}
+.site-menu-art svg {
+  width: 56px;
+  height: 56px;
+}
+.site-menu-title {
+  padding: 0 18px 18px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+/* Right side: "Sign in" and the pill, Geist Sans 600, 14px, -6 %. */
+.site-header-right {
+  position: absolute;
+  top: calc(var(--axis) - 19px);
+  right: var(--pad-r);
+  display: flex;
+  align-items: center;
+  gap: 29.5px;
+  height: 38px;
+}
+.site-signin,
+.site-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.site-signin {
+  color: var(--ink);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 150ms var(--ease-site);
+}
+.site-signin:hover {
+  text-decoration-color: currentColor;
+}
+.site-pill {
+  padding: 0 20px;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: #fff;
+  transition: background-color 150ms var(--ease-site);
+}
+.site-pill:hover {
+  background: color-mix(in srgb, var(--ink) 86%, #fff);
+}
+/* Full-width versions, in the phone menu. */
+.site-pill-block,
+.site-signin-block {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+}
+.site-signin-block {
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 9999px;
+  text-decoration: none;
+}
+
+/* Phones and small tablets: the burger replaces the navigation and the buttons (MobileMenu.tsx). */
+.site-mobile {
+  display: none;
+}
+.site-burger {
+  position: absolute;
+  top: calc(var(--axis) - 20px);
+  right: max(12px, calc(var(--pad-r) - 9px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  color: var(--ink);
+  transition: background-color 150ms var(--ease-site);
+}
+.site-burger:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.site-mobile-panel {
+  position: absolute;
+  top: calc(var(--axis) + 28px);
+  right: 12px;
+  left: 12px;
+  z-index: 50;
+  max-height: calc(100dvh - var(--axis) - 44px);
+  overflow-y: auto;
+  padding: 4px 16px 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 28px 64px -16px color-mix(in srgb, var(--ink) 22%, transparent),
+    0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+@media (max-width: 899.98px) {
+  .site-nav,
+  .site-header-right {
+    display: none;
+  }
+  .site-mobile {
+    display: block;
+  }
+}
+@media (max-width: 767.98px) {
+  .site-header {
+    --axis: 36px;
+    --pad-l: 20px;
+    --plume-width: 36px;
+    height: 72px;
   }
 }
 

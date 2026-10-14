@@ -2,19 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { cn } from '@/site/lib/cn';
 
-export type DesktopNavItem = { key: string; label: string; href: string; panel?: React.ReactNode; wide?: boolean };
+export type DesktopNavItem = { key: string; label: string; href: string; panel?: React.ReactNode; kind?: 'cards' | 'list' };
 
 const noop = () => () => {};
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
 /**
- * Header navigation with disclosure menus (Product mega menu, Resources), hand-written to stay light (no menu library
- * in the first-load JavaScript). Opens on hover (small delays), click, Enter, Space or ArrowDown; Escape closes and
- * returns focus to the trigger; ArrowUp/ArrowDown move through a panel, ArrowLeft/ArrowRight across the top items;
- * leaving the item (pointer or focus) closes it. Panels are server-rendered: before hydration or without JavaScript,
- * CSS opens them on hover and focus (site.css, `.site-nav`), so every link stays reachable.
+ * Header navigation with disclosure menus (the Features card under Product, a list under Resources), hand-written to
+ * stay light (no menu library in the first-load JavaScript). Opens on hover (small delays), click, Enter, Space or
+ * ArrowDown; Escape closes and returns focus to the trigger; ArrowUp/ArrowDown move through a panel,
+ * ArrowLeft/ArrowRight across the top items; leaving the item (pointer or focus) closes it. Panels are
+ * server-rendered: before hydration or without JavaScript, CSS opens them on hover and focus (site.css, `.site-nav`),
+ * so every link stays reachable. The triggers carry no chevron: the open item gets an underline.
  */
 export function DesktopNav({ items, label }: { items: DesktopNavItem[]; label: string }) {
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
@@ -39,8 +39,8 @@ export function DesktopNav({ items, label }: { items: DesktopNavItem[]; label: s
   };
 
   return (
-    <nav ref={root} aria-label={label} className="site-nav hidden md:block" data-ready={hydrated ? '' : undefined}>
-      <ul className="flex items-center gap-1">
+    <nav ref={root} aria-label={label} className="site-nav" data-ready={hydrated ? '' : undefined}>
+      <ul className="flex items-center">
         {items.map((item) => {
           const isOpen = open === item.key;
           if (!item.panel) {
@@ -65,7 +65,8 @@ export function DesktopNav({ items, label }: { items: DesktopNavItem[]; label: s
           return (
             <li
               key={item.key}
-              className={cn('site-nav-item', !item.wide && 'relative')}
+              className="site-nav-item"
+              data-kind={item.kind}
               onPointerEnter={(e) => e.pointerType === 'mouse' && schedule(item.key, open ? 0 : 80)}
               onPointerLeave={(e) => e.pointerType === 'mouse' && schedule(null, 160)}
               onBlur={(e) => {
@@ -108,15 +109,13 @@ export function DesktopNav({ items, label }: { items: DesktopNavItem[]; label: s
                 }}
               >
                 {item.label}
-                <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="site-nav-chevron">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
               </button>
               <div
                 id={`nav-panel-${item.key}`}
                 data-nav-panel={item.key}
+                data-kind={item.kind}
                 data-open={isOpen ? '' : undefined}
-                className={cn('site-nav-panel', item.wide ? 'site-nav-panel-wide' : 'site-nav-panel-narrow')}
+                className="site-nav-panel"
                 onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(null)}
                 onKeyDown={(e) => {
                   if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;

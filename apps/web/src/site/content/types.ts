@@ -141,6 +141,14 @@ export type HomeContent = {
   closing: { title: string; ctas: Cta[] };
 };
 
+/** The three product areas, each with a page of its own (`/search`, `/apply`, `/process`) and a card in the Features menu. */
+export type AreaSlug = 'search' | 'apply' | 'process';
+
+/** A feature of an area. `description` is the founder's own line: absent until he writes it (nothing is invented). */
+export type AreaFeature = { key: string; title: string; description?: string };
+
+export type ProductArea = { slug: AreaSlug; title: string; features: AreaFeature[] };
+
 export type PageContent = {
   slug: PageSlug;
   seo: Seo;

@@ -4,3 +4,4 @@ export { features, themes } from './features';
 export { plans } from './plans';
 export { resources } from './resources';
 export { home } from './home';
+export { areas } from './areas';

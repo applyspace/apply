@@ -1,20 +1,17 @@
 import Link from 'next/link';
 import { SoonBadge } from '@/site/components/home/SoonBadge';
-import { CtaButton } from '@/site/components/ui/CtaButton';
+import { AreaArt } from '@/site/components/ui/AreaArt';
 import { FeatureIcon } from '@/site/components/ui/icons';
-import { Plume } from '@/site/components/ui/Plume';
-import type { NavMenu, NavMenuEntry } from '@/site/content/nav';
+import type { NavListEntry, NavMenu } from '@/site/content/nav';
+import type { ProductArea } from '@/site/content/types';
 import type { Locale } from '@/site/lib/i18n';
 import { internalHref } from '@/site/lib/links';
 import { cn } from '@/site/lib/cn';
 
-/** Icon tile colour per menu column (Find, Apply, Track, Prepare), then for single-column menus. */
-const TILES = ['var(--tile-blue)', 'var(--tile-lilac)', 'var(--tile-butter)', 'var(--tile-pink)'];
-
-function Entry({ entry, tile, locale, soon }: { entry: NavMenuEntry; tile: string; locale: Locale; soon: string }) {
+function Entry({ entry, locale, soon }: { entry: NavListEntry; locale: Locale; soon: string }) {
   const body = (
     <>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] text-stone-950" style={{ background: tile }}>
+      <span className="site-menu-icon">
         <FeatureIcon name={entry.icon} size={18} />
       </span>
       <span className="min-w-0">
@@ -36,51 +33,56 @@ function Entry({ entry, tile, locale, soon }: { entry: NavMenuEntry; tile: strin
 }
 
 /**
- * Content of a header menu, rendered on the server and passed to DesktopNav: groups as columns (Product, Dovetail-like
- * mega menu) or one list (Resources), an optional featured card and a footer link.
+ * Content of a header menu, rendered on the server and passed to DesktopNav. `cards` (Product): the label "Features"
+ * top left, "All features" top right, then one card per product area with its illustration and its name. `list`
+ * (Resources): one list of entries.
  */
-export function NavPanel({ menu, locale, labels }: { menu: NavMenu; locale: Locale; labels: { soon: string } }) {
-  const wide = menu.groups.length > 1;
+export function NavPanel({
+  menu,
+  areas,
+  locale,
+  labels,
+}: {
+  menu: NavMenu;
+  areas: ProductArea[];
+  locale: Locale;
+  labels: { soon: string };
+}) {
+  if (menu.kind === 'list') {
+    return (
+      <ul className="site-menu site-menu-list flex flex-col gap-0.5">
+        {menu.entries.map((entry) => (
+          <li key={entry.title}>
+            <Entry entry={entry} locale={locale} soon={labels.soon} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   return (
-    <div className="rounded-[24px] border border-stone-950/[0.07] bg-white p-2 shadow-[0_24px_48px_-28px_rgb(31_13_44/0.35)]">
-      <div className={cn('flex gap-2', !wide && 'flex-col')}>
-        <div className={cn('grid flex-1 gap-x-2 gap-y-4 p-2', wide ? 'grid-cols-4' : 'grid-cols-1')}>
-          {menu.groups.map((group, gi) => (
-            <div key={group.title ?? gi}>
-              {group.title && <h3 className="px-2.5 pb-1.5 pt-1 text-[12px] text-stone-500">{group.title}</h3>}
-              <ul className="flex flex-col gap-0.5">
-                {group.items.map((entry, i) => (
-                  <li key={entry.title}>
-                    <Entry entry={entry} tile={TILES[wide ? gi : i] ?? TILES[0]} locale={locale} soon={labels.soon} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        {menu.featured && (
-          <aside className="flex w-[220px] shrink-0 flex-col rounded-[18px] p-5" style={{ background: 'var(--tile-lilac)' }}>
-            <span className="flex size-11 items-center justify-center rounded-[13px] bg-white/80">
-              <Plume className="h-auto w-6 text-stone-950" />
-            </span>
-            <p className="font-display mt-5 text-[26px] leading-[1.05]">{menu.featured.title}</p>
-            <p className="mt-2 flex-1 text-[13px] leading-[1.45] text-stone-700">{menu.featured.text}</p>
-            <CtaButton
-              cta={{ label: menu.featured.cta, href: menu.featured.href, kind: menu.featured.kind }}
-              locale={locale}
-              placement="nav-featured"
-              className="mt-5 h-10 w-full px-4 text-[14px]"
-            />
-          </aside>
-        )}
+    <div className="site-menu">
+      <div className="site-menu-head">
+        <p className="site-menu-label">{menu.label}</p>
+        <Link href={internalHref(locale, menu.cta.href)} className="site-menu-cta">
+          {menu.cta.label}
+          <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </Link>
       </div>
-      {menu.footer && (
-        <div className="mt-1 border-t border-stone-100 px-4 pb-1.5 pt-2.5">
-          <Link href={internalHref(locale, menu.footer.href)} className="inline-flex min-h-8 items-center gap-1.5 rounded-full text-[14px] text-stone-950 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-950">
-            {menu.footer.label}
-          </Link>
-        </div>
-      )}
+      <ul className="site-menu-cards">
+        {areas.map((area) => (
+          <li key={area.slug}>
+            <Link href={internalHref(locale, `/${area.slug}`)} className="site-menu-card">
+              <span className="site-menu-art">
+                <AreaArt slug={area.slug} />
+              </span>
+              <span className="site-menu-title">{area.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
