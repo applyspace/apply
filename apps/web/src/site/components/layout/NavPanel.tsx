@@ -26,7 +26,7 @@ function Entry({ entry, locale, soon }: { entry: NavListEntry; locale: Locale; s
   const cls = 'flex items-start gap-3 rounded-[14px] p-2.5';
   if (!entry.href) return <div className={cls}>{body}</div>;
   return (
-    <Link href={internalHref(locale, entry.href)} className={cn(cls, 'transition-colors hover:bg-stone-100 focus-visible:bg-stone-100 focus-visible:outline-offset-0')}>
+    <Link href={internalHref(locale, entry.href)} className={cn(cls, 'site-menu-entry transition-colors focus-visible:outline-offset-0')}>
       {body}
     </Link>
   );

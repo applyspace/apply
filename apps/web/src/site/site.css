@@ -454,6 +454,12 @@
   --plume-ratio: 0.6495;
   /* Width of the Features card under the nav (the Resources list is 340px wide). */
   --menu-width: min(768px, calc(100vw - 48px));
+  /* Glass of the menus (founder, 14 Oct 2026): a blur instead of white, a contour instead of a shadow. */
+  --glass-fill: rgb(255 255 255 / 0.12);
+  --glass-sheen: rgb(255 255 255 / 0.38);
+  --glass-line: color-mix(in srgb, var(--ink) 15%, transparent);
+  --glass-edge: rgb(255 255 255 / 0.65);
+  --glass-filter: blur(28px) saturate(1.7) brightness(1.04);
   position: relative;
   z-index: 40;
   height: 120px;
@@ -522,10 +528,8 @@
   width: var(--menu-width);
   padding-top: 14px;
   visibility: hidden;
-  opacity: 0;
   transform: translate(-50%, -4px);
   transition:
-    opacity 160ms var(--ease-site),
     transform 160ms var(--ease-site),
     visibility 0s linear 160ms;
 }
@@ -536,30 +540,52 @@
 .site-nav:not([data-ready]) .site-nav-item:hover > .site-nav-panel,
 .site-nav:not([data-ready]) .site-nav-item:focus-within > .site-nav-panel {
   visibility: visible;
-  opacity: 1;
   transform: translate(-50%, 0);
   transition-delay: 0s;
+}
+
+/*
+ * The glass of a menu (founder, 14 Oct 2026: no drop shadow, a blur instead of the white, a contour, a small blend).
+ * The blur lives on .site-menu and so does the fade: an ancestor with opacity below 1 would cut the blur off from the
+ * page until the fade ends (a backdrop root). A mix-blend-mode cannot reach the page from here, the header and the
+ * panel are stacking contexts, so the "blend" is the saturation and the brightness of the backdrop filter.
+ */
+.site-menu {
+  padding: 14px;
+  /* The contour: a hairline of ink outside, a lit white line just inside. */
+  border: 1px solid var(--glass-line);
+  outline: 1px solid var(--glass-edge);
+  outline-offset: -2px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--glass-sheen), transparent 70%), var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 160ms var(--ease-site);
+}
+.site-nav-panel[data-open] > .site-menu,
+.site-nav:not([data-ready]) .site-nav-item:hover > .site-nav-panel > .site-menu,
+.site-nav:not([data-ready]) .site-nav-item:focus-within > .site-nav-panel > .site-menu {
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-nav-panel {
     transform: translate(-50%, 0);
     transition: none;
   }
-}
-
-/* The white card of a menu. */
-.site-menu {
-  padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
-  border-radius: 30px;
-  background: #fff;
-  box-shadow:
-    0 28px 64px -16px color-mix(in srgb, var(--ink) 22%, transparent),
-    0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent);
+  .site-menu {
+    transition: none;
+  }
 }
 .site-menu-list {
   padding: 8px;
   border-radius: 24px;
+}
+/* A row of the Resources list. */
+.site-menu-entry:hover,
+.site-menu-entry:focus-visible {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 .site-menu-icon {
   display: flex;
@@ -740,12 +766,17 @@
   max-height: calc(100dvh - var(--axis) - 44px);
   overflow-y: auto;
   padding: 4px 16px 16px;
-  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border: 1px solid var(--glass-line);
+  outline: 1px solid var(--glass-edge);
+  outline-offset: -2px;
   border-radius: 24px;
-  background: #fff;
-  box-shadow:
-    0 28px 64px -16px color-mix(in srgb, var(--ink) 22%, transparent),
-    0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent);
+  background: linear-gradient(135deg, var(--glass-sheen), transparent 70%), var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: none;
+}
+.site-mobile-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
 }
 @media (max-width: 899.98px) {
   .site-nav,

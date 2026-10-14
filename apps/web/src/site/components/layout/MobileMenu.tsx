@@ -70,7 +70,7 @@ export function MobileMenu({
               {nav.map((item) => {
                 if (!item.groups) {
                   return (
-                    <li key={item.key} className="border-b border-stone-100">
+                    <li key={item.key} className="site-mobile-row">
                       <Link href={item.href} className="flex min-h-12 items-center text-base">
                         {item.label}
                       </Link>
@@ -79,7 +79,7 @@ export function MobileMenu({
                 }
                 const expanded = section === item.key;
                 return (
-                  <li key={item.key} className="border-b border-stone-100">
+                  <li key={item.key} className="site-mobile-row">
                     <button
                       type="button"
                       aria-expanded={expanded}
