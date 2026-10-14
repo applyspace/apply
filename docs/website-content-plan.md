@@ -71,7 +71,7 @@ JSON-LD: Organization, WebSite, SoftwareApplication.
 | Control | `settings` | Settings | General, account, privacy, billing, profile, connectors, language (English and French). | Free |
 | Control | `privacy` | Privacy by design | Data stored in the cloud, scoped to your account; analytics are opt-in. | Free |
 
-Plus (advanced filters, company insights, network connections, reply tracking, calendar sync) and Max (AI interview simulation, shareable progress page, custom offer source) are listed on Pricing and shown like any other feature.
+Plus (advanced filters, company insights, network connections, reply tracking, calendar sync) and Max (shareable progress page, custom offer source) are listed on Pricing and shown like any other feature.
 
 Closing CTA: Start for free.
 JSON-LD: SoftwareApplication with featureList, BreadcrumbList.
@@ -101,7 +101,7 @@ JSON-LD: SoftwareApplication with featureList, BreadcrumbList.
 | Interview templates | 1 | 3 | Unlimited |
 | Core (tracking, interview prep, resume rewrite, fit messages, job alerts, autofill, AI integrations) | yes | yes | yes |
 | Advanced search filters, company insights, network connections, reply tracking, interview calendar sync | no | yes | yes |
-| AI interview simulation, shareable progress page, custom offer source | no | no | yes |
+| Shareable progress page, custom offer source | no | no | yes |
 
 Quarterly billing: -15% (not shown on the site). Mismatch to settle: the product decision says archived applications do not count toward the cap, but the database trigger counts every application row. Undecided: the founder is testing the Linear free-plan limit before ruling. The site says only that every saved application counts.
 - FAQ (also FAQPage JSON-LD): Is applyspace free? · What counts as an application? · Can I change plan later? · What happens to my data if I go back to Free? (data is kept, possibilities reduced) · Does applyspace pay for AI? (no, use your own AI account) · Where is my data stored? (everything in the cloud, hosted database with per-user access rules).
