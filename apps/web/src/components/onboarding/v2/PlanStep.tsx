@@ -22,7 +22,6 @@ import {
   Mail01Icon,
   Message01Icon,
   Mic01Icon,
-  Mic02Icon,
   Notification01Icon,
   Tick02Icon,
   UserMultiple02Icon,
@@ -81,7 +80,6 @@ const PLUS_FEATURES: Feature[] = [
 ];
 
 const MAX_FEATURES: Feature[] = [
-  { text: 'AI Interview simulation', icon: Mic02Icon },
   { text: 'Shareable progress page', icon: Link01Icon },
   { text: 'Custom job offers source', icon: DatabaseAddIcon },
 ];
