@@ -113,8 +113,10 @@
 /* 2. FONTS --------------------------------------------------------------------------------------------------- */
 
 @theme {
-  /* Families, loaded in lib/fonts.ts: Geist for every text, Fraunces for titles. */
+  /* Families, loaded in lib/fonts.ts: Geist for text, Geist Mono for small labels, Exposure for the wordmark and v4 titles, Fraunces for the v3 titles. */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-wordmark: var(--font-exposure), ui-serif, Georgia, serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
   /* Only 600 and 700 are loaded, so every lighter weight resolves to 600. */
@@ -134,6 +136,10 @@
   --display-weight: 360;
   --display-tracking: -0.035em;
   --display-variation: "SOFT" 100, "WONK" 1, "opsz" 144;
+
+  /* Art direction v4: Exposure for the wordmark and titles (.font-wordmark, -9 %), Geist Mono for small labels (.font-mono, -3 %). */
+  --wordmark-tracking: -0.09em;
+  --mono-tracking: -0.03em;
 }
 
 /* 3. FONT SIZES ---------------------------------------------------------------------------------------------- */
@@ -269,6 +275,21 @@
   font-weight: var(--display-weight);
   font-variation-settings: var(--display-variation);
   letter-spacing: var(--display-tracking);
+}
+
+/* Exposure has a single weight: the 600 body weight must not make the browser fake a bold. */
+.font-wordmark {
+  font-family: var(--font-wordmark);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: var(--wordmark-tracking);
+}
+
+/* Geist Mono is loaded in Medium (500) only, so ask for exactly that. */
+.font-mono {
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: var(--mono-tracking);
 }
 
 /* Very light paper grain over the top of the page (decorative, under the content). */
