@@ -69,7 +69,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
 }
 
 /**
- * Homepage pricing teaser: three cards in the same order on every screen (Free, Plus, Max), described in words.
+ * Compact pricing teaser (no page uses it today): three cards in the same order on every screen (Free, Plus, Max), described in words.
  * No prices or limits here (they depend on the plan and live on /pricing). Plus carries the lilac tint; no
  * "most chosen" label (no data to back it).
  */

@@ -1,6 +1,6 @@
 import type { PageContent, PageSlug, Section } from '../types';
 
-/** Product sections shared by the homepage and /product (one source, same copy and demos). */
+/** The product sections of /product, defined once (copy and demos). */
 const searchSpotlight: Section = {
   type: 'spotlight',
   anchor: 'job-offers',
@@ -69,7 +69,7 @@ const features: Section = {
 };
 
 export const pages: Record<PageSlug, PageContent> = {
-  /** SEO of the homepage; its sections are fixed in code (home.ts, components/home). */
+  /** SEO of the homepage; the page itself is fixed in code (components/home/HomeHero.tsx). */
   home: {
     slug: 'home',
     seo: {
