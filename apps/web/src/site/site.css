@@ -6,13 +6,13 @@
  * file. EDITING.md says which token drives what, and where the copy, menus, layouts and visuals live.
  *
  * Art direction v4 (14 Oct 2026, in progress): plum ink #2C0D29, pink #FFB8EC, Exposure for the wordmark and the big
- * titles, Geist Mono Medium for small labels, Geist SemiBold (600) for every other text, and a header with no bar
- * (section "Header" below). Art direction v3 (11 Oct 2026) still draws the page content: Fraunces Italic titles,
- * lilac-to-white page gradient, pastel tiles. The stone scale keeps its aubergine tint so every page (home, product,
- * pricing, resources) follows the same palette; only 600 and 700 of Geist are loaded, so the lighter weights resolve
- * to 600.
+ * titles, Geist Mono Medium for small labels, Geist SemiBold (600) for every other text, a header with no bar
+ * (section "Header" below) and a mint-white page with a pink wash (the body rule). The home is on v4; the content of
+ * /product, /pricing and /resources still follows art direction v3 (11 Oct 2026: Fraunces Italic titles). The stone
+ * scale keeps its aubergine tint so every page follows the same palette; only 600 and 700 of Geist are loaded, so the
+ * lighter weights resolve to 600.
  *
- * A name declared in `@theme` is also a Tailwind class: --text-display-xl is text-display-xl, --radius-card is
+ * A name declared in `@theme` is also a Tailwind class: --text-display-md is text-display-md, --radius-card is
  * rounded-card, --container-page is max-w-page, --color-hairline is border-hairline. `@theme static` makes Tailwind
  * always emit the variable, so plain CSS can read it as well. A new --text-*, --radius-* or --container-* name must
  * also be added to lib/cn.ts, or class merging takes it for a colour and drops classes (lib/cn.test.ts fails until
@@ -67,6 +67,15 @@
   /* Art direction v4 pink: the Features menu cards and the hover of the header buttons. */
   --pink: #ffb8ec;
 
+  /* Art direction v4 page background, fitted on the founder's capture at 1512 px (body rule below): mint white, a pink wash that fades out over the first 1044px, a glow behind the hero wordmark. */
+  --bg-base: #f7fff7;
+  --bg-wash: rgb(249 186 236 / 0.589);
+  --bg-glow: rgb(255 184 236 / 0.218);
+
+  /* The two greys of the home hero's checker card. */
+  --checker-dark: #ebebeb;
+  --checker-light: #fafafa;
+
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
   --primary: #2c0d29;
   --primary-foreground: #ffffff;
@@ -79,23 +88,8 @@
   --input: #ece7f1;
   --destructive: #b42318;
 
-  /* Pastel tiles, diagonal gradients (top-left to bottom-right). */
-  --tile-peach: linear-gradient(135deg, #f1c2be, #ffdec0);
-  --tile-pink: linear-gradient(135deg, #ffadf8, #ffc8fb);
+  /* Lilac gradient of the "Soon" tags (SoonBadge, the mobile menu). */
   --tile-lilac: linear-gradient(135deg, #d7c5f7, #e7ddfa);
-  --tile-green: linear-gradient(135deg, #b5d5bd, #c1eabe);
-  --tile-blue: linear-gradient(135deg, #abc8ff, #bbd9ff);
-  --tile-butter: linear-gradient(135deg, #f3d98f, #ffedbe);
-
-  --page-gradient: linear-gradient(180deg, #f3ecfb 0, #faf7fd 640px, #ffffff 1200px);
-
-  /* Closing call-to-action panel (components/home/Closing.tsx). */
-  --closing-gradient: linear-gradient(135deg, #f1c2be 0%, #e7c9f5 40%, #c9d3fb 75%, #c8e6cc 100%);
-
-  /* Text colours inside the product visuals (inline SVG in components/visuals): main (the ink), muted, faint. */
-  --visual-text: var(--foreground);
-  --visual-text-muted: var(--muted-foreground);
-  --visual-text-faint: #9a8fa6;
 }
 
 @theme inline {
@@ -151,20 +145,13 @@
 
 /*
  * The standard sizes keep Tailwind's defaults (text-xs, text-sm, text-lg, text-xl...); redeclare one here (for example
- * --text-lg) to change it everywhere. Below are the site's own, each one a class (text-display-xl, text-body...).
- * A title size comes with its line height, so text-display-* sets both.
+ * --text-lg) to change it everywhere. Below are the site's own, each one a class (text-display-md, text-body).
+ * A title size comes with its line height, so text-display-md sets both.
  */
 @theme static {
-  --text-display-xl: clamp(52px, 7vw, 96px); /* hero title */
-  --text-display-xl--line-height: 0.98;
-  --text-display-lg: clamp(44px, 6vw, 80px); /* "Track your entire job search." */
-  --text-display-lg--line-height: 0.95;
-  --text-display-md: clamp(40px, 5vw, 64px); /* the other section titles */
+  --text-display-md: clamp(40px, 5vw, 64px); /* page titles of the product pages (components/areas/styles.ts) */
   --text-display-md--line-height: 1;
-  --text-display-closing: clamp(44px, 6vw, 80px); /* closing call to action: display-lg size, looser lines */
-  --text-display-closing--line-height: 0.98;
 
-  --text-card-title: 19px; /* bento card titles */
   --text-body: 15px; /* card text, buttons, menus, tabs, links */
 }
 
@@ -176,9 +163,9 @@
 }
 
 /*
- * Page rhythm, phone first. --gutter is the side margin of the footer and every home section (the header bar keeps
- * its own, tighter margin); each --section-* is the space above or below a home section (home/*.tsx say which one
- * they use, EDITING.md lists them). From 640px (Tailwind's sm) the values below the next block apply.
+ * Page rhythm, phone first. --gutter is the side margin of the footer, the home hero and the product pages (the
+ * header keeps its own margin); each --section-* is a vertical space between page sections (EDITING.md lists them).
+ * From 640px (Tailwind's sm) the values in the next block apply.
  */
 :root {
   --gutter: 1rem;
@@ -218,12 +205,10 @@
 }
 
 @theme static {
-  /* The site's own radii. */
-  --radius-tile: 20px; /* small tiles: header bar, mobile menu, closing icon */
-  --radius-card: 28px; /* cards and the hero plume tiles */
-  --radius-panel: 40px; /* large panels: the closing call to action */
+  /* The site's own radius. */
+  --radius-card: 28px; /* the feature tiles of the product pages */
 
-  /* Content width of the header, the footer and every home section. */
+  /* Content width of the footer and the product pages. */
   --container-page: 1240px;
 }
 
@@ -245,7 +230,10 @@
   }
   body {
     position: relative;
-    background: var(--page-gradient) no-repeat, var(--background);
+    background:
+      radial-gradient(circle 406px at 50% 512px, var(--bg-glow), transparent) no-repeat,
+      linear-gradient(var(--bg-wash), transparent 1044px) no-repeat,
+      var(--bg-base);
     color: var(--foreground);
     font-weight: var(--body-weight);
     letter-spacing: var(--body-tracking);
@@ -309,34 +297,34 @@
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
 
-/* Product visuals (components/visuals): inline SVG set in Geist. */
-.site-visual {
-  display: block;
-  width: 100%;
-  height: auto;
+/*
+ * Homepage hero (components/home/HomeHero.tsx), placed from the founder's v4 capture at 1512 px: the wordmark, two lines of mono
+ * and a checker card that runs off the bottom of the first screen. The vertical gaps scale with the width and stop at their
+ * 1512 px value; the card is 1084px wide at most (16 squares of 67.75px) and keeps its 16:10 shape.
+ */
+.home-hero {
+  padding-top: clamp(5rem, 19.65vw, 18.57rem);
+  padding-bottom: var(--section-xl);
+  text-align: center;
 }
-.site-visual text {
-  font-family: var(--font-geist-sans), -apple-system, "Helvetica Neue", Arial, sans-serif;
-  fill: var(--visual-text);
-  font-weight: var(--body-weight);
+.home-wordmark {
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1;
+  /* The negative tracking also trails the last glyph and pushes the ink right of the centre: give that space back. */
+  padding-right: calc(-1 * var(--wordmark-tracking));
 }
-.site-visual .m {
-  fill: var(--visual-text-muted);
+.home-tagline {
+  margin-top: clamp(2rem, 5.985vw, 5.66rem);
+  font-size: min(15px, 3.7vw);
+  line-height: 24px;
 }
-.site-visual .l {
-  fill: var(--visual-text-faint);
-}
-
-/* Floating plume tiles of the hero. */
-.site-tile {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--size, 110px);
-  height: var(--size, 110px);
-  border-radius: var(--radius-card);
-  transform: rotate(var(--rot, 0deg));
+.home-card {
+  width: min(100% - 2 * var(--gutter), 1084px);
+  margin: clamp(3rem, 8.35vw, 7.9rem) auto 0;
+  aspect-ratio: 16 / 10;
+  border-radius: min(3rem, 4.4vw);
+  /* A tile of 2 x 2 squares is 1/8 of the width and 1/5 of the height, so the squares stay square. The capture starts the rows 0.37 of a square above the top edge. */
+  background: conic-gradient(var(--checker-dark) 25%, var(--checker-light) 0 50%, var(--checker-dark) 0 75%, var(--checker-light) 0) 0 -4.575% / 12.5% 20%;
 }
 
 /* Motion: a reward, not decoration. One moment per section, plays once, nothing under reduced motion. Easing: --ease-site. */
@@ -890,113 +878,4 @@
   font-synthesis: none;
   letter-spacing: -0.06em;
   color: var(--muted-foreground);
-}
-
-/*
- * Bento visuals (components/visuals/bento.tsx): small before/after loops that show what a feature does. The resting
- * state is the "after" state, so nothing is lost under reduced motion; the loops only run when motion is welcome.
- */
-.sv-scan {
-  opacity: 0;
-}
-@keyframes sv-scan {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  30% {
-    opacity: 1;
-    transform: translateY(var(--sv-travel, 200px));
-  }
-  34%,
-  100% {
-    opacity: 0;
-    transform: translateY(var(--sv-travel, 200px));
-  }
-}
-@keyframes sv-row {
-  0%,
-  30% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  38%,
-  90% {
-    opacity: 1;
-    transform: none;
-  }
-  97%,
-  100% {
-    opacity: 0;
-    transform: none;
-  }
-}
-@keyframes sv-fill {
-  0%,
-  28% {
-    transform: scaleX(0.08);
-  }
-  62%,
-  90% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(0.08);
-  }
-}
-@keyframes sv-ring {
-  0%,
-  20% {
-    stroke-dashoffset: var(--sv-ring-from);
-  }
-  55%,
-  90% {
-    stroke-dashoffset: var(--sv-ring-to);
-  }
-  100% {
-    stroke-dashoffset: var(--sv-ring-from);
-  }
-}
-@keyframes sv-drop {
-  0%,
-  18% {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
-  28%,
-  90% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: none;
-  }
-}
-.sv-row,
-.sv-fill,
-.sv-drop {
-  transform-box: fill-box;
-}
-.sv-fill {
-  transform-origin: left center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sv-scan {
-    animation: sv-scan var(--sv-cycle, 7s) var(--ease-site) infinite;
-  }
-  .sv-row {
-    animation: sv-row var(--sv-cycle, 7s) var(--ease-site) infinite both;
-    animation-delay: calc(var(--i, 0) * 180ms);
-  }
-  .sv-fill {
-    animation: sv-fill var(--sv-cycle, 7s) var(--ease-site) infinite both;
-    animation-delay: calc(var(--i, 0) * 180ms);
-  }
-  .sv-ring {
-    animation: sv-ring var(--sv-cycle, 7s) var(--ease-site) infinite both;
-  }
-  .sv-drop {
-    animation: sv-drop var(--sv-cycle, 7s) var(--ease-site) infinite both;
-  }
 }

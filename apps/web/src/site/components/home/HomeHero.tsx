@@ -1,48 +1,25 @@
-import { HeroBoardVisual } from '@/site/components/visuals/HeroBoardVisual';
-import { CtaButton } from '@/site/components/ui/CtaButton';
-import { Plume } from '@/site/components/ui/Plume';
-import type { HomeContent } from '@/site/content/types';
-import type { Locale } from '@/site/lib/i18n';
+/** The two lines under the wordmark, as written in the founder's v4 capture. */
+const TAGLINE = ['Find the right offers, apply faster,', 'and prepare your interviews in one space.'] as const;
 
-/** Floating plume tiles around the headline (decorative, hidden on small screens). */
-const TILES = [
-  { tile: 'peach', top: '9%', left: '12%', size: 112, rot: '-10deg' },
-  { tile: 'green', top: '50%', left: '4%', size: 118, rot: '14deg' },
-  { tile: 'lilac', top: '30%', left: '72%', size: 112, rot: '12deg' },
-  { tile: 'pink', top: '6%', left: '86%', size: 112, rot: '-11deg' },
-  { tile: 'blue', top: '72%', left: '86%', size: 118, rot: '16deg' },
-] as const;
-
-export function HomeHero({ locale, hero }: { locale: Locale; hero: HomeContent['hero'] }) {
+/**
+ * Homepage hero, art direction v4 (founder capture, Oct 2026): the wordmark as the page title, the tagline and a checker card
+ * that runs off the bottom of the first screen. The card is empty for now. It is also the `#download` anchor ("Download for
+ * macOS" falls back to it while NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is unset). Sizes and positions: `.home-*` in site.css.
+ */
+export function HomeHero() {
   return (
-    <section aria-labelledby="hero-title" className="relative px-(--gutter) pt-(--section-lg) text-center">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 mx-auto hidden h-[560px] max-w-[1440px] lg:block">
-        {TILES.map((t) => (
-          <span
-            key={t.tile}
-            className="site-tile shadow-[0_10px_24px_-14px_rgb(60_30_90/0.35)]"
-            style={{ top: t.top, left: t.left, ['--size' as string]: `${t.size}px`, ['--rot' as string]: t.rot, background: `var(--tile-${t.tile})` }}
-          >
-            <Plume className="h-auto w-[52%] text-stone-950" />
+    <section aria-labelledby="home-title" className="home-hero">
+      <h1 id="home-title" className="home-wordmark font-wordmark">
+        apply.
+      </h1>
+      <p className="home-tagline font-mono">
+        {TAGLINE.map((line) => (
+          <span key={line} className="block">
+            {line}
           </span>
         ))}
-      </div>
-
-      <div className="relative">
-        <h1 id="hero-title" className="font-display mx-auto max-w-[900px] text-balance text-display-xl">
-          {hero.heading}
-        </h1>
-        <p className="mx-auto mt-7 max-w-[620px] text-pretty text-lg leading-[1.45] text-stone-700 sm:text-xl">{hero.intro}</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          {hero.ctas.map((cta, i) => (
-            <CtaButton key={cta.label} cta={cta} locale={locale} placement={`hero-${i === 0 ? 'primary' : 'secondary'}`} variant={i === 0 ? 'primary' : 'secondary'} />
-          ))}
-        </div>
-      </div>
-
-      <div className="relative mx-auto mt-16 max-w-[1180px] sm:mt-20">
-        <HeroBoardVisual idPrefix="hero" />
-      </div>
+      </p>
+      <div aria-hidden id="download" className="home-card" />
     </section>
   );
 }

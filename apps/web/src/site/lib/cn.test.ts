@@ -9,7 +9,7 @@ const css = readFileSync(new URL('../site.css', import.meta.url), 'utf8');
 
 function names(namespace: string): string[] {
   const found = new Set<string>();
-  // `--text-display-xl--line-height` is the line height of `--text-display-xl`, not a token of its own.
+  // `--text-display-md--line-height` is the line height of `--text-display-md`, not a token of its own.
   for (const m of css.matchAll(new RegExp(`^\\s*--${namespace}-([\\w-]+?)(?:--[\\w-]+)?\\s*:`, 'gm'))) found.add(m[1]);
   return [...found];
 }
