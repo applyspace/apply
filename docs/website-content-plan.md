@@ -18,7 +18,7 @@ Titles below are the page part only: the template appends " | applyspace" (Home 
 
 | Route | Purpose | Primary keyword intent |
 |---|---|---|
-| `/` | Home, short | job search tracker, job application tracker |
+| `/` | Home: the hero (wordmark, tagline, checker card) | job search tracker, job application tracker |
 | `/product` | Features by theme, one anchor per feature | job application tracking software, job search app |
 | `/features` | Every feature grouped by area (Search, Apply, Process), one anchor per feature | to define with the SEO review (see Open items) |
 | `/search`, `/apply`, `/process` | One page per product area: its features as tiles, one anchor per feature | to define with the SEO review (see Open items) |
@@ -28,27 +28,20 @@ Titles below are the page part only: the template appends " | applyspace" (Home 
 
 Routes are generated under `[locale]` (`en` only now, unprefixed URLs). Adding `fr` later means a new content set and `locales` entry; hreflang is generated from that list.
 
-Header (art direction v4: a static band across the full width, no bar): plume (left), nav centre (Product, Resources, Pricing), right: **Sign in** (secondary), **Start for free** (primary). **Product** opens the Features card: the label "Features" at the top left, an "All features" button to `/features` at the top right, then three cards Search, Apply, Process (illustration and name) linking to their pages. **Resources** opens a short list (Guides, plus What’s new and Help center marked Soon). Mobile: plume + menu button, panel with the same groups as an accordion and both buttons.
+Header (art direction v4: a static band across the full width, no bar): plume (left), nav centre (Product, Resources, Pricing), right: **Sign in** (secondary), **Get started for free** (primary). **Product** opens the Features card: the label "Features" at the top left, an "All features" button to `/features` at the top right, then three cards Search, Apply, Process (illustration and name) linking to their pages. **Resources** opens a short list (Guides, plus What’s new and Help center marked Soon). Mobile: plume + menu button, panel with the same groups as an accordion and both buttons.
 Footer: Product / Resources / Pricing links, Sign in, copyright, privacy and terms placeholders (pages to write, see Open items).
 
 ## Home (`/`)
 
-- **Title tag**: applyspace: your job search, finally in one space (≤ 60 chars)
-- **Meta description**: Find the right offers, track your applications and prepare your interviews, all in one space. Free to start. (≤ 155)
-- **H1**: Your job search, finally in one space
-- Sub: Find the right offers, track your applications and prepare your interviews.
-- CTAs: Start for free / See the product
-- Hero visual: screenshot placeholder (Applications board).
-- **H2 Three jobs, one space** — three cards linking to Product anchors:
-  - Find the right offers — Search several job boards from one space with search profiles that follow your criteria. → `/product#offers-search`
-  - Track your applications — Board, table, timeline or map: the same applications, the view you need. → `/product#applications-board`
-  - Prepare your interviews — Keep every interview, date and note next to its application. → `/product#interview-tracking`
-- **H2 How it works** — 1 Import your resume (applyspace fills your profile, you review) · 2 Set your search (titles, places, contracts, salary) · 3 Apply and follow up.
-- **H2 Your data stays yours** — Your data is stored in the cloud and scoped to your account. You choose what to import. AI features use your own AI accounts.
-- **H2 Start free, upgrade when you need more** — three plan mini cards (applications 15 / 99 / unlimited) → `/pricing`.
-- Final CTA band: Start for free.
+Art direction v4 (founder capture of 14 Oct 2026): the hero and nothing else. The founder asked for every element of the previous home to be removed (job boards line, feature bento, the four views, the apps section, the closing call, their visuals and copy); git history has them.
 
-JSON-LD: Organization, WebSite, SoftwareApplication.
+- **Title tag**: applyspace - When finding a job is not a job itself | **Meta description**: Find offers, apply, and prepare your interviews in one space. Track every application on a board, table, timeline or map. Free to start. (`home.seo` in `content/fallback/pages.ts`)
+- **H1**: apply. (the wordmark, set in Exposure)
+- **Tagline** (two lines, Geist Mono): "Find the right offers, apply faster," / "and prepare your interviews in one space." (`TAGLINE` in `components/home/HomeHero.tsx`)
+- **Checker card**: an empty, decorative card under the tagline that runs off the bottom of the first screen. It is also the `#download` anchor, where "Download for macOS" lands until `NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL` is set.
+- No call to action under the hero yet: the header holds **Sign in** and **Get started for free**.
+
+JSON-LD: Organization and WebSite (layout), SoftwareApplication (page).
 
 ## Product (`/product`)
 
@@ -134,7 +127,7 @@ Unique title and description, one H1, logical H2/H3, canonical, Open Graph and T
 
 - Decided: the app lives on `applyspace.app` itself; the site is what signed-out visitors see. The routing between the two (signed-in vs signed-out on the same origin) is a separate piece of work.
 - Privacy policy and terms pages (legal text is not drafted here).
-- Homepage visuals are live demos (WEB-13), no screenshots. The /product page still has screenshot placeholders.
+- Visuals: the homepage has only the empty checker card (art direction v4), so what goes in it, what sits under the hero and whether the sections come back are for the founder to decide. `/product` uses live demos (WEB-13), no screenshots.
 - French copy.
 - Product pages: a description for every feature, a keyword intent and a search description for each of `/search`, `/apply`, `/process` and `/features` (they use the page name and the site description until then), the final illustrations, the order of the Process features (a proposal), and what happens to `/product` now that `/features` lists the features (proposal: redirect it; the footer's Features link still points to `/product`).
-- "Soon" labels: the Principles say none, while the home bento, the apps cards, `/product` and two Resources menu entries still show them (`soon: true`, see `apps/web/CLAUDE.md`); the new product pages show none.
+- "Soon" labels: the Principles say none, while `/product` (planned features) and two Resources menu entries (What’s new, Help center) still show them (`soon: true`, see `apps/web/CLAUDE.md`); the new product pages show none.
