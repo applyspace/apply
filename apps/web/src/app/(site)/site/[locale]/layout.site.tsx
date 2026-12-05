@@ -4,11 +4,9 @@ import '@/site/site.css';
 import { SiteAnalyticsLoader } from '@/site/components/analytics/SiteAnalyticsLoader';
 import { DevReference } from '@/site/components/dev/DevReference';
 import { DevToolbar } from '@/site/components/dev/DevToolbar';
-import { Footer } from '@/site/components/layout/Footer';
 import { Header } from '@/site/components/layout/Header';
 import { JsonLd } from '@/site/components/seo/JsonLd';
 import { ui } from '@/site/content/ui';
-import { getSiteSettings } from '@/site/lib/content';
 import { exposure, fraunces, geist, geistMono } from '@/site/lib/fonts';
 import { SITE_URL, isIndexable } from '@/site/lib/env';
 import { isLocale, locales } from '@/site/lib/i18n';
@@ -33,7 +31,6 @@ export const metadata: Metadata = {
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const settings = await getSiteSettings(locale);
   const t = ui[locale];
 
   return (
@@ -44,11 +41,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {t.skipToContent}
         </a>
         <JsonLd data={[organizationLd(), websiteLd(locale)]} />
-        <Header locale={locale} settings={settings} />
+        <Header locale={locale} />
         <main id="main" className="relative">
           {children}
         </main>
-        <Footer locale={locale} settings={settings} />
         <SiteAnalyticsLoader labels={{ ...t.consent, policyHref: internalHref(locale, '/privacy') }} />
         <DevToolbar />
         <DevReference />

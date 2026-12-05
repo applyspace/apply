@@ -72,9 +72,6 @@
   --bg-wash: rgb(249 186 236 / 0.589);
   --bg-glow: rgb(255 184 236 / 0.218);
 
-  /* The two greys of the home hero's checker card. */
-  --checker-dark: #ebebeb;
-  --checker-light: #fafafa;
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
   --primary: #2c0d29;
@@ -299,7 +296,7 @@
 
 /*
  * Homepage hero (components/home/HomeHero.tsx), placed from the founder's v4 capture at 1512 px: the wordmark, two lines of mono
- * and a checker card that runs off the bottom of the first screen. The vertical gaps scale with the width and stop at their
+ * the beta form and a card with the product interface that runs off the bottom of the first screen. The vertical gaps scale with the width and stop at their
  * 1512 px value; the card is 1084px wide at most (16 squares of 67.75px) and keeps its 16:10 shape.
  */
 .home-hero {
@@ -320,11 +317,88 @@
 }
 .home-card {
   width: min(100% - 2 * var(--gutter), 1084px);
-  margin: clamp(3rem, 8.35vw, 7.9rem) auto 0;
+  margin: clamp(2.5rem, 6vw, 5.5rem) auto 0;
   aspect-ratio: 16 / 10;
   border-radius: min(3rem, 4.4vw);
-  /* A tile of 2 x 2 squares is 1/8 of the width and 1/5 of the height, so the squares stay square. The capture starts the rows 0.37 of a square above the top edge. */
-  background: conic-gradient(var(--checker-dark) 25%, var(--checker-light) 0 50%, var(--checker-dark) 0 75%, var(--checker-light) 0) 0 -4.575% / 12.5% 20%;
+  overflow: hidden;
+  /* A white sheet on the pink wash, with a hairline contour instead of a shadow. */
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(44 13 41 / 0.06);
+  padding: min(2.25rem, 3.2vw) min(2.25rem, 3.2vw) 0;
+  /* The interface fades out at the bottom of the card. */
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.home-card-screen {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Beta sign-up (components/home/BetaForm.tsx): one pill with the field and the button, then a one-line status. */
+.home-beta {
+  width: min(100% - 2 * var(--gutter), 440px);
+  margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 0;
+}
+.home-beta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.7);
+  box-shadow: inset 0 0 0 1px rgb(44 13 41 / 0.1);
+  backdrop-filter: blur(12px);
+}
+.home-beta-row:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.home-beta-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+  outline: none;
+}
+.home-beta-input::placeholder {
+  color: var(--color-stone-500);
+}
+.home-beta-button {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease-site);
+}
+.home-beta-button:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+.home-beta-button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.home-beta-status {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-ink-2);
+}
+.home-beta-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
 /* Motion: a reward, not decoration. One moment per section, plays once, nothing under reduced motion. Easing: --ease-site. */
