@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Homepage, art direction v4 (founder capture, Oct 2026): the hero and the beta sign-up, nothing else (beta scope, Dec 2026).
+ * Homepage, art direction v4 (founder capture, Oct 2026): the hero and nothing else.
  * features, views, apps, closing call) are gone; SEO still comes from the `home` page document.
  */
 export default async function HomePage({ params }: Props) {
@@ -25,7 +25,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <JsonLd data={softwareApplicationLd(locale, features, plans)} />
-      <HomeHero locale={locale} />
+      <HomeHero />
     </>
   );
 }

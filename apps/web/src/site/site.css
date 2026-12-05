@@ -296,7 +296,7 @@
 
 /*
  * Homepage hero (components/home/HomeHero.tsx), placed from the founder's v4 capture at 1512 px: the wordmark, two lines of mono
- * the beta form and a card with the product interface that runs off the bottom of the first screen. The vertical gaps scale with the width and stop at their
+ * a card with the product interface that runs off the bottom of the first screen. The vertical gaps scale with the width and stop at their
  * 1512 px value; the card is 1084px wide at most (16 squares of 67.75px) and keeps its 16:10 shape.
  */
 .home-hero {
@@ -317,7 +317,7 @@
 }
 .home-card {
   width: min(100% - 2 * var(--gutter), 1084px);
-  margin: clamp(2.5rem, 6vw, 5.5rem) auto 0;
+  margin: clamp(3rem, 8.35vw, 7.9rem) auto 0;
   aspect-ratio: 16 / 10;
   border-radius: min(3rem, 4.4vw);
   overflow: hidden;
@@ -333,73 +333,6 @@
   user-select: none;
 }
 
-/* Beta sign-up (components/home/BetaForm.tsx): one pill with the field and the button, then a one-line status. */
-.home-beta {
-  width: min(100% - 2 * var(--gutter), 440px);
-  margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 0;
-}
-.home-beta-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.7);
-  box-shadow: inset 0 0 0 1px rgb(44 13 41 / 0.1);
-  backdrop-filter: blur(12px);
-}
-.home-beta-row:focus-within {
-  box-shadow: inset 0 0 0 1.5px var(--color-ink);
-}
-.home-beta-input {
-  flex: 1;
-  min-width: 0;
-  height: 40px;
-  padding: 0 14px;
-  border: 0;
-  background: transparent;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--color-ink);
-  outline: none;
-}
-.home-beta-input::placeholder {
-  color: var(--color-stone-500);
-}
-.home-beta-button {
-  flex-shrink: 0;
-  height: 40px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: var(--color-ink);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 150ms var(--ease-site);
-}
-.home-beta-button:disabled {
-  cursor: default;
-  opacity: 0.85;
-}
-.home-beta-button:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-.home-beta-status {
-  min-height: 20px;
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--color-ink-2);
-}
-.home-beta-trap {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
 
 /* Motion: a reward, not decoration. One moment per section, plays once, nothing under reduced motion. Easing: --ease-site. */
 
