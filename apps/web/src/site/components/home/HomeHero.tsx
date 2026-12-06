@@ -6,10 +6,10 @@ import { FeatureIcon } from '@/site/components/ui/icons';
 import { downloadHref } from '@/site/lib/links';
 
 /** The page title, two short lines (founder, 6 Dec 2026). */
-const TITLE = ['Your job search,', 'finally in one place.'] as const;
+const TITLE = ['The calm way', 'to find your next job.'] as const;
 
 /** The description under the title: the former v4 tagline, two lines. */
-const LEAD = ['Gather offers from every job board, apply faster,', 'track each application and prepare your interviews.'] as const;
+const LEAD = ['Offers from all your sources, faster applications,', 'clear tracking and interview prep.'] as const;
 
 /**
  * Homepage hero, art direction v4 (founder, 6 Dec 2026): a short two-line title in Exposure (the "Apply" wordmark
