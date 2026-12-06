@@ -67,20 +67,16 @@
   /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
   --pink: #e6dceb;
 
-  /* Page background (founder, 6 Dec 2026, evening: colours back, with a very light gradient): near white, with a
-   * faint pink-lilac wash at the top that fades out over the first screen. */
+  /* Page background (founder, 7 Dec 2026): the founder's pastel wash image (public/site/backdrop.webp), pink-lilac
+   * at the top, cream-mint near white at the bottom, behind the first screen; plain near white below. */
   --bg-base: #fdfcfd;
-  --bg-wash: linear-gradient(180deg, #f8eef6 0, #fbf6fb 520px, rgb(253 252 253 / 0) 1100px);
-  /* Buttons (founder, 6 Dec 2026, evening): a deeper, more saturated pink, less aubergine, with a very light
-   * top-to-bottom gradient. White text on both ends stays above 9:1. */
-  --button: #6b1a55;
-  --button-hover: #7d2265;
-  --button-gradient: linear-gradient(180deg, #7a2162, #64184f);
-  --button-gradient-hover: linear-gradient(180deg, #8a2970, #741e5c);
+  /* Buttons (founder, 7 Dec 2026): a very dark gradient from the logo colour #3D012D to #1C0215. */
+  --button-gradient: linear-gradient(180deg, #3d012d, #1c0215);
+  --button-gradient-hover: linear-gradient(180deg, #520a3e, #2b0621);
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
-  --primary: #6b1a55;
+  --primary: #3d012d;
   --primary-foreground: #ffffff;
   --secondary: #f5f2f8;
   --secondary-foreground: #483a4a;
@@ -233,7 +229,8 @@
   }
   body {
     position: relative;
-    background: var(--bg-wash) no-repeat, var(--bg-base);
+    isolation: isolate;
+    background: var(--bg-base);
     color: var(--foreground);
     font-weight: var(--body-weight);
     letter-spacing: var(--body-tracking);
@@ -497,7 +494,7 @@
 }
 .site-logo {
   display: block;
-  width: 84px;
+  width: 80px;
   height: auto;
 }
 
@@ -911,4 +908,17 @@
   font-synthesis: none;
   letter-spacing: -0.06em;
   color: var(--muted-foreground);
+}
+
+/* The founder's pastel wash behind the top of every page; it fades into the near-white page. */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: clamp(760px, 66vw, 1300px);
+  background: url('/site/backdrop.webp') center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+  pointer-events: none;
 }
