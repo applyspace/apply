@@ -67,8 +67,8 @@
   /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
   --pink: #e6dceb;
 
-  /* Page background (founder, 7 Dec 2026): the founder's pastel wash image (public/site/backdrop.webp), pink-lilac
-   * at the top, cream-mint near white at the bottom, behind the first screen; plain near white below. */
+  /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
+   * plain near white below. */
   --bg-base: #fdfcfd;
   /* Buttons (founder, 7 Dec 2026): a very dark gradient from the logo colour #3D012D to #1C0215. */
   --button-gradient: linear-gradient(180deg, #3d012d, #1c0215);
@@ -328,15 +328,24 @@
   height: 48px;
   padding: 0 22px 0 18px;
   border-radius: 12px;
-  background: var(--button-gradient);
+  /* A richer, diagonal take on the button colours (founder, 7 Dec 2026): a soft plum light from the top left, a
+   * near-black depth at the bottom right, over a 135deg #3D012D to #1C0215 base, with a hairline top highlight. */
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgb(150 38 116 / 0.55), transparent 55%),
+    radial-gradient(90% 140% at 100% 100%, rgb(14 0 10 / 0.85), transparent 60%),
+    linear-gradient(135deg, #5a0b44 0%, #3d012d 45%, #1c0215 100%);
+  background-size: 140% 140%;
+  background-position: 0% 0%;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 18px -8px rgb(61 1 45 / 0.55);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: background-color 150ms var(--ease-site);
+  transition: background-position 400ms var(--ease-site), box-shadow 200ms var(--ease-site);
 }
 .home-download:hover {
-  background: var(--button-gradient-hover);
+  background-position: 100% 100%;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 22px -8px rgb(61 1 45 / 0.65);
 }
 .home-download svg {
   margin-top: -2px;
@@ -910,14 +919,31 @@
   color: var(--muted-foreground);
 }
 
-/* The founder's pastel wash behind the top of every page; it fades into the near-white page. */
+/* The founder's pastel wash behind the top of every page, drawn in CSS from their reference image (7 Dec 2026):
+ * pink-lilac at the top, warm pink in the middle, a cream-mint near white at the bottom. Soft blotches are radial
+ * gradients with short falloffs, blurred so their edges stay organic; the whole layer fades into the page. */
 body::before {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
+  inset: -80px -80px auto;
   z-index: -1;
-  height: clamp(760px, 66vw, 1300px);
-  background: url('/site/backdrop.webp') center top / cover no-repeat;
+  height: calc(clamp(760px, 66vw, 1300px) + 80px);
+  background:
+    radial-gradient(22% 18% at 12% 6%, #f6cdee 0 55%, transparent 75%),
+    radial-gradient(26% 20% at 58% 9%, #f1cfea 0 50%, transparent 75%),
+    radial-gradient(18% 14% at 84% 4%, #efd6f6 0 50%, transparent 75%),
+    radial-gradient(20% 16% at 22% 30%, #f3d2ee 0 50%, transparent 75%),
+    radial-gradient(24% 18% at 50% 38%, #fad3ea 0 45%, transparent 72%),
+    radial-gradient(14% 12% at 50% 44%, #f7cfee 0 50%, transparent 75%),
+    radial-gradient(22% 18% at 80% 40%, #fde7f0 0 50%, transparent 75%),
+    radial-gradient(20% 16% at 24% 52%, #efe1f3 0 50%, transparent 75%),
+    radial-gradient(26% 16% at 60% 70%, #fdeef2 0 50%, transparent 75%),
+    radial-gradient(20% 14% at 82% 72%, #f6f1ee 0 50%, transparent 75%),
+    radial-gradient(18% 12% at 12% 90%, #effcf7 0 50%, transparent 75%),
+    radial-gradient(22% 12% at 46% 94%, #fdfdf0 0 50%, transparent 75%),
+    radial-gradient(18% 12% at 80% 92%, #f1faf6 0 50%, transparent 75%),
+    linear-gradient(180deg, #f5d7f1 0%, #f6daf0 15%, #f8e0f1 30%, #fae5f0 45%, #f9e9f3 60%, #f9f0f4 75%, #f8faf7 90%, #f7fdf8 100%);
+  filter: blur(28px);
   -webkit-mask-image: linear-gradient(#000 70%, transparent);
   mask-image: linear-gradient(#000 70%, transparent);
   pointer-events: none;
