@@ -28,16 +28,16 @@
   --color-stone-200: #ece7f1;
   --color-stone-300: #dcd4e4;
   --color-stone-400: #b9aec4;
-  --color-stone-500: #7a6e88;
-  --color-stone-600: #6b5f78;
-  --color-stone-700: #4b3d5a;
-  --color-stone-800: #33233f;
-  --color-stone-900: #271733;
-  --color-stone-950: #2c0d29;
+  --color-stone-500: #8c8290;
+  --color-stone-600: #7a6f7e;
+  --color-stone-700: #645868;
+  --color-stone-800: #564959;
+  --color-stone-900: #4d3f50;
+  --color-stone-950: #483a4a;
 
-  --color-ink: #2c0d29;
-  --color-ink-2: #4b3d5a;
-  --color-ink-3: #6b5f78;
+  --color-ink: #483a4a;
+  --color-ink-2: #645868;
+  --color-ink-3: #7a6f7e;
 
   /* Brand lilac: for backgrounds only, never for text. */
   --color-brand-50: oklch(0.975 0.015 311);
@@ -60,9 +60,9 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #2c0d29;
+  --foreground: #483a4a;
   --border: #ece7f1;
-  --ring: #6b5f78;
+  --ring: #7a6f7e;
 
   /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
   --pink: #e6dceb;
@@ -72,14 +72,14 @@
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
-  --primary: #2c0d29;
+  --primary: #483a4a;
   --primary-foreground: #ffffff;
   --secondary: #f5f2f8;
-  --secondary-foreground: #2c0d29;
+  --secondary-foreground: #483a4a;
   --muted: #f5f2f8;
-  --muted-foreground: #6b5f78;
+  --muted-foreground: #7a6f7e;
   --accent: #efe6fa;
-  --accent-foreground: #2c0d29;
+  --accent-foreground: #483a4a;
   --input: #ece7f1;
   --destructive: #b42318;
 
@@ -309,7 +309,7 @@
   margin: clamp(1.25rem, 2.2vw, 2rem) auto 0;
   font-size: min(15px, 3.7vw);
   line-height: 24px;
-  color: var(--color-ink-2);
+  color: var(--color-ink-3);
 }
 .home-card {
   width: min(100% - 2 * var(--gutter), 1280px);
