@@ -32,7 +32,7 @@ The toolbar exists in development only (`components/dev/DevToolbar.tsx`); it nev
 |---|---|
 | A colour, font, size, spacing or radius used across the site | `site.css` |
 | The wordmark and the tagline of the homepage | `components/home/HomeHero.tsx` |
-| Where the wordmark, the tagline and the checker card sit on the homepage | `.home-*` rules in `site.css` ("Homepage hero" block) |
+| Where the title, the description and the product card sit on the homepage | `.home-*` rules in `site.css` ("Homepage hero" block) |
 | A word shared by header, footer and pages (Sign in, Soon, Cookie settings...) | `content/ui.ts` |
 | The header links (Product, Resources, Pricing), site name, footer links | `content/fallback/settings.ts` |
 | The header menus (the Features card's label and "All features" button, the Resources list) | `content/nav.ts` |
@@ -56,9 +56,9 @@ Six numbered sections, in this order: colours, fonts, font sizes, spacing, radii
 | `--container-page` | Content width of the footer and the product pages (1240px); the header spans the full width |
 | `--gutter` | Side margin of the home hero, the product pages and the footer (16px, 24px from 640px) |
 | `--section-xs / -sm / -md / -lg / -xl` | Vertical rhythm, mobile then from 640px (see below) |
-| `--bg-base`, `--bg-wash`, `--bg-glow` | Page background (art direction v4, `body` rule): mint white, a pink wash that fades out over the first 1044px, a pink glow behind the wordmark |
-| `--pink`, `--checker-dark / -light` | The v4 pink (menu cards, button hover) and the two greys of the home card |
-| `--tile-lilac` | Lilac gradient of the "Soon" tags |
+| `--bg-base` | Page background (`body` rule): a flat near white. The site uses flat colours, no gradients |
+| `--pink` | Soft accent (menu cards, button hover) |
+| `--tile-lilac` | Flat lilac of the "Soon" tags |
 | `--display-weight / -tracking / -variation`, `--body-tracking` | Fraunces Italic for the v3 titles (`.font-display`), Geist SemiBold for the rest |
 | `--font-wordmark`, `--wordmark-tracking`, `--font-mono`, `--mono-tracking` | Art direction v4: Exposure (`.font-wordmark`, -9 %) for the wordmark and the page titles, Geist Mono Medium (`.font-mono`, -3 %) for small labels |
 
@@ -76,7 +76,7 @@ Left in the components on purpose, change them in the file: text widths like `ma
 
 ### Copy: the homepage
 
-The homepage is the hero and nothing else: the wordmark "apply." and the two lines of the tagline (`TAGLINE`), both in `components/home/HomeHero.tsx`, over an empty checker card. Its tab title and search description are `home.seo` in `content/fallback/pages.ts`. The hero text is never read from Sanity.
+The homepage is the hero and nothing else: the title (`TITLE`, in Exposure) and the description (`LEAD`), both in `components/home/HomeHero.tsx`, above a card showing the product's Applications board. Its tab title and search description are `home.seo` in `content/fallback/pages.ts`. The hero text is never read from Sanity.
 
 The site is English only: `lib/i18n.ts` lists `en`, and only `content/ui.ts` and `content/nav.ts` hold one entry per language. The files of `content/fallback` (`pages.ts`, `settings.ts`...) would need the same shape before `fr` can be added.
 
@@ -90,4 +90,4 @@ To add an area page: add its slug to `AreaSlug` in `content/types.ts` and its en
 
 ### Images and visuals
 
-The homepage has no image file to swap: the checker card is a CSS gradient (`.home-card`, greys `--checker-dark / -light`) and is empty for now, the page background is the `body` rule of `site.css`, and the paper grain is an inline SVG in `.site-grain`. The Features menu cards draw provisional line illustrations in SVG (`components/ui/AreaArt.tsx`); the final ones come later.
+The homepage has no image file to swap: the product card renders the app's demo board in code (`.home-card`), the page background is the `body` rule of `site.css`, and the paper grain is an inline SVG in `.site-grain`. The Features menu cards draw provisional line illustrations in SVG (`components/ui/AreaArt.tsx`); the final ones come later.

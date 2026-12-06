@@ -67,10 +67,8 @@
   /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
   --pink: #e6dceb;
 
-  /* Page background (founder, 6 Dec 2026: soft, barely coloured): near white, a faint lilac-grey wash that fades out over the first 1044px. */
+  /* Page background (founder, 6 Dec 2026: light, flat colours, no gradients): a plain near white. */
   --bg-base: #fdfcfd;
-  --bg-wash: rgb(236 231 241 / 0.55);
-  --bg-glow: rgb(236 231 241 / 0);
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
@@ -85,8 +83,8 @@
   --input: #ece7f1;
   --destructive: #b42318;
 
-  /* Lilac gradient of the "Soon" tags (SoonBadge, the mobile menu). */
-  --tile-lilac: linear-gradient(135deg, #d7c5f7, #e7ddfa);
+  /* Flat lilac of the "Soon" tags (SoonBadge, the mobile menu). */
+  --tile-lilac: #e4d9f7;
 }
 
 @theme inline {
@@ -227,10 +225,7 @@
   }
   body {
     position: relative;
-    background:
-      radial-gradient(circle 406px at 50% 512px, var(--bg-glow), transparent) no-repeat,
-      linear-gradient(var(--bg-wash), transparent 1044px) no-repeat,
-      var(--bg-base);
+    background: var(--bg-base);
     color: var(--foreground);
     font-weight: var(--body-weight);
     letter-spacing: var(--body-tracking);
@@ -450,8 +445,7 @@
   /* Width of the Features card under the nav (the Resources list is 340px wide). */
   --menu-width: min(768px, calc(100vw - 48px));
   /* Glass of the menus (founder, 14 Oct 2026): a blur instead of white, a contour instead of a shadow. */
-  --glass-fill: rgb(255 255 255 / 0.12);
-  --glass-sheen: rgb(255 255 255 / 0.38);
+  --glass-fill: rgb(255 255 255 / 0.72);
   --glass-line: color-mix(in srgb, var(--ink) 15%, transparent);
   --glass-edge: rgb(255 255 255 / 0.65);
   --glass-filter: blur(28px) saturate(1.7) brightness(1.04);
@@ -576,7 +570,7 @@
   outline: 1px solid var(--glass-edge);
   outline-offset: -2px;
   border-radius: 30px;
-  background: linear-gradient(135deg, var(--glass-sheen), transparent 70%), var(--glass-fill);
+  background: var(--glass-fill);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
   box-shadow: none;
@@ -789,7 +783,7 @@
   outline: 1px solid var(--glass-edge);
   outline-offset: -2px;
   border-radius: 24px;
-  background: linear-gradient(135deg, var(--glass-sheen), transparent 70%), var(--glass-fill);
+  background: var(--glass-fill);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
   box-shadow: none;
