@@ -1,6 +1,6 @@
 /**
- * The Apply logo, plume and "Apply" wordmark, from the founder's SVG (6 Dec 2026, 94 x 32). Never redraw or recolour
- * it beyond `currentColor`. The plume is two shapes (fill and its outline), the wordmark one outlined path with a
+ * The Apply logo, plume and "Apply" wordmark, from the founder's SVG (6 Dec 2026, 94 x 32), in its own colours.
+ * Never recolour, redraw or put it in a container (founder's brand rule). The plume is two shapes (fill and its outline), the wordmark one outlined path with a
  * hairline stroke, as in the source file.
  */
 const PLUME_FILL =
@@ -14,10 +14,10 @@ const WORDMARK =
 
 export function ApplyLogo({ className }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 94 32" fill="currentColor" className={className}>
-      <path d={PLUME_FILL} />
-      <path d={PLUME_LINE} />
-      <path d={WORDMARK} stroke="currentColor" strokeWidth="0.2" />
+    <svg aria-hidden viewBox="0 0 94 32" fill="none" className={className}>
+      <path d={PLUME_FILL} fill="#38082B" />
+      <path d={PLUME_LINE} fill="#38082B" />
+      <path d={WORDMARK} fill="#2C0D29" stroke="#38082B" strokeWidth="0.2" />
     </svg>
   );
 }
