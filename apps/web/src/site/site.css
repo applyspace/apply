@@ -482,42 +482,19 @@
 }
 
 /* The plume is stretched to the capture's proportions (preserveAspectRatio="none" in Header.tsx). */
-.site-plume {
-  position: absolute;
-  top: calc(var(--axis) - var(--plume-width) * var(--plume-ratio) / 2);
-  left: calc(var(--pad-l) + 0.45px);
-  width: var(--plume-width);
-  height: calc(var(--plume-width) * var(--plume-ratio));
-}
-.site-plume svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-/* Brand: the plume, then "Apply" in Exposure on its right, like ideogram.ai (founder, 6 Dec 2026). The link covers both. */
+/* Brand: the founder's logo file (plume + "Apply", components/ui/ApplyLogo.tsx, 6 Dec 2026), in the ink colour. */
 .site-brand {
   position: absolute;
   top: var(--axis);
   left: var(--pad-l);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
+  display: block;
   transform: translateY(-50%);
   color: var(--ink);
 }
-.site-brand .site-plume {
-  position: static;
+.site-logo {
   display: block;
-}
-/* "Apply" in Geist SemiBold, tight against the plume so the two read as one logo (founder, 6 Dec 2026). */
-.site-brand-name {
-  font-family: var(--font-sans);
-  font-size: 23px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  /* Lifted so its x-height centres on the plume instead of sitting on its base. */
-  transform: translateY(-1.5px);
+  width: 106px;
+  height: auto;
 }
 
 /* Top items: Geist Mono Medium, 14px, -3 %, capitals. The triggers touch each other: the visible gap is --nav-gap. */

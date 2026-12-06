@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { DesktopNav } from './DesktopNav';
 import { MobileMenu } from './MobileMenu';
 import { NavPanel } from './NavPanel';
-import { PLUME_PATH } from '@/site/components/ui/Plume';
+import { ApplyLogo } from '@/site/components/ui/ApplyLogo';
 import { navMenus, type NavMenu } from '@/site/content/nav';
 import type { ProductArea, SiteSettings } from '@/site/content/types';
 import { ui } from '@/site/content/ui';
@@ -46,18 +46,7 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
   return (
     <header className="site-header">
       <Link href={localePath(locale, '/')} aria-label={t.homeLabel} className="site-brand">
-        {/* The shared Plume is 350 x 205; this crop is stretched to the proportions of the founder's capture. */}
-        <span className="site-plume">
-          <svg aria-hidden viewBox="46 104 340 200" preserveAspectRatio="none">
-            <filter id="plume-thin" x="-5%" y="-5%" width="110%" height="110%">
-              <feMorphology operator="erode" radius="4" />
-            </filter>
-            <path fill="currentColor" d={PLUME_PATH} filter="url(#plume-thin)" />
-          </svg>
-        </span>
-        <span aria-hidden className="site-brand-name">
-          Apply
-        </span>
+        <ApplyLogo className="site-logo" />
       </Link>
 
       <DesktopNav
