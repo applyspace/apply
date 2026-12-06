@@ -5,6 +5,9 @@ import { AppWindow } from '@/site/components/demos/parts';
 /** The page title, two short lines (founder, 6 Dec 2026). */
 const TITLE = ['Your job search,', 'finally in one place.'] as const;
 
+/** The description under the title: the former v4 tagline, two lines. */
+const LEAD = ['Find the right offers, apply faster,', 'and prepare your interviews in one space.'] as const;
+
 /**
  * Homepage hero, art direction v4 (founder, 6 Dec 2026): a short two-line title in Exposure (the "Apply" wordmark
  * now sits in the header), then a wide card holding the product interface (the Applications board with demo data).
@@ -20,6 +23,13 @@ export function HomeHero() {
           </span>
         ))}
       </h1>
+      <p className="home-lead font-mono">
+        {LEAD.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
+      </p>
       <div id="download" className="home-card">
         <div aria-hidden inert className="home-card-screen">
           <AppWindow active="applications">

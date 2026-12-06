@@ -309,6 +309,13 @@
   line-height: 1.02;
   text-wrap: balance;
 }
+/* The former tagline, now the description under the title (Geist Mono, like the nav). */
+.home-lead {
+  margin: clamp(1.25rem, 2.2vw, 2rem) auto 0;
+  font-size: min(15px, 3.7vw);
+  line-height: 24px;
+  color: var(--color-ink-2);
+}
 .home-card {
   width: min(100% - 2 * var(--gutter), 1280px);
   margin: clamp(2.5rem, 5vw, 4.5rem) auto 0;
@@ -474,7 +481,7 @@
   left: var(--pad-l);
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
   transform: translateY(-50%);
   color: var(--ink);
 }
@@ -487,8 +494,9 @@
 .site-brand-name {
   font-size: 24px;
   line-height: 1;
-  padding-right: calc(-1 * var(--wordmark-tracking));
-  -webkit-text-stroke: 0.6px currentColor;
+  /* Opener than the -9 % of the titles, and a lighter stroke (founder, 6 Dec 2026). */
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 0.3px currentColor;
 }
 
 /* Top items: Geist Mono Medium, 14px, -3 %, capitals. The triggers touch each other: the visible gap is --nav-gap. */
