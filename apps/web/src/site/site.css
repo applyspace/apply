@@ -316,6 +316,26 @@
   justify-content: center;
   margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
 }
+.home-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px 0 18px;
+  border-radius: 12px;
+  background: var(--color-stone-950);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 150ms var(--ease-site);
+}
+.home-download:hover {
+  background: var(--color-stone-800);
+}
+.home-download svg {
+  margin-top: -2px;
+}
 .home-card {
   width: min(100% - 2 * var(--gutter), 1280px);
   margin: clamp(2.5rem, 5vw, 4.5rem) auto 0;
@@ -481,7 +501,7 @@
   left: var(--pad-l);
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 7px;
   transform: translateY(-50%);
   color: var(--ink);
 }
@@ -492,10 +512,12 @@
 /* "Apply" in Geist SemiBold, tight against the plume so the two read as one logo (founder, 6 Dec 2026). */
 .site-brand-name {
   font-family: var(--font-sans);
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
+  /* Lifted so its x-height centres on the plume instead of sitting on its base. */
+  transform: translateY(-1.5px);
 }
 
 /* Top items: Geist Mono Medium, 14px, -3 %, capitals. The triggers touch each other: the visible gap is --nav-gap. */
