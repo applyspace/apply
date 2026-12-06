@@ -69,7 +69,7 @@ export default async function ArticlePage({ params }: Props) {
           </ol>
         </nav>
         <p className="mt-8 text-sm text-stone-600">{r.category} · {t.readingTime(r.readingMinutes)}</p>
-        <h1 className="font-display mt-2 text-balance text-4xl text-stone-950 sm:text-5xl">{r.title}</h1>
+        <h1 className="font-wordmark mt-2 text-balance text-[40px] leading-[1.05] text-stone-950 sm:text-[56px]">{r.title}</h1>
         <p className="mt-4 text-lg text-stone-600">{r.excerpt}</p>
         <p className="mt-6 text-sm text-stone-500">
           {t.by} {r.author} · {t.published} <time dateTime={r.publishedAt}>{dateFmt(r.publishedAt, locale)}</time>

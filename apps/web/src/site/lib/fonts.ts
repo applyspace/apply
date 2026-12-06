@@ -1,10 +1,10 @@
 import localFont from 'next/font/local';
 
 /*
- * Website fonts, self-hosted. Geist, Geist Mono and Fraunces come from the npm packages already installed (geist, @fontsource-variable/fraunces; SIL OFL): the
+ * Website fonts, self-hosted. Geist and Geist Mono come from the npm package already installed (geist; SIL OFL): the
  * same families as Google Fonts, without a network fetch at build time. Exposure (205TF) is the woff2 delivered with the Web licence, kept in ../fonts.
  * Geist ships only SemiBold 600 and Bold 700 (every text is 600). Geist Mono is loaded in Medium 500 only (nav and small labels, art direction v4).
- * Exposure has a single weight (wordmark and v4 titles). Fraunces is the italic variable font with its wght, opsz, SOFT and WONK axes (v3 titles).
+ * Exposure has a single weight (wordmark and v4 titles).
  */
 export const geist = localFont({
   src: [
@@ -30,9 +30,3 @@ export const exposure = localFont({
   fallback: ['ui-serif', 'Georgia', 'serif'],
 });
 
-export const fraunces = localFont({
-  src: [{ path: '../../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2', weight: '100 900', style: 'italic' }],
-  variable: '--font-fraunces',
-  display: 'swap',
-  fallback: ['ui-serif', 'Georgia', 'serif'],
-});

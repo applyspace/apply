@@ -43,7 +43,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
 
           {variant === 'full' && (
             <div className="mt-6 flex-1">
-              {p.intro && <p className="mb-3 text-sm italic text-stone-600">{p.intro}</p>}
+              {p.intro && <p className="mb-3 text-sm text-stone-600">{p.intro}</p>}
               <ul className="space-y-2 text-sm">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5">

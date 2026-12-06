@@ -24,7 +24,7 @@ function mobileMenu(menu: NavMenu, areas: ProductArea[], locale: Locale) {
 }
 
 /**
- * Art direction v4 header: a static band across the full width, no bar and no max width. Plume far left, navigation
+ * Art direction v4 header: a static band across the full width, no bar and no max width. Plume and "Apply" far left, navigation
  * in the centre (Product opens the Features card, Resources a list), "Sign in" and the pill far right, all on one
  * horizontal axis (`.site-header` in site.css). Phones get the plume and a burger menu with the same groups as an
  * accordion.
@@ -45,11 +45,16 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
 
   return (
     <header className="site-header">
-      <Link href={localePath(locale, '/')} aria-label={t.homeLabel} className="site-plume">
+      <Link href={localePath(locale, '/')} aria-label={t.homeLabel} className="site-brand">
         {/* The shared Plume is 350 x 205; this crop is stretched to the proportions of the founder's capture. */}
-        <svg aria-hidden viewBox="46 104 340 200" preserveAspectRatio="none">
-          <path fill="currentColor" d={PLUME_PATH} />
-        </svg>
+        <span className="site-plume">
+          <svg aria-hidden viewBox="46 104 340 200" preserveAspectRatio="none">
+            <path fill="currentColor" d={PLUME_PATH} />
+          </svg>
+        </span>
+        <span aria-hidden className="site-brand-name font-wordmark">
+          Apply
+        </span>
       </Link>
 
       <DesktopNav
