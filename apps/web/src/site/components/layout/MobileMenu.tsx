@@ -100,12 +100,12 @@ export function MobileMenu({
                                 {entry.href ? (
                                   <Link href={entry.href} className="flex min-h-10 items-center gap-2 text-body text-stone-800">
                                     {entry.title}
-                                    {entry.soon && <span className="rounded-full bg-(--tile-lilac) px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>}
+                                    {entry.soon && <span className="rounded-full bg-(image:--tile-lilac) px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>}
                                   </Link>
                                 ) : (
                                   <span className="flex min-h-10 items-center gap-2 text-body text-stone-500">
                                     {entry.title}
-                                    <span className="rounded-full bg-(--tile-lilac) px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>
+                                    <span className="rounded-full bg-(image:--tile-lilac) px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>
                                   </span>
                                 )}
                               </li>

@@ -67,12 +67,20 @@
   /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
   --pink: #e6dceb;
 
-  /* Page background (founder, 6 Dec 2026: light, flat colours, no gradients): a plain near white. */
+  /* Page background (founder, 6 Dec 2026, evening: colours back, with a very light gradient): near white, with a
+   * faint pink-lilac wash at the top that fades out over the first screen. */
   --bg-base: #fdfcfd;
+  --bg-wash: linear-gradient(180deg, #f8eef6 0, #fbf6fb 520px, rgb(253 252 253 / 0) 1100px);
+  /* Buttons (founder, 6 Dec 2026, evening): a deeper, more saturated pink, less aubergine, with a very light
+   * top-to-bottom gradient. White text on both ends stays above 9:1. */
+  --button: #6b1a55;
+  --button-hover: #7d2265;
+  --button-gradient: linear-gradient(180deg, #7a2162, #64184f);
+  --button-gradient-hover: linear-gradient(180deg, #8a2970, #741e5c);
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
-  --primary: #483a4a;
+  --primary: #6b1a55;
   --primary-foreground: #ffffff;
   --secondary: #f5f2f8;
   --secondary-foreground: #483a4a;
@@ -84,7 +92,7 @@
   --destructive: #b42318;
 
   /* Flat lilac of the "Soon" tags (SoonBadge, the mobile menu). */
-  --tile-lilac: #e4d9f7;
+  --tile-lilac: linear-gradient(135deg, #dccbf7, #ebe1fa);
 }
 
 @theme inline {
@@ -225,7 +233,7 @@
   }
   body {
     position: relative;
-    background: var(--bg-base);
+    background: var(--bg-wash) no-repeat, var(--bg-base);
     color: var(--foreground);
     font-weight: var(--body-weight);
     letter-spacing: var(--body-tracking);
@@ -323,7 +331,7 @@
   height: 48px;
   padding: 0 22px 0 18px;
   border-radius: 12px;
-  background: var(--color-stone-950);
+  background: var(--button-gradient);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -331,7 +339,7 @@
   transition: background-color 150ms var(--ease-site);
 }
 .home-download:hover {
-  background: var(--color-stone-800);
+  background: var(--button-gradient-hover);
 }
 .home-download svg {
   margin-top: -2px;
@@ -728,12 +736,12 @@
 .site-pill {
   padding: 0 20px;
   border-radius: 9999px;
-  background: var(--ink);
+  background: var(--button-gradient);
   color: #fff;
   transition: background-color 150ms var(--ease-site);
 }
 .site-pill:hover {
-  background: color-mix(in srgb, var(--ink) 86%, #fff);
+  background: var(--button-gradient-hover);
 }
 /* Full-width versions, in the phone menu. */
 .site-pill-block,
