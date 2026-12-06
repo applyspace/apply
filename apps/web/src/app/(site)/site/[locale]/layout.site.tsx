@@ -21,7 +21,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F8D6F0' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F6F3F8' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

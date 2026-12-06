@@ -49,7 +49,10 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
         {/* The shared Plume is 350 x 205; this crop is stretched to the proportions of the founder's capture. */}
         <span className="site-plume">
           <svg aria-hidden viewBox="46 104 340 200" preserveAspectRatio="none">
-            <path fill="currentColor" d={PLUME_PATH} />
+            <filter id="plume-thin" x="-5%" y="-5%" width="110%" height="110%">
+              <feMorphology operator="erode" radius="9" />
+            </filter>
+            <path fill="currentColor" d={PLUME_PATH} filter="url(#plume-thin)" />
           </svg>
         </span>
         <span aria-hidden className="site-brand-name font-wordmark">

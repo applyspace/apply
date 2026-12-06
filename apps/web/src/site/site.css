@@ -64,13 +64,13 @@
   --border: #ece7f1;
   --ring: #6b5f78;
 
-  /* Art direction v4 pink: the Features menu cards and the hover of the header buttons. */
-  --pink: #ffb8ec;
+  /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
+  --pink: #e6dceb;
 
-  /* Page background (founder, 6 Dec 2026: closer to white): near white, a faint pink wash that fades out over the first 1044px, a faint glow behind the hero title. */
-  --bg-base: #fefcfe;
-  --bg-wash: rgb(249 186 236 / 0.16);
-  --bg-glow: rgb(255 184 236 / 0.07);
+  /* Page background (founder, 6 Dec 2026: soft, barely coloured): near white, a faint lilac-grey wash that fades out over the first 1044px. */
+  --bg-base: #fdfcfd;
+  --bg-wash: rgb(236 231 241 / 0.55);
+  --bg-glow: rgb(236 231 241 / 0);
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
@@ -302,10 +302,10 @@
   padding-bottom: var(--section-xl);
   text-align: center;
 }
-/* The tagline is the page title, in Exposure (founder, 6 Dec 2026). */
+/* A short two-line title in Exposure (founder, 6 Dec 2026). */
 .home-title {
   margin: 0 auto;
-  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -482,10 +482,13 @@
   position: static;
   display: block;
 }
+/* Same stroke weight for both (founder, 6 Dec 2026): the plume is thinned (SVG erode filter in Header.tsx) and the
+   single-weight Exposure is thickened with a hairline text stroke. */
 .site-brand-name {
   font-size: 24px;
   line-height: 1;
   padding-right: calc(-1 * var(--wordmark-tracking));
+  -webkit-text-stroke: 0.6px currentColor;
 }
 
 /* Top items: Geist Mono Medium, 14px, -3 %, capitals. The triggers touch each other: the visible gap is --nav-gap. */
