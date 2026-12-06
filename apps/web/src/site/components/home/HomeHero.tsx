@@ -9,7 +9,7 @@ import { downloadHref } from '@/site/lib/links';
 const TITLE = ['Your job search,', 'finally in one place.'] as const;
 
 /** The description under the title: the former v4 tagline, two lines. */
-const LEAD = ['Find the right offers, apply faster,', 'and prepare your interviews.'] as const;
+const LEAD = ['Gather offers from every job board, apply faster,', 'track each application and prepare your interviews.'] as const;
 
 /**
  * Homepage hero, art direction v4 (founder, 6 Dec 2026): a short two-line title in Exposure (the "Apply" wordmark
