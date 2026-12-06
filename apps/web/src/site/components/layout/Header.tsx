@@ -50,12 +50,12 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
         <span className="site-plume">
           <svg aria-hidden viewBox="46 104 340 200" preserveAspectRatio="none">
             <filter id="plume-thin" x="-5%" y="-5%" width="110%" height="110%">
-              <feMorphology operator="erode" radius="9" />
+              <feMorphology operator="erode" radius="4" />
             </filter>
             <path fill="currentColor" d={PLUME_PATH} filter="url(#plume-thin)" />
           </svg>
         </span>
-        <span aria-hidden className="site-brand-name font-wordmark">
+        <span aria-hidden className="site-brand-name">
           Apply
         </span>
       </Link>

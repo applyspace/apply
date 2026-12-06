@@ -1,6 +1,9 @@
 import { APPLICATIONS } from '@/site/components/demos/data';
 import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
 import { AppWindow } from '@/site/components/demos/parts';
+import { buttonStyles } from '@/site/components/ui/buttonStyles';
+import { FeatureIcon } from '@/site/components/ui/icons';
+import { downloadHref } from '@/site/lib/links';
 
 /** The page title, two short lines (founder, 6 Dec 2026). */
 const TITLE = ['Your job search,', 'finally in one place.'] as const;
@@ -30,6 +33,13 @@ export function HomeHero() {
           </span>
         ))}
       </p>
+      <div className="home-actions">
+        {/* Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, it scrolls to the product card below (#download). */}
+        <a href={downloadHref()} data-cta="home-download" className={buttonStyles('primary', 'md')}>
+          <FeatureIcon name="apple" size={18} />
+          Download for macOS
+        </a>
+      </div>
       <div id="download" className="home-card">
         <div aria-hidden inert className="home-card-screen">
           <AppWindow active="applications">
