@@ -348,10 +348,6 @@
   /* The interface fades out at the bottom of the card. */
   mask-image: linear-gradient(to bottom, #000 82%, transparent);
 }
-.home-card-screen {
-  pointer-events: none;
-  user-select: none;
-}
 
 
 /* Motion: a reward, not decoration. One moment per section, plays once, nothing under reduced motion. Easing: --ease-site. */
@@ -493,7 +489,7 @@
 }
 .site-logo {
   display: block;
-  width: 106px;
+  width: 84px;
   height: auto;
 }
 

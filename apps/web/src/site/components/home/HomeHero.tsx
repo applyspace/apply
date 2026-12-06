@@ -1,5 +1,6 @@
 import { APPLICATIONS } from '@/site/components/demos/data';
 import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
+import { DemoIsland } from '@/site/components/demos/DemoIsland';
 import { AppWindow } from '@/site/components/demos/parts';
 import { downloadHref } from '@/site/lib/links';
 
@@ -39,11 +40,12 @@ export function HomeHero() {
         </a>
       </div>
       <div id="download" className="home-card">
-        <div aria-hidden inert className="home-card-screen">
+        {/* The live Board (drag cards, scroll the columns), swapped in right after idle; the server renders its first state. */}
+        <DemoIsland demo="board" label="Applications board, try moving a card" eager>
           <AppWindow active="applications">
-            <HeroBoardScreen apps={APPLICATIONS} mobileColumn="waiting" idPrefix="home" hint={null} />
+            <HeroBoardScreen apps={APPLICATIONS} mobileColumn="waiting" idPrefix="hero" hint={null} />
           </AppWindow>
-        </div>
+        </DemoIsland>
       </div>
     </section>
   );
