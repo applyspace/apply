@@ -46,7 +46,7 @@ export const plans: PricingPlan[] = [
     priceVisible: true,
     caps: { applications: null, searchProfiles: null, interviewTemplates: null },
     intro: 'Everything in Plus, plus…',
-    features: ['AI interview simulation', 'Shareable progress page', 'Custom job offers source'],
+    features: ['Shareable progress page', 'Custom job offers source'],
     ctaLabel: 'Start for free',
     order: 3,
   },

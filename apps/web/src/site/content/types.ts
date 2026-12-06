@@ -60,7 +60,7 @@ export type PricingPlan = {
 };
 
 /**
- * Live product demos of the homepage (React islands fed with demo data, see components/demos). Content picks a
+ * Live product demos of /product (React islands fed with demo data, see components/demos). Content picks a
  * demo by key; the demo itself is code, so it always matches the product.
  */
 export const DEMO_KEYS = ['board', 'applications', 'search', 'interviews', 'profile'] as const;
@@ -120,26 +120,13 @@ export type Section =
 
 export type PageSlug = 'home' | 'product' | 'pricing' | 'resources';
 
-/** Bento cards of the homepage (inline SVG components in components/visuals/bento.tsx). */
-export const BENTO_KEYS = ['track', 'resume', 'search', 'match', 'alerts', 'prepare', 'letter', 'autofill'] as const;
-export type BentoKey = (typeof BENTO_KEYS)[number];
-export type TileKey = 'peach' | 'pink' | 'lilac' | 'green' | 'blue' | 'butter';
+/** The three product areas, each with a page of its own (`/search`, `/apply`, `/process`) and a card in the Features menu. */
+export type AreaSlug = 'search' | 'apply' | 'process';
 
-/** A bento card: `span` is its width on the 12-column grid (large screens); `soon`: planned, not in the product yet. */
-export type BentoCard = { key: BentoKey; title: string; text: string; tile: TileKey; span: 3 | 4 | 5 | 7; soon?: boolean };
+/** A feature of an area. `description` is the founder's own line: absent until he writes it (nothing is invented). */
+export type AreaFeature = { key: string; title: string; description?: string };
 
-/**
- * Homepage, art direction v3 (11 Oct 2026; founder feedback of 10-11 Oct: fewer, more visual sections). Fixed
- * structure, content from code (content/fallback/home.ts); SEO still comes from the `home` page document.
- */
-export type HomeContent = {
-  hero: { heading: string; intro: string; ctas: Cta[] };
-  boards: { title: string; text: string; items: { name: string; domain: string }[]; note: string };
-  bento: { title: string; intro: string; cards: BentoCard[]; link: TextLink };
-  views: { title: string; intro: string; label: string; items: { key: ViewKey; label: string; caption: string }[] };
-  apps: { title: string; items: { key: 'desktop' | 'mobile' | 'extension'; title: string; text: string; soon?: boolean; cta: Cta }[] };
-  closing: { title: string; ctas: Cta[] };
-};
+export type ProductArea = { slug: AreaSlug; title: string; features: AreaFeature[] };
 
 export type PageContent = {
   slug: PageSlug;

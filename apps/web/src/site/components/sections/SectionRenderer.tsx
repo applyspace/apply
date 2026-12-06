@@ -36,7 +36,7 @@ function figuresIn(s: Section): number {
 
 /**
  * Renders the CMS-driven (or fallback) sections of a page, in order. Figures are numbered in page order,
- * starting at `firstFigure` (the homepage hero is Fig. 1).
+ * starting at `firstFigure`.
  */
 export function SectionRenderer({
   locale,

@@ -19,8 +19,8 @@ export function appHref(path = '/login', placement?: string): string {
 }
 
 /**
- * Desktop download. Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, it opens the homepage section that
- * explains the desktop app (`/#download`).
+ * Desktop download. Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, it opens the card of the homepage hero
+ * (`/#download`).
  */
 export function downloadHref(locale: Locale = defaultLocale): string {
   if (DESKTOP_DOWNLOAD_URL) return DESKTOP_DOWNLOAD_URL;

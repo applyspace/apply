@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import { cn } from '@/site/lib/cn';
 
 type MobileEntry = { title: string; href?: string; soon?: boolean };
@@ -22,8 +21,9 @@ const chevron = (
 );
 
 /**
- * Menu for small screens: a disclosure panel under the header bar. Product and Resources are accordions with the
- * same groups as the desktop menus (text only, to keep the icon library out of this client component).
+ * Menu for small screens (under 900px, where the header navigation gives way to a burger): a disclosure panel under
+ * the header. Product and Resources are accordions with the same entries as the desktop menus (text only, to keep the
+ * icon library and the illustrations out of this client component).
  */
 export function MobileMenu({
   nav,
@@ -49,14 +49,14 @@ export function MobileMenu({
   }, [open]);
 
   return (
-    <div className="justify-self-end md:hidden">
+    <div className="site-mobile">
       <button
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? labels.close : labels.menu}
         onClick={() => setOpenOn(open ? null : pathname)}
-        className="flex size-10 items-center justify-center rounded-full text-stone-950 hover:bg-stone-100"
+        className="site-burger"
       >
         {/* Hugeicons Menu01 and Cancel01, inlined to keep the icon library out of the first-load JavaScript. */}
         <svg aria-hidden width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -64,16 +64,13 @@ export function MobileMenu({
         </svg>
       </button>
       {open && (
-        <div
-          id="mobile-menu"
-          className="absolute inset-x-0 top-[calc(100%+8px)] max-h-[calc(100dvh-96px)] overflow-y-auto rounded-tile border border-stone-950/[0.07] bg-white px-4 pb-4 pt-1 shadow-[0_24px_48px_-28px_rgb(31_13_44/0.35)]"
-        >
+        <div id="mobile-menu" className="site-mobile-panel">
           <nav aria-label={labels.nav}>
             <ul className="flex flex-col">
               {nav.map((item) => {
                 if (!item.groups) {
                   return (
-                    <li key={item.key} className="border-b border-stone-100">
+                    <li key={item.key} className="site-mobile-row">
                       <Link href={item.href} className="flex min-h-12 items-center text-base">
                         {item.label}
                       </Link>
@@ -82,7 +79,7 @@ export function MobileMenu({
                 }
                 const expanded = section === item.key;
                 return (
-                  <li key={item.key} className="border-b border-stone-100">
+                  <li key={item.key} className="site-mobile-row">
                     <button
                       type="button"
                       aria-expanded={expanded}
@@ -103,12 +100,12 @@ export function MobileMenu({
                                 {entry.href ? (
                                   <Link href={entry.href} className="flex min-h-10 items-center gap-2 text-body text-stone-800">
                                     {entry.title}
-                                    {entry.soon && <span className="rounded-full bg-[image:var(--tile-lilac)] px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>}
+                                    {entry.soon && <span className="rounded-full bg-(--tile-lilac) px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>}
                                   </Link>
                                 ) : (
                                   <span className="flex min-h-10 items-center gap-2 text-body text-stone-500">
                                     {entry.title}
-                                    <span className="rounded-full bg-[image:var(--tile-lilac)] px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>
+                                    <span className="rounded-full bg-(--tile-lilac) px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>
                                   </span>
                                 )}
                               </li>
@@ -128,10 +125,10 @@ export function MobileMenu({
             </ul>
           </nav>
           <div className="mt-4 flex flex-col gap-2">
-            <a href={startHref} className={buttonStyles('primary', 'lg', 'w-full')}>
+            <a href={startHref} className="site-pill site-pill-block">
               {labels.start}
             </a>
-            <a href={signInHref} className={buttonStyles('ghost', 'lg', 'w-full')}>
+            <a href={signInHref} className="site-signin site-signin-block">
               {labels.signIn}
             </a>
           </div>

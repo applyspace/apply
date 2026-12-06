@@ -1,5 +1,5 @@
 /**
- * Demo data of the homepage product demos: the fictional job search of Camille Aubert, product designer in
+ * Demo data of the /product demos: the fictional job search of Camille Aubert, product designer in
  * Paris. Companies are invented, logos are initials (no real brand). Dates are fixed, so the server render and
  * the interactive version always match. No React here: the static views (server) and the live demos (client)
  * both read it.
