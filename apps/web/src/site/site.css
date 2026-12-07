@@ -1075,6 +1075,40 @@
   color: var(--muted-foreground);
 }
 
+/* Home sections under the hero (Boards.tsx, Apps.tsx): the lead in Geist Mono like the hero's, and the apps' sketches
+ * on soft colour washes (lilac, peach, blue), in the family of the Product menu's. */
+.home-section-lead {
+  font-size: min(15px, 3.7vw);
+  line-height: 24px;
+  color: var(--color-ink-3);
+}
+.home-app-art[data-app="desktop"] {
+  background: linear-gradient(135deg, #e6dafa, #f1eafc);
+}
+.home-app-art[data-app="mobile"] {
+  background: linear-gradient(135deg, #f8d3c6, #fbe6d6);
+}
+.home-app-art[data-app="extension"] {
+  background: linear-gradient(135deg, #cfdffb, #e4edfc);
+}
+/* Product sketches (components/visuals): inline SVG set in Geist. */
+.site-visual {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.site-visual text {
+  font-family: var(--font-geist-sans), -apple-system, "Helvetica Neue", Arial, sans-serif;
+  fill: var(--foreground);
+  font-weight: var(--body-weight);
+}
+.site-visual .m {
+  fill: var(--muted-foreground);
+}
+.site-visual .l {
+  fill: var(--color-stone-400);
+}
+
 /* The founder's pastel wash behind the top of every page, drawn in CSS from their reference image (7 Dec 2026):
  * pink-lilac at the top, warm pink in the middle, a cream-mint near white at the bottom. Soft blotches are radial
  * gradients with short falloffs, blurred so their edges stay organic; the whole layer fades into the page. */

@@ -1,0 +1,39 @@
+import { SoonBadge } from './SoonBadge';
+import { CtaButton } from '@/site/components/ui/CtaButton';
+import { DeviceVisual } from '@/site/components/visuals/devices';
+import { homeSections } from '@/site/content/home';
+import type { Locale } from '@/site/lib/i18n';
+
+/**
+ * The apps (founder, 7 Dec 2026, from the v3 home): desktop app, mobile app and Chrome extension, each with a device
+ * sketch on its own soft colour wash (`.home-app-art` in site.css).
+ */
+export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
+  const apps = homeSections.apps;
+  return (
+    <section id="apps" aria-labelledby="apps-title" className="px-(--gutter) pt-(--section-lg) pb-(--section-xl)">
+      <div className="mx-auto max-w-page">
+        <h2 id="apps-title" className="font-display text-center text-display-md text-stone-950">
+          {apps.title}
+        </h2>
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          {apps.items.map((app) => (
+            <li key={app.key} className="flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white">
+              <div className="home-app-art px-6 pt-6" data-app={app.key}>
+                <DeviceVisual name={app.key} />
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="flex items-center gap-2.5">
+                  <h3 className="text-xl tracking-tight text-stone-950">{app.title}</h3>
+                  {app.soon && <SoonBadge label={soon} />}
+                </div>
+                <p className="text-body mt-2 flex-1 leading-[1.55] text-pretty text-stone-600">{app.text}</p>
+                <CtaButton cta={app.cta} locale={locale} placement={`apps-${app.key}`} variant={app.soon ? 'secondary' : 'primary'} className="mt-6 self-start" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
