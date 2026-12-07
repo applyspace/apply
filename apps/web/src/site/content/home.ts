@@ -16,7 +16,7 @@ export type HomeApp = { key: 'desktop' | 'mobile' | 'extension'; title: string; 
 export type HomePoint = { title: string; text: string };
 export type HomeStory = { title: string; lead: string; points: HomePoint[] };
 
-export type BrandLogo = { icon: string } | { symbol: string } | { brand: string; asset: string };
+export type BrandLogo = { icon: string } | { symbol: string } | { logo: string } | { brand: string; asset: string };
 export type HomeIntegrationGroup = { label: string; items: { name: string; logo: BrandLogo; fill?: boolean; size?: string }[] };
 
 export const homeStories = {
@@ -54,25 +54,24 @@ export const homeStories = {
 } satisfies Record<string, HomeStory>;
 
 /**
- * Logos of the integrations section, by category (founder, 7 Dec 2026). Each one checked by hand on Brandfetch
- * (7 Dec 2026): transparent marks where Brandfetch has the right one; `fill` for Outlook, whose only logo is a full
- * square icon. Google Drive and Apple Calendar are left out: Brandfetch only returns Google's G and iCloud for them.
- * LinkedIn is a profile source, not a tool.
+ * Logos of the integrations section, by category (founder, 7 Dec 2026). Checked in a browser on Brandfetch's CDN
+ * (7 Dec 2026): each tile shows that product's current logo, never recoloured. Gmail, Google Calendar and Gemini are
+ * Google's own assets; Claude is the Claude spark; ChatGPT is the OpenAI mark; Outlook is its `logo` mark, since its
+ * `icon` is a social avatar (a blue square around a small tile). Outlook Calendar is left out: it has no logo of its
+ * own, only Outlook's, which already stands under Mail. Google Drive and Apple Calendar are left out: Brandfetch only
+ * returns Google's G and iCloud for them. LinkedIn is a profile source, not a tool.
  */
 export const homeIntegrations: HomeIntegrationGroup[] = [
   {
     label: 'Mail',
     items: [
       { name: 'Gmail', logo: { brand: 'id6O2oGzv-', asset: 'idBP5ltu-a' } },
-      { name: 'Outlook', logo: { icon: 'outlook.com' }, fill: true },
+      { name: 'Outlook', logo: { logo: 'outlook.com' } },
     ],
   },
   {
     label: 'Calendar',
-    items: [
-      { name: 'Google Calendar', logo: { brand: 'id6O2oGzv-', asset: 'idMX2_OMSc' } },
-      { name: 'Outlook Calendar', logo: { icon: 'outlook.com' }, fill: true },
-    ],
+    items: [{ name: 'Google Calendar', logo: { brand: 'id6O2oGzv-', asset: 'idMX2_OMSc' } }],
   },
   {
     label: 'AI',

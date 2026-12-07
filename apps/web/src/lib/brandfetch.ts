@@ -19,6 +19,11 @@ export function brandIconUrl(domain: string): string {
   return `https://cdn.brandfetch.io/${domain}/w/96/h/96/icon?c=${CLIENT_ID}`;
 }
 
+/** A brand's logo mark from Brandfetch's `logo` type: transparent, with no tile (for brands whose `icon` is a social avatar). */
+export function brandLogoMarkUrl(domain: string): string {
+  return `https://cdn.brandfetch.io/${domain}/w/96/h/96/logo?c=${CLIENT_ID}`;
+}
+
 /** A specific library asset (SVG) of a brand, addressed by brand id + asset id. */
 export function brandAssetUrl(brandId: string, assetId: string): string {
   return `https://cdn.brandfetch.io/${brandId}/theme/dark/${assetId}.svg?c=${CLIENT_ID}`;
