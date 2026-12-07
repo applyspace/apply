@@ -57,7 +57,7 @@ function MobileSketch() {
         Design case
       </text>
       <text x={164} y={117} fontSize={9.5} className="m">
-        Thu 10:00 · Maréa
+        Thu 10:00 · Airbnb
       </text>
       <rect x={154} y={138} width={92} height={36} rx={10} fill="#FAF9F9" />
       <rect x={154} y={180} width={92} height={36} rx={10} fill="#FAF9F9" />

@@ -36,7 +36,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
   const current = p.views.find((v) => v.key === p.active) ?? p.views[0];
   const id = p.board.idPrefix;
   const tabs = (small: boolean) => (
-    <div role="tablist" aria-label="Applications layouts" className={cn('inline-flex shrink-0 gap-1 rounded-full border border-stone-200 bg-white', small ? 'p-0.5' : 'p-1')}>
+    <div role="tablist" aria-label="Applications layouts" className={cn('inline-flex shrink-0 gap-1 rounded-full bg-stone-100/80 ring-1 ring-stone-900/[0.04]', small ? 'p-0.5' : 'p-1')}>
       {p.views.map((v) => {
         const on = v.key === current.key;
         return (
@@ -53,7 +53,8 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
             className={cn(
               'inline-flex shrink-0 items-center rounded-full font-medium transition-colors duration-150',
               small ? 'h-8 gap-1.5 px-3 text-[13px]' : 'h-11 gap-2 px-3.5 text-sm sm:px-5',
-              on ? 'bg-stone-950 text-white' : 'text-stone-700 hover:bg-stone-100 hover:text-stone-950',
+              // Softer than a black pill (founder, 8 Dec 2026): the selected view is a white chip on the grey track.
+              on ? 'bg-white text-stone-950 shadow-[0_1px_3px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06]' : 'text-stone-500 hover:text-stone-900',
             )}
           >
             <Icon name={v.icon} size={small ? 15 : 18} />

@@ -1,6 +1,7 @@
 /**
  * Demo data of the /product demos: the fictional job search of Camille Aubert, product designer in
- * Paris. Companies are invented, logos are initials (no real brand). Dates are fixed, so the server render and
+ * Paris. Real, well-known companies with their Brandfetch icons (founder, 8 Dec 2026: the same ones as the home's
+ * Connect section, no Spotify, no office-software makers); the applications themselves are illustrative. Dates are fixed, so the server render and
  * the interactive version always match. No React here: the static views (server) and the live demos (client)
  * both read it.
  */
@@ -45,23 +46,23 @@ const TINTS = [
   'bg-stone-200 text-stone-800',
 ] as const;
 
-export type Company = { name: string; tint: (typeof TINTS)[number] };
+export type Company = { name: string; tint: (typeof TINTS)[number]; /** Brandfetch icon domain. */ domain?: string };
 
-const co = (name: string, tint: number): Company => ({ name, tint: TINTS[tint % TINTS.length] });
+const co = (name: string, tint: number, domain?: string): Company => ({ name, tint: TINTS[tint % TINTS.length], domain });
 
 export const COMPANIES = {
-  marea: co('Maréa', 0),
-  kiwimo: co('Kiwimo', 2),
-  brindille: co('Brindille', 3),
-  opaline: co('Opaline', 1),
-  nordlys: co('Nordlys Studio', 5),
-  cobaltine: co('Cobaltine', 1),
-  papillote: co('Papillote', 4),
-  vergerie: co('Vergerie', 2),
-  halotec: co('Halotec', 3),
-  nimbalo: co('Nimbalo', 0),
-  ferma: co('Ferma', 4),
-  lumeo: co('Lumeo Santé', 2),
+  marea: co('Airbnb', 0, 'airbnb.com'),
+  kiwimo: co('Doctolib', 2, 'doctolib.fr'),
+  brindille: co('Qonto', 3, 'qonto.com'),
+  opaline: co('Meta', 1, 'meta.com'),
+  nordlys: co('Netflix', 5, 'netflix.com'),
+  cobaltine: co('Nothing', 1, 'nothing.tech'),
+  papillote: co('Booking.com', 4, 'booking.com'),
+  vergerie: co('Uber', 2, 'uber.com'),
+  halotec: co('Pinterest', 3, 'pinterest.com'),
+  nimbalo: co('Tesla', 0, 'tesla.com'),
+  ferma: co('Shopify', 4, 'shopify.com'),
+  lumeo: co('Duolingo', 2, 'duolingo.com'),
 } as const;
 
 export type PlaceKey = 'paris2' | 'paris9' | 'paris10' | 'paris11' | 'paris13' | 'defense' | 'boulogne' | 'montreuil' | 'stdenis' | 'remote';

@@ -21,10 +21,12 @@ import {
   RefreshIcon,
   Search01Icon,
   Tick02Icon,
+  Delete02Icon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus } from './data';
 import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
+import { brandIconUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
 
 const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
@@ -64,6 +66,7 @@ const ICONS = {
   search: Search01Icon,
   table: TableGridIcon,
   tick: Tick02Icon,
+  trash: Delete02Icon,
   profile: UserIcon,
 } satisfies Record<string, IconSvgElement>;
 
@@ -74,8 +77,15 @@ export function Icon({ name, size = 14, className }: { name: DemoIconName; size?
   return <HugeiconsIcon icon={ICONS[name]} size={size} strokeWidth={1.8} className={cn('shrink-0', className)} aria-hidden />;
 }
 
-/** Company mark: an initial on a tint (no real logos in the demos). */
+/** Company mark: the company's Brandfetch icon when it has one, else an initial on a tint. */
 export function CompanyMark({ company, className }: { company: Company; className?: string }) {
+  if (company.domain)
+    return (
+      <span aria-hidden className={cn('flex size-9 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-stone-900/[0.07]', className)}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative logo from Brandfetch's CDN */}
+        <img src={brandIconUrl(company.domain)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+      </span>
+    );
   return (
     <span aria-hidden className={cn('flex size-9 shrink-0 items-center justify-center rounded-lg text-sm font-semibold', company.tint, className)}>
       {company.name[0]}
