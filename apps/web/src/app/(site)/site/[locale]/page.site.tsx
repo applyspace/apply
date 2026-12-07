@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import { Apps } from '@/site/components/home/Apps';
-import { Boards } from '@/site/components/home/Boards';
+import { ApplyStory } from '@/site/components/home/ApplyStory';
+import { Closing } from '@/site/components/home/Closing';
+import { Connect } from '@/site/components/home/Connect';
 import { HomeHero } from '@/site/components/home/HomeHero';
+import { Integrations } from '@/site/components/home/Integrations';
+import { Prepare } from '@/site/components/home/Prepare';
+import { Track } from '@/site/components/home/Track';
 import { JsonLd } from '@/site/components/seo/JsonLd';
 import { ui } from '@/site/content/ui';
 import { getFeatures, getPage, getPlans } from '@/site/lib/content';
@@ -18,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Homepage, art direction v4: the hero, then the offers gathered from every job board and the apps (founder,
- * 7 Dec 2026). SEO still comes from the `home` page document.
+ * Homepage, art direction v4 (founder, 7 Dec 2026): the hero, then one idea per section: connect your job boards,
+ * apply, track, prepare, integrations, your devices, and a closing word. SEO still comes from the `home` page document.
  */
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -29,8 +34,13 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={softwareApplicationLd(locale, features, plans)} />
       <HomeHero />
-      <Boards />
+      <Connect />
+      <ApplyStory />
+      <Track figureLabel={ui[locale].figure} />
+      <Prepare />
+      <Integrations />
       <Apps locale={locale} soon={ui[locale].soon} />
+      <Closing />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { ApplicationsScreen, type HubViewItem } from './ApplicationsScreen';
+import type { HubViewKey } from './copy';
 import { APPLICATIONS } from './data';
 import { HeroBoardScreen } from './HeroBoard';
 import { INTERVIEW_INITIAL, InterviewScreen } from './InterviewScreen';
@@ -11,7 +12,7 @@ import type { DemoKey } from '@/site/content/types';
  * First state of each demo, rendered on the server with the same pure views as the live demos (so the swap
  * on hydration changes nothing on screen). Also used as is for decorative, non-interactive crops.
  */
-export function DemoStatic({ demo, idPrefix, views = [], figure, figureLabel = 'Fig.' }: { demo: DemoKey; idPrefix?: string; views?: HubViewItem[]; figure?: number; figureLabel?: string }) {
+export function DemoStatic({ demo, idPrefix, views = [], initial, figure, figureLabel = 'Fig.' }: { demo: DemoKey; idPrefix?: string; views?: HubViewItem[]; initial?: HubViewKey; figure?: number; figureLabel?: string }) {
   switch (demo) {
     case 'board':
       return (
@@ -26,7 +27,7 @@ export function DemoStatic({ demo, idPrefix, views = [], figure, figureLabel = '
         <div>
           <ApplicationsScreen
             views={views}
-            active={views[0]?.key ?? 'board'}
+            active={initial ?? views[0]?.key ?? 'board'}
             figure={figure}
             figureLabel={figureLabel}
             board={{ apps: APPLICATIONS, mobileColumn: 'waiting', idPrefix: idPrefix ?? 'views' }}
