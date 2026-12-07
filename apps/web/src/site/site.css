@@ -504,7 +504,7 @@
   /* One geometry at rest and on scroll (founder, 7 Dec 2026): a bar as wide as the page content plus its padding,
    * floating 12px from the top. Only its background appears on scroll, nothing moves or resizes. */
   --axis: 30px;
-  --pad-l: 18px;
+  --pad-l: 26px;
   --pad-r: 12px;
   position: fixed;
   top: 12px;
@@ -512,7 +512,8 @@
   right: max(12px, calc((100% - var(--container-page)) / 2 - 24px));
   z-index: 40;
   height: 60px;
-  border-radius: 18px;
+  /* A pill (founder, 7 Dec 2026). */
+  border-radius: 9999px;
   color: var(--ink);
   isolation: isolate;
 }
@@ -524,12 +525,13 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: rgb(255 255 255 / 0.5);
-  -webkit-backdrop-filter: blur(32px) saturate(1.8);
-  backdrop-filter: blur(32px) saturate(1.8);
+  /* Nothing behind may read through (founder, 7 Dec 2026): a dense frosted fill, no hairline contour. */
+  background: rgb(253 252 252 / 0.82);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6);
+  backdrop-filter: blur(40px) saturate(1.6);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent),
-    0 8px 28px rgb(44 13 41 / 0.07);
+    0 1px 2px rgb(44 13 41 / 0.04),
+    0 10px 32px rgb(44 13 41 / 0.08);
   opacity: 0;
   transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -1082,13 +1084,12 @@ a.site-menu-all:hover {
 @media (max-width: 767.98px) {
   .site-header {
     --axis: 28px;
-    --pad-l: 14px;
     --plume-width: 26px;
     top: 8px;
     left: 8px;
     right: 8px;
+    --pad-l: 20px;
     height: 56px;
-    border-radius: 16px;
   }
   .site-header-spacer {
     height: 72px;
