@@ -10,7 +10,7 @@ export const changelog: ChangelogEntry[] = [
     version: 'Alpha 0.4',
     title: 'A demo you can open in your browser',
     items: [
-      'A hosted demo that opens on a ready-made search: product designer roles in France, with live Welcome to the Jungle offers.',
+      'A hosted demo that opens on a ready-made search: product designer roles in France, with a sample of real Welcome to the Jungle offers.',
       'Onboarding saves your profile reliably and keeps its title in step with your first search.',
     ],
   },

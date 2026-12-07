@@ -9,7 +9,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 const TITLE = 'What’s new';
 const INTRO = 'What changed in Apply, newest first.';
 
-const dateFmt = (iso: string, locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(iso));
+const dateFmt = (iso: string, locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
