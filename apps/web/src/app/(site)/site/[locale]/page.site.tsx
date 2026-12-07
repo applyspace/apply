@@ -29,7 +29,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={softwareApplicationLd(locale, features, plans)} />
       <HomeHero />
-      <Boards soon={ui[locale].soon} />
+      <Boards />
       <Apps locale={locale} soon={ui[locale].soon} />
     </>
   );

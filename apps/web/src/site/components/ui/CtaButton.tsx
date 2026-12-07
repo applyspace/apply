@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { buttonStyles } from './buttonStyles';
-import { FeatureIcon } from './icons';
+import { AppleLogo } from './AppleLogo';
 import type { Cta } from '@/site/content/types';
 import type { Locale } from '@/site/lib/i18n';
 import { ctaHref } from '@/site/lib/links';
@@ -14,7 +14,7 @@ export function CtaButton({ cta, locale, placement, variant = 'primary', classNa
   const cls = buttonStyles(variant, 'lg', className);
   const label = (
     <>
-      {cta.kind === 'download' && <FeatureIcon name="apple" size={18} />}
+      {cta.kind === 'download' && <AppleLogo />}
       {cta.label}
     </>
   );

@@ -1,19 +1,17 @@
-import { SoonBadge } from './SoonBadge';
 import { brandIconUrl } from '@/lib/brandfetch';
 import { homeSections } from '@/site/content/home';
 
 /**
  * Offers gathered from every job board (founder, 7 Dec 2026, from the v3 home): the boards Apply searches at once,
  * with their logos (Brandfetch, as in the app's onboarding). No JavaScript: each logo is a CSS background over the
- * board's first letter, so a logo that fails to load leaves a clean letter tile. Board search is planned (Soon).
+ * board's first letter, so a logo that fails to load leaves a clean letter tile.
  */
-export function Boards({ soon }: { soon: string }) {
+export function Boards() {
   const boards = homeSections.boards;
   return (
     <section aria-labelledby="boards-title" className="px-(--gutter) pt-(--section-lg) pb-(--section-xs)">
       <div className="mx-auto max-w-page text-center">
-        <SoonBadge label={soon} />
-        <h2 id="boards-title" className="font-display mx-auto mt-4 max-w-[760px] text-balance text-display-md text-stone-950">
+        <h2 id="boards-title" className="font-display mx-auto max-w-[760px] text-balance text-display-md text-stone-950">
           {boards.title}
         </h2>
         <p className="home-section-lead font-mono mx-auto mt-5 max-w-[600px] text-balance">{boards.text}</p>

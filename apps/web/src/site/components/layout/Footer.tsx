@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { SiteSettings } from '@/site/content/types';
-import { SoonBadge } from '@/site/components/home/SoonBadge';
 import { ApplyLogo } from '@/site/components/ui/ApplyLogo';
 import { FeatureIcon } from '@/site/components/ui/icons';
 import { ui } from '@/site/content/ui';
@@ -8,10 +7,12 @@ import { type Locale } from '@/site/lib/i18n';
 import { downloadHref, internalHref } from '@/site/lib/links';
 
 const linkCls = 'inline-flex min-h-7 items-center text-stone-950 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-stone-400 focus-visible:rounded-sm';
-const mutedCls = 'inline-flex min-h-7 items-center text-stone-500 transition-colors hover:text-stone-950 focus-visible:rounded-sm';
-const headCls = 'text-[13px] text-stone-500';
+/** Footer grey: a mauve grey drawn from the plum of the logo (founder, 7 Dec 2026), AA on the page background. */
+const muted = 'text-[#80707b]';
+const mutedCls = `inline-flex min-h-7 items-center ${muted} transition-colors hover:text-stone-950 focus-visible:rounded-sm`;
+const headCls = `text-[13px] ${muted}`;
 
-/** No `href`: the page does not exist yet, so the entry shows as text with a "Soon" pill (as in the Resources menu). */
+/** No `href`: the page does not exist yet, so the entry shows as plain text (no Soon badges for now, founder 7 Dec 2026). */
 type FooterLink = { label: string; href?: string; external?: boolean; cta?: string };
 
 /**
@@ -59,10 +60,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
     );
     if (!l.href)
       return (
-        <span className="inline-flex min-h-7 items-center gap-2 text-stone-950">
-          {l.label}
-          <SoonBadge label={t.soon} className="h-5 px-2 text-[11px]" />
-        </span>
+        <span className="inline-flex min-h-7 items-center text-stone-950">{l.label}</span>
       );
     return l.external ? (
       <a href={l.href} className={cls} data-cta={l.cta}>
@@ -102,7 +100,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
           ))}
         </div>
       </nav>
-      <div className="mx-auto mt-16 flex max-w-page flex-wrap items-center gap-x-8 gap-y-4 text-sm text-stone-500">
+      <div className={`mx-auto mt-16 flex max-w-page flex-wrap items-center gap-x-8 gap-y-4 text-sm tracking-[-0.02em] ${muted}`}>
         <span className="mr-auto">{t.copyright(new Date().getFullYear())}</span>
         {/* Opened by SiteAnalyticsLoader (click delegation), so the footer stays server-rendered. */}
         <button type="button" data-cookie-settings className={mutedCls}>

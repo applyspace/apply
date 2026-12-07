@@ -94,7 +94,7 @@ const en: Ui = {
   notFoundTitle: 'Page not found',
   notFoundText: 'The page you are looking for does not exist or has moved.',
   backHome: 'Back to home',
-  copyright: (year) => `© ${year} Apply`,
+  copyright: (year) => `© ${year} Apply, All Rights Reserved`,
   featuresTitle: 'Everything in Apply.',
   featuresHeading: 'Features',
   soon: 'Soon',

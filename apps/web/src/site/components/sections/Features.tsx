@@ -24,7 +24,6 @@ export function Features({ locale, section, features }: { locale: Locale; sectio
     .map((th) => ({ ...th, items: features.filter((f) => f.theme === th.key).sort((a, b) => a.order - b.order) }))
     .filter((g) => g.items.length);
   const anchor = section.anchor ?? 'features';
-  const hasSoon = features.some((f) => f.soon);
 
   return (
     <section id={anchor} aria-labelledby={`h-${anchor}`} className={cn(wrap, sectionTop)}>
@@ -34,12 +33,6 @@ export function Features({ locale, section, features }: { locale: Locale; sectio
           {section.title || t.featuresTitle}
         </h2>
         {section.intro && <p className={cn(body, 'mt-5')}>{section.intro}</p>}
-        {hasSoon && (
-          <p className="mt-4 flex items-center gap-2 text-sm text-stone-600">
-            <SoonTag label={t.soon} />
-            {t.soonLegend}
-          </p>
-        )}
       </div>
 
       <div className="mt-10 flex flex-col gap-10 sm:mt-14 sm:gap-14">
@@ -58,7 +51,6 @@ export function Features({ locale, section, features }: { locale: Locale; sectio
                     </span>
                     <span className="flex gap-1.5">
                       {f.plan !== 'free' && <PlanTag plan={f.plan} label={t.planTag[f.plan]} size="sm" className="h-5 px-2 py-0 text-[11px]" />}
-                      {f.soon && <SoonTag label={t.soon} />}
                     </span>
                   </div>
                   <h4 className="mt-4 text-base font-semibold tracking-tight text-stone-950">{f.title}</h4>

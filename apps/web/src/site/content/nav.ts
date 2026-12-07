@@ -23,8 +23,8 @@ export type NavMenu =
   | { kind: 'list'; entries: NavListEntry[] };
 
 /**
- * Header menus, keyed by the href of the CMS nav item they open from (`/product`, `/resources`). Planned entries keep
- * `soon: true`: flip it when they ship.
+ * Header menus, keyed by the href of the CMS nav item they open from (`/product`, `/resources`). No "Soon" badges for
+ * now (founder, 7 Dec 2026): only the mobile app and the Chrome extension carry one, on the home.
  */
 const en: Record<string, NavMenu> = {
   '/product': {
@@ -33,17 +33,17 @@ const en: Record<string, NavMenu> = {
       {
         title: 'Find',
         entries: [
-          { title: 'Board search', text: 'One search across the job boards you choose.', icon: 'search', href: '/product#job-offers', soon: true },
-          { title: 'Job alerts', text: 'Hear about new matching offers first.', icon: 'bell', href: '/product#job-offers', soon: true },
+          { title: 'Board search', text: 'One search across the job boards you choose.', icon: 'search', href: '/product#job-offers' },
+          { title: 'Job alerts', text: 'Hear about new matching offers first.', icon: 'bell', href: '/product#job-offers' },
         ],
       },
       {
         title: 'Apply',
         entries: [
           { title: 'Resume & profile', text: 'Import your resume, review your profile.', icon: 'upload', href: '/product#profile' },
-          { title: 'Offer analysis', text: 'See how each offer fits your profile.', icon: 'ai', href: '/product#features', soon: true },
-          { title: 'Cover letters', text: 'A first draft from the offer and you.', icon: 'pen', href: '/product#features', soon: true },
-          { title: 'Autofill', text: 'Fill application forms from your profile.', icon: 'browser', href: '/product#features', soon: true },
+          { title: 'Offer analysis', text: 'See how each offer fits your profile.', icon: 'ai', href: '/product#features' },
+          { title: 'Cover letters', text: 'A first draft from the offer and you.', icon: 'pen', href: '/product#features' },
+          { title: 'Autofill', text: 'Fill application forms from your profile.', icon: 'browser', href: '/product#features' },
         ],
       },
       {
@@ -51,7 +51,7 @@ const en: Record<string, NavMenu> = {
         entries: [
           { title: 'Applications', text: 'Board, table, timeline and map views.', icon: 'board', href: '/product#applications' },
           { title: 'Home overview', text: 'What matters today, on one page.', icon: 'home', href: '/product#features' },
-          { title: 'Inbox sync', text: 'Replies and interviews, kept in sync.', icon: 'mail', href: '/product#features', soon: true },
+          { title: 'Inbox sync', text: 'Replies and interviews, kept in sync.', icon: 'mail', href: '/product#features' },
         ],
       },
       {
@@ -74,9 +74,9 @@ const en: Record<string, NavMenu> = {
   '/resources': {
     kind: 'list',
     entries: [
-      { title: 'What’s new', text: 'Every update to Apply.', icon: 'sparkle', soon: true },
+      { title: 'What’s new', text: 'Every update to Apply.', icon: 'sparkle' },
       { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/resources' },
-      { title: 'Help center', text: 'Answers to common questions.', icon: 'help', soon: true },
+      { title: 'Help center', text: 'Answers to common questions.', icon: 'help' },
     ],
   },
 };

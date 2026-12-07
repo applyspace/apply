@@ -105,7 +105,6 @@ export function MobileMenu({
                                 ) : (
                                   <span className="flex min-h-10 items-center gap-2 text-body text-stone-500">
                                     {entry.title}
-                                    <span className="rounded-full bg-(image:--tile-lilac) px-2 text-[11px] leading-5 text-stone-950">{labels.soon}</span>
                                   </span>
                                 )}
                               </li>

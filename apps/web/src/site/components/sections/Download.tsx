@@ -8,6 +8,7 @@ import { cn } from '@/site/lib/cn';
 import { DESKTOP_DOWNLOAD_URL } from '@/site/lib/env';
 import type { Locale } from '@/site/lib/i18n';
 import { appHref } from '@/site/lib/links';
+import { AppleLogo } from '@/site/components/ui/AppleLogo';
 
 const PROFILES = [
   { name: 'Product Designer, Paris', meta: 'Permanent · Hybrid', found: '6 new offers' },
@@ -45,7 +46,7 @@ export function Download({ locale, section }: { locale: Locale; section: Extract
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {DESKTOP_DOWNLOAD_URL ? (
               <a href={DESKTOP_DOWNLOAD_URL} data-cta="download-section" className={buttonStyles('primary', 'lg', 'w-full sm:w-auto')}>
-                <FeatureIcon name="apple" size={18} />
+                <AppleLogo />
                 {t.download}
               </a>
             ) : (
