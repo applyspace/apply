@@ -1,4 +1,9 @@
+import { HugeiconsIcon } from '@hugeicons/react';
+import { FilterHorizontalIcon } from '@hugeicons/core-free-icons';
 import { BrandMark, Story } from './Story';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { brandIconUrl } from '@/lib/brandfetch';
 import { COMPANIES } from '@/site/components/demos/data';
 import { CompanyMark } from '@/site/components/demos/parts';
@@ -12,12 +17,17 @@ const GAP = 12;
 const HEIGHT = boards.length * ROW + (boards.length - 1) * GAP;
 const MID = HEIGHT / 2;
 
+/** A loose stack, not a straight column (founder, 7 Dec 2026): each icon shifted and tilted a little. */
+const OFFSET = [0, 52, 18, 70, 30, 84, 6, 44];
+const TILT = [-6, 5, -3, 8, -5, 4, -8, 3];
+const SPREAD = Math.max(...OFFSET);
+
 const domain = (name: string) => boards.find((b) => b.name === name)?.domain ?? '';
 
 /** Sample results: the same offer found on two boards shows up once, with both sources. */
 const RESULTS = [
-  { company: COMPANIES.ferma, title: 'Senior Product Designer', meta: 'Paris · Hybrid · €58-66k', sources: ['Welcome to the Jungle', 'LinkedIn'] },
-  { company: COMPANIES.cobaltine, title: 'Product Designer, Design System', meta: 'Paris · Remote · €55-62k', sources: ['HelloWork'] },
+  { company: COMPANIES.ferma, title: 'Senior Product Designer', meta: 'Paris · Hybrid · €58-66k', sources: ['Welcome to the Jungle', 'LinkedIn'], fresh: true },
+  { company: COMPANIES.cobaltine, title: 'Product Designer, Design System', meta: 'Paris · Remote · €55-62k', sources: ['HelloWork'], fresh: true },
   { company: COMPANIES.nimbalo, title: 'Lead Product Designer', meta: 'Paris · On-site · €68-78k', sources: ['Indeed', 'Glassdoor'] },
   { company: COMPANIES.kiwimo, title: 'Product Designer, Mobility', meta: 'Paris · Hybrid · €50-56k', sources: ['Jobs That Make Sense'] },
 ];
@@ -27,18 +37,26 @@ const CRITERIA = ['Product Designer', 'Paris', 'Permanent', '€50k+'];
 /**
  * Connect your job boards (founder, 7 Dec 2026): a funnel. The job boards one under the other on the left, lines
  * that run from each of them into a single list of results on the right. No text around them (founder, 7 Dec 2026):
- * the title and lead carry the meaning. The boards are their icons alone, in rounded squares; names for screen readers.
+ * the title and lead carry the meaning. The boards are their icons alone, in tilted rounded squares; names for
+ * screen readers. The results are a shadcn/ui card, drawn as a still picture.
  */
 export function Connect() {
   return (
     <Story id="connect" story={homeStories.connect}>
-      <div className="mx-auto grid max-w-[980px] items-end gap-10 lg:grid-cols-[52px_minmax(80px,1fr)_460px] lg:gap-0">
+      <div className="mx-auto grid max-w-[1040px] items-end gap-10 lg:grid-cols-[var(--col)_minmax(80px,1fr)_480px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
         <div>
           <ul aria-label="Job boards" className="flex flex-wrap gap-3 lg:flex-col">
-            {boards.map((b) => (
-              <li key={b.domain} title={b.name} className="size-[52px] overflow-hidden rounded-[14px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.08),0_4px_12px_rgb(44_13_41/0.06)]">
-                <BrandMark src={brandIconUrl(b.domain)} className="size-full object-cover" />
+            {boards.map((b, i) => (
+              <li key={b.domain} title={b.name} className="relative w-fit lg:ml-(--x)" style={{ ['--x' as string]: `${OFFSET[i % OFFSET.length]}px` }}>
+                <span
+                  className="block size-[52px] overflow-hidden rounded-[14px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.08),0_6px_16px_rgb(44_13_41/0.08)]"
+                  style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
+                >
+                  <BrandMark src={brandIconUrl(b.domain)} className="size-full object-cover" />
+                </span>
                 <span className="sr-only">{b.name}</span>
+                {/* The start of the funnel's line, from the icon to the edge of the column. */}
+                <span aria-hidden className="home-funnel-lead absolute top-1/2 left-full hidden lg:block" style={{ width: SPREAD - OFFSET[i % OFFSET.length] }} />
               </li>
             ))}
           </ul>
@@ -51,43 +69,50 @@ export function Connect() {
           })}
         </svg>
 
-        <div>
-          <div className="lg:flex lg:h-(--h) lg:flex-col lg:justify-center" style={{ ['--h' as string]: `${HEIGHT}px` }}>
-            <div aria-hidden className="overflow-hidden rounded-2xl bg-white text-left shadow-[0_0_0_1px_rgb(44_13_41/0.07),0_12px_32px_rgb(44_13_41/0.06)]">
-              <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3">
-                <p className="text-[15px] font-semibold tracking-tight text-stone-950">
-                  Job offers <span className="ml-1 text-sm font-normal text-stone-500">4 new</span>
-                </p>
-                <span className="text-xs text-stone-500">From 8 boards</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5 border-b border-stone-200 px-4 py-3">
-                {CRITERIA.map((c) => (
-                  <span key={c} className="rounded-full bg-stone-100 px-2.5 py-1 text-[12.5px] text-stone-800">
-                    {c}
+        <div aria-hidden inert className="min-w-0 lg:flex lg:h-(--h) lg:flex-col lg:justify-center" style={{ ['--h' as string]: `${HEIGHT}px` }}>
+          <Card size="sm" className="gap-0 rounded-2xl py-0 text-left shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
+            <CardHeader className="py-4">
+              <CardTitle className="text-sm font-semibold tracking-tight">Job offers</CardTitle>
+              <CardDescription className="text-xs">4 new today · from 8 boards</CardDescription>
+              <CardAction>
+                <Button variant="outline" size="xs" tabIndex={-1}>
+                  <HugeiconsIcon icon={FilterHorizontalIcon} size={12} strokeWidth={1.8} />
+                  Filters
+                </Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-1.5 border-y border-border bg-muted/40 py-3">
+              {CRITERIA.map((c) => (
+                <Badge key={c} variant="outline" className="h-6 bg-background px-2.5 text-[11.5px] font-medium">
+                  {c}
+                </Badge>
+              ))}
+              <Badge variant="outline" className="h-6 bg-background px-2.5 text-[11.5px] font-medium text-muted-foreground line-through">
+                Agencies
+              </Badge>
+            </CardContent>
+            <ul className="px-2 py-2">
+              {RESULTS.map((r) => (
+                <li key={r.title} className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 first:bg-muted/50">
+                  <CompanyMark company={r.company} />
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+                      <span className="min-w-0 truncate">{r.title}</span>
+                      {r.fresh && <Badge className="h-[18px] shrink-0 px-1.5 text-[10px]">New</Badge>}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {r.company.name} · {r.meta}
+                    </p>
+                  </div>
+                  <span className="flex shrink-0 -space-x-1.5">
+                    {r.sources.map((src) => (
+                      <BrandMark key={src} src={brandIconUrl(domain(src))} className="size-6 rounded-[6px] object-cover ring-2 ring-white" />
+                    ))}
                   </span>
-                ))}
-                <span className="rounded-full bg-stone-100 px-2.5 py-1 text-[12.5px] text-stone-500 line-through">Agencies</span>
-              </div>
-              <ul>
-                {RESULTS.map((r) => (
-                  <li key={r.title} className="flex items-center gap-3 border-b border-stone-200 px-4 py-3 last:border-b-0">
-                    <CompanyMark company={r.company} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-stone-950">{r.title}</p>
-                      <p className="truncate text-xs text-stone-500">
-                        {r.company.name} · {r.meta}
-                      </p>
-                    </div>
-                    <span className="flex shrink-0 -space-x-1.5">
-                      {r.sources.map((s) => (
-                        <BrandMark key={s} src={brandIconUrl(domain(s))} className="size-6 rounded-[6px] object-cover ring-2 ring-white" />
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+                </li>
+              ))}
+            </ul>
+          </Card>
         </div>
       </div>
     </Story>

@@ -78,6 +78,8 @@
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
+  --card: #ffffff;
+  --card-foreground: #2b2229;
   --primary: #2b2229;
   --primary-foreground: #ffffff;
   --secondary: #f5f3f4;
@@ -105,6 +107,8 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -544,8 +548,8 @@ html[data-scrolled] .site-header {
   --pad-l: 14px;
   --pad-r: 11px;
   top: 12px;
-  left: max(12px, calc((100vw - var(--container-page)) / 2 - 24px));
-  right: max(12px, calc((100vw - var(--container-page)) / 2 - 24px));
+  left: max(12px, calc((100% - var(--container-page)) / 2 - 24px));
+  right: max(12px, calc((100% - var(--container-page)) / 2 - 24px));
   height: 60px;
   border-radius: 18px;
   /* Near-opaque white, no backdrop-filter: a filter here would make the header the backdrop root of the menus'
@@ -1293,6 +1297,11 @@ body::before {
     stroke-dashoffset: -16;
   }
 }
+/* The few pixels from a shifted icon to the start of its line (Connect.tsx). */
+.home-funnel-lead {
+  height: 0;
+  border-top: 1.25px dashed color-mix(in srgb, var(--foreground) 22%, transparent);
+}
 
 
 /* Titles of the home sections after the hero: smaller than the page titles (founder, 7 Dec 2026). */
@@ -1303,12 +1312,9 @@ body::before {
 
 /* Home, Apply (founder, 7 Dec 2026): three blocks, each a piece of interface on a quiet, warm neutral panel. */
 .home-apply-panel {
-  height: 380px;
-  padding: 28px 26px 0;
+  height: 400px;
+  padding: 28px 24px 0;
   border-radius: 24px;
   overflow: hidden;
   background: #f4f1ef;
-}
-.home-apply-panel > * {
-  height: calc(100% + 24px);
 }
