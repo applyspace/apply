@@ -500,10 +500,34 @@
   --glass-line: color-mix(in srgb, var(--ink) 15%, transparent);
   --glass-edge: rgb(255 255 255 / 0.65);
   --glass-filter: blur(28px) saturate(1.7) brightness(1.04);
-  position: relative;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 40;
   height: 120px;
   color: var(--ink);
+  transition:
+    height 220ms var(--ease-site),
+    --axis 220ms var(--ease-site),
+    background-color 220ms var(--ease-site),
+    box-shadow 220ms var(--ease-site);
+}
+/* The header is fixed: this keeps its room at the top of the page. */
+.site-header-spacer {
+  height: 120px;
+}
+/* Scrolled (components/layout/ScrollFlag.tsx): the band tightens into a frosted bar. */
+@property --axis {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 64px;
+}
+html[data-scrolled] .site-header {
+  --axis: 34px;
+  height: 68px;
+  background-color: rgb(252 251 251 / 0.96);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 /* The plume is stretched to the capture's proportions (preserveAspectRatio="none" in Header.tsx). */
@@ -689,11 +713,13 @@
 a.site-menu-all:hover {
   color: var(--ink);
 }
-.site-menu-new-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #e58fcf;
+.site-menu-head-row .site-menu-all svg {
+  width: 13px;
+  height: 13px;
+}
+/* The four Product cards stay on a quiet grey, not colour (founder, 7 Dec 2026). */
+.site-menu-cards-4 .site-menu-art[data-area]::before {
+  background: #f1efee;
 }
 .site-menu-all svg {
   transition: transform 150ms var(--ease-site);
@@ -1047,6 +1073,13 @@ a.site-menu-all:hover {
     --pad-l: 20px;
     --plume-width: 26px;
     height: 72px;
+  }
+  .site-header-spacer {
+    height: 72px;
+  }
+  html[data-scrolled] .site-header {
+    --axis: 30px;
+    height: 60px;
   }
 }
 

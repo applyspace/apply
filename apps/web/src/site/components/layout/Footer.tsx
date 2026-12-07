@@ -27,7 +27,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
       title: t.footerProduct,
       links: [
         { label: t.footerFeatures, href: internalHref(locale, '/product') },
-        { label: t.footerWhatsNew },
+        { label: t.footerWhatsNew, href: internalHref(locale, '/whats-new') },
         { label: t.footerPricing, href: internalHref(locale, '/pricing') },
         { label: t.footerDesktop, href: downloadHref(locale), external: true, cta: 'footer-download' },
       ],

@@ -49,15 +49,12 @@ export function Point({ point, className }: { point: HomePoint; className?: stri
   );
 }
 
-/** The three points of a section stacked beside its screen (Track, Prepare). */
+/** The three points of a section stacked beside its screen (Track, Prepare), with no numbers (founder, 7 Dec 2026). */
 export function PointList({ points }: { points: HomePoint[] }) {
   return (
     <ol className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0">
-      {points.map((p, i) => (
-        <li key={p.title} className="flex gap-3.5 lg:border-t lg:border-stone-200 lg:py-6 lg:first:border-t-0 lg:first:pt-0">
-          <span aria-hidden className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-stone-950 font-mono text-[11px] text-white">
-            {i + 1}
-          </span>
+      {points.map((p) => (
+        <li key={p.title} className="lg:border-t lg:border-stone-200 lg:py-6 lg:first:border-t-0 lg:first:pt-0">
           <Point point={p} />
         </li>
       ))}

@@ -44,7 +44,7 @@ const en: Record<string, NavMenu> = {
       { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', art: 'prepare', href: '/product#interviews' },
     ],
     footer: { label: 'All features', href: '/features' },
-    whatsNew: { title: 'What’s new?' },
+    whatsNew: { title: 'What’s new?', href: '/whats-new' },
   },
   '/resources': {
     kind: 'list',

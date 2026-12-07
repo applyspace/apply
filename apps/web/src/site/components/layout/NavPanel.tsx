@@ -79,12 +79,10 @@ export function NavPanel({
           {menu.whatsNew &&
             (menu.whatsNew.href ? (
               <Link href={internalHref(locale, menu.whatsNew.href)} className="site-menu-all">
-                <span aria-hidden className="site-menu-new-dot" />
                 {menu.whatsNew.title}
               </Link>
             ) : (
               <span className="site-menu-all">
-                <span aria-hidden className="site-menu-new-dot" />
                 {menu.whatsNew.title}
               </span>
             ))}
