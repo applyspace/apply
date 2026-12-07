@@ -23,11 +23,7 @@ export const homeStories = {
   connect: {
     title: 'Bring your job boards. We’ll do the searching.',
     lead: 'Connect the accounts you already use. Apply searches them together and brings every offer into one list.',
-    points: [
-      { title: 'Your accounts', text: 'Signed in with your own sessions, kept on your Mac.' },
-      { title: 'One search', text: 'Every board at once. An offer posted twice shows up once.' },
-      { title: 'Saved criteria', text: 'Your filters and deal-breakers, applied to every search.' },
-    ],
+    points: [],
   },
   apply: {
     title: 'Know what an offer really asks for.',

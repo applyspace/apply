@@ -12,7 +12,7 @@ const views = HUB_VIEWS.map((v) => ({ ...v }));
  */
 export function Track({ figureLabel }: { figureLabel: string }) {
   return (
-    <Story id="track" story={homeStories.track}>
+    <Story id="track" story={homeStories.track} align="right" width={1240}>
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[250px_1fr] lg:gap-14">
         <PointList points={homeStories.track.points} />
         <div className="min-w-0 rounded-2xl shadow-[0_24px_60px_rgb(44_13_41/0.07)]">
