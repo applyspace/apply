@@ -175,8 +175,8 @@ const BLOCKS = [
  */
 export function ApplyStory() {
   return (
-    <Story id="apply" story={homeStories.apply} align="left">
-      <ul className="mx-auto grid max-w-[1180px] gap-6 lg:grid-cols-3 lg:gap-5">
+    <Story id="apply" story={homeStories.apply}>
+      <ul className="mx-auto grid max-w-[1120px] gap-6 lg:grid-cols-3 lg:gap-5">
         {BLOCKS.map((b) => (
           <li key={b.point.title}>
             <div aria-hidden inert className="home-apply-panel">

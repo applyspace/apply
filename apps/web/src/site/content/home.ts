@@ -41,17 +41,14 @@ export const homeStories = {
     points: [],
   },
   prepare: {
-    title: 'Show up to every interview like you’ve been there before.',
-    lead: 'Every round of every process, with what you need to walk in ready.',
-    points: [
-      { title: 'Rounds', text: 'Each process laid out round by round, from the first call to the offer.' },
-      { title: 'People', text: 'Who you’re meeting, their role, and what you already know.' },
-      { title: 'Notes and questions', text: 'Your notes, the questions to ask, and templates to start from.' },
-    ],
+    // Shorter title, centred, the demo plays the rounds by itself (founder, 7 Dec 2026).
+    title: 'Walk into every interview ready.',
+    lead: 'Every round, the people you’ll meet, your notes and the questions to ask.',
+    points: [],
   },
   integrations: {
     title: 'Plays well with your tools.',
-    lead: 'Your mail, your calendar, your documents, and your own AI.',
+    lead: 'Integrates with your mail, your calendar, your documents, and your own AI.',
     points: [],
   },
 } satisfies Record<string, HomeStory>;

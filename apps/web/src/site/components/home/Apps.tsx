@@ -13,12 +13,12 @@ export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
   return (
     <section id="apps" aria-labelledby="apps-title" className="px-(--gutter) pt-(--section-home) pb-(--section-xl)">
       <div className="mx-auto max-w-page">
-        <h2 id="apps-title" className="home-story-title font-display text-stone-950">
+        <h2 id="apps-title" className="home-story-title font-display text-center text-stone-950">
           {apps.title[0]}
           <br />
           {apps.title[1]}
         </h2>
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        <ul className="mx-auto mt-12 grid max-w-[1120px] gap-4 sm:mt-16 md:grid-cols-3">
           {apps.items.map((app) => (
             <li key={app.key} className="flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white">
               <div className="home-app-art px-6 pt-6" data-app={app.key}>

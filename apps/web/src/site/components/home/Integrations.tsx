@@ -15,8 +15,8 @@ const TILT = [-8, 5, -3, 7, -5, 4];
 export function Integrations() {
   let n = 0;
   return (
-    <Story id="integrations" story={homeStories.integrations} align="right" width={1000}>
-      <ul className="mx-auto flex max-w-[1000px] flex-wrap items-start justify-center gap-x-16 lg:justify-end gap-y-12 sm:gap-x-20">
+    <Story id="integrations" story={homeStories.integrations}>
+      <ul className="mx-auto flex max-w-[1000px] flex-wrap items-start justify-center gap-x-16 gap-y-12 sm:gap-x-20">
         {homeIntegrations.map((g) => (
           <li key={g.label} className="flex flex-col items-center">
             <ul aria-label={`${g.label}: ${g.items.map((i) => i.name).join(', ')}`} className="flex">
