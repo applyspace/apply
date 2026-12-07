@@ -340,11 +340,11 @@
   padding: 0 22px 0 18px;
   border-radius: 12px;
   /* Diagonal, soft near black (founder, 7 Dec 2026): a faint muted-plum light from the top left, a little depth at
-   * the bottom right, over a 135deg low-saturation base. No drop shadow: a wide, faint outer stroke instead. */
+   * the bottom right, over a 135deg low-saturation base (darkened with the other buttons, 7 Dec 2026). No drop shadow: a wide, faint outer stroke instead. */
   background:
-    radial-gradient(120% 160% at 0% 0%, rgb(110 88 104 / 0.45), transparent 55%),
-    radial-gradient(90% 140% at 100% 100%, rgb(20 15 19 / 0.6), transparent 60%),
-    linear-gradient(135deg, #4a3e48 0%, #2f272e 50%, #1f191e 100%);
+    radial-gradient(120% 160% at 0% 0%, rgb(96 76 90 / 0.4), transparent 55%),
+    radial-gradient(90% 140% at 100% 100%, rgb(10 7 9 / 0.6), transparent 60%),
+    linear-gradient(135deg, #382e36 0%, #1f191e 50%, #110d10 100%);
   background-size: 140% 140%;
   /* The founder picked the hover look as the resting one (7 Dec 2026). */
   background-position: 100% 100%;
