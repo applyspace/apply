@@ -35,13 +35,10 @@ export const homeStories = {
     ],
   },
   track: {
-    title: 'Every application, exactly where you left it.',
-    lead: 'Board, table, timeline or map: four views on the same applications.',
-    points: [
-      { title: 'Clear statuses', text: 'Waiting, interviewing, accepted, rejected, ghosted or withdrawn.' },
-      { title: 'Next step', text: 'Each application keeps its next step, so you know what to do today.' },
-      { title: 'Follow-ups', text: 'No reply after 14 days? Apply tells you it’s time to follow up.' },
-    ],
+    // Centred, the view switch in place of a lead, no points (founder, 7 Dec 2026).
+    title: 'The right view for every application.',
+    lead: '',
+    points: [],
   },
   prepare: {
     title: 'Show up to every interview like you’ve been there before.',

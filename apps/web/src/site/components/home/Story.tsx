@@ -31,9 +31,10 @@ export function Story({
           <h2 id={`${id}-title`} className="home-story-title font-display text-balance text-stone-950">
             {story.title}
           </h2>
-          <p className={cn('home-section-lead font-mono mt-5', side ? 'text-pretty lg:whitespace-nowrap' : 'mx-auto max-w-[600px] text-balance')}>{story.lead}</p>
+          {story.lead && <p className={cn('home-section-lead font-mono mt-5', side ? 'text-pretty lg:whitespace-nowrap' : 'mx-auto max-w-[600px] text-balance')}>{story.lead}</p>}
         </div>
-        <div className="mt-12 sm:mt-16">{children}</div>
+        {/* Without a lead, the visual's own control (Track's view switch) stands in its place, right under the title. */}
+        <div className={story.lead ? 'mt-12 sm:mt-16' : 'mt-8'}>{children}</div>
       </div>
     </section>
   );

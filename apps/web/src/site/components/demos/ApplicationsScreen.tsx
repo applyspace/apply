@@ -19,6 +19,8 @@ export type ApplicationsScreenProps = {
   message?: string;
   /** Home (founder, 7 Dec 2026): no app sidebar and no caption, the view switch sits in the window's header. */
   bare?: boolean;
+  /** With `bare`: the view switch sits above the window, centred and full size, in place of the section's lead. */
+  tabsAbove?: boolean;
   onTab?: (key: HubViewKey) => void;
   onTabKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
   onSort?: (key: SortKey) => void;
@@ -74,6 +76,19 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
       {p.message}
     </p>
   );
+  if (p.bare && p.tabsAbove)
+    return (
+      <div className="min-w-0">
+        <div className="-mx-4 flex overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0">{tabs(false)}</div>
+        <div className="mt-10 min-w-0 overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-[0_24px_60px_rgb(44_13_41/0.07)] sm:mt-12">
+          <PageHeader title="Applications" count={String(p.board.apps.length)}>
+            <span className="ml-auto hidden text-xs text-stone-500 sm:inline">{p.board.apps.filter((a) => a.status === 'interviewing').length} in interviews</span>
+          </PageHeader>
+          {panel}
+        </div>
+        {live}
+      </div>
+    );
   if (p.bare)
     return (
       <div className="min-w-0 overflow-hidden rounded-2xl border border-stone-200 bg-white text-left">
