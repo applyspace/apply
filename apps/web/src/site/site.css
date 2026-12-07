@@ -1295,3 +1295,8 @@ body::before {
   overflow: hidden;
   background: #f4f1ef;
 }
+/* Below lg a panel spans the column: the card keeps its desktop width, centred on the grey. */
+.home-apply-panel > * {
+  max-width: 380px;
+  margin-inline: auto;
+}
