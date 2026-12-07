@@ -2,12 +2,12 @@ import { cn } from '@/site/lib/cn';
 import type { PlanKey } from '@/site/content/types';
 
 export const PLAN_STYLES: Record<PlanKey, { tag: string; tint: string }> = {
-  free: { tag: 'bg-sky-200 text-sky-950', tint: 'bg-sky-50' },
-  plus: { tag: 'bg-brand-300 text-stone-950', tint: 'bg-brand-50' },
-  max: { tag: 'bg-red-200 text-red-950', tint: 'bg-red-50' },
+  free: { tag: 'bg-stone-100 text-stone-950', tint: 'bg-stone-50' },
+  plus: { tag: 'bg-stone-950 text-white', tint: 'bg-stone-50' },
+  max: { tag: 'bg-stone-100 text-stone-950', tint: 'bg-stone-50' },
 };
 
-/** Plan name as a coloured tag: Free sky, Plus brand, Max red (same as the app's plan screen). */
+/** Plan name as a tag in the site's neutral palette (founder, 7 Dec 2026): Plus, the highlighted plan, in ink. */
 export function PlanTag({ plan, label, size = 'md', className }: { plan: PlanKey; label: string; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   return (
     <span

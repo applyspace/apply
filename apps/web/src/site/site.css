@@ -22,22 +22,23 @@
 /* 1. COLOURS ------------------------------------------------------------------------------------------------- */
 
 @theme {
-  /* Ink and greys: the stone scale. Text is ink or a stone grey, never purple. */
-  --color-stone-50: #faf7fd;
-  --color-stone-100: #f5f2f8;
-  --color-stone-200: #ece7f1;
-  --color-stone-300: #dcd4e4;
-  --color-stone-400: #b9aec4;
-  --color-stone-500: #7c7180;
-  --color-stone-600: #7a6f7e;
-  --color-stone-700: #645868;
-  --color-stone-800: #564959;
-  --color-stone-900: #4d3f50;
+  /* Ink and greys: the stone scale. One warm, barely-plum neutral hue shared by the ink, the greys and the borders
+   * (founder, 7 Dec 2026, after Granola): no lilac tint any more. Text is ink or a stone grey, never purple. */
+  --color-stone-50: #faf9f9;
+  --color-stone-100: #f5f3f4;
+  --color-stone-200: #ebe8ea;
+  --color-stone-300: #dbd6d9;
+  --color-stone-400: #b6afb3;
+  --color-stone-500: #8c8489;
+  --color-stone-600: #6e666b;
+  --color-stone-700: #564f54;
+  --color-stone-800: #433c41;
+  --color-stone-900: #362f34;
   --color-stone-950: #2b2229;
 
   --color-ink: #2b2229;
-  --color-ink-2: #645868;
-  --color-ink-3: #7a6f7e;
+  --color-ink-2: #564f54;
+  --color-ink-3: #6e666b;
 
   /* Brand lilac: for backgrounds only, never for text. */
   --color-brand-50: oklch(0.975 0.015 311);
@@ -55,17 +56,17 @@
 
 @theme static {
   /* Footer divider (components/layout/Footer.tsx). */
-  --color-hairline: #f0ecf4;
+  --color-hairline: #efeced;
 }
 
 :root {
   --background: #ffffff;
   --foreground: #2b2229;
-  --border: #ece7f1;
-  --ring: #7a6f7e;
+  --border: #ebe8ea;
+  --ring: #6e666b;
 
   /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
-  --pink: #e6dceb;
+  --pink: #ebe5e9;
 
   /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
@@ -79,17 +80,17 @@
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
   --primary: #2b2229;
   --primary-foreground: #ffffff;
-  --secondary: #f5f2f8;
-  --secondary-foreground: #483a4a;
-  --muted: #f5f2f8;
-  --muted-foreground: #7a6f7e;
-  --accent: #efe6fa;
-  --accent-foreground: #483a4a;
-  --input: #ece7f1;
+  --secondary: #f5f3f4;
+  --secondary-foreground: #2b2229;
+  --muted: #f5f3f4;
+  --muted-foreground: #6e666b;
+  --accent: #f1edf0;
+  --accent-foreground: #2b2229;
+  --input: #ebe8ea;
   --destructive: #b42318;
 
-  /* Flat lilac of the "Soon" tags (SoonBadge, the mobile menu). */
-  --tile-lilac: linear-gradient(135deg, #dccbf7, #ebe1fa);
+  /* Fill of the "Soon" tags (SoonBadge, the mobile menu): the same warm neutral as the greys. */
+  --tile-lilac: linear-gradient(135deg, #ece6ea, #f5f2f4);
 }
 
 @theme inline {
@@ -224,6 +225,7 @@
     border-color: var(--border);
   }
   html {
+    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     font-family: var(--font-sans);
@@ -259,12 +261,14 @@
   border-width: 1.6px;
 }
 
-/* Secondary titles (founder, 6 Dec 2026: minimal, product-app look, no italic): Geist SemiBold, tight. Page titles use .font-wordmark (Exposure). */
+/* Section titles (founder, 7 Dec 2026, after Granola): the same Exposure serif as the page titles, a little less tight.
+ * Exposure has a single weight, so no synthesised bold. */
 .font-display {
-  font-family: var(--font-sans);
+  font-family: var(--font-wordmark);
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.05em;
 }
 
 /* Exposure has a single weight: the 600 body weight must not make the browser fake a bold. */
@@ -310,11 +314,13 @@
   line-height: 1.02;
   text-wrap: balance;
 }
-/* The former tagline, now the description under the title (Geist Mono, like the nav). */
+/* The description under the title: Geist, a size up, in the warm grey of the palette (founder, 7 Dec 2026). */
 .home-lead {
-  margin: clamp(1.25rem, 2.2vw, 2rem) auto 0;
-  font-size: min(15px, 3.7vw);
-  line-height: 24px;
+  margin: clamp(1.25rem, 2.2vw, 1.75rem) auto 0;
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
   color: var(--color-ink-3);
 }
 .home-actions {
@@ -894,19 +900,20 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 160px;
-  padding: 24px;
+  min-height: 96px;
+  padding: 20px 22px;
   scroll-margin-top: 24px;
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--pink) 18%, #fff);
+  border: 1px solid var(--color-hairline);
+  border-radius: 20px;
+  background: #fff;
 }
 .site-feature-name {
   font-family: var(--font-sans);
-  font-size: 22px;
+  font-size: 18px;
   line-height: 1.15;
   font-weight: 600;
   font-synthesis: none;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
   color: var(--foreground);
 }
 .site-feature-text {
@@ -926,7 +933,7 @@
 body::before {
   content: '';
   position: absolute;
-  inset: -80px -80px auto;
+  inset: -80px 0 auto;
   z-index: -1;
   height: calc(clamp(760px, 66vw, 1300px) + 80px);
   background:

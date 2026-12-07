@@ -89,7 +89,7 @@ export function SectionRenderer({
           case 'text':
             return (
               <section key={idx} className={cn(wrap, 'pt-20')}>
-                <div className={cn('rounded-4xl px-7 py-10 sm:px-12', s.tone === 'tinted' ? 'bg-brand-50' : '')}>
+                <div className={cn('rounded-4xl px-7 py-10 sm:px-12', s.tone === 'tinted' ? 'bg-stone-100' : '')}>
                   <h2 className={h2}>{s.title}</h2>
                   <p className="mt-4 max-w-2xl text-pretty text-stone-700">{s.body}</p>
                 </div>

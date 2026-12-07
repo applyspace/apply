@@ -7,7 +7,7 @@ const components: PortableTextComponents = {
     h2: ({ children }) => <h2 className="font-display mt-12 mb-3 text-2xl text-stone-950 sm:text-3xl">{children}</h2>,
     h3: ({ children }) => <h3 className="mt-8 mb-2 text-xl font-semibold tracking-tight text-stone-950">{children}</h3>,
     normal: ({ children }) => <p className="my-4 text-pretty text-stone-700">{children}</p>,
-    blockquote: ({ children }) => <blockquote className="my-6 rounded-2xl bg-brand-50 px-6 py-4 text-stone-800">{children}</blockquote>,
+    blockquote: ({ children }) => <blockquote className="my-6 rounded-2xl bg-stone-100 px-6 py-4 text-stone-800">{children}</blockquote>,
   },
   list: {
     bullet: ({ children }) => <ul className="my-4 list-disc space-y-1.5 pl-6 text-stone-700">{children}</ul>,
