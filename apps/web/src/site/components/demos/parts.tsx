@@ -8,7 +8,6 @@ import {
   ArrowUpDownIcon,
   Bookmark02Icon,
   Calendar03Icon,
-  ChartLineData01Icon,
   Clock01Icon,
   FileUploadIcon,
   Home01Icon,
@@ -21,13 +20,25 @@ import {
   Pdf01Icon,
   RefreshIcon,
   Search01Icon,
-  Table01Icon,
   Tick02Icon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus } from './data';
 import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
 import { cn } from '@/site/lib/cn';
+
+const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
+
+/** A table: a frame, a header row and a first column (founder, 7 Dec 2026: Hugeicons' "table" is a piece of furniture). */
+const TableGridIcon: IconSvgElement = [
+  ['rect', { x: '3', y: '4', width: '18', height: '16', rx: '3', ...stroke, key: '0' }],
+  ['path', { d: 'M3 9.5H21M3 14.75H21M9 9.5V20', ...stroke, key: '1' }],
+];
+
+/** A timeline: three staggered bars, one under the other (founder, 7 Dec 2026). */
+const TimelineBarsIcon: IconSvgElement = [
+  ['path', { d: 'M4 6.5H13M8 12H18M11 17.5H20', ...stroke, strokeWidth: '2.5', key: '0' }],
+];
 
 const ICONS = {
   add: Add01Icon,
@@ -38,7 +49,7 @@ const ICONS = {
   sort: ArrowUpDownIcon,
   bookmark: Bookmark02Icon,
   calendar: Calendar03Icon,
-  timeline: ChartLineData01Icon,
+  timeline: TimelineBarsIcon,
   clock: Clock01Icon,
   upload: FileUploadIcon,
   home: Home01Icon,
@@ -51,7 +62,7 @@ const ICONS = {
   pdf: Pdf01Icon,
   again: RefreshIcon,
   search: Search01Icon,
-  table: Table01Icon,
+  table: TableGridIcon,
   tick: Tick02Icon,
   profile: UserIcon,
 } satisfies Record<string, IconSvgElement>;

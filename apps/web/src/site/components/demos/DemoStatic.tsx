@@ -12,7 +12,7 @@ import type { DemoKey } from '@/site/content/types';
  * First state of each demo, rendered on the server with the same pure views as the live demos (so the swap
  * on hydration changes nothing on screen). Also used as is for decorative, non-interactive crops.
  */
-export function DemoStatic({ demo, idPrefix, views = [], initial, figure, figureLabel = 'Fig.' }: { demo: DemoKey; idPrefix?: string; views?: HubViewItem[]; initial?: HubViewKey; figure?: number; figureLabel?: string }) {
+export function DemoStatic({ demo, idPrefix, views = [], initial, bare, figure, figureLabel = 'Fig.' }: { demo: DemoKey; idPrefix?: string; views?: HubViewItem[]; initial?: HubViewKey; bare?: boolean; figure?: number; figureLabel?: string }) {
   switch (demo) {
     case 'board':
       return (
@@ -34,6 +34,7 @@ export function DemoStatic({ demo, idPrefix, views = [], initial, figure, figure
             sort={{ key: 'applied', dir: 'desc' }}
             pick={null}
             place="paris10"
+            bare={bare}
           />
         </div>
       );

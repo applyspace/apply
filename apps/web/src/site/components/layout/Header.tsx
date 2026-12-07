@@ -18,6 +18,12 @@ function mobileMenu(menu: NavMenu, areas: ProductArea[], locale: Locale) {
       footer: { label: menu.cta.label, href: internalHref(locale, menu.cta.href) },
     };
   }
+  if (menu.kind === 'steps') {
+    return {
+      groups: [{ items: menu.steps.map((st) => ({ title: st.title, href: internalHref(locale, st.href) })) }],
+      footer: menu.footer ? { label: menu.footer.label, href: internalHref(locale, menu.footer.href) } : undefined,
+    };
+  }
   if (menu.kind === 'columns') {
     return {
       groups: menu.groups.map((g) => ({

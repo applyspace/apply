@@ -37,7 +37,8 @@ function Entry({ entry, locale, soon, tile }: { entry: NavListEntry; locale: Loc
 /**
  * Content of a header menu, rendered on the server and passed to DesktopNav. `cards` (Product): the label "Features"
  * top left, "All features" top right, then one card per product area: a soft colour wash with its drawing, its name and its first features. `list`
- * (Resources): one list of entries. `columns` (Product): the v3 mega menu, four columns, a featured card and a footer link.
+ * (Resources): one list of entries. `steps` (Product, founder 7 Dec 2026): four big blocks, Find, Apply, Track and
+ * Prepare, each a title and one line, no featured card. `columns`: the v3 mega menu, four columns, a featured card and a footer link.
  */
 export function NavPanel({
   menu,
@@ -59,6 +60,44 @@ export function NavPanel({
           </li>
         ))}
       </ul>
+    );
+  }
+
+  if (menu.kind === 'steps') {
+    return (
+      <div className="site-menu site-menu-mega">
+        <ul className="grid grid-cols-4 gap-2">
+          {menu.steps.map((step, i) => (
+            <li key={step.title}>
+              <Link href={internalHref(locale, step.href)} className="site-menu-step">
+                <span className="site-menu-icon site-menu-step-icon" data-tile={i}>
+                  <FeatureIcon name={step.icon} size={22} />
+                </span>
+                <span className="font-display mt-8 block text-[28px] leading-none text-stone-950">{step.title}</span>
+                <span className="mt-2.5 block text-[14px] leading-[1.45] text-pretty text-stone-500">{step.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="site-menu-foot flex items-center gap-6">
+          {menu.footer && (
+            <Link href={internalHref(locale, menu.footer.href)} className="site-menu-footlink">
+              {menu.footer.label}
+            </Link>
+          )}
+          {menu.whatsNew &&
+            (menu.whatsNew.href ? (
+              <Link href={internalHref(locale, menu.whatsNew.href)} className="site-menu-footlink">
+                {menu.whatsNew.title}
+              </Link>
+            ) : (
+              <span className="inline-flex min-h-8 items-center text-[14px] text-stone-500">{menu.whatsNew.title}</span>
+            ))}
+          {menu.download && (
+            <CtaButton cta={{ label: menu.download.label, href: menu.download.href, kind: 'download' }} locale={locale} placement="nav-product" className="ml-auto h-10 px-4 text-[14px]" />
+          )}
+        </div>
+      </div>
     );
   }
 

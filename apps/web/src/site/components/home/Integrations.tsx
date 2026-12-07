@@ -2,22 +2,33 @@ import { BrandMark, Story } from './Story';
 import { brandIconUrl } from '@/lib/brandfetch';
 import { homeIntegrations, homeStories } from '@/site/content/home';
 
-/** Integrations (founder, 7 Dec 2026, in place of a "your AI" section): the tools Apply connects to, by category. */
+/** A slight, fixed tilt per logo, so each group reads as a loose pile rather than a grid. */
+const TILT = [-8, 5, -3, 7, -5, 4];
+
+/**
+ * Integrations (founder, 7 Dec 2026): the logos alone, slightly tilted and grouped by kind (Mail, Calendar, AI,
+ * Docs), with no cards and no names. The names are only for screen readers.
+ */
 export function Integrations() {
+  let n = 0;
   return (
-    <Story id="integrations" story={homeStories.integrations} tone="tools">
-      <ul className="grid gap-3 p-5 sm:grid-cols-2 sm:p-8 lg:grid-cols-5 md:p-10">
+    <Story id="integrations" story={homeStories.integrations}>
+      <ul className="mx-auto flex max-w-[1000px] flex-wrap items-start justify-center gap-x-16 gap-y-12 sm:gap-x-20">
         {homeIntegrations.map((g) => (
-          <li key={g.label} className="rounded-2xl bg-white p-4 shadow-[inset_0_0_0_1px_rgb(44_13_41/0.06)] sm:p-5">
-            <p className="font-mono text-xs tracking-wide text-stone-500 uppercase">{g.label}</p>
-            <ul className="mt-4 space-y-3">
-              {g.items.map((it) => (
-                <li key={it.name} className="flex items-center gap-3">
-                  <BrandMark name={it.name} src={brandIconUrl(it.domain)} size="size-8" />
-                  <span className="text-[15px] tracking-tight text-stone-950">{it.name}</span>
-                </li>
-              ))}
+          <li key={g.label} className="flex flex-col items-center">
+            <ul aria-label={`${g.label}: ${g.items.map((i) => i.name).join(', ')}`} className="flex">
+              {g.items.map((it, i) => {
+                const tilt = TILT[n++ % TILT.length];
+                return (
+                  <li key={it.name} className={i > 0 ? '-ml-3' : undefined} style={{ transform: `rotate(${tilt}deg) translateY(${i % 2 ? 6 : 0}px)` }}>
+                    <span className="flex size-[72px] items-center justify-center rounded-[20px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.06),0_10px_24px_rgb(44_13_41/0.08)]">
+                      <BrandMark name={it.name} src={brandIconUrl(it.domain)} className="size-11 rounded-xl bg-transparent" />
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
+            <p className="mt-6 font-mono text-xs tracking-wide text-stone-500 uppercase">{g.label}</p>
           </li>
         ))}
       </ul>

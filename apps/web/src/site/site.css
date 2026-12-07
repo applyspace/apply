@@ -585,8 +585,9 @@
 .site-nav-panel[data-kind="list"] {
   width: 340px;
 }
-.site-nav-panel[data-kind="columns"] {
-  width: min(1140px, calc(100vw - 48px));
+.site-nav-panel[data-kind="columns"],
+.site-nav-panel[data-kind="steps"] {
+  width: min(1040px, calc(100vw - 48px));
 }
 .site-nav-panel[data-open],
 .site-nav:not([data-ready]) .site-nav-item:hover > .site-nav-panel,
@@ -649,6 +650,27 @@
   border-radius: 10px;
   background: color-mix(in srgb, var(--pink) 28%, #fff);
   color: var(--ink);
+}
+
+/* Product menu (steps, founder 7 Dec 2026): four big blocks, Find, Apply, Track, Prepare, each with its coloured tile. */
+.site-menu-step {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 236px;
+  padding: 22px 20px 24px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  transition: background-color 150ms var(--ease-site);
+}
+.site-menu-step:hover,
+.site-menu-step:focus-visible {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.site-menu-step-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
 }
 
 /* Product mega menu (columns): coloured icon tiles per column, a lilac featured card, a footer link. */
@@ -1139,72 +1161,37 @@ body::before {
   pointer-events: none;
 }
 
-/*
- * Home sections after the hero (components/home/Story.tsx, founder 7 Dec 2026): each visual sits on its own soft,
- * blurred colour wash with a light grain, the family of the Product menu's (.site-menu-art). Product screens inside
- * (.home-story-screen) rise from the bottom of the wash and fade out.
- */
-.home-story-art {
+/* Home, Connect (founder, 7 Dec 2026): the funnel's lines, from each job board into the list of results. */
+.home-funnel path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 22%, transparent);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-funnel path {
+    animation: home-funnel-flow 1.6s linear infinite;
+  }
+}
+@keyframes home-funnel-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+/* Home, Apply (founder, 7 Dec 2026): a legend's line and its pin on the part of the job post it explains. */
+.home-pin {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: min(2rem, 4vw);
-  color: var(--muted-foreground);
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--foreground);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 5px color-mix(in srgb, var(--foreground) 14%, transparent);
 }
-.home-story-art::before {
-  content: '';
-  position: absolute;
-  inset: -32px;
-  z-index: -2;
-  filter: blur(18px);
-}
-.home-story-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.35;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-.home-story-art[data-tone="find"]::before {
-  background:
-    radial-gradient(55% 70% at 15% 20%, #f2bfe6, transparent 70%),
-    radial-gradient(50% 65% at 85% 30%, #d5c6f7, transparent 70%),
-    radial-gradient(60% 60% at 60% 95%, #fbdcea, transparent 70%),
-    #f4d6ee;
-}
-.home-story-art[data-tone="apply"]::before {
-  background:
-    radial-gradient(55% 70% at 20% 25%, #f9cdb5, transparent 70%),
-    radial-gradient(50% 65% at 85% 25%, #fbe6bf, transparent 70%),
-    radial-gradient(60% 60% at 50% 100%, #f6c8d3, transparent 70%),
-    #fadfcc;
-}
-.home-story-art[data-tone="track"]::before {
-  background:
-    radial-gradient(55% 70% at 20% 25%, #bfe9d3, transparent 70%),
-    radial-gradient(50% 65% at 85% 30%, #e0f3c9, transparent 70%),
-    radial-gradient(60% 60% at 55% 100%, #cfe2f6, transparent 70%),
-    #d4efe0;
-}
-.home-story-art[data-tone="prepare"]::before {
-  background:
-    radial-gradient(55% 70% at 20% 25%, #cddcfb, transparent 70%),
-    radial-gradient(50% 65% at 85% 30%, #e3d8fa, transparent 70%),
-    radial-gradient(60% 60% at 50% 100%, #d3eef5, transparent 70%),
-    #dbe4f8;
-}
-.home-story-art[data-tone="tools"]::before {
-  background:
-    radial-gradient(55% 70% at 20% 25%, #f1ece6, transparent 70%),
-    radial-gradient(50% 65% at 85% 30%, #e9e1ec, transparent 70%),
-    radial-gradient(60% 60% at 50% 100%, #f4e9df, transparent 70%),
-    #efe9e6;
-}
-.home-story-screen {
-  padding: min(2.5rem, 4vw) min(2.5rem, 4vw) 0;
-  max-height: 640px;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+.home-legend-line {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--foreground) 30%, transparent);
 }

@@ -16,7 +16,7 @@ export function buttonStyles(variant: Variant = 'primary', size: Size = 'md', cl
     'gap-2 rounded-full font-semibold',
     size === 'md' ? 'h-11 px-5 text-body' : 'h-[50px] px-6 text-base',
     variant === 'primary' && 'bg-(image:--button-gradient) hover:bg-(image:--button-gradient-hover)',
-    variant === 'secondary' && 'border-[1.5px] border-stone-950/[0.2] bg-white/70 hover:bg-white',
+    variant === 'secondary' && 'border-2 border-stone-950/[0.2] bg-white/70 hover:bg-white',
     className,
   );
 }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 
-export type DesktopNavItem = { key: string; label: string; href: string; panel?: React.ReactNode; kind?: 'cards' | 'columns' | 'list' };
+export type DesktopNavItem = { key: string; label: string; href: string; panel?: React.ReactNode; kind?: 'cards' | 'columns' | 'list' | 'steps' };
 
 const noop = () => () => {};
 const FOCUSABLE = 'a[href], button:not([disabled])';

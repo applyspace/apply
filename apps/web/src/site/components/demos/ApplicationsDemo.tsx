@@ -8,7 +8,7 @@ import type { Sort, SortKey, TimelinePick } from './HubViews';
 import { useBoard } from './useBoard';
 
 /** Live Applications hub: tabs switch real layouts of the same state; the Board moves cards. */
-export function ApplicationsDemo({ views, figure, figureLabel, initial }: { views: HubViewItem[]; figure?: number; figureLabel: string; initial?: HubViewKey }) {
+export function ApplicationsDemo({ views, figure, figureLabel, initial, bare }: { views: HubViewItem[]; figure?: number; figureLabel: string; initial?: HubViewKey; bare?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const board = useBoard(APPLICATIONS, root);
   const [active, setActive] = useState<HubViewKey>(initial ?? views[0]?.key ?? 'board');
@@ -47,6 +47,7 @@ export function ApplicationsDemo({ views, figure, figureLabel, initial }: { view
         onSort={(key: SortKey) => setSort((cur) => ({ key, dir: cur.key === key && cur.dir === 'asc' ? 'desc' : 'asc' }))}
         onPick={setPick}
         onPlace={setPlace}
+        bare={bare}
       />
     </div>
   );

@@ -20,7 +20,16 @@ export type NavMenu =
       /** Link under the columns. */
       footer?: { label: string; href: string };
     }
-  | { kind: 'list'; entries: NavListEntry[] };
+  | { kind: 'list'; entries: NavListEntry[] }
+  | {
+      kind: 'steps';
+      /** Product menu (founder, 7 Dec 2026): four big blocks, one per step of the search, each a title and one line. */
+      steps: { title: string; text: string; icon: string; href: string }[];
+      footer?: { label: string; href: string };
+      /** Under the blocks, after the footer link: What's new (no page yet, plain text) and the download button. */
+      whatsNew?: { title: string; href?: string };
+      download?: { label: string; href: string };
+    };
 
 /**
  * Header menus, keyed by the href of the CMS nav item they open from (`/product`, `/resources`). No "Soon" badges for
@@ -28,53 +37,20 @@ export type NavMenu =
  */
 const en: Record<string, NavMenu> = {
   '/product': {
-    kind: 'columns',
-    groups: [
-      {
-        title: 'Find',
-        entries: [
-          { title: 'Board search', text: 'One search across the job boards you choose.', icon: 'search', href: '/product#job-offers' },
-          { title: 'Job alerts', text: 'Hear about new matching offers first.', icon: 'bell', href: '/product#job-offers' },
-        ],
-      },
-      {
-        title: 'Apply',
-        entries: [
-          { title: 'Resume & profile', text: 'Import your resume, review your profile.', icon: 'upload', href: '/product#profile' },
-          { title: 'Offer analysis', text: 'See how each offer fits your profile.', icon: 'ai', href: '/product#features' },
-          { title: 'Cover letters', text: 'A first draft from the offer and you.', icon: 'pen', href: '/product#features' },
-          { title: 'Autofill', text: 'Fill application forms from your profile.', icon: 'browser', href: '/product#features' },
-        ],
-      },
-      {
-        title: 'Track',
-        entries: [
-          { title: 'Applications', text: 'Board, table, timeline and map views.', icon: 'board', href: '/product#applications' },
-          { title: 'Home overview', text: 'What matters today, on one page.', icon: 'home', href: '/product#features' },
-          { title: 'Inbox sync', text: 'Replies and interviews, kept in sync.', icon: 'mail', href: '/product#features' },
-        ],
-      },
-      {
-        title: 'Prepare',
-        entries: [
-          { title: 'Interviews', text: 'Rounds, people, notes and questions.', icon: 'interview', href: '/product#interviews' },
-          { title: 'Templates', text: 'Start each interview type from a template.', icon: 'check', href: '/product#interviews' },
-        ],
-      },
+    kind: 'steps',
+    steps: [
+      { title: 'Find', text: 'Search across your job boards, saved criteria, alerts for new offers.', icon: 'search', href: '/product#job-offers' },
+      { title: 'Apply', text: 'Job post insights, cover letter assistant, automated applications.', icon: 'pen', href: '/product#features' },
+      { title: 'Track', text: 'Replies from your inbox, every application and process followed step by step.', icon: 'board', href: '/product#applications' },
+      { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', icon: 'interview', href: '/product#interviews' },
     ],
-    featured: {
-      title: 'Apply for macOS',
-      text: 'Your searches run on your Mac, with your own job board sessions.',
-      href: '/download',
-      cta: 'Download for macOS',
-      kind: 'download',
-    },
     footer: { label: 'See every feature', href: '/features' },
+    whatsNew: { title: 'What’s new' },
+    download: { label: 'Download for macOS', href: '/download' },
   },
   '/resources': {
     kind: 'list',
     entries: [
-      { title: 'What’s new', text: 'Every update to Apply.', icon: 'sparkle' },
       { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/resources' },
       { title: 'Help center', text: 'Answers to common questions.', icon: 'help' },
     ],
