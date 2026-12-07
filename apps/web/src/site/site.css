@@ -314,13 +314,11 @@
   line-height: 1.02;
   text-wrap: balance;
 }
-/* The description under the title: Geist, a size up, in the warm grey of the palette (founder, 7 Dec 2026). */
+/* The description under the title, in Geist Mono like the nav: part of the design system (founder, 7 Dec 2026). */
 .home-lead {
-  margin: clamp(1.25rem, 2.2vw, 1.75rem) auto 0;
-  font-family: var(--font-sans);
-  font-size: clamp(16px, 1.4vw, 19px);
-  line-height: 1.5;
-  letter-spacing: -0.015em;
+  margin: clamp(1.25rem, 2.2vw, 2rem) auto 0;
+  font-size: min(15px, 3.7vw);
+  line-height: 24px;
   color: var(--color-ink-3);
 }
 .home-actions {
@@ -344,7 +342,7 @@
   background-size: 140% 140%;
   /* The founder picked the hover look as the resting one (7 Dec 2026). */
   background-position: 100% 100%;
-  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.18);
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.08);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -353,7 +351,7 @@
 }
 .home-download:hover {
   background-position: 60% 60%;
-  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.24);
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.12);
 }
 .home-download svg {
   margin-top: -2px;
@@ -538,14 +536,24 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink);
-  text-decoration: underline transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 7px;
-  transition: text-decoration-color 150ms var(--ease-site);
+  position: relative;
+  isolation: isolate;
 }
-.site-nav-trigger:hover,
-.site-nav-trigger[aria-expanded="true"] {
-  text-decoration-color: currentColor;
+/* Hover and open state: a soft pill behind the label instead of an underline (founder, 7 Dec 2026). The trigger keeps
+ * its wide padding (the pointer path to the menu), so the pill is drawn inside it, 14px around the label. */
+.site-nav-trigger::before {
+  content: '';
+  position: absolute;
+  inset: 2px calc(var(--nav-gap) / 2 - 14px);
+  z-index: -1;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  opacity: 0;
+  transition: opacity 150ms var(--ease-site);
+}
+.site-nav-trigger:hover::before,
+.site-nav-trigger[aria-expanded="true"]::before {
+  opacity: 1;
 }
 
 /*

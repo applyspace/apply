@@ -25,7 +25,7 @@ export function HomeHero() {
           </span>
         ))}
       </h1>
-      <p className="home-lead">
+      <p className="home-lead font-mono">
         {LEAD.map((line) => (
           <span key={line} className="block">
             {line}
