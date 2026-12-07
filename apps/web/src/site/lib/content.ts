@@ -229,7 +229,7 @@ function readingMinutes(body: PortableTextBlock[]): number {
 
 function mapResource(d: SanityResource): Resource {
   const body = d.body ?? [];
-  return { ...d, body, cover: toImage(d.cover ?? null, d.title), readingMinutes: readingMinutes(body), author: d.author || 'The applyspace team' };
+  return { ...d, body, cover: toImage(d.cover ?? null, d.title), readingMinutes: readingMinutes(body), author: d.author || 'The Apply team' };
 }
 
 export async function getResources(locale: Locale): Promise<Resource[]> {

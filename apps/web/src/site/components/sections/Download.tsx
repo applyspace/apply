@@ -62,7 +62,7 @@ export function Download({ locale, section }: { locale: Locale; section: Extract
               <span className="size-2.5 rounded-full bg-stone-300" />
               <span className="size-2.5 rounded-full bg-stone-300" />
               <span className="size-2.5 rounded-full bg-stone-300" />
-              <span className="ml-3 text-xs font-medium text-stone-500">applyspace for macOS</span>
+              <span className="ml-3 text-xs font-medium text-stone-500">Apply for macOS</span>
             </div>
             <div className="flex flex-col gap-3 p-4 sm:p-5">
               <p className="text-xs font-medium uppercase tracking-[0.06em] text-stone-500">Search profiles</p>

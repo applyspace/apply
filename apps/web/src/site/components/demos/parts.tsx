@@ -107,7 +107,7 @@ export function AppWindow({
       <div aria-hidden className={cn('hidden shrink-0 flex-col border-r border-stone-200 bg-stone-50 lg:flex', rail ? 'w-14 items-center px-2 py-3' : 'w-52 p-3')}>
         <div className="flex items-center gap-2 px-2 py-1.5">
           <span className="size-5 rounded-md bg-brand-300" />
-          {!rail && <span className="text-sm font-semibold tracking-tight text-stone-950">applyspace</span>}
+          {!rail && <span className="text-sm font-semibold tracking-tight text-stone-950">Apply</span>}
         </div>
         <ul className="mt-4 flex list-none flex-col gap-0.5">
           {items.map((it) => (

@@ -79,7 +79,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mt-8"><PortableTextBody value={r.body} /></div>
 
         <aside className="mt-16 rounded-4xl bg-brand-50 px-7 py-10 text-center">
-          <h2 className="font-display text-2xl text-stone-950">Track your applications in applyspace</h2>
+          <h2 className="font-display text-2xl text-stone-950">Track your applications in Apply</h2>
           <p className="mx-auto mt-2 max-w-md text-stone-600">Free to start. Board, table, timeline and map on the same data.</p>
           <a href={appHref('/login', `article-${r.slug}`)} className={buttonStyles('primary', 'lg', 'mt-6')}>{t.startFree}</a>
         </aside>

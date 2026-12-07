@@ -9,7 +9,7 @@ export const organizationLd = (): Json => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
-  name: 'applyspace',
+  name: 'Apply',
   url: SITE_URL,
   logo: `${SITE_URL}/logo.svg`,
 });
@@ -19,7 +19,7 @@ export const websiteLd = (locale: Locale): Json => ({
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   url: siteUrl(locale, '/'),
-  name: 'applyspace',
+  name: 'Apply',
   inLanguage: locale,
   publisher: { '@id': `${SITE_URL}/#organization` },
 });
@@ -28,7 +28,7 @@ export const websiteLd = (locale: Locale): Json => ({
 export const softwareApplicationLd = (locale: Locale, features: Feature[], plans: PricingPlan[]): Json => ({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'applyspace',
+  name: 'Apply',
   url: siteUrl(locale, '/'),
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, macOS',
