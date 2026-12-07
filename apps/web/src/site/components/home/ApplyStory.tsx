@@ -35,7 +35,7 @@ function Mark({ kind, children }: { kind: 'must' | 'nice'; children: ReactNode }
 /** Block 1: the job post with its key phrases highlighted, and the insights read from it. */
 function OfferArt() {
   return (
-    <div className="relative">
+    <div>
       <Card size="sm" className={card}>
         <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
           <AcmeLogo className="row-span-2" />
@@ -58,7 +58,7 @@ function OfferArt() {
           </ul>
         </CardContent>
       </Card>
-      <Card size="sm" className={cn(card, 'absolute top-[200px] -right-3 w-[66%] gap-2.5 py-3.5 data-[size=sm]:gap-2.5 data-[size=sm]:py-3.5')}>
+      <Card size="sm" className={cn(card, 'relative -mt-3.5 -mr-3 ml-auto w-[66%] gap-2.5 py-3.5 data-[size=sm]:gap-2.5 data-[size=sm]:py-3.5')}>
         <CardHeader className="flex items-center gap-1.5">
           <Ico icon={SparklesIcon} className="text-[#b98a1d]" />
           <CardTitle className="text-xs font-semibold">Insights</CardTitle>
@@ -176,7 +176,7 @@ const BLOCKS = [
 export function ApplyStory() {
   return (
     <Story id="apply" story={homeStories.apply} align="left">
-      <ul className="mx-auto grid max-w-[1180px] gap-6 md:grid-cols-3 md:gap-5">
+      <ul className="mx-auto grid max-w-[1180px] gap-6 lg:grid-cols-3 lg:gap-5">
         {BLOCKS.map((b) => (
           <li key={b.point.title}>
             <div aria-hidden inert className="home-apply-panel">
