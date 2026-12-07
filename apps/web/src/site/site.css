@@ -73,8 +73,8 @@
   --bg-base: #fdfcfd;
   /* Buttons (founder, 7 Dec 2026): a soft, low-saturation near black with a hint of the logo's aubergine. Main text
    * matches. */
-  --button-gradient: linear-gradient(180deg, #3b3039, #241d23);
-  --button-gradient-hover: linear-gradient(180deg, #483c46, #2e262d);
+  --button-gradient: linear-gradient(180deg, #2a2128, #130e12);
+  --button-gradient-hover: linear-gradient(180deg, #382d35, #1d171b);
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */

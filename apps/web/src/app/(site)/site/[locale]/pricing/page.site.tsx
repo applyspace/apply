@@ -24,7 +24,7 @@ export default async function PricingPage({ params }: Props) {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: t.breadcrumbHome, url: siteUrl(locale, '/') }, { name: page.heading, url: siteUrl(locale, '/pricing') }])} />
-      <Hero locale={locale} heading={page.heading} intro={page.intro} ctas={page.ctas} />
+      <Hero locale={locale} heading={page.heading} intro={page.intro} ctas={page.ctas} monoIntro />
       <SectionRenderer locale={locale} sections={page.sections} features={features} plans={plans} />
     </>
   );
