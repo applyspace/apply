@@ -5,14 +5,14 @@ import { STEPS } from './data';
 import { INTERVIEW_INITIAL, InterviewScreen, type InterviewState } from './InterviewScreen';
 
 /** Time on each round when the demo plays by itself. */
-const AUTOPLAY_MS = 3200;
+const AUTOPLAY_MS = 4200;
 
 /**
  * Live interview process: click through the rounds (or use the arrow keys) and tick prep notes. With `autoplay`
  * (home, founder 7 Dec 2026) it walks through the rounds by itself while it is on screen; it pauses while the pointer
  * or focus is inside, stops for good on the first click or key, and never runs with reduced motion.
  */
-export function InterviewDemo({ autoplay = false }: { autoplay?: boolean }) {
+export function InterviewDemo({ autoplay = false, wide = false }: { autoplay?: boolean; wide?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<InterviewState>(INTERVIEW_INITIAL);
   const [stopped, setStopped] = useState(false);
@@ -50,6 +50,8 @@ export function InterviewDemo({ autoplay = false }: { autoplay?: boolean }) {
     >
       <InterviewScreen
         state={state}
+        wide={wide}
+        playMs={autoplay && !stopped && !paused && visible ? AUTOPLAY_MS : undefined}
         onStep={(i) => go(i)}
         onStepKeyDown={(e) => {
           const last = STEPS.length - 1;

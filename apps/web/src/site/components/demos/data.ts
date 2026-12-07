@@ -60,7 +60,7 @@ export const COMPANIES = {
   papillote: co('Booking.com', 4, 'booking.com'),
   vergerie: co('Uber', 2, 'uber.com'),
   halotec: co('Pinterest', 3, 'pinterest.com'),
-  nimbalo: co('Tesla', 0, 'tesla.com'),
+  nimbalo: co('Apple', 0, 'apple.com'),
   ferma: co('Shopify', 4, 'shopify.com'),
   lumeo: co('Duolingo', 2, 'duolingo.com'),
 } as const;
@@ -194,12 +194,15 @@ export type InterviewStep = {
   questions: string[];
   /** How it went, for past rounds. */
   debrief?: string;
+  /** Files kept with the round. */
+  files: string[];
 };
 
 export const PROCESS = {
   company: COMPANIES.marea,
   title: 'Senior Product Designer',
   place: 'Paris 10e · Hybrid',
+  salary: '€58-65k',
 };
 
 export const STEPS: InterviewStep[] = [
@@ -212,6 +215,7 @@ export const STEPS: InterviewStep[] = [
     people: [{ name: 'Inès Laurent', role: 'Talent partner' }],
     prep: ['Two-minute pitch of my path', 'Salary range: €58-65k', 'Notice period: one month'],
     questions: ['How is the design team organised?', 'What does hybrid mean in practice?'],
+    files: ['camille-aubert-cv.pdf', 'Job post.pdf'],
     debrief: 'Warm call. Team of six designers, two days a week at the office. Next: the hiring manager.',
   },
   {
@@ -223,6 +227,7 @@ export const STEPS: InterviewStep[] = [
     people: [{ name: 'Hugo Martin', role: 'Head of Design' }],
     prep: ['Walk through the Atelier Brume booking redesign', 'One project that failed, and what changed', 'Read their latest release notes'],
     questions: ['What would success look like after six months?', 'How do designers and engineers decide together?'],
+    files: ['Atelier Brume case study.pdf', 'Portfolio 2026.pdf'],
     debrief: 'Good fit on research habits. He asked for a design case on the onboarding flow.',
   },
   {
@@ -237,6 +242,7 @@ export const STEPS: InterviewStep[] = [
     ],
     prep: ['Rehearse the case in 20 minutes', 'Bring two process artefacts', 'Name one trade-off I would revisit'],
     questions: ['Which metric do you watch for onboarding?', 'Who owns the design system today?'],
+    files: ['Onboarding case brief.pdf', 'Case slides v2.key', 'Portfolio 2026.pdf'],
   },
   {
     id: 's4',
@@ -247,6 +253,7 @@ export const STEPS: InterviewStep[] = [
     people: [{ name: 'Product team', role: 'Designers and engineers' }],
     prep: ['Ask how critiques run', 'Note what they enjoy in the week'],
     questions: ['What is a typical week like?'],
+    files: [],
   },
   {
     id: 's5',
@@ -255,8 +262,9 @@ export const STEPS: InterviewStep[] = [
     when: 'To be scheduled',
     format: 'Video call, 30 min',
     people: [{ name: 'Léa Moreau', role: 'Chief Product Officer' }],
-    prep: ['Summarise why Maréa, in three sentences'],
+    prep: ['Summarise why Airbnb, in three sentences'],
     questions: ['Where do you want the product to be in two years?'],
+    files: ['Offer comparison.numbers'],
   },
 ];
 

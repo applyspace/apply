@@ -393,6 +393,19 @@
   }
 }
 
+@keyframes interview-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes interview-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes site-dialog-in {
   from {
     opacity: 0;
@@ -404,6 +417,14 @@
   /* Cookie banner (components/analytics/SiteAnalytics.tsx). */
   .site-banner {
     animation: site-dialog-in 200ms var(--ease-site);
+  }
+
+  /* Interview rounds (home Prepare): blocks rise in one after the other, the selected round shows the autoplay timer. */
+  .interview-rise {
+    animation: interview-rise 420ms var(--ease-site) both;
+  }
+  .interview-timer {
+    animation: interview-timer linear both;
   }
 
   /* Tab panel cross-fade (Applications views). */
