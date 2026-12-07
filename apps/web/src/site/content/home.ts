@@ -17,7 +17,7 @@ export type HomePoint = { title: string; text: string };
 export type HomeStory = { title: string; lead: string; points: HomePoint[] };
 
 export type BrandLogo = { icon: string } | { symbol: string } | { brand: string; asset: string };
-export type HomeIntegrationGroup = { label: string; items: { name: string; logo: BrandLogo; fill?: boolean }[] };
+export type HomeIntegrationGroup = { label: string; items: { name: string; logo: BrandLogo; fill?: boolean; size?: string }[] };
 
 export const homeStories = {
   connect: {
@@ -88,14 +88,14 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
     label: 'AI',
     items: [
       { name: 'Claude', logo: { symbol: 'claude.ai' } },
-      { name: 'ChatGPT', logo: { symbol: 'openai.com' } },
+      { name: 'ChatGPT', logo: { symbol: 'openai.com' }, size: 'size-12' },
       { name: 'Gemini', logo: { brand: 'id6O2oGzv-', asset: 'idYgLxDNTi' } },
     ],
   },
   {
     label: 'Docs',
     items: [
-      { name: 'Dropbox', logo: { symbol: 'dropbox.com' } },
+      { name: 'Dropbox', logo: { symbol: 'dropbox.com' }, size: 'size-14' },
       { name: 'Notion', logo: { symbol: 'notion.so' } },
     ],
   },

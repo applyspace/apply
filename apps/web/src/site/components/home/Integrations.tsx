@@ -25,7 +25,7 @@ export function Integrations() {
                 return (
                   <li key={it.name} className={i > 0 ? '-ml-3' : undefined} style={{ transform: `rotate(${tilt}deg) translateY(${i % 2 ? 6 : 0}px)` }}>
                     <span className="flex size-[72px] items-center justify-center overflow-hidden rounded-[20px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.06),0_10px_24px_rgb(44_13_41/0.08)]">
-                      <BrandMark src={logoUrl(it.logo)} className={it.fill ? 'size-full object-cover' : 'size-10'} />
+                      <BrandMark src={logoUrl(it.logo)} className={it.fill ? 'size-full object-cover' : (it.size ?? 'size-10')} />
                     </span>
                   </li>
                 );
