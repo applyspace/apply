@@ -16,7 +16,8 @@ export type HomeApp = { key: 'desktop' | 'mobile' | 'extension'; title: string; 
 export type HomePoint = { title: string; text: string };
 export type HomeStory = { title: string; lead: string; points: HomePoint[] };
 
-export type HomeIntegrationGroup = { label: string; items: { name: string; domain: string }[] };
+export type BrandLogo = { icon: string } | { symbol: string } | { brand: string; asset: string };
+export type HomeIntegrationGroup = { label: string; items: { name: string; logo: BrandLogo; fill?: boolean }[] };
 
 export const homeStories = {
   connect: {
@@ -62,12 +63,42 @@ export const homeStories = {
   },
 } satisfies Record<string, HomeStory>;
 
-/** Logos of the integrations section, by category (Brandfetch). LinkedIn is a profile source, not a tool (founder, 7 Dec 2026). */
+/**
+ * Logos of the integrations section, by category (founder, 7 Dec 2026). Each one checked by hand on Brandfetch
+ * (7 Dec 2026): transparent marks where Brandfetch has the right one; `fill` for Outlook, whose only logo is a full
+ * square icon. Google Drive and Apple Calendar are left out: Brandfetch only returns Google's G and iCloud for them.
+ * LinkedIn is a profile source, not a tool.
+ */
 export const homeIntegrations: HomeIntegrationGroup[] = [
-  { label: 'Mail', items: [{ name: 'Gmail', domain: 'gmail.com' }, { name: 'Outlook', domain: 'outlook.com' }] },
-  { label: 'Calendar', items: [{ name: 'Google Calendar', domain: 'calendar.google.com' }, { name: 'Outlook Calendar', domain: 'outlook.com' }, { name: 'Apple Calendar', domain: 'icloud.com' }] },
-  { label: 'AI', items: [{ name: 'Claude', domain: 'claude.ai' }, { name: 'ChatGPT', domain: 'chatgpt.com' }, { name: 'Gemini', domain: 'gemini.google.com' }] },
-  { label: 'Docs', items: [{ name: 'Google Drive', domain: 'drive.google.com' }, { name: 'Dropbox', domain: 'dropbox.com' }, { name: 'Notion', domain: 'notion.so' }] },
+  {
+    label: 'Mail',
+    items: [
+      { name: 'Gmail', logo: { brand: 'id6O2oGzv-', asset: 'idBP5ltu-a' } },
+      { name: 'Outlook', logo: { icon: 'outlook.com' }, fill: true },
+    ],
+  },
+  {
+    label: 'Calendar',
+    items: [
+      { name: 'Google Calendar', logo: { brand: 'id6O2oGzv-', asset: 'idMX2_OMSc' } },
+      { name: 'Outlook Calendar', logo: { icon: 'outlook.com' }, fill: true },
+    ],
+  },
+  {
+    label: 'AI',
+    items: [
+      { name: 'Claude', logo: { symbol: 'claude.ai' } },
+      { name: 'ChatGPT', logo: { symbol: 'openai.com' } },
+      { name: 'Gemini', logo: { brand: 'id6O2oGzv-', asset: 'idYgLxDNTi' } },
+    ],
+  },
+  {
+    label: 'Docs',
+    items: [
+      { name: 'Dropbox', logo: { symbol: 'dropbox.com' } },
+      { name: 'Notion', logo: { symbol: 'notion.so' } },
+    ],
+  },
 ];
 
 /** The last word before the footer, with the download button. */
@@ -82,7 +113,7 @@ export const homeSections = {
       { name: 'LinkedIn', domain: 'linkedin.com' },
       { name: 'Indeed', domain: 'indeed.com' },
       { name: 'HelloWork', domain: 'hellowork.com' },
-      { name: 'Jobs That Make Sense', domain: 'jobsthatmakesense.com' },
+      { name: 'Jobs That Make Sense', domain: 'jobsthatmakesense.org' },
       { name: 'Glassdoor', domain: 'glassdoor.com' },
       { name: 'Collective.work', domain: 'collective.work' },
       { name: 'France Travail', domain: 'francetravail.org' },

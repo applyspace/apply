@@ -587,7 +587,7 @@
 }
 .site-nav-panel[data-kind="columns"],
 .site-nav-panel[data-kind="steps"] {
-  width: min(1040px, calc(100vw - 48px));
+  width: min(1120px, calc(100vw - 48px));
 }
 .site-nav-panel[data-open],
 .site-nav:not([data-ready]) .site-nav-item:hover > .site-nav-panel,
@@ -652,25 +652,56 @@
   color: var(--ink);
 }
 
-/* Product menu (steps, founder 7 Dec 2026): four big blocks, Find, Apply, Track, Prepare, each with its coloured tile. */
-.site-menu-step {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 236px;
-  padding: 22px 20px 24px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--ink) 3%, transparent);
-  transition: background-color 150ms var(--ease-site);
+/* Product menu (steps, founder 7 Dec 2026): four illustrated cards (a tiny interface on a grainy wash, .site-menu-art),
+ * a small title with an arrow and two lines of text; under them "All features →" and What's new. */
+.site-menu-cards.site-menu-cards-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
 }
-.site-menu-step:hover,
-.site-menu-step:focus-visible {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
+.site-menu-cards-4 .site-menu-art {
+  height: 156px;
 }
-.site-menu-step-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+.site-menu-cards-4 .site-menu-title {
+  font-size: 15px;
+}
+.site-menu-cards-4 .site-menu-text {
+  font-size: 13px;
+  text-wrap: pretty;
+}
+.site-menu-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.site-menu-all svg {
+  transition: transform 150ms var(--ease-site);
+}
+.site-menu-all:hover svg {
+  transform: translateX(3px);
+}
+.site-menu-art[data-area="find"]::before {
+  background:
+    radial-gradient(55% 70% at 15% 20%, #f2bfe6, transparent 70%),
+    radial-gradient(50% 65% at 85% 30%, #d5c6f7, transparent 70%),
+    radial-gradient(60% 60% at 60% 95%, #fbdcea, transparent 70%),
+    #f4d6ee;
+}
+.site-menu-art[data-area="track"]::before {
+  background:
+    radial-gradient(55% 70% at 20% 25%, #bfe9d3, transparent 70%),
+    radial-gradient(50% 65% at 85% 30%, #e0f3c9, transparent 70%),
+    radial-gradient(60% 60% at 55% 100%, #cfe2f6, transparent 70%),
+    #d4efe0;
+}
+.site-menu-art[data-area="prepare"]::before {
+  background:
+    radial-gradient(55% 70% at 20% 25%, #cddcfb, transparent 70%),
+    radial-gradient(50% 65% at 85% 30%, #e3d8fa, transparent 70%),
+    radial-gradient(60% 60% at 50% 100%, #d3eef5, transparent 70%),
+    #dbe4f8;
 }
 
 /* Product mega menu (columns): coloured icon tiles per column, a lilac featured card, a footer link. */
@@ -1180,18 +1211,21 @@ body::before {
   }
 }
 
-/* Home, Apply (founder, 7 Dec 2026): a legend's line and its pin on the part of the job post it explains. */
-.home-pin {
-  position: relative;
-  flex: none;
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  background: var(--foreground);
-  box-shadow: 0 0 0 4px #fff, 0 0 0 5px color-mix(in srgb, var(--foreground) 14%, transparent);
+
+/* Titles of the home sections after the hero: smaller than the page titles (founder, 7 Dec 2026). */
+.home-story-title {
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.05;
 }
-.home-legend-line {
-  flex: 1;
-  height: 1px;
-  background: color-mix(in srgb, var(--foreground) 30%, transparent);
+
+/* Home, Apply (founder, 7 Dec 2026): three blocks, each a piece of interface on a quiet, warm neutral panel. */
+.home-apply-panel {
+  height: 380px;
+  padding: 28px 26px 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f4f1ef;
+}
+.home-apply-panel > * {
+  height: calc(100% + 24px);
 }

@@ -24,11 +24,10 @@ export type NavMenu =
   | {
       kind: 'steps';
       /** Product menu (founder, 7 Dec 2026): four big blocks, one per step of the search, each a title and one line. */
-      steps: { title: string; text: string; icon: string; href: string }[];
+      steps: { title: string; text: string; art: 'find' | 'apply' | 'track' | 'prepare'; href: string }[];
       footer?: { label: string; href: string };
-      /** Under the blocks, after the footer link: What's new (no page yet, plain text) and the download button. */
+      /** Right of the footer link (founder, 7 Dec 2026: in place of the download button). No page yet: plain text. */
       whatsNew?: { title: string; href?: string };
-      download?: { label: string; href: string };
     };
 
 /**
@@ -39,14 +38,13 @@ const en: Record<string, NavMenu> = {
   '/product': {
     kind: 'steps',
     steps: [
-      { title: 'Find', text: 'Search across your job boards, saved criteria, alerts for new offers.', icon: 'search', href: '/product#job-offers' },
-      { title: 'Apply', text: 'Job post insights, cover letter assistant, automated applications.', icon: 'pen', href: '/product#features' },
-      { title: 'Track', text: 'Replies from your inbox, every application and process followed step by step.', icon: 'board', href: '/product#applications' },
-      { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', icon: 'interview', href: '/product#interviews' },
+      { title: 'Find', text: 'Search across your job boards, saved criteria, alerts for new offers.', art: 'find', href: '/product#job-offers' },
+      { title: 'Apply', text: 'Job post insights, cover letter assistant, automated applications.', art: 'apply', href: '/product#features' },
+      { title: 'Track', text: 'Replies from your inbox, every application followed step by step.', art: 'track', href: '/product#applications' },
+      { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', art: 'prepare', href: '/product#interviews' },
     ],
-    footer: { label: 'See every feature', href: '/features' },
+    footer: { label: 'All features', href: '/features' },
     whatsNew: { title: 'What’s new' },
-    download: { label: 'Download for macOS', href: '/download' },
   },
   '/resources': {
     kind: 'list',

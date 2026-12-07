@@ -10,8 +10,8 @@ export function Story({ id, story, children, className }: { id: string; story: H
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={cn('px-(--gutter) pt-(--section-xl)', className)}>
       <div className="mx-auto max-w-page">
-        <div className="mx-auto max-w-[820px] text-center">
-          <h2 id={`${id}-title`} className="font-display text-balance text-display-md text-stone-950">
+        <div className="mx-auto max-w-[720px] text-center">
+          <h2 id={`${id}-title`} className="home-story-title font-display text-balance text-stone-950">
             {story.title}
           </h2>
           <p className="home-section-lead font-mono mx-auto mt-5 max-w-[600px] text-balance">{story.lead}</p>
@@ -48,12 +48,11 @@ export function PointList({ points }: { points: HomePoint[] }) {
   );
 }
 
-/** A small brand logo tile (Brandfetch), with the name's first letter underneath in case the logo fails to load. */
-export function BrandMark({ name, src, className }: { name: string; src: string; className?: string }) {
-  return (
-    <span aria-hidden className={cn('relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-stone-100 text-sm text-stone-600', className)}>
-      {name[0]}
-      <span className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${src})` }} />
-    </span>
-  );
+/**
+ * A brand logo (Brandfetch) as a plain image, contained in its box: no letter underneath, so a transparent mark
+ * shows on the box's own background and nothing is cropped.
+ */
+export function BrandMark({ src, className }: { src: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- remote SVG/WebP logos from Brandfetch's CDN, tiny and decorative
+  return <img src={src} alt="" loading="lazy" decoding="async" className={cn('size-9 shrink-0 object-contain', className)} />;
 }

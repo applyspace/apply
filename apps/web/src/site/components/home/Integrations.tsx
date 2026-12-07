@@ -1,6 +1,9 @@
 import { BrandMark, Story } from './Story';
-import { brandIconUrl } from '@/lib/brandfetch';
+import { brandAssetUrl, brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
+import type { BrandLogo } from '@/site/content/home';
 import { homeIntegrations, homeStories } from '@/site/content/home';
+
+const logoUrl = (l: BrandLogo) => ('icon' in l ? brandIconUrl(l.icon) : 'symbol' in l ? brandSymbolUrl(l.symbol) : brandAssetUrl(l.brand, l.asset));
 
 /** A slight, fixed tilt per logo, so each group reads as a loose pile rather than a grid. */
 const TILT = [-8, 5, -3, 7, -5, 4];
@@ -21,8 +24,8 @@ export function Integrations() {
                 const tilt = TILT[n++ % TILT.length];
                 return (
                   <li key={it.name} className={i > 0 ? '-ml-3' : undefined} style={{ transform: `rotate(${tilt}deg) translateY(${i % 2 ? 6 : 0}px)` }}>
-                    <span className="flex size-[72px] items-center justify-center rounded-[20px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.06),0_10px_24px_rgb(44_13_41/0.08)]">
-                      <BrandMark name={it.name} src={brandIconUrl(it.domain)} className="size-11 rounded-xl bg-transparent" />
+                    <span className="flex size-[72px] items-center justify-center overflow-hidden rounded-[20px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.06),0_10px_24px_rgb(44_13_41/0.08)]">
+                      <BrandMark src={logoUrl(it.logo)} className={it.fill ? 'size-full object-cover' : 'size-10'} />
                     </span>
                   </li>
                 );

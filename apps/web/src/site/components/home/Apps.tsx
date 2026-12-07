@@ -13,7 +13,7 @@ export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
   return (
     <section id="apps" aria-labelledby="apps-title" className="px-(--gutter) pt-(--section-lg) pb-(--section-xl)">
       <div className="mx-auto max-w-page">
-        <h2 id="apps-title" className="font-display text-center text-display-md text-stone-950">
+        <h2 id="apps-title" className="home-story-title font-display text-center text-stone-950">
           {apps.title[0]}
           <br />
           {apps.title[1]}

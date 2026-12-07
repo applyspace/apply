@@ -4,6 +4,7 @@ import { AreaArt } from '@/site/components/ui/AreaArt';
 import { CtaButton } from '@/site/components/ui/CtaButton';
 import { FeatureIcon } from '@/site/components/ui/icons';
 import { Plume } from '@/site/components/ui/Plume';
+import { MenuArt } from './MenuArt';
 import type { NavListEntry, NavMenu } from '@/site/content/nav';
 import type { ProductArea } from '@/site/content/types';
 import type { Locale } from '@/site/lib/i18n';
@@ -66,36 +67,41 @@ export function NavPanel({
   if (menu.kind === 'steps') {
     return (
       <div className="site-menu site-menu-mega">
-        <ul className="grid grid-cols-4 gap-2">
-          {menu.steps.map((step, i) => (
+        <ul className="site-menu-cards site-menu-cards-4">
+          {menu.steps.map((step) => (
             <li key={step.title}>
-              <Link href={internalHref(locale, step.href)} className="site-menu-step">
-                <span className="site-menu-icon site-menu-step-icon" data-tile={i}>
-                  <FeatureIcon name={step.icon} size={22} />
+              <Link href={internalHref(locale, step.href)} className="site-menu-card">
+                <span className="site-menu-art" data-area={step.art}>
+                  <MenuArt name={step.art} />
                 </span>
-                <span className="font-display mt-8 block text-[28px] leading-none text-stone-950">{step.title}</span>
-                <span className="mt-2.5 block text-[14px] leading-[1.45] text-pretty text-stone-500">{step.text}</span>
+                <span className="site-menu-title">
+                  {step.title}
+                  <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span className="site-menu-text">{step.text}</span>
               </Link>
             </li>
           ))}
         </ul>
-        <div className="site-menu-foot flex items-center gap-6">
+        <div className="site-menu-foot flex items-center justify-between gap-6">
           {menu.footer && (
-            <Link href={internalHref(locale, menu.footer.href)} className="site-menu-footlink">
+            <Link href={internalHref(locale, menu.footer.href)} className="site-menu-all">
               {menu.footer.label}
+              <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
             </Link>
           )}
           {menu.whatsNew &&
             (menu.whatsNew.href ? (
-              <Link href={internalHref(locale, menu.whatsNew.href)} className="site-menu-footlink">
+              <Link href={internalHref(locale, menu.whatsNew.href)} className="site-menu-all">
                 {menu.whatsNew.title}
               </Link>
             ) : (
-              <span className="inline-flex min-h-8 items-center text-[14px] text-stone-500">{menu.whatsNew.title}</span>
+              <span className="site-menu-all text-stone-500">{menu.whatsNew.title}</span>
             ))}
-          {menu.download && (
-            <CtaButton cta={{ label: menu.download.label, href: menu.download.href, kind: 'download' }} locale={locale} placement="nav-product" className="ml-auto h-10 px-4 text-[14px]" />
-          )}
         </div>
       </div>
     );

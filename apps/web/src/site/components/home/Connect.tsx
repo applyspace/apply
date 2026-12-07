@@ -39,7 +39,7 @@ export function Connect() {
           <ul aria-label="Job boards" className="flex flex-wrap gap-2 lg:flex-col lg:gap-3">
             {boards.map((b) => (
               <li key={b.domain} className="flex h-12 items-center gap-3 rounded-full bg-white pr-5 pl-1.5 shadow-[0_0_0_1px_rgb(44_13_41/0.07),0_2px_8px_rgb(44_13_41/0.04)] lg:w-full">
-                <BrandMark name={b.name} src={brandIconUrl(b.domain)} className="size-9 rounded-full" />
+                <BrandMark src={brandIconUrl(b.domain)} className="size-9 rounded-full object-cover ring-1 ring-stone-200" />
                 <span className="text-[15px] whitespace-nowrap text-stone-950">{b.name}</span>
               </li>
             ))}
@@ -83,7 +83,7 @@ export function Connect() {
                     </div>
                     <span className="flex shrink-0 -space-x-1.5">
                       {r.sources.map((s) => (
-                        <BrandMark key={s} name={s} src={brandIconUrl(domain(s))} className="size-6 rounded-full text-[10px] ring-2 ring-white" />
+                        <BrandMark key={s} src={brandIconUrl(domain(s))} className="size-6 rounded-full object-cover ring-2 ring-white" />
                       ))}
                     </span>
                   </li>
