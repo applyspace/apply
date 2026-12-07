@@ -3,15 +3,15 @@ import type { Cta } from './types';
 /**
  * Home sections under the hero (founder, 7 Dec 2026): the offers gathered from every job board, then the apps.
  * Words taken from the v3 home (content/fallback/home.ts on main). Keep it truthful: `soon: true` on anything not
- * shipped shows a "Soon" badge. Brand names of the job boards appear only here, with the "Brands belong to their
- * owners" note (founder decision, 11 Oct 2026).
+ * shipped shows a "Soon" badge. Brand names of the job boards appear only here. The boards lead stays on two lines at
+ * most (founder, 7 Dec 2026).
  */
 export type HomeApp = { key: 'desktop' | 'mobile' | 'extension'; title: string; text: string; soon?: boolean; cta: Cta };
 
 export const homeSections = {
   boards: {
     title: 'Every job board, one search',
-    text: 'Set your search once. Apply looks through the job boards you choose at the same time, from the desktop app with your own sessions, and brings every match into one list.',
+    text: 'Pick your job boards once. Apply searches them all together and brings every offer into one list.',
     items: [
       { name: 'Welcome to the Jungle', domain: 'welcometothejungle.com' },
       { name: 'LinkedIn', domain: 'linkedin.com' },
@@ -22,10 +22,9 @@ export const homeSections = {
       { name: 'Collective.work', domain: 'collective.work' },
       { name: 'France Travail', domain: 'francetravail.org' },
     ],
-    note: 'Brands belong to their owners',
   },
   apps: {
-    title: 'With you, wherever you search',
+    title: ['Your job search,', 'on every screen'],
     items: [
       {
         key: 'desktop',

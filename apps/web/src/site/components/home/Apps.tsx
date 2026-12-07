@@ -14,7 +14,9 @@ export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
     <section id="apps" aria-labelledby="apps-title" className="px-(--gutter) pt-(--section-lg) pb-(--section-xl)">
       <div className="mx-auto max-w-page">
         <h2 id="apps-title" className="font-display text-center text-display-md text-stone-950">
-          {apps.title}
+          {apps.title[0]}
+          <br />
+          {apps.title[1]}
         </h2>
         <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {apps.items.map((app) => (

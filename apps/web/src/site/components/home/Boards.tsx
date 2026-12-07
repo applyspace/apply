@@ -16,7 +16,7 @@ export function Boards({ soon }: { soon: string }) {
         <h2 id="boards-title" className="font-display mx-auto mt-4 max-w-[760px] text-balance text-display-md text-stone-950">
           {boards.title}
         </h2>
-        <p className="home-section-lead font-mono mx-auto mt-5 max-w-[620px] text-pretty">{boards.text}</p>
+        <p className="home-section-lead font-mono mx-auto mt-5 max-w-[600px] text-balance">{boards.text}</p>
         <ul className="mx-auto mt-10 flex max-w-[1000px] flex-wrap justify-center gap-2.5 sm:gap-3">
           {boards.items.map((b) => (
             <li key={b.domain} className="flex h-14 items-center gap-3 rounded-full border border-stone-200 bg-white pr-5 pl-2.5">
@@ -28,7 +28,6 @@ export function Boards({ soon }: { soon: string }) {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-xs text-stone-500">{boards.note}</p>
       </div>
     </section>
   );

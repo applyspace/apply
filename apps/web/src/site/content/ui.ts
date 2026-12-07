@@ -51,6 +51,8 @@ export type Ui = {
   footerGuides: string;
   download: string;
   footerLegal: string;
+  footerExplore: string;
+  footerTagline: [string, string];
   privacy: string;
   terms: string;
   consent: { title: string; body: string; accept: string; decline: string; policy: string; label: string };
@@ -89,8 +91,8 @@ const en: Ui = {
   notFoundTitle: 'Page not found',
   notFoundText: 'The page you are looking for does not exist or has moved.',
   backHome: 'Back to home',
-  copyright: (year) => `© ${year} apply · Made in France`,
-  featuresTitle: 'Everything in applyspace.',
+  copyright: (year) => `© ${year} Apply`,
+  featuresTitle: 'Everything in Apply.',
   featuresHeading: 'Features',
   soon: 'Soon',
   soonLegend: 'On the roadmap, not in the app yet.',
@@ -107,6 +109,8 @@ const en: Ui = {
   footerGuides: 'Guides',
   download: 'Download for macOS',
   footerLegal: 'Legal',
+  footerExplore: 'See every feature',
+  footerTagline: ['The calm way', 'to find your next job.'],
   privacy: 'Privacy',
   terms: 'Terms',
   consent: {
@@ -118,7 +122,7 @@ const en: Ui = {
     label: 'Cookies',
   },
   learnMore: 'Learn more',
-  homeLabel: 'apply home',
+  homeLabel: 'Apply home',
 };
 
 export const ui: Record<Locale, Ui> = { en };

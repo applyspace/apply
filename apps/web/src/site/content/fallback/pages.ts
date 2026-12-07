@@ -64,7 +64,7 @@ const features: Section = {
   type: 'features',
   anchor: 'features',
   eyebrow: 'All features',
-  title: 'Everything in applyspace.',
+  title: 'Everything in Apply.',
   intro: 'What you can use today, and what comes next.',
 };
 
