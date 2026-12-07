@@ -40,7 +40,7 @@ export function buildMetadata(m: PageMeta): Metadata {
     openGraph: {
       type: m.type ?? 'website',
       url,
-      siteName: 'applyspace',
+      siteName: 'Apply',
       title: m.title,
       description: m.description,
       locale: m.locale,

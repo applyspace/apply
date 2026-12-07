@@ -21,12 +21,12 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F6F3F8' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F5D7F1' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'applyspace', template: '%s | applyspace' },
-  applicationName: 'applyspace',
+  title: { default: 'Apply — The calm way to find your next job.', template: '%s — Apply' },
+  applicationName: 'Apply',
   robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 

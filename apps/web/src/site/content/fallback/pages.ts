@@ -73,7 +73,7 @@ export const pages: Record<PageSlug, PageContent> = {
   home: {
     slug: 'home',
     seo: {
-      title: 'applyspace - When finding a job is not a job itself',
+      title: 'Apply — The calm way to find your next job.',
       description: 'Find offers, apply, and prepare your interviews in one space. Track every application on a board, table, timeline or map. Free to start.',
     },
     heading: 'When finding a job is not a job itself',
