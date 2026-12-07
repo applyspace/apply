@@ -91,6 +91,12 @@
 
   /* Fill of the "Soon" tags (SoonBadge, the mobile menu): the same warm neutral as the greys. */
   --tile-lilac: linear-gradient(135deg, #ece6ea, #f5f2f4);
+  /* Icon tiles of the Product menu, one per column (Find, Apply, Track, Prepare), and its featured card. */
+  --tile-blue: linear-gradient(135deg, #c8dbfa, #dfe9fc);
+  --tile-violet: linear-gradient(135deg, #ddcff6, #ece4fb);
+  --tile-butter: linear-gradient(135deg, #f5df9f, #fbefca);
+  --tile-pink: linear-gradient(135deg, #f6c3ea, #fbe0f3);
+  --tile-featured: linear-gradient(160deg, #e9ddf9, #d8c7f4);
 }
 
 @theme inline {
@@ -579,6 +585,9 @@
 .site-nav-panel[data-kind="list"] {
   width: 340px;
 }
+.site-nav-panel[data-kind="columns"] {
+  width: min(1140px, calc(100vw - 48px));
+}
 .site-nav-panel[data-open],
 .site-nav:not([data-ready]) .site-nav-item:hover > .site-nav-panel,
 .site-nav:not([data-ready]) .site-nav-item:focus-within > .site-nav-panel {
@@ -640,6 +649,55 @@
   border-radius: 10px;
   background: color-mix(in srgb, var(--pink) 28%, #fff);
   color: var(--ink);
+}
+
+/* Product mega menu (columns): coloured icon tiles per column, a lilac featured card, a footer link. */
+.site-menu-icon[data-tile="0"] { background: var(--tile-blue); }
+.site-menu-icon[data-tile="1"] { background: var(--tile-violet); }
+.site-menu-icon[data-tile="2"] { background: var(--tile-butter); }
+.site-menu-icon[data-tile="3"] { background: var(--tile-pink); }
+.site-menu-mega {
+  padding: 10px;
+  border-radius: 26px;
+}
+.site-menu-group {
+  padding: 6px 10px 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.site-menu-featured {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 224px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--tile-featured);
+}
+.site-menu-foot {
+  margin-top: 6px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.site-menu-footlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms var(--ease-site);
+}
+.site-menu-footlink:hover {
+  text-decoration-color: currentColor;
 }
 
 /* Features card: the label top left, "All features" top right, then one card per product area. */

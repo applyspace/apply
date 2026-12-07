@@ -1,17 +1,19 @@
 import Link from 'next/link';
 import { SoonBadge } from '@/site/components/home/SoonBadge';
 import { AreaArt } from '@/site/components/ui/AreaArt';
+import { CtaButton } from '@/site/components/ui/CtaButton';
 import { FeatureIcon } from '@/site/components/ui/icons';
+import { Plume } from '@/site/components/ui/Plume';
 import type { NavListEntry, NavMenu } from '@/site/content/nav';
 import type { ProductArea } from '@/site/content/types';
 import type { Locale } from '@/site/lib/i18n';
 import { internalHref } from '@/site/lib/links';
 import { cn } from '@/site/lib/cn';
 
-function Entry({ entry, locale, soon }: { entry: NavListEntry; locale: Locale; soon: string }) {
+function Entry({ entry, locale, soon, tile }: { entry: NavListEntry; locale: Locale; soon: string; tile?: number }) {
   const body = (
     <>
-      <span className="site-menu-icon">
+      <span className="site-menu-icon" data-tile={tile}>
         <FeatureIcon name={entry.icon} size={18} />
       </span>
       <span className="min-w-0">
@@ -35,7 +37,7 @@ function Entry({ entry, locale, soon }: { entry: NavListEntry; locale: Locale; s
 /**
  * Content of a header menu, rendered on the server and passed to DesktopNav. `cards` (Product): the label "Features"
  * top left, "All features" top right, then one card per product area: a soft colour wash with its drawing, its name and its first features. `list`
- * (Resources): one list of entries.
+ * (Resources): one list of entries. `columns` (Product): the v3 mega menu, four columns, a featured card and a footer link.
  */
 export function NavPanel({
   menu,
@@ -57,6 +59,51 @@ export function NavPanel({
           </li>
         ))}
       </ul>
+    );
+  }
+
+  if (menu.kind === 'columns') {
+    return (
+      <div className="site-menu site-menu-mega">
+        <div className="flex gap-2">
+          <div className="grid flex-1 grid-cols-4 gap-x-2 p-1">
+            {menu.groups.map((group, gi) => (
+              <div key={group.title}>
+                <p className="site-menu-group">{group.title}</p>
+                <ul className="flex flex-col gap-0.5">
+                  {group.entries.map((entry) => (
+                    <li key={entry.title}>
+                      <Entry entry={entry} locale={locale} soon={labels.soon} tile={gi} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          {menu.featured && (
+            <aside className="site-menu-featured">
+              <span className="flex size-11 items-center justify-center rounded-[13px] bg-white/85">
+                <Plume className="h-auto w-6 text-stone-950" />
+              </span>
+              <p className="font-display mt-5 text-[26px] leading-[1.05] text-stone-950">{menu.featured.title}</p>
+              <p className="mt-2 flex-1 text-[13px] leading-[1.45] text-stone-700">{menu.featured.text}</p>
+              <CtaButton
+                cta={{ label: menu.featured.cta, href: menu.featured.href, kind: menu.featured.kind }}
+                locale={locale}
+                placement="nav-featured"
+                className="mt-5 h-10 w-full px-4 text-[14px]"
+              />
+            </aside>
+          )}
+        </div>
+        {menu.footer && (
+          <div className="site-menu-foot">
+            <Link href={internalHref(locale, menu.footer.href)} className="site-menu-footlink">
+              {menu.footer.label}
+            </Link>
+          </div>
+        )}
+      </div>
     );
   }
 
