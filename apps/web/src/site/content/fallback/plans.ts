@@ -8,7 +8,7 @@ const core = [
   'Fit message generation',
   'Job alerts',
   'Application autofill',
-  'AI integrations (Claude, OpenAI, Gemini)',
+  'AI integrations',
 ];
 
 export const plans: PricingPlan[] = [
@@ -21,7 +21,7 @@ export const plans: PricingPlan[] = [
     priceVisible: true,
     caps: { applications: 15, searchProfiles: 1, interviewTemplates: 1 },
     features: core,
-    ctaLabel: 'Start for free',
+    ctaLabel: 'Start with Free',
     order: 1,
   },
   {
@@ -34,7 +34,7 @@ export const plans: PricingPlan[] = [
     caps: { applications: 99, searchProfiles: 3, interviewTemplates: 3 },
     intro: 'Everything in Free, plus…',
     features: ['Advanced search filters', 'Company insights', 'Network connections', 'Reply tracking', 'Interview calendar sync'],
-    ctaLabel: 'Start for free',
+    ctaLabel: 'Start with Plus',
     order: 2,
   },
   {
@@ -47,7 +47,7 @@ export const plans: PricingPlan[] = [
     caps: { applications: null, searchProfiles: null, interviewTemplates: null },
     intro: 'Everything in Plus, plus…',
     features: ['Shareable progress page', 'Custom job offers source'],
-    ctaLabel: 'Start for free',
+    ctaLabel: 'Start with Max',
     order: 3,
   },
 ];

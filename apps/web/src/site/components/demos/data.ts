@@ -52,17 +52,20 @@ const co = (name: string, tint: number, domain?: string): Company => ({ name, ti
 
 export const COMPANIES = {
   marea: co('Airbnb', 0, 'airbnb.com'),
-  kiwimo: co('Doctolib', 2, 'doctolib.fr'),
+  kiwimo: co('Stripe', 2, 'stripe.com'),
   brindille: co('Qonto', 3, 'qonto.com'),
   opaline: co('Meta', 1, 'meta.com'),
   nordlys: co('Netflix', 5, 'netflix.com'),
   cobaltine: co('Nothing', 1, 'nothing.tech'),
-  papillote: co('Booking.com', 4, 'booking.com'),
+  papillote: co('Vinted', 4, 'vinted.com'),
   vergerie: co('Uber', 2, 'uber.com'),
   halotec: co('Pinterest', 3, 'pinterest.com'),
   nimbalo: co('Apple', 0, 'apple.com'),
   ferma: co('Shopify', 4, 'shopify.com'),
   lumeo: co('Duolingo', 2, 'duolingo.com'),
+  strava: co('Strava', 3, 'strava.com'),
+  blablacar: co('BlaBlaCar', 1, 'blablacar.com'),
+  lego: co('Lego', 4, 'lego.com'),
 } as const;
 
 export type PlaceKey = 'paris2' | 'paris9' | 'paris10' | 'paris11' | 'paris13' | 'defense' | 'boulogne' | 'montreuil' | 'stdenis' | 'remote';
@@ -168,12 +171,12 @@ export const CITIES: City[] = ['Paris', 'Lyon', 'Nantes'];
 export const OFFERS: DemoOffer[] = [
   { id: 'o1', company: COMPANIES.ferma, title: 'Senior Product Designer', city: 'Paris', contract: 'Permanent', mode: 'Hybrid', salary: '€58-66k', posted: 'Today' },
   { id: 'o2', company: COMPANIES.cobaltine, title: 'Product Designer, Design System', city: 'Paris', contract: 'Permanent', mode: 'Remote', salary: '€55-62k', posted: 'Yesterday' },
-  { id: 'o3', company: COMPANIES.lumeo, title: 'Product Designer, Patient app', city: 'Lyon', contract: 'Permanent', mode: 'Hybrid', salary: '€48-54k', posted: '2 days ago' },
+  { id: 'o3', company: COMPANIES.strava, title: 'Product Designer, Athlete app', city: 'Lyon', contract: 'Permanent', mode: 'Hybrid', salary: '€48-54k', posted: '2 days ago' },
   { id: 'o4', company: COMPANIES.halotec, title: 'UX Designer', city: 'Paris', contract: 'Fixed-term', mode: 'On-site', salary: '€44-48k', posted: '2 days ago' },
   { id: 'o5', company: COMPANIES.nimbalo, title: 'Lead Product Designer', city: 'Paris', contract: 'Permanent', mode: 'On-site', salary: '€68-78k', posted: '3 days ago' },
-  { id: 'o6', company: COMPANIES.vergerie, title: 'Product Designer, Checkout', city: 'Nantes', contract: 'Permanent', mode: 'Remote', salary: '€46-52k', posted: '4 days ago' },
+  { id: 'o6', company: COMPANIES.lego, title: 'Product Designer, Checkout', city: 'Nantes', contract: 'Permanent', mode: 'Remote', salary: '€46-52k', posted: '4 days ago' },
   { id: 'o7', company: COMPANIES.papillote, title: 'Freelance Product Designer', city: 'Paris', contract: 'Freelance', mode: 'Remote', salary: '€550/day', posted: '5 days ago' },
-  { id: 'o8', company: COMPANIES.kiwimo, title: 'Product Designer, Mobility', city: 'Paris', contract: 'Permanent', mode: 'Hybrid', salary: '€50-56k', posted: '6 days ago' },
+  { id: 'o8', company: COMPANIES.blablacar, title: 'Product Designer, Mobility', city: 'Paris', contract: 'Permanent', mode: 'Hybrid', salary: '€50-56k', posted: '6 days ago' },
   { id: 'o9', company: COMPANIES.opaline, title: 'Senior UX Researcher', city: 'Lyon', contract: 'Fixed-term', mode: 'Hybrid', salary: '€52-58k', posted: '1 week ago' },
   { id: 'o10', company: COMPANIES.brindille, title: 'Product Designer', city: 'Paris', contract: 'Permanent', mode: 'Remote', salary: '€50-56k', posted: '1 week ago' },
 ];

@@ -1322,3 +1322,24 @@ body::before {
   max-width: 380px;
   margin-inline: auto;
 }
+
+/* Pricing cards (founder, 8 Dec 2026): Plus and Max on a pastel wash drawn like the page background, two colour
+ * themes (Plus blue, Max pink-red). Soft blobs on a white sheet, a faint inner contour; text stays on near white. */
+.plan-wash {
+  background-color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(28 25 23 / 0.07);
+}
+.plan-wash-plus {
+  background-image:
+    radial-gradient(60% 40% at 100% 0%, #c9dcfb 30%, transparent 75%),
+    radial-gradient(55% 35% at 0% 8%, #dbe8fd 25%, transparent 75%),
+    radial-gradient(70% 30% at 70% 100%, #e3ecfd 20%, transparent 75%),
+    linear-gradient(180deg, #f3f7ff, #fbfcff 60%);
+}
+.plan-wash-max {
+  background-image:
+    radial-gradient(60% 40% at 100% 0%, #fbc9d6 30%, transparent 75%),
+    radial-gradient(55% 35% at 0% 8%, #fcd9e6 25%, transparent 75%),
+    radial-gradient(70% 30% at 70% 100%, #fde0e3 20%, transparent 75%),
+    linear-gradient(180deg, #fff3f6, #fffbfc 60%);
+}

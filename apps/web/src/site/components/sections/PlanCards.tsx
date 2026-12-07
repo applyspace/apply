@@ -4,11 +4,45 @@ import { PlanTag } from '@/site/components/ui/PlanTag';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PricingPlan } from '@/site/content/types';
 import { ui } from '@/site/content/ui';
+import { brandAssetUrl, brandLogoMarkUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
 import type { Locale } from '@/site/lib/i18n';
 import { appHref } from '@/site/lib/links';
 
 const money = (n: number) => (n === 0 ? '€0' : `€${n.toFixed(2)}`);
+
+// Google products are assets of the google.com brand in Brandfetch (same marks as the home's Integrations section).
+const google = (asset: string) => brandAssetUrl('id6O2oGzv-', asset);
+
+/**
+ * Logos next to the features that connect to an outside account (founder, 8 Dec 2026, as in the app's onboarding):
+ * only the services Apply really integrates with. Matched on the feature text, so Sanity copy keeps working.
+ */
+const FEATURE_LOGOS: { match: RegExp; logos: { name: string; src: string }[] }[] = [
+  {
+    match: /^AI integrations/i,
+    logos: [
+      { name: 'Claude', src: brandSymbolUrl('claude.ai') },
+      { name: 'ChatGPT', src: brandSymbolUrl('openai.com') },
+      { name: 'Gemini', src: google('idYgLxDNTi') },
+    ],
+  },
+  {
+    match: /^Reply tracking/i,
+    logos: [
+      { name: 'Gmail', src: google('idBP5ltu-a') },
+      { name: 'Outlook', src: brandLogoMarkUrl('outlook.com') },
+    ],
+  },
+  { match: /calendar sync/i, logos: [{ name: 'Google Calendar', src: google('idMX2_OMSc') }] },
+];
+
+/** Plus and Max sit on a colour wash drawn like the page background (founder, 8 Dec 2026): blue for Plus, pink-red for Max. */
+const CARD: Record<string, string> = {
+  free: 'border border-stone-200 bg-white',
+  plus: 'plan-wash plan-wash-plus',
+  max: 'plan-wash plan-wash-max',
+};
 
 export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: PricingPlan[]; variant: 'compact' | 'full' }) {
   const t = ui[locale];
@@ -18,7 +52,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   return (
     <ul className="mx-auto grid max-w-6xl list-none gap-5 px-4 sm:px-6 md:grid-cols-3">
       {plans.map((p) => (
-        <li key={p.key} className={cn('flex flex-col rounded-3xl border bg-white p-7', p.key === 'plus' ? 'border-stone-300' : 'border-stone-200')}>
+        <li key={p.key} className={cn('relative isolate flex flex-col overflow-hidden rounded-3xl p-7', CARD[p.key] ?? CARD.free)}>
           <div className="flex items-center gap-2">
             <PlanTag plan={p.key} label={t.planTag[p.key]} size="md" />
           </div>
@@ -45,21 +79,38 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
             <div className="mt-6 flex-1">
               {p.intro && <p className="mb-3 text-[15px] text-stone-600">{p.intro}</p>}
               <ul className="space-y-2 text-[15px]">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center text-stone-950">
-                      <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} aria-hidden />
-                    </span>
-                    {f}
-                  </li>
-                ))}
+                {p.features.map((f) => {
+                  const logos = FEATURE_LOGOS.find((l) => l.match.test(f))?.logos;
+                  return (
+                    <li key={f} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center text-stone-950">
+                        <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} aria-hidden />
+                      </span>
+                      <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+                        {/* The logos name the services, so the list in brackets goes (it stays for screen readers). */}
+                        {logos ? f.replace(/\s*\(.*\)\s*$/, '') : f}
+                        {logos && (
+                          <span className="flex -space-x-1.5" role="img" aria-label={logos.map((l) => l.name).join(', ')}>
+                            {logos.map((l) => (
+                              <span key={l.name} className="flex size-6 items-center justify-center overflow-hidden rounded-full bg-white ring-2 ring-white shadow-[0_0_0_3px_rgb(28_25_23/0.06)]">
+                                {/* eslint-disable-next-line @next/next/no-img-element -- tiny brand mark from Brandfetch's CDN, never recoloured */}
+                                <img src={l.src} alt="" loading="lazy" decoding="async" className="size-4 object-contain" />
+                              </span>
+                            ))}
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
 
           {variant === 'full' && (
             <a href={appHref('/login', `pricing-${p.key}`)} className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'lg', 'mt-8 w-full')}>
-              {p.ctaLabel}
+              {/* "Start with <plan>" on every card (founder, 8 Dec 2026), whatever the CMS says. */}
+              {`Start with ${p.name}`}
             </a>
           )}
         </li>
