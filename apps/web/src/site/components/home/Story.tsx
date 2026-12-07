@@ -25,7 +25,7 @@ export function Story({
 }) {
   const side = align !== 'center';
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn('px-(--gutter) pt-(--section-xl)', className)}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn('px-(--gutter) pt-(--section-home)', className)}>
       <div className="mx-auto max-w-page">
         <div className={cn('mx-auto', side ? 'max-w-(--w)' : 'max-w-[720px] text-center', align === 'right' && 'text-right')} style={side ? { ['--w' as string]: `${width}px` } : undefined}>
           <h2 id={`${id}-title`} className="home-story-title font-display text-balance text-stone-950">

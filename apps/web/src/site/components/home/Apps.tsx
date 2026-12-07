@@ -11,7 +11,7 @@ import type { Locale } from '@/site/lib/i18n';
 export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
   const apps = homeSections.apps;
   return (
-    <section id="apps" aria-labelledby="apps-title" className="px-(--gutter) pt-(--section-lg) pb-(--section-xl)">
+    <section id="apps" aria-labelledby="apps-title" className="px-(--gutter) pt-(--section-home) pb-(--section-xl)">
       <div className="mx-auto max-w-page">
         <h2 id="apps-title" className="home-story-title font-display text-stone-950">
           {apps.title[0]}

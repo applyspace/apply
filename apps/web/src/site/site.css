@@ -181,6 +181,8 @@
   --section-md: 3.5rem;
   --section-lg: 4rem;
   --section-xl: 5rem;
+  /* Space between the home sections (founder, 7 Dec 2026: more air). */
+  --section-home: 7rem;
 }
 @media (min-width: 40rem) {
   :root {
@@ -190,6 +192,7 @@
     --section-md: 5rem;
     --section-lg: 6rem;
     --section-xl: 6rem;
+    --section-home: 10rem;
   }
 }
 
