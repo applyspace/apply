@@ -49,6 +49,8 @@ export type Ui = {
   footerPricing: string;
   footerDesktop: string;
   footerGuides: string;
+  footerWhatsNew: string;
+  footerHelp: string;
   download: string;
   footerLegal: string;
   footerExplore: string;
@@ -105,8 +107,10 @@ const en: Ui = {
   footerResources: 'Resources',
   footerFeatures: 'Features',
   footerPricing: 'Pricing',
-  footerDesktop: 'Desktop app',
+  footerDesktop: 'Download',
   footerGuides: 'Guides',
+  footerWhatsNew: 'What’s new',
+  footerHelp: 'Help center',
   download: 'Download for macOS',
   footerLegal: 'Legal',
   footerExplore: 'See every feature',

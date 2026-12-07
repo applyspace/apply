@@ -74,7 +74,7 @@ const en: Record<string, NavMenu> = {
   '/resources': {
     kind: 'list',
     entries: [
-      { title: 'What’s new', text: 'Every update to apply.', icon: 'sparkle', soon: true },
+      { title: 'What’s new', text: 'Every update to Apply.', icon: 'sparkle', soon: true },
       { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/resources' },
       { title: 'Help center', text: 'Answers to common questions.', icon: 'help', soon: true },
     ],

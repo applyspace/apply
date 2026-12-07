@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { SiteSettings } from '@/site/content/types';
+import { SoonBadge } from '@/site/components/home/SoonBadge';
 import { ApplyLogo } from '@/site/components/ui/ApplyLogo';
 import { ui } from '@/site/content/ui';
 import { type Locale } from '@/site/lib/i18n';
@@ -9,7 +10,8 @@ const linkCls = 'inline-flex min-h-7 items-center text-stone-950 underline decor
 const mutedCls = 'inline-flex min-h-7 items-center text-stone-500 transition-colors hover:text-stone-950 focus-visible:rounded-sm';
 const headCls = 'text-[13px] text-stone-500';
 
-type FooterLink = { label: string; href: string; external?: boolean; cta?: string };
+/** No `href`: the page does not exist yet, so the entry shows as text with a "Soon" pill (as in the Resources menu). */
+type FooterLink = { label: string; href?: string; external?: boolean; cta?: string };
 
 /**
  * Footer modelled on Notion's (founder, 7 Dec 2026): the Apply logo top left with the tagline in the display serif
@@ -23,6 +25,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
       title: t.footerProduct,
       links: [
         { label: t.footerFeatures, href: internalHref(locale, '/product') },
+        { label: t.footerWhatsNew },
         { label: t.footerPricing, href: internalHref(locale, '/pricing') },
         { label: t.footerDesktop, href: downloadHref(locale), external: true, cta: 'footer-download' },
       ],
@@ -32,6 +35,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
       title: t.footerResources,
       links: [
         { label: t.footerGuides, href: internalHref(locale, '/resources') },
+        { label: t.footerHelp },
         ...settings.social.map((s) => ({ label: s.label, href: s.url, external: true })),
         ...(settings.contactEmail ? [{ label: settings.contactEmail, href: `mailto:${settings.contactEmail}`, external: true }] : []),
       ],
@@ -52,6 +56,13 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
         {arrow && <span aria-hidden className="ml-1.5">→</span>}
       </>
     );
+    if (!l.href)
+      return (
+        <span className="inline-flex min-h-7 items-center gap-2 text-stone-950">
+          {l.label}
+          <SoonBadge label={t.soon} className="h-5 px-2 text-[11px]" />
+        </span>
+      );
     return l.external ? (
       <a href={l.href} className={cls} data-cta={l.cta}>
         {body}
@@ -82,7 +93,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
               <h2 className={headCls}>{col.title}</h2>
               <ul className="flex flex-col gap-0.5">
                 {col.links.map((l) => (
-                  <li key={l.href}>{renderLink(l, linkCls)}</li>
+                  <li key={l.label}>{renderLink(l, linkCls)}</li>
                 ))}
               </ul>
               {col.more && <div className="mt-2">{renderLink(col.more, mutedCls, true)}</div>}
