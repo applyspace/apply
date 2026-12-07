@@ -33,9 +33,9 @@
   --color-stone-700: #645868;
   --color-stone-800: #564959;
   --color-stone-900: #4d3f50;
-  --color-stone-950: #1a0a17;
+  --color-stone-950: #2b2229;
 
-  --color-ink: #1a0a17;
+  --color-ink: #2b2229;
   --color-ink-2: #645868;
   --color-ink-3: #7a6f7e;
 
@@ -60,7 +60,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1a0a17;
+  --foreground: #2b2229;
   --border: #ece7f1;
   --ring: #7a6f7e;
 
@@ -70,13 +70,14 @@
   /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
   --bg-base: #fdfcfd;
-  /* Buttons (founder, 7 Dec 2026): almost black, with only a hint of the logo's aubergine. Main text is near black too. */
-  --button-gradient: linear-gradient(180deg, #24041b, #0b0108);
-  --button-gradient-hover: linear-gradient(180deg, #33072a, #150210);
+  /* Buttons (founder, 7 Dec 2026): a soft, low-saturation near black with a hint of the logo's aubergine. Main text
+   * matches. */
+  --button-gradient: linear-gradient(180deg, #3b3039, #241d23);
+  --button-gradient-hover: linear-gradient(180deg, #483c46, #2e262d);
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
-  --primary: #1c0215;
+  --primary: #2b2229;
   --primary-foreground: #ffffff;
   --secondary: #f5f2f8;
   --secondary-foreground: #483a4a;
@@ -328,15 +329,15 @@
   height: 48px;
   padding: 0 22px 0 18px;
   border-radius: 12px;
-  /* Diagonal, almost black (founder, 7 Dec 2026): a faint aubergine light from the top left, pure depth at the
-   * bottom right, over a 135deg near-black base, with a hairline top highlight. */
+  /* Diagonal, soft near black (founder, 7 Dec 2026): a faint muted-plum light from the top left, a little depth at
+   * the bottom right, over a 135deg low-saturation base. No drop shadow: a wide, faint outer stroke instead. */
   background:
-    radial-gradient(120% 160% at 0% 0%, rgb(110 24 86 / 0.4), transparent 55%),
-    radial-gradient(90% 140% at 100% 100%, rgb(0 0 0 / 0.9), transparent 60%),
-    linear-gradient(135deg, #2a0520 0%, #14020f 50%, #050004 100%);
+    radial-gradient(120% 160% at 0% 0%, rgb(110 88 104 / 0.45), transparent 55%),
+    radial-gradient(90% 140% at 100% 100%, rgb(20 15 19 / 0.6), transparent 60%),
+    linear-gradient(135deg, #4a3e48 0%, #2f272e 50%, #1f191e 100%);
   background-size: 140% 140%;
   background-position: 0% 0%;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 18px -8px rgb(20 2 15 / 0.6);
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.12);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -345,7 +346,7 @@
 }
 .home-download:hover {
   background-position: 100% 100%;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 22px -8px rgb(20 2 15 / 0.7);
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.18);
 }
 .home-download svg {
   margin-top: -2px;
