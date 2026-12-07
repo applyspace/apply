@@ -4,17 +4,31 @@ import { cn } from '@/site/lib/cn';
 
 /**
  * One home section after the hero (founder, 7 Dec 2026): a centred Exposure title and Geist Mono lead, then the
- * visual, laid out freely (left and right). No coloured frames, no columns of text under the visual.
+ * visual, laid out freely (left and right). No coloured frames, no columns of text under the visual. `align="left"`
+ * puts the title and a one-line lead on the left (founder, 7 Dec 2026: sections alternate centred and left).
  */
-export function Story({ id, story, children, className }: { id: string; story: HomeStory; children: ReactNode; className?: string }) {
+export function Story({
+  id,
+  story,
+  children,
+  className,
+  align = 'center',
+}: {
+  id: string;
+  story: HomeStory;
+  children: ReactNode;
+  className?: string;
+  align?: 'center' | 'left';
+}) {
+  const left = align === 'left';
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={cn('px-(--gutter) pt-(--section-xl)', className)}>
       <div className="mx-auto max-w-page">
-        <div className="mx-auto max-w-[720px] text-center">
+        <div className={left ? 'mx-auto max-w-[1180px]' : 'mx-auto max-w-[720px] text-center'}>
           <h2 id={`${id}-title`} className="home-story-title font-display text-balance text-stone-950">
             {story.title}
           </h2>
-          <p className="home-section-lead font-mono mx-auto mt-5 max-w-[600px] text-balance">{story.lead}</p>
+          <p className={cn('home-section-lead font-mono mt-5', left ? 'text-pretty lg:whitespace-nowrap' : 'mx-auto max-w-[600px] text-balance')}>{story.lead}</p>
         </div>
         <div className="mt-12 sm:mt-16">{children}</div>
       </div>

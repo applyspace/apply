@@ -67,6 +67,28 @@ export function NavPanel({
   if (menu.kind === 'steps') {
     return (
       <div className="site-menu site-menu-mega">
+        <div className="site-menu-head-row flex items-center justify-between gap-6">
+          {menu.footer && (
+            <Link href={internalHref(locale, menu.footer.href)} className="site-menu-all">
+              {menu.footer.label}
+              <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          )}
+          {menu.whatsNew &&
+            (menu.whatsNew.href ? (
+              <Link href={internalHref(locale, menu.whatsNew.href)} className="site-menu-all">
+                <span aria-hidden className="site-menu-new-dot" />
+                {menu.whatsNew.title}
+              </Link>
+            ) : (
+              <span className="site-menu-all">
+                <span aria-hidden className="site-menu-new-dot" />
+                {menu.whatsNew.title}
+              </span>
+            ))}
+        </div>
         <ul className="site-menu-cards site-menu-cards-4">
           {menu.steps.map((step) => (
             <li key={step.title}>
@@ -85,24 +107,6 @@ export function NavPanel({
             </li>
           ))}
         </ul>
-        <div className="site-menu-foot flex items-center justify-between gap-6">
-          {menu.footer && (
-            <Link href={internalHref(locale, menu.footer.href)} className="site-menu-all">
-              {menu.footer.label}
-              <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-            </Link>
-          )}
-          {menu.whatsNew &&
-            (menu.whatsNew.href ? (
-              <Link href={internalHref(locale, menu.whatsNew.href)} className="site-menu-all">
-                {menu.whatsNew.title}
-              </Link>
-            ) : (
-              <span className="site-menu-all text-stone-500">{menu.whatsNew.title}</span>
-            ))}
-        </div>
       </div>
     );
   }

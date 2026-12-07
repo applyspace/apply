@@ -153,7 +153,7 @@ const BLOCKS = [
  */
 export function ApplyStory() {
   return (
-    <Story id="apply" story={homeStories.apply}>
+    <Story id="apply" story={homeStories.apply} align="left">
       <ul className="mx-auto grid max-w-[1180px] gap-6 md:grid-cols-3 md:gap-5">
         {BLOCKS.map((b) => (
           <li key={b.point.title}>

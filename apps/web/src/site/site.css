@@ -668,13 +668,29 @@
   font-size: 13px;
   text-wrap: pretty;
 }
+/* Steps menu (founder, 7 Dec 2026): a quiet row above the cards, "All features →" left, "What's new" right. */
+.site-menu-head-row {
+  margin-bottom: 6px;
+  padding: 0 12px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 5%, transparent);
+}
 .site-menu-all {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
-  font-size: 14px;
+  min-height: 28px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+  transition: color 150ms var(--ease-site);
+}
+a.site-menu-all:hover {
   color: var(--ink);
+}
+.site-menu-new-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #e58fcf;
 }
 .site-menu-all svg {
   transition: transform 150ms var(--ease-site);
