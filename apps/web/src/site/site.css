@@ -507,7 +507,13 @@
   color: var(--ink);
   transition:
     height 220ms var(--ease-site),
+    top 220ms var(--ease-site),
+    left 220ms var(--ease-site),
+    right 220ms var(--ease-site),
+    border-radius 220ms var(--ease-site),
     --axis 220ms var(--ease-site),
+    --pad-l 220ms var(--ease-site),
+    --pad-r 220ms var(--ease-site),
     background-color 220ms var(--ease-site),
     box-shadow 220ms var(--ease-site);
 }
@@ -521,13 +527,33 @@
   inherits: true;
   initial-value: 64px;
 }
+@property --pad-l {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 60px;
+}
+@property --pad-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 60px;
+}
+/* Scrolled: a bar that floats free of the edges, as wide as the page content plus its padding, with rounded corners
+ * (founder, 7 Dec 2026). */
 html[data-scrolled] .site-header {
-  --axis: 34px;
-  height: 68px;
-  background-color: rgb(252 251 251 / 0.96);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  --axis: 30px;
+  --pad-l: 14px;
+  --pad-r: 11px;
+  top: 12px;
+  left: max(12px, calc((100vw - var(--container-page)) / 2 - 24px));
+  right: max(12px, calc((100vw - var(--container-page)) / 2 - 24px));
+  height: 60px;
+  border-radius: 18px;
+  /* Near-opaque white, no backdrop-filter: a filter here would make the header the backdrop root of the menus'
+   * glass, which would then blur only the bar instead of the page. */
+  background-color: rgb(255 255 255 / 0.97);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 8px 24px rgb(44 13 41 / 0.08);
 }
 
 /* The plume is stretched to the capture's proportions (preserveAspectRatio="none" in Header.tsx). */
@@ -1078,8 +1104,13 @@ a.site-menu-all:hover {
     height: 72px;
   }
   html[data-scrolled] .site-header {
-    --axis: 30px;
-    height: 60px;
+    --axis: 28px;
+    --pad-l: 14px;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    height: 56px;
+    border-radius: 16px;
   }
 }
 
