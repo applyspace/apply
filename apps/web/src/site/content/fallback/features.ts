@@ -20,7 +20,6 @@ export const features: Feature[] = [
     bullets: ['Filters by title, place, contract and remote', 'Saved offers', 'Alerts for new offers'],
     icon: 'search',
     plan: 'free',
-    soon: true,
     order: 10,
   },
   {
@@ -71,7 +70,6 @@ export const features: Feature[] = [
     bullets: ['Cover letters', 'Messages to recruiters', 'You keep the final word'],
     icon: 'pen',
     plan: 'free',
-    soon: true,
     order: 60,
   },
   {
@@ -114,7 +112,6 @@ export const features: Feature[] = [
     bullets: ['Reply tracking', 'Calendar sync'],
     icon: 'mail',
     plan: 'plus',
-    soon: true,
     order: 100,
   },
   {
@@ -125,7 +122,6 @@ export const features: Feature[] = [
     bullets: ['No AI training on your data', 'Data export', 'Account deletion'],
     icon: 'lock',
     plan: 'free',
-    soon: true,
     order: 110,
   },
 ];
