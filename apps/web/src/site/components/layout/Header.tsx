@@ -47,8 +47,8 @@ function mobileMenu(menu: NavMenu, areas: ProductArea[], locale: Locale) {
 }
 
 /**
- * Art direction v4 header: a band across the full width, no max width. It stays at the top, and once the page scrolls
- * it tightens into a bar with a frosted background (founder, 7 Dec 2026). Plume and "Apply" far left, navigation
+ * Art direction v4 header: a floating bar as wide as the page content. Once the page scrolls
+ * its frosted background fades in, nothing moves (founder, 7 Dec 2026). Plume and "Apply" far left, navigation
  * in the centre (Product opens the Features card, Resources a list), "Sign in" and the pill far right, all on one
  * horizontal axis (`.site-header` in site.css). Phones get the plume and a burger menu with the same groups as an
  * accordion.

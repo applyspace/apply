@@ -485,17 +485,12 @@
 
 /*
  * HEADER, art direction v4 (components/layout/Header.tsx, DesktopNav.tsx, NavPanel.tsx, MobileMenu.tsx).
- * A static band across the full width, with no bar and no max width: plume left, navigation centred, "Sign in" and
- * the pill right, all on one horizontal axis (--axis, from the top of the page). The numbers come from the founder's
- * capture at 1512 px; the side margins shrink with the viewport below that. Under 900px the navigation gives way to a
- * burger.
+ * A floating bar as wide as the page content: plume left, navigation centred, "Sign in" and the pill right, all on one
+ * horizontal axis (--axis, from the top of the bar). On scroll only a frosted background fades in. Under 900px the
+ * navigation gives way to a burger.
  */
 .site-header {
   --ink: var(--foreground);
-  --axis: 64px;
-  /* Same margin on both sides, so the logo and the pill mirror each other (founder, 6 Dec 2026). */
-  --pad-l: min(60px, 4vw);
-  --pad-r: min(60px, 4vw);
   --nav-gap: clamp(24px, 4.32vw, 65.3px);
   --plume-width: 28px;
   --plume-ratio: 0.6495;
@@ -506,60 +501,45 @@
   --glass-line: color-mix(in srgb, var(--ink) 15%, transparent);
   --glass-edge: rgb(255 255 255 / 0.65);
   --glass-filter: blur(28px) saturate(1.7) brightness(1.04);
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 40;
-  height: 120px;
-  color: var(--ink);
-  transition:
-    height 220ms var(--ease-site),
-    top 220ms var(--ease-site),
-    left 220ms var(--ease-site),
-    right 220ms var(--ease-site),
-    border-radius 220ms var(--ease-site),
-    --axis 220ms var(--ease-site),
-    --pad-l 220ms var(--ease-site),
-    --pad-r 220ms var(--ease-site),
-    background-color 220ms var(--ease-site),
-    box-shadow 220ms var(--ease-site);
-}
-/* The header is fixed: this keeps its room at the top of the page. */
-.site-header-spacer {
-  height: 120px;
-}
-/* Scrolled (components/layout/ScrollFlag.tsx): the band tightens into a frosted bar. */
-@property --axis {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 64px;
-}
-@property --pad-l {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 60px;
-}
-@property --pad-r {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 60px;
-}
-/* Scrolled: a bar that floats free of the edges, as wide as the page content plus its padding, with rounded corners
- * (founder, 7 Dec 2026). */
-html[data-scrolled] .site-header {
+  /* One geometry at rest and on scroll (founder, 7 Dec 2026): a bar as wide as the page content plus its padding,
+   * floating 12px from the top. Only its background appears on scroll, nothing moves or resizes. */
   --axis: 30px;
-  --pad-l: 14px;
-  --pad-r: 11px;
+  --pad-l: 18px;
+  --pad-r: 12px;
+  position: fixed;
   top: 12px;
   left: max(12px, calc((100% - var(--container-page)) / 2 - 24px));
   right: max(12px, calc((100% - var(--container-page)) / 2 - 24px));
+  z-index: 40;
   height: 60px;
   border-radius: 18px;
-  /* Near-opaque white, no backdrop-filter: a filter here would make the header the backdrop root of the menus'
-   * glass, which would then blur only the bar instead of the page. */
-  background-color: rgb(255 255 255 / 0.97);
+  color: var(--ink);
+  isolation: isolate;
+}
+/* The frosted background lives on its own layer: a backdrop-filter on the header itself would make it the backdrop
+ * root of the menus' glass, which would then blur only the bar instead of the page. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.5);
+  -webkit-backdrop-filter: blur(32px) saturate(1.8);
+  backdrop-filter: blur(32px) saturate(1.8);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent),
-    0 8px 24px rgb(44 13 41 / 0.08);
+    0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent),
+    0 8px 28px rgb(44 13 41 / 0.07);
+  opacity: 0;
+  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+html[data-scrolled] .site-header::before {
+  opacity: 1;
+}
+/* The header is fixed: this keeps its room at the top of the page. */
+.site-header-spacer {
+  height: 96px;
 }
 
 /* The plume is stretched to the capture's proportions (preserveAspectRatio="none" in Header.tsx). */
@@ -1101,22 +1081,17 @@ a.site-menu-all:hover {
 }
 @media (max-width: 767.98px) {
   .site-header {
-    --axis: 36px;
-    --pad-l: 20px;
-    --plume-width: 26px;
-    height: 72px;
-  }
-  .site-header-spacer {
-    height: 72px;
-  }
-  html[data-scrolled] .site-header {
     --axis: 28px;
     --pad-l: 14px;
+    --plume-width: 26px;
     top: 8px;
     left: 8px;
     right: 8px;
     height: 56px;
     border-radius: 16px;
+  }
+  .site-header-spacer {
+    height: 72px;
   }
 }
 
