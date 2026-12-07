@@ -26,12 +26,13 @@ export const homeStories = {
     points: [],
   },
   apply: {
-    title: 'Know what an offer really asks for.',
+    // Shorter title, captions on two lines at most, "Application autofill" (founder, 8 Dec 2026).
+    title: 'Every offer, decoded.',
     lead: 'Read between the lines of a job post, then answer it with the right words.',
     points: [
-      { title: 'Offer insights', text: 'Must-haves, nice-to-haves and signals, pulled out of the post.' },
-      { title: 'Cover letter assistant', text: 'A draft from your profile and this offer, in your tone.' },
-      { title: 'Ready to send', text: 'Resume, portfolio and profile attached to the offer.' },
+      { title: 'Offer insights', text: 'Must-haves and nice-to-haves, pulled out of the post for you.' },
+      { title: 'Cover letter assistant', text: 'A first draft from your profile and the offer, ready to edit.' },
+      { title: 'Application autofill', text: 'Forms filled from your profile, CV and portfolio attached.' },
     ],
   },
   track: {
