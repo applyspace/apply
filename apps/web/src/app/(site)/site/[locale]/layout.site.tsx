@@ -25,7 +25,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Apply — The calm way to find your next job.', template: '%s — Apply' },
+  title: { default: 'Apply | The calm way to find your next job.', template: '%s | Apply' },
   applicationName: 'Apply',
   robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
 };

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { SiteSettings } from '@/site/content/types';
 import { SoonBadge } from '@/site/components/home/SoonBadge';
 import { ApplyLogo } from '@/site/components/ui/ApplyLogo';
+import { FeatureIcon } from '@/site/components/ui/icons';
 import { ui } from '@/site/content/ui';
 import { type Locale } from '@/site/lib/i18n';
 import { downloadHref, internalHref } from '@/site/lib/links';
@@ -101,12 +102,25 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
           ))}
         </div>
       </nav>
-      <div className="mx-auto mt-16 flex max-w-page flex-wrap items-center gap-x-10 gap-y-2 text-sm text-stone-500 lg:justify-end">
-        <span className="lg:mr-auto">{t.copyright(new Date().getFullYear())}</span>
+      <div className="mx-auto mt-16 flex max-w-page flex-wrap items-center gap-x-8 gap-y-4 text-sm text-stone-500">
+        <span className="mr-auto">{t.copyright(new Date().getFullYear())}</span>
         {/* Opened by SiteAnalyticsLoader (click delegation), so the footer stays server-rendered. */}
         <button type="button" data-cookie-settings className={mutedCls}>
           {t.cookieSettings}
         </button>
+        {/* Language picker (founder, 7 Dec 2026, Notion-style pill). English is the only locale for now, so French is
+            listed but disabled; wire the change to localePath() when a second locale ships. */}
+        <label className="relative inline-flex h-10 items-center rounded-full border border-stone-200 bg-white text-stone-950 transition-colors hover:border-stone-300">
+          <span className="sr-only">{t.language}</span>
+          <FeatureIcon name="translate" size={17} className="pointer-events-none absolute left-3.5 text-stone-950" />
+          <select defaultValue={locale} className="h-full cursor-pointer appearance-none rounded-full bg-transparent pr-9 pl-10 [field-sizing:content] text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-stone-300">
+            <option value="en">English</option>
+            <option value="fr" disabled>
+              Français
+            </option>
+          </select>
+          <FeatureIcon name="chevronDown" size={15} className="pointer-events-none absolute right-3.5 text-stone-500" />
+        </label>
       </div>
     </footer>
   );
