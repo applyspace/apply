@@ -71,7 +71,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck }: { sta
           })}
         </div>
 
-        <div role="tabpanel" id="interview-panel" aria-labelledby={`interview-tab-${step.id}`} key={step.id} className="site-fade-in grid h-[480px] content-start gap-4 overflow-hidden md:h-[316px] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div role="tabpanel" id="interview-panel" aria-labelledby={`interview-tab-${step.id}`} key={step.id} className="site-fade-in grid h-[480px] content-start gap-4 overflow-hidden md:h-[316px] xl:h-[256px] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="flex min-w-0 flex-col gap-3">
             <p className="text-base font-semibold tracking-tight text-stone-950">
               {step.stage}

@@ -307,8 +307,8 @@
   inset: 0 0 auto;
   height: min(1400px, 100%);
   pointer-events: none;
+  /* No mix-blend-mode: with body's isolation it stopped the navbar's backdrop blur from applying (7 Dec 2026). */
   opacity: 0.06;
-  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.4 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }

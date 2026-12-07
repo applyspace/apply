@@ -64,7 +64,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
     </div>
   );
   const panel = (
-    <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current.key}`} className="site-fade-in h-[440px] p-3 sm:h-[480px]" key={current.key}>
+    <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${current.key}`} className="site-fade-in h-[440px] p-3 sm:h-[465px]" key={current.key}>
       {current.key === 'board' && <BoardView {...p.board} compact />}
       {current.key === 'table' && <TableView apps={p.board.apps} sort={p.sort} onSort={p.onSort} />}
       {current.key === 'timeline' && <TimelineView apps={p.board.apps} pick={p.pick} onPick={p.onPick} />}
