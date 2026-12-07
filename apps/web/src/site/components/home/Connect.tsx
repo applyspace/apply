@@ -80,7 +80,7 @@ export function Connect() {
                     <BrandMark src={brandIconUrl(r.domain)} className="size-full object-cover" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 text-[15px] font-medium tracking-tight text-foreground">
+                    <p className="flex items-center gap-2 text-sm font-medium tracking-tight text-foreground sm:text-[15px]">
                       <span className="min-w-0 truncate">{r.title}</span>
                       {r.fresh && <Badge className="h-[18px] shrink-0 px-1.5 text-[10px]">New</Badge>}
                     </p>
@@ -88,7 +88,7 @@ export function Connect() {
                       {r.company} · {r.meta}
                     </p>
                   </div>
-                  <span className="flex shrink-0 gap-1">
+                  <span className="hidden shrink-0 gap-1 sm:flex">
                     {r.sources.map((src) => (
                       <BrandMark key={src} src={brandIconUrl(domain(src))} className="size-6 rounded-[6px] object-cover" />
                     ))}

@@ -84,8 +84,8 @@ export function OfferArt() {
           {/* The reading line, sweeping down the requirements. */}
           <span
             aria-hidden
-            className={cn('pointer-events-none absolute inset-x-3 h-6 rounded-md bg-gradient-to-b from-transparent via-[#e9dff7]/70 to-transparent transition-[top,opacity] duration-500 ease-linear', scanning ? 'opacity-100' : 'opacity-0')}
-            style={{ top: `${18 + Math.min(4, Math.max(0, t - 1)) * 24}px` }}
+            className={cn('pointer-events-none absolute inset-x-3 top-[18px] h-6 rounded-md bg-gradient-to-b from-transparent via-[#e9dff7]/70 to-transparent transition-[transform,opacity] duration-500 ease-linear', scanning ? 'opacity-100' : 'opacity-0')}
+            style={{ transform: `translateY(${Math.min(4, Math.max(0, t - 1)) * 24}px)` }}
           />
           <p className="font-medium text-foreground">What we’re looking for</p>
           <ul className="mt-1.5 space-y-1.5">
@@ -140,8 +140,9 @@ export function LetterArt() {
         <CardTitle className="text-sm font-semibold tracking-tight">Cover letter</CardTitle>
         <CardDescription className="text-xs">Acme · Senior Product Designer</CardDescription>
         <CardAction>
-          <Badge variant="secondary" className="gap-1">
-            <Ico icon={SparklesIcon} className={cn('size-3 text-[#b98a1d] transition-opacity', done ? 'opacity-0' : 'opacity-100 motion-safe:animate-pulse')} />
+          {/* Fixed width, so the badge never jumps between its two words. */}
+          <Badge variant="secondary" className="w-[76px] justify-center gap-1">
+            {!done && <Ico icon={SparklesIcon} className="size-3 text-[#b98a1d] motion-safe:animate-pulse" />}
             {done ? 'Draft' : 'Writing'}
           </Badge>
         </CardAction>
@@ -225,4 +226,3 @@ export function AutofillArt() {
     </Card>
   );
 }
-
