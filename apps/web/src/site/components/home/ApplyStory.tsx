@@ -58,7 +58,7 @@ function OfferArt() {
           </ul>
         </CardContent>
       </Card>
-      <Card size="sm" className={cn(card, 'absolute top-[222px] -right-3 w-[66%] gap-2.5 py-3.5')}>
+      <Card size="sm" className={cn(card, 'absolute top-[200px] -right-3 w-[66%] gap-2.5 py-3.5 data-[size=sm]:gap-2.5 data-[size=sm]:py-3.5')}>
         <CardHeader className="flex items-center gap-1.5">
           <Ico icon={SparklesIcon} className="text-[#b98a1d]" />
           <CardTitle className="text-xs font-semibold">Insights</CardTitle>

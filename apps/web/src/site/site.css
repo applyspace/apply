@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Dark styles of the shadcn/ui components only under .dark, as in the app (the site has no dark theme). */
+@custom-variant dark (&:is(.dark *));
 
 /*
  * DESIGN TOKENS (sections 1 to 6): every colour, font, size, space and radius of the website is defined here, once.

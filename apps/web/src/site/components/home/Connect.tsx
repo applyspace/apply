@@ -70,7 +70,7 @@ export function Connect() {
         </svg>
 
         <div aria-hidden inert className="min-w-0 lg:flex lg:h-(--h) lg:flex-col lg:justify-center" style={{ ['--h' as string]: `${HEIGHT}px` }}>
-          <Card size="sm" className="gap-0 rounded-2xl py-0 text-left shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
+          <Card size="sm" className="gap-0 rounded-2xl py-0 text-left data-[size=sm]:gap-0 data-[size=sm]:py-0 shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
             <CardHeader className="py-4">
               <CardTitle className="text-sm font-semibold tracking-tight">Job offers</CardTitle>
               <CardDescription className="text-xs">4 new today · from 8 boards</CardDescription>
