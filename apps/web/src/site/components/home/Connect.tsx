@@ -5,8 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { brandIconUrl } from '@/lib/brandfetch';
-import { COMPANIES } from '@/site/components/demos/data';
-import { CompanyMark } from '@/site/components/demos/parts';
 import { homeSections, homeStories } from '@/site/content/home';
 
 const boards = homeSections.boards.items;
@@ -24,15 +22,18 @@ const SPREAD = Math.max(...OFFSET);
 
 const domain = (name: string) => boards.find((b) => b.name === name)?.domain ?? '';
 
-/** Sample results: the same offer found on two boards shows up once, with both sources. */
+/** Sample results: well-known companies with their Brandfetch icons (founder, 7 Dec 2026). Illustrative offers, not real
+ * listings. The same offer found on two boards shows up once, with both sources. */
 const RESULTS = [
-  { company: COMPANIES.ferma, title: 'Senior Product Designer', meta: 'Paris · Hybrid · €58-66k', sources: ['Welcome to the Jungle', 'LinkedIn'], fresh: true },
-  { company: COMPANIES.cobaltine, title: 'Product Designer, Design System', meta: 'Paris · Remote · €55-62k', sources: ['HelloWork'], fresh: true },
-  { company: COMPANIES.nimbalo, title: 'Lead Product Designer', meta: 'Paris · On-site · €68-78k', sources: ['Indeed', 'Glassdoor'] },
-  { company: COMPANIES.kiwimo, title: 'Product Designer, Mobility', meta: 'Paris · Hybrid · €50-56k', sources: ['Jobs That Make Sense'] },
+  { company: 'Airbnb', domain: 'airbnb.com', title: 'Senior Product Designer', meta: 'London · Hybrid', sources: ['LinkedIn', 'Glassdoor'], fresh: true },
+  { company: 'Nothing', domain: 'nothing.tech', title: 'Product Designer, Software', meta: 'London · On-site', sources: ['LinkedIn'], fresh: true },
+  { company: 'Spotify', domain: 'spotify.com', title: 'Product Designer, Mobile', meta: 'Stockholm · Hybrid', sources: ['Indeed', 'LinkedIn'], fresh: true },
+  { company: 'Meta', domain: 'meta.com', title: 'Product Designer, Messenger', meta: 'New York · Hybrid', sources: ['Glassdoor'], fresh: true },
+  { company: 'Figma', domain: 'figma.com', title: 'Product Designer, Design Systems', meta: 'Remote · Europe', sources: ['Welcome to the Jungle'] },
+  { company: 'Revolut', domain: 'revolut.com', title: 'Lead Product Designer', meta: 'Paris · Remote', sources: ['Welcome to the Jungle', 'HelloWork'] },
 ];
 
-const CRITERIA = ['Product Designer', 'Paris', 'Permanent', '€50k+'];
+const CRITERIA = ['Product Designer', 'Europe · US', 'Full-time', 'Hybrid or remote'];
 
 /**
  * Connect your job boards (founder, 7 Dec 2026): a funnel. The job boards one under the other on the left, lines
@@ -43,9 +44,9 @@ const CRITERIA = ['Product Designer', 'Paris', 'Permanent', '€50k+'];
 export function Connect() {
   return (
     <Story id="connect" story={homeStories.connect}>
-      <div className="mx-auto grid max-w-[1040px] items-end gap-10 lg:grid-cols-[var(--col)_minmax(80px,1fr)_480px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
+      <div className="mx-auto grid max-w-[1120px] items-center gap-10 lg:grid-cols-[var(--col)_minmax(64px,1fr)_580px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
         <div>
-          <ul aria-label="Job boards" className="flex flex-wrap gap-3 lg:flex-col">
+          <ul aria-label="Job boards" className="flex flex-wrap gap-2 sm:gap-3 lg:flex-col">
             {boards.map((b, i) => (
               <li key={b.domain} title={b.name} className="relative w-fit lg:ml-(--x)" style={{ ['--x' as string]: `${OFFSET[i % OFFSET.length]}px` }}>
                 <span
@@ -69,11 +70,11 @@ export function Connect() {
           })}
         </svg>
 
-        <div aria-hidden inert className="min-w-0 lg:flex lg:h-(--h) lg:flex-col lg:justify-center" style={{ ['--h' as string]: `${HEIGHT}px` }}>
+        <div aria-hidden inert className="min-w-0">
           <Card size="sm" className="gap-0 rounded-2xl py-0 text-left data-[size=sm]:gap-0 data-[size=sm]:py-0 shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
-            <CardHeader className="py-4">
+            <CardHeader className="px-5 py-4">
               <CardTitle className="text-sm font-semibold tracking-tight">Job offers</CardTitle>
-              <CardDescription className="text-xs">4 new today · from 8 boards</CardDescription>
+              <CardDescription className="text-xs">{RESULTS.filter((r) => r.fresh).length} new today · from {boards.length} boards</CardDescription>
               <CardAction>
                 <Button variant="outline" size="xs" tabIndex={-1}>
                   <HugeiconsIcon icon={FilterHorizontalIcon} size={12} strokeWidth={1.8} />
@@ -81,7 +82,7 @@ export function Connect() {
                 </Button>
               </CardAction>
             </CardHeader>
-            <CardContent className="flex flex-wrap gap-1.5 border-y border-border bg-muted/40 py-3">
+            <CardContent className="flex flex-wrap gap-1.5 border-y border-border bg-muted/40 px-5 py-3">
               {CRITERIA.map((c) => (
                 <Badge key={c} variant="outline" className="h-6 bg-background px-2.5 text-[11.5px] font-medium">
                   {c}
@@ -91,17 +92,19 @@ export function Connect() {
                 Agencies
               </Badge>
             </CardContent>
-            <ul className="px-2 py-2">
+            <ul className="px-2.5 py-2.5">
               {RESULTS.map((r) => (
-                <li key={r.title} className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 first:bg-muted/50">
-                  <CompanyMark company={r.company} />
+                <li key={r.title} className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 first:bg-muted/60">
+                  <span className="size-10 shrink-0 overflow-hidden rounded-[10px] bg-muted ring-1 ring-foreground/[0.06]">
+                    <BrandMark src={brandIconUrl(r.domain)} className="size-full object-cover" />
+                  </span>
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2 text-sm font-medium text-foreground">
                       <span className="min-w-0 truncate">{r.title}</span>
                       {r.fresh && <Badge className="h-[18px] shrink-0 px-1.5 text-[10px]">New</Badge>}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {r.company.name} · {r.meta}
+                      {r.company} · {r.meta}
                     </p>
                   </div>
                   <span className="flex shrink-0 -space-x-1.5">

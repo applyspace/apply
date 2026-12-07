@@ -105,14 +105,13 @@ export const homeSections = {
     title: 'Every job board, one search',
     text: 'Pick your job boards once. Apply searches them all together and brings every offer into one list.',
     items: [
-      { name: 'Welcome to the Jungle', domain: 'welcometothejungle.com' },
+      // By reach for a global audience (EU, US, UK), founder 7 Dec 2026.
       { name: 'LinkedIn', domain: 'linkedin.com' },
       { name: 'Indeed', domain: 'indeed.com' },
+      { name: 'Glassdoor', domain: 'glassdoor.com' },
+      { name: 'Welcome to the Jungle', domain: 'welcometothejungle.com' },
       { name: 'HelloWork', domain: 'hellowork.com' },
       { name: 'Jobs That Make Sense', domain: 'jobsthatmakesense.org' },
-      { name: 'Glassdoor', domain: 'glassdoor.com' },
-      { name: 'Collective.work', domain: 'collective.work' },
-      { name: 'France Travail', domain: 'francetravail.org' },
     ],
   },
   apps: {
