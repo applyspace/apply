@@ -15,6 +15,8 @@ export type BoardViewProps = {
   /** Ids of the elements, unique per demo on the page. */
   idPrefix: string;
   compact?: boolean;
+  /** Show the Rejected bin under the lanes on wide screens (off in the hero, where the card fades out at the bottom). */
+  bin?: boolean;
   drag?: BoardDrag | null;
   over?: DemoStatus | null;
   menu?: string | null;
@@ -33,7 +35,7 @@ export type BoardViewProps = {
  * the live demo (BoardDemo, ApplicationsDemo) share it, so hydration swaps identical markup.
  */
 export function BoardView(props: BoardViewProps) {
-  const { apps, mobileColumn, idPrefix, compact, drag, over, onMobileColumn } = props;
+  const { apps, mobileColumn, idPrefix, compact, drag, over, onMobileColumn, bin = true } = props;
   const count = (s: DemoStatus) => apps.filter((a) => a.status === s).length;
   const dragged = drag ? apps.find((a) => a.id === drag.id) : undefined;
   const rejected = apps.filter((a) => a.status === 'rejected');
@@ -103,8 +105,10 @@ export function BoardView(props: BoardViewProps) {
         data-col="rejected"
         aria-label={`${STATUS_LABEL.rejected}, ${rejected.length}`}
         className={cn(
-          'shrink-0 items-center gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-50/60 px-3 py-2 transition-[box-shadow,background-color] duration-150 md:flex',
+          // Phones: picked from the strip, the bin fills the board like any column, chips stacked.
+          'min-h-0 gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-50/60 p-3 transition-[box-shadow,background-color] duration-150 max-md:flex-1 max-md:flex-col md:shrink-0 md:items-center md:px-3 md:py-2',
           mobileColumn === 'rejected' ? 'flex' : 'hidden',
+          bin ? 'md:flex' : 'md:hidden',
           over === 'rejected' && 'border-red-300 bg-red-50/60',
         )}
       >
@@ -113,7 +117,7 @@ export function BoardView(props: BoardViewProps) {
           <h3 className="text-[13px] font-medium text-stone-700">{STATUS_LABEL.rejected}</h3>
           <span className="text-[11px] tabular-nums">{rejected.length}</span>
         </header>
-        <ul className="site-scroll-none flex min-w-0 flex-1 list-none gap-2 overflow-x-auto p-0.5">
+        <ul className="site-scroll-none flex min-h-0 min-w-0 flex-1 list-none gap-2 overflow-auto p-0.5 max-md:flex-col">
           {rejected.length === 0 ? (
             <li className="py-1.5 text-xs text-stone-500">Drop an application here</li>
           ) : (

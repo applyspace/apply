@@ -10,7 +10,7 @@ export function HeroBoardScreen({ message = '', ...board }: BoardViewProps & { m
     <div className="flex h-[430px] flex-col sm:h-[470px]">
       <PageHeader title="Applications" count={String(board.apps.length)} />
       <div className="min-h-0 flex-1 p-3">
-        <BoardView {...board} />
+        <BoardView {...board} bin={false} />
       </div>
       <p aria-live="polite" className="sr-only">
         {message}

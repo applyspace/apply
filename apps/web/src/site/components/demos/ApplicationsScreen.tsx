@@ -52,12 +52,12 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
             onKeyDown={p.onTabKeyDown}
             className={cn(
               'inline-flex shrink-0 items-center rounded-full font-medium transition-colors duration-150',
-              small ? 'h-8 gap-1.5 px-3 text-[13px]' : 'h-11 gap-2 px-3.5 text-sm sm:px-5',
+              small ? 'h-8 gap-1.5 px-3 text-[13px]' : 'h-10 gap-1.5 px-2.5 text-[13px] sm:h-11 sm:gap-2 sm:px-5 sm:text-sm',
               // Softer than a black pill (founder, 8 Dec 2026): the selected view is a white chip on the grey track.
               on ? 'bg-white text-stone-950 shadow-[0_1px_3px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06]' : 'text-stone-500 hover:text-stone-900',
             )}
           >
-            <Icon name={v.icon} size={small ? 15 : 18} />
+            <Icon name={v.icon} size={small ? 15 : 17} />
             {v.label}
           </button>
         );
@@ -80,7 +80,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
   if (p.bare && p.tabsAbove)
     return (
       <div className="min-w-0">
-        <div className="-mx-4 flex overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0">{tabs(false)}</div>
+        <div className="-mx-4 flex justify-center-safe overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs(false)}</div>
         <div className="mt-10 min-w-0 overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-[0_24px_60px_rgb(44_13_41/0.07)] sm:mt-12">
           <PageHeader title="Applications" count={String(p.board.apps.length)}>
             <span className="ml-auto hidden text-xs text-stone-500 sm:inline">{p.board.apps.filter((a) => a.status === 'interviewing').length} in interviews</span>
@@ -102,7 +102,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
     );
   return (
     <figure className="min-w-0">
-      <div className="-mx-4 flex overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0">{tabs(false)}</div>
+      <div className="-mx-4 flex justify-center-safe overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs(false)}</div>
 
       <AppWindow active="applications" className="mt-8 sm:mt-10">
         <PageHeader title="Applications" count={String(p.board.apps.length)}>
