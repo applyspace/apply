@@ -22,7 +22,7 @@ export type HomeIntegrationGroup = { label: string; items: { name: string; logo:
 export const homeStories = {
   connect: {
     title: 'Bring your job boards. We’ll do the searching.',
-    lead: 'Connect the accounts you already use. Apply searches them together and brings every offer into one list.',
+    lead: 'Connect the job boards you already use. Every offer lands in one list.',
     points: [],
   },
   apply: {

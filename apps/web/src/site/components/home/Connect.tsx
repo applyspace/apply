@@ -1,9 +1,6 @@
-import { HugeiconsIcon } from '@hugeicons/react';
-import { FilterHorizontalIcon } from '@hugeicons/core-free-icons';
 import { BrandMark, Story } from './Story';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { brandIconUrl } from '@/lib/brandfetch';
 import { homeSections, homeStories } from '@/site/content/home';
 
@@ -27,13 +24,10 @@ const domain = (name: string) => boards.find((b) => b.name === name)?.domain ?? 
 const RESULTS = [
   { company: 'Airbnb', domain: 'airbnb.com', title: 'Senior Product Designer', meta: 'London · Hybrid', sources: ['LinkedIn', 'Glassdoor'], fresh: true },
   { company: 'Nothing', domain: 'nothing.tech', title: 'Product Designer, Software', meta: 'London · On-site', sources: ['LinkedIn'], fresh: true },
-  { company: 'Spotify', domain: 'spotify.com', title: 'Product Designer, Mobile', meta: 'Stockholm · Hybrid', sources: ['Indeed', 'LinkedIn'], fresh: true },
-  { company: 'Meta', domain: 'meta.com', title: 'Product Designer, Messenger', meta: 'New York · Hybrid', sources: ['Glassdoor'], fresh: true },
-  { company: 'Figma', domain: 'figma.com', title: 'Product Designer, Design Systems', meta: 'Remote · Europe', sources: ['Welcome to the Jungle'] },
-  { company: 'Revolut', domain: 'revolut.com', title: 'Lead Product Designer', meta: 'Paris · Remote', sources: ['Welcome to the Jungle', 'HelloWork'] },
+  { company: 'Meta', domain: 'meta.com', title: 'Product Designer, Messenger', meta: 'New York · Hybrid', sources: ['Glassdoor', 'Indeed'] },
+  { company: 'Netflix', domain: 'netflix.com', title: 'Product Designer, TV', meta: 'Amsterdam · Hybrid', sources: ['Indeed'] },
+  { company: 'Uber', domain: 'uber.com', title: 'Product Designer, Rides', meta: 'Paris · Hybrid', sources: ['Welcome to the Jungle', 'HelloWork'] },
 ];
-
-const CRITERIA = ['Product Designer', 'Europe · US', 'Full-time', 'Hybrid or remote'];
 
 /**
  * Connect your job boards (founder, 7 Dec 2026): a funnel. The job boards one under the other on the left, lines
@@ -72,44 +66,31 @@ export function Connect() {
 
         <div aria-hidden inert className="min-w-0">
           <Card size="sm" className="gap-0 rounded-2xl py-0 text-left data-[size=sm]:gap-0 data-[size=sm]:py-0 shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
-            <CardHeader className="px-5 py-4">
-              <CardTitle className="text-sm font-semibold tracking-tight">Job offers</CardTitle>
-              <CardDescription className="text-xs">{RESULTS.filter((r) => r.fresh).length} new today · from {boards.length} boards</CardDescription>
-              <CardAction>
-                <Button variant="outline" size="xs" tabIndex={-1}>
-                  <HugeiconsIcon icon={FilterHorizontalIcon} size={12} strokeWidth={1.8} />
-                  Filters
-                </Button>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-1.5 border-y border-border bg-muted/40 px-5 py-3">
-              {CRITERIA.map((c) => (
-                <Badge key={c} variant="outline" className="h-6 bg-background px-2.5 text-[11.5px] font-medium">
-                  {c}
-                </Badge>
-              ))}
-              <Badge variant="outline" className="h-6 bg-background px-2.5 text-[11.5px] font-medium text-muted-foreground line-through">
-                Agencies
+            {/* Simple and visual (founder, 8 Dec 2026): a title and the count of new offers, no filters. */}
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+              <p className="text-sm font-semibold tracking-tight text-foreground">Job offers</p>
+              <Badge variant="secondary" className="h-6 px-2.5 text-[11.5px] font-medium">
+                {RESULTS.filter((r) => r.fresh).length} new today
               </Badge>
-            </CardContent>
+            </div>
             <ul className="px-2.5 py-2.5">
               {RESULTS.map((r) => (
-                <li key={r.title} className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 first:bg-muted/60">
-                  <span className="size-10 shrink-0 overflow-hidden rounded-[10px] bg-muted ring-1 ring-foreground/[0.06]">
+                <li key={r.title} className="flex items-center gap-3.5 rounded-xl px-2.5 py-3 first:bg-muted/60">
+                  <span className="size-11 shrink-0 overflow-hidden rounded-[12px] bg-muted ring-1 ring-foreground/[0.06]">
                     <BrandMark src={brandIconUrl(r.domain)} className="size-full object-cover" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+                    <p className="flex items-center gap-2 text-[15px] font-medium tracking-tight text-foreground">
                       <span className="min-w-0 truncate">{r.title}</span>
                       {r.fresh && <Badge className="h-[18px] shrink-0 px-1.5 text-[10px]">New</Badge>}
                     </p>
-                    <p className="truncate text-xs text-muted-foreground">
+                    <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground [font-weight:500]">
                       {r.company} · {r.meta}
                     </p>
                   </div>
-                  <span className="flex shrink-0 -space-x-1.5">
+                  <span className="flex shrink-0 gap-1">
                     {r.sources.map((src) => (
-                      <BrandMark key={src} src={brandIconUrl(domain(src))} className="size-6 rounded-[6px] object-cover ring-2 ring-white" />
+                      <BrandMark key={src} src={brandIconUrl(domain(src))} className="size-6 rounded-[6px] object-cover" />
                     ))}
                   </span>
                 </li>
