@@ -30,6 +30,8 @@ export function InterviewDemo({ autoplay = false, wide = false }: { autoplay?: b
   useEffect(() => {
     if (!autoplay || stopped || paused || !visible) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Below lg the panel takes the height of each round, so playing by itself would move the page (CLS): click only there.
+    if (!window.matchMedia('(min-width: 1024px)').matches) return;
     const t = window.setInterval(() => setState((s) => ({ ...s, step: (s.step + 1) % STEPS.length })), AUTOPLAY_MS);
     return () => window.clearInterval(t);
   }, [autoplay, stopped, paused, visible]);
@@ -51,7 +53,7 @@ export function InterviewDemo({ autoplay = false, wide = false }: { autoplay?: b
       <InterviewScreen
         state={state}
         wide={wide}
-        playMs={autoplay && !stopped && !paused && visible ? AUTOPLAY_MS : undefined}
+        playMs={autoplay && !stopped && !paused && visible && typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches ? AUTOPLAY_MS : undefined}
         onStep={(i) => go(i)}
         onStepKeyDown={(e) => {
           const last = STEPS.length - 1;
