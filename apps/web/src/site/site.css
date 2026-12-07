@@ -342,8 +342,9 @@
     radial-gradient(90% 140% at 100% 100%, rgb(20 15 19 / 0.6), transparent 60%),
     linear-gradient(135deg, #4a3e48 0%, #2f272e 50%, #1f191e 100%);
   background-size: 140% 140%;
-  background-position: 0% 0%;
-  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.12);
+  /* The founder picked the hover look as the resting one (7 Dec 2026). */
+  background-position: 100% 100%;
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.18);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -351,8 +352,8 @@
   transition: background-position 400ms var(--ease-site), box-shadow 200ms var(--ease-site);
 }
 .home-download:hover {
-  background-position: 100% 100%;
-  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.18);
+  background-position: 60% 60%;
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.24);
 }
 .home-download svg {
   margin-top: -2px;
@@ -488,7 +489,7 @@
   /* Width of the Features card under the nav (the Resources list is 340px wide). */
   --menu-width: min(768px, calc(100vw - 48px));
   /* Glass of the menus (founder, 14 Oct 2026): a blur instead of white, a contour instead of a shadow. */
-  --glass-fill: rgb(255 255 255 / 0.72);
+  --glass-fill: rgb(255 255 255 / 0.94);
   --glass-line: color-mix(in srgb, var(--ink) 15%, transparent);
   --glass-edge: rgb(255 255 255 / 0.65);
   --glass-filter: blur(28px) saturate(1.7) brightness(1.04);
@@ -685,32 +686,113 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--pink) 18%, #fff);
+  padding: 8px 8px 14px;
+  border-radius: 20px;
   transition: background-color 150ms var(--ease-site);
 }
 .site-menu-card:hover,
 .site-menu-card:focus-visible {
-  background: color-mix(in srgb, var(--pink) 34%, #fff);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
+/* Each area on its own soft, blurred colour wash with a light grain (founder, 7 Dec 2026), taken from the page's
+ * pastel wash: pink-lilac for Search, peach-cream for Apply, mint for Process. */
 .site-menu-art {
+  position: relative;
   display: grid;
   place-items: center;
   height: 148px;
+  overflow: hidden;
+  border-radius: 14px;
+  isolation: isolate;
   color: var(--ink);
 }
-.site-menu-art svg {
-  width: 56px;
-  height: 56px;
+.site-menu-art::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  filter: blur(14px);
+  transition: transform 400ms var(--ease-site);
+}
+.site-menu-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.site-menu-art[data-area="search"]::before {
+  background:
+    radial-gradient(55% 70% at 15% 20%, #f2bfe6, transparent 70%),
+    radial-gradient(50% 65% at 85% 30%, #d5c6f7, transparent 70%),
+    radial-gradient(60% 60% at 60% 95%, #fbdcea, transparent 70%),
+    #f4d6ee;
+}
+.site-menu-art[data-area="apply"]::before {
+  background:
+    radial-gradient(55% 70% at 20% 25%, #f9cdb5, transparent 70%),
+    radial-gradient(50% 65% at 85% 25%, #fbe6bf, transparent 70%),
+    radial-gradient(60% 60% at 50% 100%, #f6c8d3, transparent 70%),
+    #fadfcc;
+}
+.site-menu-art[data-area="process"]::before {
+  background:
+    radial-gradient(55% 70% at 20% 25%, #bfe9d3, transparent 70%),
+    radial-gradient(50% 65% at 85% 30%, #e0f3c9, transparent 70%),
+    radial-gradient(60% 60% at 55% 100%, #cfe2f6, transparent 70%),
+    #d4efe0;
+}
+.site-menu-card:hover .site-menu-art::before {
+  transform: scale(1.08);
+}
+/* The drawing sits on a small white card, like a piece of the interface on the wash. */
+.site-menu-chip {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.86);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+.site-menu-chip svg {
+  width: 40px;
+  height: 40px;
 }
 .site-menu-title {
-  padding: 0 18px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px 0;
   font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.2;
+  font-size: 16px;
+  line-height: 1.25;
   font-weight: 600;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
   color: var(--ink);
+}
+.site-menu-title svg {
+  flex: none;
+  transition: transform 150ms var(--ease-site);
+}
+.site-menu-card:hover .site-menu-title svg {
+  transform: translateX(3px);
+}
+.site-menu-text {
+  padding: 4px 6px 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--muted-foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-art::before,
+  .site-menu-title svg {
+    transition: none;
+  }
 }
 
 /* Right side: "Sign in" and the pill, Geist Sans 600, 14px, -6 %. */

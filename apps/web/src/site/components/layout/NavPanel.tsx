@@ -34,7 +34,7 @@ function Entry({ entry, locale, soon }: { entry: NavListEntry; locale: Locale; s
 
 /**
  * Content of a header menu, rendered on the server and passed to DesktopNav. `cards` (Product): the label "Features"
- * top left, "All features" top right, then one card per product area with its illustration and its name. `list`
+ * top left, "All features" top right, then one card per product area: a soft colour wash with its drawing, its name and its first features. `list`
  * (Resources): one list of entries.
  */
 export function NavPanel({
@@ -75,10 +75,18 @@ export function NavPanel({
         {areas.map((area) => (
           <li key={area.slug}>
             <Link href={internalHref(locale, `/${area.slug}`)} className="site-menu-card">
-              <span className="site-menu-art">
-                <AreaArt slug={area.slug} />
+              <span className="site-menu-art" data-area={area.slug}>
+                <span className="site-menu-chip">
+                  <AreaArt slug={area.slug} />
+                </span>
               </span>
-              <span className="site-menu-title">{area.title}</span>
+              <span className="site-menu-title">
+                {area.title}
+                <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+              <span className="site-menu-text">{area.features.slice(0, 3).map((f) => f.title).join(', ')}…</span>
             </Link>
           </li>
         ))}
