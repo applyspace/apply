@@ -3,6 +3,7 @@ import { Briefcase01Icon, Note01Icon, Search01Icon, Tick02Icon } from '@hugeicon
 import { FeatureName } from '@/site/components/sections/FeatureLogos';
 import { BilledNote, RollingPrice } from '@/site/components/sections/RollingPrice';
 import { PlanTag } from '@/site/components/ui/PlanTag';
+import { wrapPlans } from '@/site/components/sections/styles';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PricingPlan } from '@/site/content/types';
 import { ui } from '@/site/content/ui';
@@ -13,6 +14,11 @@ import { appHref } from '@/site/lib/links';
 const money = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
 /** A quarter's price per month, to the cent: the big price always stays per month, so quarterly shows the saving. */
 const quarterPerMonth = (quarter: number) => Math.round((quarter / 3) * 100) / 100;
+/** A plan's price per month, billed monthly and billed quarterly, as RollingPrice shows it (the cards and the table). */
+export const shownPrices = (p: PricingPlan, unit: string) => ({
+  monthly: { value: p.priceMonthly, amount: money(p.priceMonthly), unit },
+  quarterly: { value: quarterPerMonth(p.priceQuarterly), amount: money(quarterPerMonth(p.priceQuarterly)), unit },
+});
 
 export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: PricingPlan[]; variant: 'compact' | 'full' }) {
   const t = ui[locale];
@@ -20,7 +26,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   if (variant === 'compact') return <PlanTeaser locale={locale} plans={plans} />;
 
   return (
-    <ul className="mx-auto grid max-w-[1280px] list-none gap-6 px-4 sm:px-6 md:grid-cols-3">
+    <ul className={cn(wrapPlans, 'grid list-none gap-6 md:grid-cols-3')}>
       {plans.map((p) => (
         // Bright, nearly white cards, still a little translucent so the page's wash shows through (founder, 8 Dec 2026),
         // with one contour for all three; the colour lives in the plan tag.
@@ -37,10 +43,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
             // the plan is billed; Free has none, but the line keeps its height so the three cards stay aligned.
             <>
               <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
-                <RollingPrice
-                  monthly={{ value: p.priceMonthly, amount: money(p.priceMonthly), unit: t.perMonth }}
-                  quarterly={{ value: quarterPerMonth(p.priceQuarterly), amount: money(quarterPerMonth(p.priceQuarterly)), unit: t.perMonth }}
-                />
+                <RollingPrice {...shownPrices(p, t.perMonth)} />
               </p>
               <p className="mt-2 min-h-5 font-mono text-[12px] leading-5 text-stone-600">
                 {p.priceMonthly > 0 && <BilledNote monthly={t.billedMonthly} quarterly={t.billedQuarterly(money(p.priceQuarterly))} />}

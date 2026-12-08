@@ -1,5 +1,8 @@
 import type { Locale } from '@/site/lib/i18n';
 
+/** The groups of the plan comparison of /pricing, by concept (PlanComparison). */
+export type CompareGroup = 'find' | 'apply' | 'track' | 'prepare' | 'connections' | 'more';
+
 /** Interface strings that are not CMS content. One object per locale. */
 export type Ui = {
   signIn: string;
@@ -31,11 +34,10 @@ export type Ui = {
   breadcrumbHome: string;
   allResources: string;
   comparePlans: string;
-  /** The plan comparison under the plan cards of /pricing. */
-  compareShow: string;
-  compareHide: string;
-  compareCaption: string;
+  /** The plan comparison under the plan cards of /pricing: its title, the hidden header of the features column and its groups. */
+  compareTitle: string;
   compareFeature: string;
+  compareGroups: Record<CompareGroup, string>;
   included: string;
   notIncluded: string;
   noArticles: string;
@@ -104,10 +106,10 @@ const en: Ui = {
   breadcrumbHome: 'Home',
   allResources: 'All guides',
   comparePlans: 'Compare plans',
-  compareShow: 'See full plan comparison',
-  compareHide: 'Hide plan comparison',
-  compareCaption: 'What each plan includes',
+  compareTitle: 'Plans and features',
   compareFeature: 'Feature',
+  // Named like the home's sections (Find, Apply, Track, Prepare, Connections).
+  compareGroups: { find: 'Find', apply: 'Apply', track: 'Track', prepare: 'Prepare', connections: 'Connections', more: 'More' },
   included: 'Included',
   notIncluded: 'Not included',
   noArticles: 'No guides yet.',

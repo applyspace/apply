@@ -1,84 +1,134 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Tick02Icon } from '@hugeicons/core-free-icons';
-import { ComparisonToggle } from './ComparisonToggle';
 import { FeatureName } from './FeatureLogos';
+import { shownPrices } from './PlanCards';
+import { RollingPrice } from './RollingPrice';
+import { h2, wrapPlans } from './styles';
 import { PLAN_STYLES, PlanTag } from '@/site/components/ui/PlanTag';
+import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PlanKey, PricingPlan } from '@/site/content/types';
-import { ui } from '@/site/content/ui';
+import { ui, type CompareGroup } from '@/site/content/ui';
 import { cn } from '@/site/lib/cn';
 import type { Locale } from '@/site/lib/i18n';
+import { appHref } from '@/site/lib/links';
 
 /** A cell: a limit as text, true for a check, false for a pale dash. */
 type Cell = string | boolean;
+type Row = { label: string; feature: boolean; cells: Cell[] };
+type Group = { key: CompareGroup; cap?: keyof PricingPlan['caps']; match?: RegExp };
+
+/**
+ * The groups of the table, by concept rather than by plan (founder, 8 Dec 2026), named like the home's sections. A
+ * feature joins the first group whose pattern matches its name, so the CMS copy keeps working; one that matches none
+ * goes to the last group, "More", shown only when it has rows. A limit opens the group it belongs to.
+ */
+const GROUPS: Group[] = [
+  { key: 'find', cap: 'searchProfiles', match: /search|alert|compan|network|source/i },
+  { key: 'apply', match: /resume|cover letter|autofill/i },
+  { key: 'track', cap: 'applications', match: /track|progress/i },
+  { key: 'prepare', cap: 'interviewTemplates', match: /interview/i },
+  { key: 'connections', match: /connection/i },
+  { key: 'more' },
+];
 
 const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
- * The full plan comparison under the plan cards of /pricing (founder, 8 Dec 2026, brought over from the app's
- * onboarding plan step), behind the "See full plan comparison" button. The three limits with their values come first,
- * then every feature, listed in the plan that brings it and included in the plans after it ("Everything in Free,
- * plus…"). Each plan is one continuous light tint from its tag down to the last row, rounded only on the outer corners
- * of the block; an included feature shows a check on the plan's colour, a missing one a pale dash. Built from the plan
+ * "Plans and features" (founder, 8 Dec 2026, after Notion's pricing page): the full comparison, open under the plan
+ * cards of /pricing and as wide as them, its title on the left. One column per plan, headed by its tag, then its price
+ * (from sm, following the billing selector) and its button (from lg); then the rows by group, a hairline under each.
+ * In a group the limit comes first, then the features in the order of the plans that bring them, each included in the
+ * plans after it ("Everything in Free, plus…"): a check on the plan's flat colour, or a pale dash. Built from the plan
  * data, so it always matches the cards. A real table, so screen readers read it by row and column.
  */
 export function PlanComparison({ locale, plans }: { locale: Locale; plans: PricingPlan[] }) {
   const t = ui[locale];
-  const cap = (n: number | null) => (n === null ? t.unlimited : String(n));
+  const capValue = (n: number | null) => (n === null ? t.unlimited : String(n));
+  const capLabel = { applications: t.applications, searchProfiles: t.searchProfiles, interviewTemplates: t.interviewTemplates };
+  // Every feature once, with the first plan that has it.
   const seen = new Set<string>();
-  const rows: { label: string; feature: boolean; cells: Cell[] }[] = [
-    { label: upperFirst(t.applications), feature: false, cells: plans.map((p) => cap(p.caps.applications)) },
-    { label: upperFirst(t.searchProfiles), feature: false, cells: plans.map((p) => cap(p.caps.searchProfiles)) },
-    { label: upperFirst(t.interviewTemplates), feature: false, cells: plans.map((p) => cap(p.caps.interviewTemplates)) },
-    ...plans.flatMap((p, i) =>
-      p.features.filter((f) => !seen.has(f) && seen.add(f)).map((f) => ({ label: f, feature: true, cells: plans.map((_, j) => j >= i) })),
-    ),
-  ];
-  const lastRow = rows.length - 1;
-  const lastCol = plans.length - 1;
-  // The outer corners of the tinted block: the first and last plan columns, on the first and last rows.
-  const corner = (r: number, i: number) =>
-    cn(r === -1 && i === 0 && 'rounded-tl-3xl', r === -1 && i === lastCol && 'rounded-tr-3xl', r === lastRow && i === 0 && 'rounded-bl-3xl', r === lastRow && i === lastCol && 'rounded-br-3xl');
+  const features = plans.flatMap((p, i) => p.features.filter((f) => !seen.has(f) && seen.add(f)).map((name) => ({ name, from: i })));
+  const groupOf = (name: string) => (GROUPS.find((g) => g.match?.test(name)) ?? GROUPS[GROUPS.length - 1]).key;
+  const groups = GROUPS.map(({ key, cap }) => {
+    const rows: Row[] = features
+      .filter((f) => groupOf(f.name) === key)
+      .map((f) => ({ label: f.name, feature: true, cells: plans.map((_, j) => j >= f.from) }));
+    if (cap) rows.unshift({ label: upperFirst(capLabel[cap]), feature: false, cells: plans.map((p) => capValue(p.caps[cap])) });
+    return { key, rows };
+  }).filter((g) => g.rows.length > 0);
 
   return (
-    <ComparisonToggle show={t.compareShow} hide={t.compareHide}>
-      <div className="mx-auto max-w-4xl px-4 pt-8 pb-2 sm:px-6">
-        <table className="w-full table-fixed border-separate border-spacing-0 text-[13px] text-stone-950 sm:text-[15px]">
-          <caption className="sr-only">{t.compareCaption}</caption>
-          <colgroup>
-            <col className="w-[37%] sm:w-[44%]" />
+    <section id="plans-and-features" aria-labelledby="plans-and-features-title" className={cn(wrapPlans, 'pt-20 sm:pt-32')}>
+      <h2 id="plans-and-features-title" className={h2}>
+        {t.compareTitle}
+      </h2>
+      <table aria-labelledby="plans-and-features-title" className="mt-8 w-full table-fixed border-collapse text-[13px] text-stone-950 sm:mt-12 sm:text-[15px]">
+        <colgroup>
+          <col className="w-[35%] sm:w-[34%]" />
+          {plans.map((p) => (
+            <col key={p.key} />
+          ))}
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span className="sr-only">{t.compareFeature}</span>
+            </th>
             {plans.map((p) => (
-              <col key={p.key} />
-            ))}
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col">
-                <span className="sr-only">{t.compareFeature}</span>
+              <th key={p.key} scope="col" className="pb-4 pl-2 text-left align-bottom sm:px-4 sm:pb-0">
+                <PlanTag plan={p.key} label={t.planTag[p.key]} size="sm" className="sm:px-4 sm:py-1 sm:text-lg" />
               </th>
-              {plans.map((p, i) => (
-                <th key={p.key} scope="col" className={cn(PLAN_STYLES[p.key].tint, corner(-1, i), 'px-1 pt-5 pb-4 text-center')}>
-                  <PlanTag plan={p.key} label={t.planTag[p.key]} size="sm" className="sm:px-4 sm:py-1 sm:text-lg" />
-                </th>
-              ))}
+            ))}
+          </tr>
+          {/* Each plan's price and button in a row of their own, so a column's header stays the plan's name. */}
+          <tr>
+            <td />
+            {plans.map((p) => (
+              <td key={p.key} className="pl-2 align-top sm:px-4 sm:pb-6">
+                {p.priceVisible && (
+                  <p className="font-display mt-5 hidden text-[30px] leading-none tabular-nums sm:block">
+                    <RollingPrice {...shownPrices(p, t.perMonth)} />
+                  </p>
+                )}
+                {/* "Start with <plan>", as on the cards (founder, 8 Dec 2026). */}
+                <a
+                  href={appHref('/login', `pricing-table-${p.key}`)}
+                  className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'md', 'mt-6 hidden w-full lg:inline-flex')}
+                >
+                  {`Start with ${p.name}`}
+                </a>
+              </td>
+            ))}
+          </tr>
+        </thead>
+        {groups.map((g) => (
+          <tbody key={g.key}>
+            <tr className="border-b border-stone-200">
+              {/* The group's name in mono capitals, like the eyebrows of the home's sections. */}
+              <th
+                scope="rowgroup"
+                colSpan={plans.length + 1}
+                className="pt-10 pb-3 text-left font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase sm:pt-12"
+              >
+                {t.compareGroups[g.key]}
+              </th>
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, r) => (
-              <tr key={row.label}>
-                <th scope="row" className="py-2.5 pr-3 text-left align-middle [font-weight:inherit]">
+            {g.rows.map((row) => (
+              <tr key={row.label} className="border-b border-stone-200">
+                <th scope="row" className="py-3.5 pr-3 text-left align-middle font-normal sm:py-4">
                   {row.feature ? <FeatureName feature={row.label} /> : row.label}
                 </th>
                 {row.cells.map((c, i) => (
-                  <td key={plans[i].key} className={cn(PLAN_STYLES[plans[i].key].tint, corner(r, i), 'px-1 py-2.5 text-center align-middle', r === lastRow && 'pb-5')}>
+                  <td key={plans[i].key} className="py-3.5 pl-2 align-middle sm:px-4 sm:py-4">
                     <Mark cell={c} plan={plans[i].key} included={t.included} missing={t.notIncluded} />
                   </td>
                 ))}
               </tr>
             ))}
           </tbody>
-        </table>
-      </div>
-    </ComparisonToggle>
+        ))}
+      </table>
+    </section>
   );
 }
 

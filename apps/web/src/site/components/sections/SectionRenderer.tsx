@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { CtaBand } from './CtaBand';
 import { Download } from './Download';
 import { Facts } from './Facts';
@@ -120,18 +121,20 @@ export function SectionRenderer({
               );
             }
             return (
-              <section key={idx} className="pt-12">
-                {s.title && (
-                  <div className={cn(wrap, 'mb-8')}>
-                    <h2 className={h2}>{s.title}</h2>
-                    {s.intro && <p className="mt-3 max-w-2xl text-stone-600">{s.intro}</p>}
-                  </div>
-                )}
-                {s.note && <p className={cn(wrap, 'mb-6 text-sm text-stone-600')}>{s.note}</p>}
-                <PlanCards locale={locale} plans={plans} variant={s.variant} />
-                {/* The full comparison behind its button, under the cards and above the FAQ (founder, 8 Dec 2026). */}
+              <Fragment key={idx}>
+                <section className="pt-12">
+                  {s.title && (
+                    <div className={cn(wrap, 'mb-8')}>
+                      <h2 className={h2}>{s.title}</h2>
+                      {s.intro && <p className="mt-3 max-w-2xl text-stone-600">{s.intro}</p>}
+                    </div>
+                  )}
+                  {s.note && <p className={cn(wrap, 'mb-6 text-sm text-stone-600')}>{s.note}</p>}
+                  <PlanCards locale={locale} plans={plans} variant={s.variant} />
+                </section>
+                {/* The full comparison, open, as a section of its own under the cards and above the FAQ (founder, 8 Dec 2026). */}
                 {s.variant === 'full' && <PlanComparison locale={locale} plans={plans} />}
-              </section>
+              </Fragment>
             );
           case 'features':
             return <Features key={idx} locale={locale} section={s} features={features} />;
