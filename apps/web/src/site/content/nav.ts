@@ -44,7 +44,7 @@ const en: Record<string, NavMenu> = {
       { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', art: 'prepare', href: '/product/prepare' },
     ],
     footer: { label: 'All features', href: '/features' },
-    whatsNew: { title: 'Releases', href: '/releases' },
+    whatsNew: { title: "What's New", href: '/releases' },
   },
   // "Resources" in the header (founder, 8 Dec 2026), Guides then Help center, no Features or Releases.
   '/help-center': {

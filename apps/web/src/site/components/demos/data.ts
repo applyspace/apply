@@ -1,5 +1,5 @@
 /**
- * Demo data of the /product demos: the fictional job search of Camille Aubert, product designer in
+ * Demo data of the /product demos: the fictional job search of John Doe, product designer in
  * San Francisco (founder, 8 Dec 2026: the search happens where the companies are, the Bay Area). Real, well-known companies with their Brandfetch icons (founder, 8 Dec 2026: the same ones as the home's
  * Connect section, no Spotify, no office-software makers); the applications themselves are illustrative. Dates are fixed, so the server render and
  * the interactive version always match. No React here: the static views (server) and the live demos (client)
@@ -251,7 +251,7 @@ export const STEPS: InterviewStep[] = [
     people: [{ name: 'Maya Chen', role: 'Talent partner' }],
     prep: ['Two-minute pitch of my path', 'Salary range: $165-185k', 'Notice period: two weeks'],
     questions: ['How is the design team organised?', 'What does hybrid mean in practice?'],
-    files: ['camille-aubert-cv.pdf', 'Job post.pdf'],
+    files: ['john-doe-cv.pdf', 'Job post.pdf'],
     debrief: 'Warm call. Team of six designers, three days a week at the office. Next: the hiring manager.',
   },
   {
@@ -308,10 +308,10 @@ export const STEPS: InterviewStep[] = [
 
 // ── Profile from a resume ──────────────────────────────────────────────────
 
-export const RESUME_FILE = 'camille-aubert-cv.pdf';
+export const RESUME_FILE = 'john-doe-cv.pdf';
 
 export const PROFILE = {
-  name: 'Camille Aubert',
+  name: 'John Doe',
   headline: 'Product Designer',
   location: 'San Francisco, CA',
   experience: [

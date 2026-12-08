@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Tick02Icon } from '@hugeicons/core-free-icons';
+import { Briefcase01Icon, Note01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { PlanTag } from '@/site/components/ui/PlanTag';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PricingPlan } from '@/site/content/types';
@@ -56,7 +56,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   if (variant === 'compact') return <PlanTeaser locale={locale} plans={plans} />;
 
   return (
-    <ul className="mx-auto grid max-w-6xl list-none gap-5 px-4 sm:px-6 md:grid-cols-3">
+    <ul className="mx-auto grid max-w-[1280px] list-none gap-6 px-4 sm:px-6 md:grid-cols-3">
       {plans.map((p) => (
         <li key={p.key} className={cn('relative isolate flex flex-col overflow-hidden rounded-3xl p-7', CARD[p.key] ?? CARD.free)}>
           <div className="flex items-center gap-2">
@@ -78,12 +78,13 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
             </p>
           )}
 
+          {/* Each limit with its icon (founder, 8 Dec 2026). */}
           <ul className="mt-6 divide-y divide-stone-200 border-y border-stone-200 text-[15px]">
-            <li className="py-2.5"><strong className="font-semibold">{cap(p.caps.applications)}</strong> {p.caps.applications === 1 ? t.application : t.applications}</li>
+            <CapRow icon={Briefcase01Icon} value={cap(p.caps.applications)} label={p.caps.applications === 1 ? t.application : t.applications} />
             {variant === 'full' && (
               <>
-                <li className="py-2.5"><strong className="font-semibold">{cap(p.caps.searchProfiles)}</strong> {p.caps.searchProfiles === 1 ? t.searchProfile : t.searchProfiles}</li>
-                <li className="py-2.5"><strong className="font-semibold">{cap(p.caps.interviewTemplates)}</strong> {p.caps.interviewTemplates === 1 ? t.interviewTemplate : t.interviewTemplates}</li>
+                <CapRow icon={Search01Icon} value={cap(p.caps.searchProfiles)} label={p.caps.searchProfiles === 1 ? t.searchProfile : t.searchProfiles} />
+                <CapRow icon={Note01Icon} value={cap(p.caps.interviewTemplates)} label={p.caps.interviewTemplates === 1 ? t.interviewTemplate : t.interviewTemplates} />
               </>
             )}
           </ul>
@@ -129,6 +130,19 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
         </li>
       ))}
     </ul>
+  );
+}
+
+function CapRow({ icon, value, label }: { icon: typeof Tick02Icon; value: string; label: string }) {
+  return (
+    <li className="flex items-center gap-2.5 py-2.5">
+      <span className="flex size-5 shrink-0 items-center justify-center text-stone-500">
+        <HugeiconsIcon icon={icon} size={17} strokeWidth={1.8} aria-hidden />
+      </span>
+      <span>
+        <strong className="font-semibold">{value}</strong> {label}
+      </span>
+    </li>
   );
 }
 

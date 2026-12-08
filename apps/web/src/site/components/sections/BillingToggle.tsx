@@ -31,11 +31,15 @@ export function BillingToggle({ saving = 0 }: { saving?: number }) {
           role="radio"
           aria-checked={value === o.key}
           onClick={() => pick(o.key)}
-          className={cn('inline-flex h-9 items-center gap-2 rounded-full px-4 font-mono text-[13px] font-medium transition-colors', value === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-600 hover:text-stone-950')}
+          className={cn('relative inline-flex h-9 items-center rounded-full px-4 font-mono text-[13px] font-medium transition-colors', value === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-600 hover:text-stone-950')}
         >
           {o.label}
-          {/* A soft tint with dark text of the same hue, like the plan tags. */}
-          {o.key === 'quarterly' && saving > 0 && <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[11px] leading-none text-emerald-800">-{saving}%</span>}
+          {/* A label pinned on the top right corner (founder, 8 Dec 2026), soft tint with dark text like the plan tags. */}
+          {o.key === 'quarterly' && saving > 0 && (
+            <span className="pointer-events-none absolute -top-3 -right-4 rotate-6 rounded-md bg-emerald-100 px-1.5 py-1 text-[11px] leading-none font-semibold text-emerald-800 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(6_95_70/0.12)]">
+              -{saving}%
+            </span>
+          )}
         </button>
       ))}
     </div>

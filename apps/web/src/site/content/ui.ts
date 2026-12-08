@@ -119,7 +119,7 @@ const en: Ui = {
   footerPricing: 'Pricing',
   footerDesktop: 'Download',
   footerGuides: 'Guides',
-  footerWhatsNew: 'Releases',
+  footerWhatsNew: "What's New",
   footerHelp: 'Help center',
   language: 'Language',
   download: 'Download for macOS',

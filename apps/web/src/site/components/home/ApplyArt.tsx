@@ -176,11 +176,11 @@ export function LetterArt() {
 export function AutofillArt() {
   const { ref, t } = useScene(14, 550);
   const fields = [
-    { k: 'Full name', v: 'Camille Aubert' },
-    { k: 'Email', v: 'camille.aubert@mail.com' },
+    { k: 'Full name', v: 'John Doe' },
+    { k: 'Email', v: 'john.doe@mail.com' },
   ];
   const docs = [
-    { name: 'CV - Camille Aubert.pdf', meta: 'PDF · 240 KB', icon: Pdf01Icon },
+    { name: 'CV - John Doe.pdf', meta: 'PDF · 240 KB', icon: Pdf01Icon },
     { name: 'Portfolio - selection 2026', meta: 'Link', icon: Attachment01Icon },
   ];
   return (
