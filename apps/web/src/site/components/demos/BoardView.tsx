@@ -45,8 +45,10 @@ export function BoardView(props: BoardViewProps) {
       <p id={`${idPrefix}-hint`} className="sr-only">
         Use the menu of a card to change its status. Left and right arrows on the menu button move the card to the next column.
       </p>
-      {/* Phones: one column at a time, picked from a status strip. */}
-      <div className="site-scroll-none -mx-3 flex gap-1.5 overflow-x-auto px-3 md:hidden" role="group" aria-label="Columns">
+      {/* Phones: one column at a time, picked from a status strip. Compact chips (8 Dec 2026), so the three, "Offer
+          received" included, fit from 360px; narrower, the strip scrolls, with room at its end. The outline is an inset
+          ring, which takes no width, and the unselected labels are stone-600 for AA on the grey. */}
+      <div className="site-scroll-none -mx-3 flex gap-1 overflow-x-auto px-3 md:hidden" role="group" aria-label="Columns">
         {BOARD_COLUMNS.map((s) => (
           <button
             key={s}
@@ -55,8 +57,8 @@ export function BoardView(props: BoardViewProps) {
             data-column-chip={s}
             onClick={onMobileColumn ? () => onMobileColumn(s) : undefined}
             className={cn(
-              'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
-              mobileColumn === s ? 'border-stone-300 bg-white text-stone-900 shadow-sm' : 'border-transparent bg-stone-100 text-stone-500',
+              'inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium ring-1 ring-inset transition-colors',
+              mobileColumn === s ? 'bg-white text-stone-900 shadow-sm ring-stone-300' : 'bg-stone-100 text-stone-600 ring-transparent',
             )}
           >
             {STATUS_SHORT[s]}
