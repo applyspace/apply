@@ -1415,7 +1415,15 @@ body:not(:has(#home-title))::before {
   }
 }
 
-/* Pricing billing period (BillingToggle, founder 8 Dec 2026): both prices are rendered, the wrapper picks one. */
-.billing-quarterly { display: none; }
-[data-billing='quarterly'] .billing-monthly { display: none; }
-[data-billing='quarterly'] .billing-quarterly { display: inline; }
+/* Pricing (RollingPrice, founder 8 Dec 2026): each character of a price rolls in a window of its own, faded at the top
+ * and bottom. The window reaches past the glyphs, and the negative margins give that room back so the line keeps its height. */
+.price-roll {
+  display: inline-grid;
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 0.2em, #000 calc(100% - 0.2em), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 0.2em, #000 calc(100% - 0.2em), transparent);
+}
+.price-roll > * {
+  grid-area: 1 / 1;
+}

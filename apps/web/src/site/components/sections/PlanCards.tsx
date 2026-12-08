@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Briefcase01Icon, Note01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { RollingPrice } from '@/site/components/sections/RollingPrice';
 import { PlanTag } from '@/site/components/ui/PlanTag';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PricingPlan } from '@/site/content/types';
@@ -43,13 +44,6 @@ const FEATURE_LOGOS: { match: RegExp; logos: { name: string; src: string }[] }[]
   },
 ];
 
-/** White cards; the colour lives in the plan tag (founder, 8 Dec 2026). Plus keeps a slightly darker contour. */
-const CARD: Record<string, string> = {
-  free: 'border border-stone-200 bg-white',
-  plus: 'border border-stone-300 bg-white',
-  max: 'border border-stone-200 bg-white',
-};
-
 export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: PricingPlan[]; variant: 'compact' | 'full' }) {
   const t = ui[locale];
   const cap = (n: number | null) => (n === null ? t.unlimited : String(n));
@@ -58,28 +52,26 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   return (
     <ul className="mx-auto grid max-w-[1280px] list-none gap-6 px-4 sm:px-6 md:grid-cols-3">
       {plans.map((p) => (
-        <li key={p.key} className={cn('relative isolate flex flex-col overflow-hidden rounded-3xl p-7', CARD[p.key] ?? CARD.free)}>
+        // White cards with one contour for all three; the colour lives in the plan tag (founder, 8 Dec 2026).
+        <li key={p.key} className="relative isolate flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white p-7">
           <div className="flex items-center gap-2">
             <PlanTag plan={p.key} label={t.planTag[p.key]} size="md" />
           </div>
-          <p className="mt-3 text-[15px] text-stone-600">{p.tagline}</p>
+          {/* The plan's description in Geist Mono (founder, 8 Dec 2026). */}
+          <p className="mt-3 font-mono text-[13px] text-pretty text-stone-600">{p.tagline}</p>
 
           {p.priceVisible && (
-            // Both prices are rendered; the billing selector of /pricing shows one (data-billing, site.css).
+            // The billing selector of /pricing picks the price; its digits roll when it changes (RollingPrice).
             <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
-              <span className="billing-monthly">
-                {money(p.priceMonthly)}
-                <span className="ml-1 font-sans text-base tracking-normal text-stone-600">{t.perMonth}</span>
-              </span>
-              <span className="billing-quarterly">
-                {money(p.priceQuarterly)}
-                <span className="ml-1 font-sans text-base tracking-normal text-stone-600">{t.perQuarter}</span>
-              </span>
+              <RollingPrice
+                monthly={{ value: p.priceMonthly, amount: money(p.priceMonthly), unit: t.perMonth }}
+                quarterly={{ value: p.priceQuarterly, amount: money(p.priceQuarterly), unit: t.perQuarter }}
+              />
             </p>
           )}
 
-          {/* Each limit with its icon (founder, 8 Dec 2026). */}
-          <ul className="mt-6 divide-y divide-stone-200 border-y border-stone-200 text-[15px]">
+          {/* Each limit with its icon, on a small row of its own rather than between rules (founder, 8 Dec 2026). */}
+          <ul className="mt-6 space-y-1.5 text-[15px]">
             <CapRow icon={Briefcase01Icon} value={cap(p.caps.applications)} label={p.caps.applications === 1 ? t.application : t.applications} />
             {variant === 'full' && (
               <>
@@ -104,9 +96,14 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
                         {/* The logos name the services, so the list in brackets goes (it stays for screen readers). */}
                         {logos ? f.replace(/\s*\(.*\)\s*$/, '') : f}
                         {logos && (
-                          <span className="flex -space-x-1.5" role="img" aria-label={logos.map((l) => l.name).join(', ')}>
-                            {logos.map((l) => (
-                              <span key={l.name} className="flex size-6 items-center justify-center overflow-hidden rounded-full bg-white ring-2 ring-white shadow-[0_0_0_3px_rgb(28_25_23/0.06)]">
+                          // The first logo on top, the next ones tucked behind it; a hairline, no white ring (founder, 8 Dec 2026).
+                          <span className="isolate flex -space-x-1.5" role="img" aria-label={logos.map((l) => l.name).join(', ')}>
+                            {logos.map((l, i) => (
+                              <span
+                                key={l.name}
+                                className="relative flex size-6 items-center justify-center overflow-hidden rounded-full bg-white outline-1 -outline-offset-1 outline-stone-900/10"
+                                style={{ zIndex: logos.length - i }}
+                              >
                                 {/* eslint-disable-next-line @next/next/no-img-element -- tiny brand mark from Brandfetch's CDN, never recoloured */}
                                 <img src={l.src} alt="" loading="lazy" decoding="async" className="size-4 object-contain" />
                               </span>
@@ -135,7 +132,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
 
 function CapRow({ icon, value, label }: { icon: typeof Tick02Icon; value: string; label: string }) {
   return (
-    <li className="flex items-center gap-2.5 py-2.5">
+    <li className="flex items-center gap-2.5 rounded-xl bg-stone-100 px-3 py-2">
       <span className="flex size-5 shrink-0 items-center justify-center text-stone-500">
         <HugeiconsIcon icon={icon} size={17} strokeWidth={1.8} aria-hidden />
       </span>

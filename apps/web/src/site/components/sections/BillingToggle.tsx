@@ -1,37 +1,53 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '@/site/lib/cn';
+
+export type Billing = 'monthly' | 'quarterly';
 
 const OPTIONS = [
   { key: 'monthly', label: 'Monthly' },
   { key: 'quarterly', label: 'Quarterly' },
 ] as const;
 
+const BillingContext = createContext<{ billing: Billing; setBilling: (v: Billing) => void }>({ billing: 'monthly', setBilling: () => {} });
+
 /**
- * Monthly or quarterly billing (founder, 8 Dec 2026), in place of the pricing subtitle. It sets `data-billing` on the
- * closest `[data-billing]` wrapper, and site.css shows the matching price in every plan card (both are server-rendered,
- * so nothing moves and the page works without JavaScript on the monthly prices). `saving` is the quarterly saving in
- * percent, shown as a badge on Quarterly (founder, 8 Dec 2026: "-16%").
+ * The billing period picked on /pricing, shared by the selector and the plan prices (RollingPrice). Monthly until the
+ * visitor picks, so the server renders the monthly prices and the page reads right without JavaScript.
+ */
+export function BillingScope({ children }: { children: ReactNode }) {
+  const [billing, setBilling] = useState<Billing>('monthly');
+  const value = useMemo(() => ({ billing, setBilling }), [billing]);
+  return (
+    <BillingContext value={value}>
+      <div data-billing={billing}>{children}</div>
+    </BillingContext>
+  );
+}
+
+/** The billing period in force: monthly outside a BillingScope. */
+export function useBilling() {
+  return useContext(BillingContext).billing;
+}
+
+/**
+ * Monthly or quarterly billing (founder, 8 Dec 2026), in place of the pricing subtitle. It sets the period of the
+ * enclosing BillingScope, and every plan price follows. `saving` is the quarterly saving in percent, shown as a badge
+ * on Quarterly (founder, 8 Dec 2026: "-16%").
  */
 export function BillingToggle({ saving = 0 }: { saving?: number }) {
-  const [value, setValue] = useState<'monthly' | 'quarterly'>('monthly');
-  const ref = useRef<HTMLDivElement>(null);
-  const pick = (v: 'monthly' | 'quarterly') => {
-    setValue(v);
-    const scope = ref.current?.closest<HTMLElement>('[data-billing]');
-    if (scope) scope.dataset.billing = v;
-  };
+  const { billing, setBilling } = useContext(BillingContext);
   return (
-    <div ref={ref} role="radiogroup" aria-label="Billing period" className="billing-toggle mx-auto mt-6 inline-flex rounded-full bg-stone-900/[0.05] p-1">
+    <div role="radiogroup" aria-label="Billing period" className="billing-toggle mx-auto mt-6 inline-flex rounded-full bg-stone-900/[0.05] p-1">
       {OPTIONS.map((o) => (
         <button
           key={o.key}
           type="button"
           role="radio"
-          aria-checked={value === o.key}
-          onClick={() => pick(o.key)}
-          className={cn('relative inline-flex h-9 items-center rounded-full px-4 font-mono text-[13px] font-medium transition-colors', value === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-600 hover:text-stone-950')}
+          aria-checked={billing === o.key}
+          onClick={() => setBilling(o.key)}
+          className={cn('relative inline-flex h-9 items-center rounded-full px-4 font-mono text-[13px] font-medium transition-colors', billing === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-600 hover:text-stone-950')}
         >
           {o.label}
           {/* A label pinned on the top right corner (founder, 8 Dec 2026), soft tint with dark text like the plan tags. */}
