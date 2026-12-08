@@ -9,7 +9,9 @@ import {
 } from "@hugeicons/core-free-icons";
 import { readOffers } from "@/lib/offers";
 import { readSearches } from "@/lib/searches";
-import { readSettings } from "@/lib/settings";
+import { readSettings, countConnectedSources } from "@/lib/settings";
+import { ALL_SOURCES } from "@/lib/sources";
+import { ConnectBoardsCard } from "@/components/connections/ConnectBoardsCard";
 import { EditSearchButton } from "@/components/jobs/EditSearchButton";
 import { SearchNowButton } from "@/components/jobs/SearchNowButton";
 import { JobTable } from "@/components/jobs/JobTable";
@@ -69,10 +71,11 @@ function mergeCompanySizes(sizes: string[]): string | null {
 }
 
 export default async function OffersPage() {
-  const [offers, settings, searches] = await Promise.all([
+  const [offers, settings, searches, connectedBoards] = await Promise.all([
     readOffers(),
     readSettings(),
     readSearches(),
+    countConnectedSources(ALL_SOURCES),
   ]);
 
   const salaryLabel = (() => {
@@ -183,7 +186,11 @@ export default async function OffersPage() {
 
       {/* Cards */}
       <div className="px-12 pb-16">
-        <JobTable offers={offers} />
+        {offers.length === 0 && connectedBoards === 0 ? (
+          <ConnectBoardsCard connected={connectedBoards} variant="offers" />
+        ) : (
+          <JobTable offers={offers} />
+        )}
       </div>
     </div>
   );

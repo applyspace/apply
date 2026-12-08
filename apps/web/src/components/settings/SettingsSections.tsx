@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Loading02Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { useAuth, useLocale } from '@/components/providers/Providers';
-import { TabPlatforms } from '@/components/settings/TabPlatforms';
+import { JobBoardsList } from '@/components/connections/JobBoardsList';
 import { GoogleIcon } from '@/components/icons/GoogleIcon';
 import { LinkedInIcon } from '@/components/icons/LinkedInIcon';
 import { LOCALES } from '@/lib/i18n';
@@ -376,11 +376,12 @@ export function BillingSection() {
   );
 }
 
-/* ── Connectors ───────────────────────────────────────────────────── */
+/* ── Connections ───────────────────────────────────────────────────── */
 
 export function ConnectorsSection({ statuses }: { statuses: Record<string, boolean> }) {
   return (
     <div className="flex flex-col gap-6">
+      <JobBoardsList statuses={statuses} />
       <div className={cn(CARD, 'flex items-start justify-between gap-4 bg-stone-50')}>
         <div>
           <p className="text-sm font-medium text-stone-950">Claude</p>
@@ -390,7 +391,6 @@ export function ConnectorsSection({ statuses }: { statuses: Record<string, boole
         </div>
         <ComingSoon />
       </div>
-      <TabPlatforms statuses={statuses} />
     </div>
   );
 }
