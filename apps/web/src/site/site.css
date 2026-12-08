@@ -280,9 +280,11 @@
   height: 48px;
   padding: 0 22px 0 18px;
   border-radius: 12px;
-  /* Flat logo plum like every primary button (founder, 8 Dec 2026). No drop shadow: a wide, faint outer stroke. */
-  background: var(--button-primary);
-  box-shadow: 0 0 0 4px rgb(61 1 45 / 0.08);
+  /* A deep, almost flat ink (founder, 8 Dec 2026: darker than the primary buttons, much less gradient): only a faint
+   * light at the top. No drop shadow: a wide, faint outer stroke instead. */
+  background-color: #110d10;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0));
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.08);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -290,8 +292,8 @@
   transition: background-color 200ms var(--ease-site), box-shadow 200ms var(--ease-site);
 }
 .home-download:hover {
-  background: var(--button-primary-hover);
-  box-shadow: 0 0 0 4px rgb(61 1 45 / 0.12);
+  background-color: #1f191e;
+  box-shadow: 0 0 0 4px rgb(43 34 41 / 0.12);
 }
 .home-download svg {
   margin-top: -2px;
