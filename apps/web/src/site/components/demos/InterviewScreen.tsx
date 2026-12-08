@@ -1,5 +1,6 @@
 import { PROCESS, STEPS, type InterviewStep } from './data';
 import { AppWindow, CompanyMark, Icon, PageHeader } from './parts';
+import * as motion from 'motion/react-client';
 import { cn } from '@/site/lib/cn';
 
 export type InterviewState = { step: number; checked: string[] };
@@ -81,10 +82,19 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                     onClick={onStep ? () => onStep(i) : undefined}
                     onKeyDown={onStepKeyDown}
                     className={cn(
-                      'relative flex min-w-0 flex-col items-center gap-1.5 overflow-hidden rounded-xl p-2 text-left transition-[background-color,box-shadow] duration-300 lg:flex-row lg:items-start lg:gap-3 lg:px-2.5 lg:py-2.5',
-                      on ? 'bg-white shadow-[0_1px_2px_rgb(28_25_23/0.06)] ring-1 ring-stone-900/[0.07]' : 'hover:bg-white/70',
+                      'relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl p-2 text-left transition-[background-color,box-shadow] duration-300 lg:flex-row lg:items-start lg:gap-3 lg:px-2.5 lg:py-2.5',
+                      !on && 'hover:bg-white/70',
                     )}
                   >
+                    {/* The selected round's card slides from round to round (motion). */}
+                    {on && (
+                      <motion.span
+                        aria-hidden
+                        layoutId="interview-round"
+                        transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
+                        className="absolute inset-0 rounded-xl bg-white shadow-[0_1px_2px_rgb(28_25_23/0.06)] ring-1 ring-stone-900/[0.07]"
+                      />
+                    )}
                     {/* Connector to the next round (desktop) */}
                     {!last && (
                       <span aria-hidden className={cn('absolute top-[34px] left-[21px] hidden h-[calc(100%-14px)] w-px lg:block', s.state === 'done' ? 'bg-green-300' : 'bg-stone-200')} />
@@ -102,7 +112,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                       {s.state === 'done' ? <Icon name="tick" size={12} /> : i + 1}
                     </span>
                     <span className="sr-only">{STATE_LABEL[s.state]}, </span>
-                    <span className="hidden min-w-0 sm:block">
+                    <span className="relative hidden min-w-0 sm:block">
                       <span className={cn('block truncate text-[13px] leading-5 font-medium transition-colors', on ? 'text-stone-950' : 'text-stone-700')}>{s.stage}</span>
                       <span className="hidden truncate text-xs leading-4 text-stone-500 lg:block">{s.when}</span>
                     </span>

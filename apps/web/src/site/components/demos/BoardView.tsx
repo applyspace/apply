@@ -1,5 +1,5 @@
 import type { DemoApplication, DemoStatus } from './data';
-import { BOARD_COLUMNS, PLACES, STATUS_LABEL, STATUS_SHORT, STATUS_TONE, day } from './data';
+import { BOARD_COLUMNS, PLACE_SHORT, STATUS_LABEL, STATUS_SHORT, STATUS_TONE, day } from './data';
 import { CompanyMark, Icon } from './parts';
 import { cn } from '@/site/lib/cn';
 
@@ -202,7 +202,7 @@ function Card({
 }
 
 function CardBody({ a, compact, lifted }: { a: DemoApplication; compact?: boolean; lifted?: boolean }) {
-  const place = PLACES[a.place];
+  const place = { label: PLACE_SHORT[a.place] };
   return (
     <div className={cn('flex flex-col gap-2.5 rounded-xl bg-white p-3 ring-1 transition-shadow', lifted ? 'shadow-lg ring-stone-900/10' : 'shadow-[0_1px_2px_rgb(28_25_23/0.05)] ring-stone-900/[0.07]')}>
       <div className="flex items-center gap-2.5 pr-7">

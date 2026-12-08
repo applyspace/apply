@@ -22,11 +22,11 @@ const domain = (name: string) => boards.find((b) => b.name === name)?.domain ?? 
 /** Sample results: well-known companies with their Brandfetch icons (founder, 7 Dec 2026). Illustrative offers, not real
  * listings. The same offer found on two boards shows up once, with both sources. */
 const RESULTS = [
-  { company: 'Airbnb', domain: 'airbnb.com', title: 'Senior Product Designer', meta: 'London · Hybrid', sources: ['LinkedIn', 'Glassdoor'], fresh: true },
-  { company: 'Nothing', domain: 'nothing.tech', title: 'Product Designer, Software', meta: 'London · On-site', sources: ['LinkedIn'], fresh: true },
-  { company: 'Meta', domain: 'meta.com', title: 'Product Designer, Messenger', meta: 'New York · Hybrid', sources: ['Glassdoor', 'Indeed'] },
-  { company: 'Netflix', domain: 'netflix.com', title: 'Product Designer, TV', meta: 'Amsterdam · Hybrid', sources: ['Indeed'] },
-  { company: 'Uber', domain: 'uber.com', title: 'Product Designer, Rides', meta: 'Paris · Hybrid', sources: ['Welcome to the Jungle', 'HelloWork'] },
+  { company: 'Airbnb', domain: 'airbnb.com', title: 'Senior Product Designer', meta: 'San Francisco · Hybrid', sources: ['LinkedIn', 'Glassdoor'], fresh: true },
+  { company: 'Nothing', domain: 'nothing.tech', title: 'Product Designer, Software', meta: 'Remote', sources: ['LinkedIn'], fresh: true },
+  { company: 'Meta', domain: 'meta.com', title: 'Product Designer, Messenger', meta: 'Menlo Park · On-site', sources: ['Glassdoor', 'Indeed'] },
+  { company: 'Netflix', domain: 'netflix.com', title: 'Product Designer, TV', meta: 'Los Gatos · Hybrid', sources: ['Indeed'] },
+  { company: 'Uber', domain: 'uber.com', title: 'Product Designer, Rides', meta: 'San Francisco · Hybrid', sources: ['Welcome to the Jungle', 'HelloWork'] },
 ];
 
 /**

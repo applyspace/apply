@@ -3,11 +3,12 @@ import type { PlanKey } from '@/site/content/types';
 
 export const PLAN_STYLES: Record<PlanKey, { tag: string; tint: string }> = {
   free: { tag: 'bg-stone-100 text-stone-950', tint: 'bg-stone-50' },
-  plus: { tag: 'bg-stone-950 text-white', tint: 'bg-stone-50' },
-  max: { tag: 'bg-stone-100 text-stone-950', tint: 'bg-stone-50' },
+  // Plus and Max tags carry a colour wash drawn like the page background (founder, 8 Dec 2026): blue, then pink-red.
+  plus: { tag: 'plan-tag-plus text-[#13315c]', tint: 'bg-stone-50' },
+  max: { tag: 'plan-tag-max text-[#6b1530]', tint: 'bg-stone-50' },
 };
 
-/** Plan name as a tag in the site's neutral palette (founder, 7 Dec 2026): Plus, the highlighted plan, in ink. */
+/** Plan name as a tag: Free neutral, Plus a blue wash, Max a pink-red wash (founder, 8 Dec 2026). */
 export function PlanTag({ plan, label, size = 'md', className }: { plan: PlanKey; label: string; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   return (
     <span

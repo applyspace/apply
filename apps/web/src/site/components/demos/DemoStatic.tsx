@@ -33,7 +33,7 @@ export function DemoStatic({ demo, idPrefix, views = [], initial, bare, tabsAbov
             board={{ apps: APPLICATIONS, mobileColumn: 'waiting', idPrefix: idPrefix ?? 'views' }}
             sort={{ key: 'applied', dir: 'desc' }}
             pick={null}
-            place="paris10"
+            place="sf"
             bare={bare}
             tabsAbove={tabsAbove}
           />

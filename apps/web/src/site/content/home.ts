@@ -58,8 +58,8 @@ export const homeStories = {
  * Logos of the integrations section, by category (founder, 7 Dec 2026). Checked in a browser on Brandfetch's CDN
  * (7 Dec 2026): each tile shows that product's current logo, never recoloured. Gmail, Google Calendar and Gemini are
  * Google's own assets; Claude is the Claude spark; ChatGPT is the OpenAI mark; Outlook is its `logo` mark, since its
- * `icon` is a social avatar (a blue square around a small tile). Outlook Calendar is left out: it has no logo of its
- * own, only Outlook's, which already stands under Mail. Google Drive and Apple Calendar are left out: Brandfetch only
+ * `icon` is a social avatar (a blue square around a small tile). Outlook Calendar shows Outlook's mark (it has no logo
+ * of its own; founder, 8 Dec 2026). Google Drive and Apple Calendar are left out: Brandfetch only
  * returns Google's G and iCloud for them. LinkedIn is a profile source, not a tool.
  */
 export const homeIntegrations: HomeIntegrationGroup[] = [
@@ -72,7 +72,11 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
   },
   {
     label: 'Calendar',
-    items: [{ name: 'Google Calendar', logo: { brand: 'id6O2oGzv-', asset: 'idMX2_OMSc' } }],
+    // Outlook's mark stands for its calendar too (founder, 8 Dec 2026).
+    items: [
+      { name: 'Google Calendar', logo: { brand: 'id6O2oGzv-', asset: 'idMX2_OMSc' } },
+      { name: 'Outlook Calendar', logo: { logo: 'outlook.com' } },
+    ],
   },
   {
     label: 'AI',

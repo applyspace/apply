@@ -11,7 +11,7 @@ import { appHref } from '@/site/lib/links';
 import { AppleLogo } from '@/site/components/ui/AppleLogo';
 
 const PROFILES = [
-  { name: 'Product Designer, Paris', meta: 'Permanent · Hybrid', found: '6 new offers' },
+  { name: 'Product Designer, San Francisco', meta: 'Full-time · Hybrid', found: '6 new offers' },
   { name: 'Senior UX Designer', meta: 'Remote · Freelance', found: '2 new offers' },
 ];
 

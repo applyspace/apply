@@ -78,7 +78,7 @@ export function OfferArt() {
         <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
           <AcmeLogo className="row-span-2" />
           <CardTitle className="text-sm font-semibold tracking-tight">Senior Product Designer</CardTitle>
-          <CardDescription className="text-xs">Acme · Paris · Hybrid</CardDescription>
+          <CardDescription className="text-xs">Acme · San Francisco · Hybrid</CardDescription>
         </CardHeader>
         <CardContent className="relative text-[12.5px] leading-[1.6] text-muted-foreground">
           {/* The reading line, sweeping down the requirements. */}

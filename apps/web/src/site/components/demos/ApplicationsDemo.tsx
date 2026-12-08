@@ -14,7 +14,7 @@ export function ApplicationsDemo({ views, figure, figureLabel, initial, bare, ta
   const [active, setActive] = useState<HubViewKey>(initial ?? views[0]?.key ?? 'board');
   const [sort, setSort] = useState<Sort>({ key: 'applied', dir: 'desc' });
   const [pick, setPick] = useState<TimelinePick>(null);
-  const [place, setPlace] = useState<PlaceKey>('paris10');
+  const [place, setPlace] = useState<PlaceKey>('sf');
 
   const select = (key: HubViewKey, focus = false) => {
     setActive(key);

@@ -1,6 +1,5 @@
 import { APPLICATIONS } from '@/site/components/demos/data';
 import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
-import { DemoIsland } from '@/site/components/demos/DemoIsland';
 import { AppWindow } from '@/site/components/demos/parts';
 import { downloadHref } from '@/site/lib/links';
 import { AppleLogo } from '@/site/components/ui/AppleLogo';
@@ -41,12 +40,14 @@ export function HomeHero() {
         </a>
       </div>
       <div id="download" className="home-card">
-        {/* The live Board (drag cards, scroll the columns), swapped in right after idle; the server renders its first state. */}
-        <DemoIsland demo="board" label="Applications board, try moving a card" eager>
-          <AppWindow active="applications">
-            <HeroBoardScreen apps={APPLICATIONS} mobileColumn="waiting" idPrefix="hero" hint={null} />
-          </AppWindow>
-        </DemoIsland>
+        {/* A still picture of the product (founder, 8 Dec 2026: not interactive), a true 16:9 window from sm on. */}
+        <div role="img" aria-label="The Applications board in Apply, with demo applications in Waiting, Interviewing, Accepted and the Rejected bin">
+          <div inert className="pointer-events-none select-none">
+            <AppWindow active="applications" className="sm:aspect-video">
+              <HeroBoardScreen apps={APPLICATIONS} mobileColumn="waiting" idPrefix="hero" hint={null} />
+            </AppWindow>
+          </div>
+        </div>
       </div>
     </section>
   );

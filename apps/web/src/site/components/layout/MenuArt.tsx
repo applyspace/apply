@@ -13,7 +13,7 @@ function Find() {
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-3.5-3.5" />
         </svg>
-        Product Designer, Paris
+        Product Designer, San Francisco
       </div>
       {['#f6d0d9', '#cfe2f6', '#e3d8fa'].map((c, i) => (
         <div key={c} className="mt-2 flex items-center gap-2">

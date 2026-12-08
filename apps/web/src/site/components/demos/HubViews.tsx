@@ -1,5 +1,6 @@
 import type { DemoApplication, PlaceKey } from './data';
-import { PLACES, RANGE, TODAY, WEEKS, ago, day, percent } from './data';
+import { PLACES, PLACE_SHORT, RANGE, TODAY, WEEKS, ago, day, percent } from './data';
+import { BAY_HIGHWAYS, BAY_LABELS, BAY_LAND, BAY_MAP, BAY_ROADS, project } from './bayMap';
 import { CompanyMark, Icon, StatusBadge } from './parts';
 import { cn } from '@/site/lib/cn';
 
@@ -68,7 +69,7 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
               <td className="hidden px-4 py-2 whitespace-nowrap text-stone-600 sm:table-cell" title={ago(a.applied)}>
                 {day(a.applied)}
               </td>
-              <td className="hidden px-4 py-2 whitespace-nowrap text-stone-600 md:table-cell">{PLACES[a.place].label}</td>
+              <td className="hidden px-4 py-2 whitespace-nowrap text-stone-600 md:table-cell">{PLACE_SHORT[a.place]}</td>
               <td className="hidden px-4 py-2 whitespace-nowrap text-stone-600 xl:table-cell">
                 {a.interview && a.status === 'interviewing' ? `Interview ${day(a.interview)}` : '-'}
               </td>
@@ -200,30 +201,55 @@ export function placesOf(apps: DemoApplication[]) {
 }
 
 /**
- * Map layout, stylised: the Seine, the ring road and the inner suburbs drawn in SVG (no map tiles), one pin
- * per place with its count. Selecting a pin lists its applications; remote ones are listed apart.
+ * Map layout (founder, 8 Dec 2026): a real Bay Area base map (bayMap.ts, Natural Earth, drawn in SVG, no tiles) with
+ * one pin per place carrying the companies' logos. Selecting a pin lists its applications in a floating panel over
+ * the ocean; remote ones are listed apart.
  */
 export function MapView({ apps, place, onPlace }: { apps: DemoApplication[]; place: PlaceKey; onPlace?: (p: PlaceKey) => void }) {
   const byPlace = placesOf(apps);
   const selected = byPlace.get(place) ?? [];
   const remote = byPlace.get('remote') ?? [];
   return (
-    <div className="flex h-full flex-col gap-3 md:flex-row">
-      <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-stone-200 bg-stone-50">
-        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden className="absolute inset-0 size-full">
-          <rect width="400" height="260" fill="#fafaf9" />
-          <path d="M70 40 C 110 70, 120 20, 170 50 S 260 30, 330 70" fill="none" stroke="#e7e5e4" strokeWidth="1.2" />
-          <path d="M40 200 C 90 230, 150 250, 220 222 S 330 230, 380 196" fill="none" stroke="#e7e5e4" strokeWidth="1.2" />
-          <ellipse cx="212" cy="128" rx="92" ry="66" fill="#ffffff" stroke="#d6d3d1" strokeWidth="1.6" strokeDasharray="5 4" />
-          <path d="M-10 60 C 50 80, 70 130, 110 150 S 160 120, 190 126 S 250 150, 290 168 S 360 190, 410 214" fill="none" stroke="#bfdbfe" strokeWidth="7" strokeLinecap="round" />
-          <text x="212" y="66" textAnchor="middle" fontSize="10" fill="#a8a29e" letterSpacing="2">PARIS</text>
-          <text x="58" y="120" fontSize="8" fill="#a8a29e">Hauts-de-Seine</text>
-          <text x="300" y="92" fontSize="8" fill="#a8a29e">Seine-Saint-Denis</text>
-          <text x="196" y="246" fontSize="8" fill="#a8a29e">Val-de-Marne</text>
+    <div className="relative h-full min-h-[320px] overflow-hidden rounded-xl bg-[#d6e5f4] ring-1 ring-stone-900/[0.06]" style={{ containerType: 'size' }}>
+      {/* The map box covers the view, like a background image, keeping its 2:1 shape. */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: 'max(100cqw, 200cqh)', height: 'max(100cqh, 50cqw)' }}>
+        <svg viewBox={`0 0 ${BAY_MAP.w} ${BAY_MAP.h}`} aria-hidden className="absolute inset-0 size-full">
+          <defs>
+            <linearGradient id="bay-water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#d3e3f3" />
+              <stop offset="1" stopColor="#dde9f6" />
+            </linearGradient>
+          </defs>
+          <rect width={BAY_MAP.w} height={BAY_MAP.h} fill="url(#bay-water)" />
+          {BAY_LAND.map((d, i) => (
+            <path key={i} d={d} fill="#f7f5f1" stroke="#e3dccf" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+          ))}
+          {BAY_ROADS.map((d, i) => (
+            <path key={i} d={d} fill="none" stroke="#ebe4d8" strokeWidth="1.2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+          ))}
+          {BAY_HIGHWAYS.map((d, i) => (
+            <path key={`c${i}`} d={d} fill="none" stroke="#e6d9c3" strokeWidth="4.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+          ))}
+          {BAY_HIGHWAYS.map((d, i) => (
+            <path key={`h${i}`} d={d} fill="none" stroke="#fffdf8" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+          ))}
+          {BAY_LABELS.map((l) => {
+            const p = project(l.lon, l.lat);
+            return l.kind === 'city' ? (
+              <text key={l.name} x={p.x} y={p.y} textAnchor="middle" fontSize="24" fontWeight="600" letterSpacing="3" fill="#a39b93" style={{ textTransform: 'uppercase' }}>
+                {l.name}
+              </text>
+            ) : (
+              <text key={l.name} x={p.x} y={p.y} textAnchor="middle" fontSize="26" fontStyle="italic" fill="#7d9cc0">
+                {l.name}
+              </text>
+            );
+          })}
         </svg>
         {[...byPlace.entries()].map(([key, list]) => {
           const p = PLACES[key];
           if ('remote' in p) return null;
+          const at = project(p.lon, p.lat);
           const on = key === place;
           return (
             <button
@@ -232,29 +258,37 @@ export function MapView({ apps, place, onPlace }: { apps: DemoApplication[]; pla
               aria-pressed={on}
               aria-label={`${p.label}, ${list.length} ${list.length === 1 ? 'application' : 'applications'}`}
               onClick={onPlace ? () => onPlace(key) : undefined}
-              className={cn(
-                'absolute flex h-7 min-w-7 -translate-x-1/2 -translate-y-full items-center justify-center rounded-full border-2 px-1.5 text-xs font-semibold tabular-nums transition-colors',
-                on ? 'border-white bg-stone-950 text-white' : 'border-white bg-brand-300 text-stone-950 hover:bg-brand-400',
-              )}
-              style={{ left: `${(p.x / 400) * 100}%`, top: `${(p.y / 260) * 100}%` }}
+              className={cn('group absolute -translate-x-1/2 -translate-y-full pb-1.5 transition-transform duration-200', on ? 'z-10 scale-110' : 'hover:scale-105')}
+              style={{ left: `${(at.x / BAY_MAP.w) * 100}%`, top: `${(at.y / BAY_MAP.h) * 100}%` }}
             >
-              {list.length}
+              <span className={cn('flex items-center gap-1 rounded-full bg-white p-1 shadow-[0_6px_16px_rgb(28_25_23/0.16)] ring-1', on ? 'ring-2 ring-stone-900' : 'ring-stone-900/10')}>
+                <span className="flex -space-x-1.5">
+                  {list.map((a) => (
+                    <CompanyMark key={a.id} company={a.company} className="size-7 rounded-full ring-2 ring-white" />
+                  ))}
+                </span>
+                {list.length > 1 && <span className="pr-1.5 pl-0.5 text-xs font-semibold tabular-nums text-stone-900">{list.length}</span>}
+              </span>
+              {/* Pointer under the bubble, on the exact spot. */}
+              <span aria-hidden className={cn('absolute bottom-0 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px] bg-white ring-1', on ? 'ring-stone-900' : 'ring-stone-900/10')} style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }} />
             </button>
           );
         })}
       </div>
-      <div className="flex h-36 shrink-0 flex-col gap-2 md:h-auto md:w-64">
-        <p className="flex items-center gap-1.5 text-sm font-medium text-stone-950">
+
+      {/* Applications at the selected place, floating over the ocean. */}
+      <div className="absolute top-3 left-3 flex max-h-[calc(100%-1.5rem)] w-[min(15rem,calc(100%-1.5rem))] flex-col gap-2 rounded-xl bg-white/92 p-3 shadow-[0_8px_24px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06] backdrop-blur-sm">
+        <p className="flex items-center gap-1.5 text-[13px] font-medium text-stone-950">
           <Icon name="pin" size={14} />
-          {PLACES[place].label}
-          <span className="font-normal text-stone-500">{selected.length}</span>
+          <span className="truncate">{PLACES[place].label}</span>
+          <span className="ml-auto text-xs font-normal tabular-nums text-stone-500">{selected.length}</span>
         </p>
-        <ul aria-live="polite" className="site-scroll-quiet flex min-h-0 flex-1 list-none flex-col gap-1.5 overflow-y-auto">
+        <ul aria-live="polite" className="site-scroll-quiet flex min-h-0 list-none flex-col gap-1.5 overflow-y-auto">
           {selected.map((a) => (
-            <li key={a.id} className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-white p-2">
-              <CompanyMark company={a.company} className="size-7 text-xs" />
+            <li key={a.id} className="flex items-center gap-2.5 rounded-lg bg-white p-2 ring-1 ring-stone-900/[0.06]">
+              <CompanyMark company={a.company} className="size-7 rounded-md text-xs" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium text-stone-950">{a.company.name}</span>
+                <span className="block truncate text-[13px] font-medium text-stone-950">{a.company.name}</span>
                 <span className="block truncate text-xs text-stone-500">{a.title}</span>
               </span>
             </li>
@@ -265,7 +299,7 @@ export function MapView({ apps, place, onPlace }: { apps: DemoApplication[]; pla
             type="button"
             aria-pressed={place === 'remote'}
             onClick={onPlace ? () => onPlace('remote') : undefined}
-            className={cn('inline-flex h-8 shrink-0 items-center gap-2 self-start rounded-full border px-3 text-xs font-medium', place === 'remote' ? 'border-transparent bg-stone-950 text-white' : 'border-stone-200 bg-white text-stone-700')}
+            className={cn('inline-flex h-8 shrink-0 items-center gap-2 self-start rounded-full px-3 text-xs font-medium ring-1', place === 'remote' ? 'bg-stone-950 text-white ring-transparent' : 'bg-white text-stone-700 ring-stone-900/10')}
           >
             Remote
             <span className="tabular-nums opacity-70">{remote.length}</span>

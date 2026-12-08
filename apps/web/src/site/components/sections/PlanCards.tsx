@@ -34,14 +34,20 @@ const FEATURE_LOGOS: { match: RegExp; logos: { name: string; src: string }[] }[]
       { name: 'Outlook', src: brandLogoMarkUrl('outlook.com') },
     ],
   },
-  { match: /calendar sync/i, logos: [{ name: 'Google Calendar', src: google('idMX2_OMSc') }] },
+  {
+    match: /calendar sync/i,
+    logos: [
+      { name: 'Google Calendar', src: google('idMX2_OMSc') },
+      { name: 'Outlook', src: brandLogoMarkUrl('outlook.com') },
+    ],
+  },
 ];
 
-/** Plus and Max sit on a colour wash drawn like the page background (founder, 8 Dec 2026): blue for Plus, pink-red for Max. */
+/** White cards; the colour lives in the plan tag (founder, 8 Dec 2026). Plus keeps a slightly darker contour. */
 const CARD: Record<string, string> = {
   free: 'border border-stone-200 bg-white',
-  plus: 'plan-wash plan-wash-plus',
-  max: 'plan-wash plan-wash-max',
+  plus: 'border border-stone-300 bg-white',
+  max: 'border border-stone-200 bg-white',
 };
 
 export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: PricingPlan[]; variant: 'compact' | 'full' }) {

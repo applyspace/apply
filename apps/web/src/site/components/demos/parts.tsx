@@ -26,7 +26,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus } from './data';
 import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
-import { brandIconUrl } from '@/lib/brandfetch';
+import { brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
 
 const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
@@ -83,7 +83,7 @@ export function CompanyMark({ company, className }: { company: Company; classNam
     return (
       <span aria-hidden className={cn('flex size-9 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-stone-900/[0.07]', className)}>
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative logo from Brandfetch's CDN */}
-        <img src={brandIconUrl(company.domain)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+        <img src={company.symbol ? brandSymbolUrl(company.domain) : brandIconUrl(company.domain)} alt="" loading="lazy" decoding="async" className={company.symbol ? 'size-full object-contain p-[18%]' : 'size-full object-cover'} />
       </span>
     );
   return (

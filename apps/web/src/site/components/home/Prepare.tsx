@@ -7,8 +7,9 @@ import { homeStories } from '@/site/content/home';
 export function Prepare() {
   return (
     <Story id="prepare" story={homeStories.prepare}>
-      <div className="mx-auto max-w-[1120px] rounded-2xl shadow-[0_24px_60px_rgb(44_13_41/0.07)]">
-        <DemoIsland demo="interviews" label="Interview prep demo, try the rounds" props={{ autoplay: true, wide: true }}>
+      {/* A still screen that plays by itself (founder, 8 Dec 2026): nothing inside reacts to the pointer or the keyboard. */}
+      <div inert className="pointer-events-none mx-auto max-w-[1120px] rounded-2xl shadow-[0_24px_60px_rgb(44_13_41/0.07)] select-none">
+        <DemoIsland demo="interviews" label="Interview prep, walking through the rounds by itself" props={{ autoplay: true, wide: true }}>
           <InterviewScreen state={INTERVIEW_INITIAL} wide />
         </DemoIsland>
       </div>
