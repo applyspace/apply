@@ -3,10 +3,11 @@ import { SoonBadge } from './SoonBadge';
 import { CtaButton } from '@/site/components/ui/CtaButton';
 import { homeSections } from '@/site/content/home';
 import type { Locale } from '@/site/lib/i18n';
+import { APP_WASH } from '@/site/lib/wash';
 
 /**
  * The apps (founder, 7 Dec 2026, from the v3 home): desktop app, mobile app and Chrome extension, each with a small
- * piece of the product (AppArt, founder 8 Dec 2026) on its own soft colour wash (`.home-app-art` in site.css).
+ * piece of the product (AppArt, founder 8 Dec 2026) on its own pale wash (`APP_WASH`, `.wash-*` in site.css).
  */
 export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
   const apps = homeSections.apps;
@@ -22,7 +23,7 @@ export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
         <ul className="mx-auto mt-12 grid max-w-[1120px] gap-4 sm:mt-16 md:grid-cols-3">
           {apps.items.map((app) => (
             <li key={app.key} className="flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white">
-              <div className="home-app-art" data-app={app.key}>
+              <div className={`home-app-art ${APP_WASH[app.key]}`}>
                 <AppArt name={app.key} />
               </div>
               <div className="flex flex-1 flex-col p-6 sm:p-7">

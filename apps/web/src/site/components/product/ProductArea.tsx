@@ -10,6 +10,7 @@ import { type ProductArea, type ProductAreaSlug, productAreas } from '@/site/con
 import { ui } from '@/site/content/ui';
 import type { Locale } from '@/site/lib/i18n';
 import { internalHref } from '@/site/lib/links';
+import { AREA_WASH } from '@/site/lib/wash';
 import { DownloadButton } from '@/site/components/ui/DownloadButton';
 
 /** The home visual of each step, reused as the page's main picture (still, like on the home). */
@@ -34,7 +35,7 @@ export function AreaCards({ locale, except, className }: { locale: Locale; excep
       {list.map((a) => (
         <li key={a.slug}>
           <Link href={internalHref(locale, `/product/${a.slug}`)} className="site-menu-card product-area-card">
-            <span className="site-menu-art" data-area={a.slug}>
+            <span className={`site-menu-art ${AREA_WASH[a.slug]}`}>
               <MenuArt name={a.slug} />
             </span>
             <span className="site-menu-title">
