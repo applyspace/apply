@@ -22,9 +22,9 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   return (
     <ul className="mx-auto grid max-w-[1280px] list-none gap-6 px-4 sm:px-6 md:grid-cols-3">
       {plans.map((p) => (
-        // Translucent white cards, so the page's wash shows through, with one contour for all three; the colour lives in
-        // the plan tag (founder, 8 Dec 2026).
-        <li key={p.key} className="relative isolate flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/60 p-7 backdrop-blur-xl">
+        // Bright, nearly white cards, still a little translucent so the page's wash shows through (founder, 8 Dec 2026),
+        // with one contour for all three; the colour lives in the plan tag.
+        <li key={p.key} className="relative isolate flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/85 p-7 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <PlanTag plan={p.key} label={t.planTag[p.key]} size="md" />
           </div>
