@@ -47,7 +47,6 @@ export type Ui = {
   choosePlan: (name: string) => string;
   footerProduct: string;
   footerResources: string;
-  footerContact: string;
   footerFeatures: string;
   footerConnections: string;
   footerPricing: string;
@@ -113,13 +112,12 @@ const en: Ui = {
   choosePlan: (name) => `Choose ${name}`,
   footerProduct: 'Product',
   footerResources: 'Resources',
-  footerContact: 'Contact support',
   footerFeatures: 'Features',
   footerConnections: 'Connections',
   footerPricing: 'Pricing',
   footerDesktop: 'Download',
   footerGuides: 'Guides',
-  footerWhatsNew: "What's New",
+  footerWhatsNew: "What's new",
   footerHelp: 'Help center',
   language: 'Language',
   download: 'Download for macOS',

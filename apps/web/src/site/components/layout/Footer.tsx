@@ -40,8 +40,8 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
       links: [
         { label: t.footerGuides, href: internalHref(locale, '/guides') },
         { label: t.footerHelp, href: internalHref(locale, '/help-center') },
+        // No support contact in the footer (founder, 8 Dec 2026).
         ...settings.social.map((s) => ({ label: s.label, href: s.url, external: true })),
-        ...(settings.contactEmail ? [{ label: t.footerContact, href: `mailto:${settings.contactEmail}`, external: true }] : []),
       ],
     },
     {
