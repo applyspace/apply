@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import { Attachment01Icon, CheckmarkCircle02Icon, Copy01Icon, Pdf01Icon, SparklesIcon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { Attachment01Icon, CheckmarkCircle02Icon, Pdf01Icon, PlusSignIcon, SparklesIcon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/site/lib/cn';
 import { brandIconUrl } from '@/lib/brandfetch';
@@ -13,8 +12,9 @@ import { BrandMark } from './Story';
 
 /**
  * The three Apply mockups (founder, 8 Dec 2026), each a short scene that loops while it is on screen: the offer is
- * read and its insights found, the letter is written, the form fills itself. Nothing mounts or unmounts during a
- * scene (only opacity and colour change), so nothing moves. The server and reduced motion show the last frame.
+ * read and its insights found, you write the letter with suggestions beside it, the form fills itself. Nothing mounts
+ * or unmounts during a scene (only opacity and colour change), so nothing moves. The server and reduced motion show
+ * the last frame.
  */
 function useScene(frames: number, ms: number) {
   const ref = useRef<HTMLDivElement>(null);
@@ -121,63 +121,104 @@ export function OfferArt() {
   );
 }
 
-const LETTER = 'I’ve spent six years designing mobile products end to end, most recently an ordering flow used by 30,000 people a day. Your'.split(' ');
+/**
+ * The letter as you write it (founder, 8 Dec 2026): the cover letter is a writing assistant, not a generator. The words
+ * are yours; one suggestion goes in where the caret is, then you go on. `at` is the frame a piece shows from.
+ */
+const LETTER: { text: string; at: number; inserted?: boolean }[] = [
+  { text: 'I’ve designed mobile products for six years,', at: 0 },
+  { text: 'most', at: 2 },
+  { text: 'recently', at: 4 },
+  { text: 'an ordering flow used by 30,000 people a day', at: 12, inserted: true },
+  { text: '.', at: 18 },
+  { text: 'Your', at: 20 },
+];
+/** Beside the letter: the offer's must-haves and your own experience. The second one goes into the letter. */
+const SUGGESTIONS = [
+  { label: 'Must-have', text: 'Portfolio of mobile work', dot: 'bg-[#e8b93f]', at: 7 },
+  { label: 'From your experience', text: 'Ordering flow, 30,000 users', dot: 'bg-[#E2B8FF]', at: 8, picked: true },
+];
+const PRESS = 10;
+const INSERT = 12;
+const SETTLE = 16;
 
-/** Block 2: the letter writes itself from the profile and the offer, a few words at a time. Frames of 140ms. */
+/**
+ * Block 2: you write, mid-sentence, the caret at the end of your words; the suggestions come in beside the letter, one
+ * is picked and goes in, lit for a moment, and you write on. 28 frames of 300ms.
+ */
 export function LetterArt() {
-  const frames = LETTER.length + 26;
-  const { ref, t } = useScene(frames, 140);
-  const words = Math.min(LETTER.length, Math.max(0, t - 4));
-  const done = words === LETTER.length;
+  const { ref, t } = useScene(28, 300);
+  // The caret follows the last piece shown.
+  const last = LETTER.reduce((n, p, i) => (t >= p.at ? i : n), 0);
   return (
-    <Card ref={ref} size="sm" className={card}>
-      <CardHeader>
-        <CardTitle className="text-sm font-semibold tracking-tight">Cover letter</CardTitle>
-        <CardDescription className="text-xs">Airbnb · Senior Product Designer</CardDescription>
-        <CardAction>
-          {/* Fixed width, so the badge never jumps between its two words. */}
-          <Badge variant="secondary" className="w-[76px] justify-center gap-1">
-            {!done && <Ico icon={SparklesIcon} className="size-3 text-[#b98a1d] motion-safe:animate-pulse" />}
-            {done ? 'Draft' : 'Writing'}
-          </Badge>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <p className="mb-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          <Ico icon={CheckmarkCircle02Icon} className="size-3.5 text-[#2f7a4e]" />
-          From your profile and the job post
-        </p>
-        <div className="space-y-2 rounded-xl border border-border p-3 text-[12.5px] leading-[1.6] text-foreground/80">
-          <p className={cn('transition-opacity duration-300', t >= 2 ? 'opacity-100' : 'opacity-0')}>Hello Airbnb team,</p>
-          <p>
-            {LETTER.map((w, i) => (
-              <span key={i} className={cn('transition-opacity duration-200', i < words ? 'opacity-100' : 'opacity-0')}>
-                {w}
-                {i === words - 1 && <span className="-mr-[1.5px] ml-0.5 inline-block h-[1.05em] w-[1.5px] translate-y-[2px] bg-foreground motion-safe:animate-pulse" />}{' '}
-              </span>
-            ))}
-          </p>
-        </div>
-      </CardContent>
-      <CardFooter className="gap-2 border-t-0 bg-transparent">
-        <Button variant="outline" size="sm" tabIndex={-1}>
-          <Ico icon={Copy01Icon} />
-          Copy
-        </Button>
-        <Button size="sm" tabIndex={-1} className={cn('ml-auto transition-opacity duration-300', done ? 'opacity-100' : 'opacity-40')}>
-          Use this draft
-        </Button>
-      </CardFooter>
-    </Card>
+    <div ref={ref}>
+      <Card size="sm" className={cn(card, 'gap-3 data-[size=sm]:gap-3')}>
+        <CardHeader>
+          <CardTitle className="text-sm font-semibold tracking-tight">Cover letter</CardTitle>
+          <CardDescription className="text-xs">Airbnb · Senior Product Designer</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2 rounded-xl border border-border p-3 text-[12.5px] leading-[1.6] text-foreground/80">
+            <p>Hello Airbnb team,</p>
+            <p>
+              {LETTER.map((p, i) => (
+                <span key={p.text} className={cn('transition-opacity duration-200', t >= p.at ? 'opacity-100' : 'opacity-0')}>
+                  {i > 0 && p.text !== '.' && ' '}
+                  {/* The caret is this piece's ::after, so it follows the end of its last line and takes no room. */}
+                  <span
+                    className={cn(
+                      'rounded-[4px] transition-colors duration-500',
+                      p.inserted && t >= INSERT && t < SETTLE ? 'bg-[#E2B8FF]/55' : 'bg-transparent',
+                      i === last && "after:ml-px after:-mr-[2.5px] after:inline-block after:h-[1.05em] after:w-[1.5px] after:translate-y-[2px] after:bg-foreground after:content-[''] motion-safe:after:animate-pulse",
+                    )}
+                  >
+                    {p.text}
+                  </span>
+                </span>
+              ))}
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+      <Card size="sm" className={cn(card, fade, shown(t >= 6), 'relative -mt-3.5 -mr-3 ml-auto w-[88%] gap-2 py-3 data-[size=sm]:gap-2 data-[size=sm]:py-3')}>
+        <CardHeader className="flex items-center gap-1.5">
+          <Ico icon={SparklesIcon} className="text-[#b98a1d]" />
+          <CardTitle className="text-xs font-semibold">Suggestions</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-1.5">
+          {SUGGESTIONS.map((g) => {
+            const pressed = g.picked && t >= PRESS && t < INSERT;
+            const added = g.picked && t >= INSERT;
+            return (
+              <div key={g.label} className={cn('relative rounded-lg border px-2.5 py-1.5 transition-[opacity,translate,background-color,border-color] duration-500 ease-out', shown(t >= g.at), pressed ? 'border-foreground/15 bg-muted' : 'border-border bg-transparent')}>
+                <span className="flex items-center gap-1.5 pr-6 text-[10.5px] text-muted-foreground">
+                  <span aria-hidden className={cn('size-1.5 rounded-full', g.dot)} />
+                  {g.label}
+                </span>
+                <span className="block truncate text-[12px] font-medium text-foreground">{g.text}</span>
+                <span className={cn('absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-md transition-colors duration-300', added ? 'bg-[#d3ecdc] text-[#1f5f3d]' : 'bg-muted text-muted-foreground')}>
+                  <Ico icon={PlusSignIcon} className={cn('absolute size-3 transition-opacity duration-300', added ? 'opacity-0' : 'opacity-100')} />
+                  <Ico icon={Tick02Icon} className={cn('absolute size-3 transition-opacity duration-300', added ? 'opacity-100' : 'opacity-0')} />
+                </span>
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
+    </div>
   );
 }
 
-/** Block 3: the application form fills itself from the profile, then the documents attach. 14 frames of 550ms. */
+/**
+ * Block 3: the application form fills itself from the profile, the cover letter included (founder, 8 Dec 2026), then
+ * the documents attach. 14 frames of 550ms.
+ */
 export function AutofillArt() {
   const { ref, t } = useScene(14, 550);
   const fields = [
     { k: 'Full name', v: 'John Doe' },
     { k: 'Email', v: 'john.doe@mail.com' },
+    { k: 'Cover letter', v: 'Hello Airbnb team, I’ve designed mobile products for six years, most recently an ordering flow…' },
   ];
   const docs = [
     { name: 'CV - John Doe.pdf', meta: 'PDF · 240 KB', icon: Pdf01Icon },
@@ -188,26 +229,25 @@ export function AutofillArt() {
       <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
         <AirbnbLogo className="row-span-2 size-8 rounded-lg" />
         <CardTitle className="text-sm font-semibold tracking-tight">Apply to Airbnb</CardTitle>
-        <CardDescription className={cn('flex items-center gap-1 text-xs transition-colors duration-500', t >= 8 ? 'text-[#2f7a4e]' : 'text-muted-foreground')}>
+        <CardDescription className={cn('flex items-center gap-1 text-xs transition-colors duration-500', t >= 9 ? 'text-[#2f7a4e]' : 'text-muted-foreground')}>
           <Ico icon={CheckmarkCircle02Icon} className="size-3.5" />
-          {t >= 8 ? 'Filled from your profile' : 'Filling from your profile'}
+          {t >= 9 ? 'Filled from your profile' : 'Filling from your profile'}
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-2.5">
+      <CardContent className="space-y-2">
         {fields.map((f, i) => (
-          <div key={f.k} className="space-y-1">
+          <div key={f.k} className="space-y-0.5">
             <p className="text-[11px] font-medium text-muted-foreground">{f.k}</p>
             <div className="relative">
-              <Input readOnly tabIndex={-1} value={t >= 1 + i * 2 ? f.v : ''} className="h-8 rounded-lg bg-muted/60 pr-8 text-[12.5px] md:text-[12.5px]" />
+              <Input readOnly tabIndex={-1} value={t >= 1 + i * 2 ? f.v : ''} className="h-7 rounded-lg bg-muted/60 pr-8 text-[12.5px] text-ellipsis md:text-[12.5px]" />
               <Ico icon={Tick02Icon} className={cn('absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-[#2f8a57] transition-opacity duration-300', t >= 2 + i * 2 ? 'opacity-100' : 'opacity-0')} />
             </div>
           </div>
         ))}
-        <p className="pt-1 text-[11px] font-medium text-muted-foreground">Attachments</p>
-        <ul className="space-y-1.5">
+        <ul className="space-y-1.5 pt-1">
           {docs.map((d, i) => (
-            <li key={d.name} className={cn('flex items-center gap-2.5 rounded-lg border border-border px-2.5 py-2', fade, shown(t >= 5 + i))}>
-              <span className="flex size-7 items-center justify-center rounded-md bg-muted text-muted-foreground">
+            <li key={d.name} className={cn('flex items-center gap-2.5 rounded-lg border border-border px-2.5 py-1.5', fade, shown(t >= 7 + i))}>
+              <span className="flex size-6 items-center justify-center rounded-md bg-muted text-muted-foreground">
                 <Ico icon={d.icon} />
               </span>
               <span className="min-w-0 flex-1">

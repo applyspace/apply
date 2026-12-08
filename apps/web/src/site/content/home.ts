@@ -29,11 +29,13 @@ export const homeStories = {
   apply: {
     // The caption titles are short sentences, the old title one of them (8 Dec 2026); the texts fill two full lines,
     // never more (founder, 8 Dec 2026). The feature names stay as they are everywhere else (menu, plans, /features).
+    // The cover letter is a writing assistant: you write, with the offer's must-haves and your experience beside you;
+    // it writes no first draft (founder, 8 Dec 2026).
     title: 'Make every application count.',
     points: [
       { title: 'Every offer, decoded.', text: 'Must-haves and nice-to-haves pulled out of the post, matched against your profile before you apply.' },
-      { title: 'Your first draft, already written.', text: 'A first draft from your profile, your resume and the offer, written with your own AI account.' },
-      { title: 'Forms that fill themselves.', text: 'Forms filled in from your profile, resume and portfolio attached. Check every field, then send.' },
+      { title: 'A letter that sounds like you.', text: 'You write it, with the offer’s must-haves and your own experience right beside you.' },
+      { title: 'Every form, filled in seconds.', text: 'Name, contact details, resume, portfolio and cover letter: every field filled in automatically, ready to apply.' },
     ],
   },
   track: {
