@@ -45,7 +45,7 @@ export const productAreas: ProductArea[] = [
     features: [
       { title: 'Job offer insights', text: 'What the role asks for, what matches your profile and what is missing.' },
       // A writing assistant: you write, it writes no first draft (founder, 8 Dec 2026).
-      { title: 'Cover letter assistant', text: 'You write it, helped by the offer analysis and your experience, with your own AI account.' },
+      { title: 'Cover letter assistant', text: 'Written in your own words, helped by the offer analysis and your experience.' },
       { title: 'Application autofill', text: 'Forms filled from your resume and profile.' },
       { title: 'Your documents, ready', text: 'Resume, portfolio and profile attached to each application.' },
     ],

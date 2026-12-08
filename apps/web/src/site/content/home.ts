@@ -28,13 +28,13 @@ export const homeStories = {
   },
   apply: {
     // The caption titles are short sentences, the old title one of them (8 Dec 2026); the texts fill two full lines,
-    // never more (founder, 8 Dec 2026). The feature names stay as they are everywhere else (menu, plans, /features).
-    // The cover letter is a writing assistant: you write, with the offer's must-haves and your experience beside you;
-    // it writes no first draft (founder, 8 Dec 2026).
+    // never more, and the three are about the same length (founder, 8 Dec 2026). The feature names stay as they are
+    // everywhere else (menu, plans, /features). The cover letter is a writing assistant: written in your own words,
+    // helped by the offer analysis and your experience; it writes no first draft (founder, 8 Dec 2026).
     title: 'Make every application count.',
     points: [
       { title: 'Every offer, decoded.', text: 'Must-haves and nice-to-haves pulled from the post and matched against your profile.' },
-      { title: 'A letter that sounds like you.', text: 'You write it, with the offer’s must-haves and your own experience right beside you.' },
+      { title: 'A letter that sounds like you.', text: 'Written in your own words, helped by the offer analysis and your experience.' },
       { title: 'Every form, filled in seconds.', text: 'Name, contacts, resume, portfolio and cover letter: every field filled in, ready to apply.' },
     ],
   },
