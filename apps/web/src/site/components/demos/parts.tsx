@@ -9,7 +9,6 @@ import {
   Bookmark02Icon,
   Calendar03Icon,
   Clock01Icon,
-  Doc01Icon,
   FileUploadIcon,
   Home01Icon,
   JobSearchIcon,
@@ -19,7 +18,6 @@ import {
   Mic01Icon,
   MoreHorizontalIcon,
   Pdf01Icon,
-  Presentation01Icon,
   RefreshIcon,
   Search01Icon,
   Tick02Icon,
@@ -30,7 +28,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus, FileApp } from './data';
 import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
-import { brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
+import { brandAssetUrl, brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
 
 const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
@@ -84,14 +82,14 @@ export function Icon({ name, size = 14, strokeWidth = 1.8, className }: { name: 
 }
 
 /**
- * The app a prep file lives in (founder, 8 Dec 2026). Notion shows its Brandfetch mark. Brandfetch has no correct
- * Google Docs or Google Slides logo (checked 8 Dec 2026), so those show a neutral document or slides icon until the
- * official logo files are added: third-party logos are never redrawn.
+ * The app a prep file lives in (founder, 8 Dec 2026), with its logo from Brandfetch: Notion's symbol, and Google Docs
+ * and Google Slides from Google's own assets (checked in a browser, 8 Dec 2026). A PDF is a format, not an app: it
+ * keeps a plain file icon.
  */
 const FILE_APPS: Record<FileApp, { label: string; logo?: string; icon?: IconSvgElement }> = {
   notion: { label: 'Notion', logo: brandSymbolUrl('notion.so') },
-  docs: { label: 'Google Docs', icon: Doc01Icon },
-  slides: { label: 'Google Slides', icon: Presentation01Icon },
+  docs: { label: 'Google Docs', logo: brandAssetUrl('id6O2oGzv-', 'id9yxSb4R3') },
+  slides: { label: 'Google Slides', logo: brandAssetUrl('id6O2oGzv-', 'idY7x55JLN') },
   pdf: { label: 'PDF', icon: Pdf01Icon },
 };
 

@@ -1377,16 +1377,30 @@ body:not(:has(#home-title))::before {
 }
 
 /* Home Integrations (founder, 8 Dec 2026): soft tiles joined by a small waisted bridge, as in their reference. */
-/* Connections (founder, 8 Dec 2026): one tight group of tiles, eight a row on wide screens, four on phones. */
+/*
+ * Connections (founder, 8 Dec 2026): one row of tiles that overlap and tilt a little (--r, --y from Integrations.tsx),
+ * each held apart from the one under it by a white ring. The tile shrinks with the screen so the nine stay on one
+ * row down to 320px. On hover a tile straightens and lifts (motion-safe only).
+ */
 .integration-group {
-  --tile: clamp(64px, 9vw, 96px);
-  --gap: clamp(10px, 1.4vw, 14px);
-  max-width: calc(var(--tile) * 8 + var(--gap) * 7);
+  --tile: clamp(36px, 11.5vw, 96px);
 }
-/* Under 640px the eight tiles sit four and four, never seven and one. */
-@media (max-width: 639.98px) {
-  .integration-group {
-    max-width: calc(var(--tile) * 4 + var(--gap) * 3);
+.integration-tile {
+  transform: translateY(calc(var(--tile) * var(--y, 0))) rotate(var(--r, 0deg));
+  box-shadow:
+    0 0 0 3px #fff,
+    0 12px 24px -12px rgb(44 13 41 / 0.28);
+}
+.integration-tile + .integration-tile {
+  margin-left: calc(var(--tile) * -0.18);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .integration-tile {
+    transition: transform 300ms var(--ease-site);
+  }
+  .integration-tile:hover {
+    z-index: 1;
+    transform: translateY(calc(var(--tile) * -0.08)) rotate(0deg);
   }
 }
 
