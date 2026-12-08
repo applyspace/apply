@@ -27,13 +27,13 @@ export const homeStories = {
     points: [],
   },
   apply: {
-    // Shorter title, captions on two lines at most, "Application autofill" (founder, 8 Dec 2026).
+    // Shorter title, "Application autofill"; captions written longer, about three lines (founder, 8 Dec 2026).
     title: 'Every offer, decoded.',
     lead: 'Read between the lines of a job post, then answer it with the right words.',
     points: [
-      { title: 'Job offer insights', text: 'Must-haves and nice-to-haves, pulled out of the post for you.' },
-      { title: 'Cover letter assistant', text: 'A first draft from your profile and the offer, ready to edit.' },
-      { title: 'Application autofill', text: 'Forms filled from your profile, CV and portfolio attached.' },
+      { title: 'Job offer insights', text: 'Must-haves, nice-to-haves and the details between the lines, pulled out of the post and matched against your profile, so you know where you stand before you apply.' },
+      { title: 'Cover letter assistant', text: 'A first draft written from your profile, your resume and the offer, with your own AI account. It sounds like you, and you keep the final word.' },
+      { title: 'Application autofill', text: 'Application forms filled in from your profile, with your resume and portfolio attached. You check every field, then send it in one go.' },
     ],
   },
   track: {
@@ -50,7 +50,7 @@ export const homeStories = {
   },
   integrations: {
     title: 'Plays well with your tools.',
-    lead: 'Works with your job boards, your mail, your calendar, your documents and your own AI.',
+    lead: 'Works with LinkedIn, your mail, your calendar and your own AI.',
     points: [],
   },
 } satisfies Record<string, HomeStory>;
@@ -63,6 +63,7 @@ export const homeStories = {
  * of its own; founder, 8 Dec 2026). Google Drive and Apple Calendar are left out: Brandfetch only
  * returns Google's G and iCloud for them. LinkedIn is a profile source, not a tool.
  */
+/** Connections (founder, 8 Dec 2026): LinkedIn, Gmail, Google Calendar, Outlook, Claude, ChatGPT, Gemini. No docs tools. */
 export const homeIntegrations: HomeIntegrationGroup[] = [
   {
     label: 'Mail',
@@ -85,13 +86,6 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
       { name: 'Claude', logo: { symbol: 'claude.ai' } },
       { name: 'ChatGPT', logo: { symbol: 'openai.com' }, size: 'size-12' },
       { name: 'Gemini', logo: { brand: 'id6O2oGzv-', asset: 'idYgLxDNTi' } },
-    ],
-  },
-  {
-    label: 'Docs',
-    items: [
-      { name: 'Dropbox', logo: { symbol: 'dropbox.com' }, size: 'size-14' },
-      { name: 'Notion', logo: { symbol: 'notion.so' } },
     ],
   },
 ];

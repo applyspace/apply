@@ -1,3 +1,4 @@
+import { FunnelLines } from './FunnelLines';
 import { BrandMark, Story } from './Story';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -6,11 +7,8 @@ import { homeSections, homeStories } from '@/site/content/home';
 
 const boards = homeSections.boards.items;
 
-/** The board icons: 52px squares, 12px apart. The funnel's lines start at the middle of each one. */
+/** The board icons: 52px squares. The funnel's lines start at the right of each one (FunnelLines). */
 const ROW = 52;
-const GAP = 12;
-const HEIGHT = boards.length * ROW + (boards.length - 1) * GAP;
-const MID = HEIGHT / 2;
 
 /** A loose stack, not a straight column (founder, 7 Dec 2026): each icon shifted and tilted a little. */
 const OFFSET = [0, 52, 18, 70, 30, 84, 6, 44];
@@ -38,33 +36,28 @@ const RESULTS = [
 export function Connect({ bare = false }: { bare?: boolean }) {
   return (
     <Story id="connect" story={homeStories.connect} bare={bare} eyebrow="Find">
-      <div className="mx-auto grid max-w-[1120px] items-center gap-10 lg:grid-cols-[var(--col)_minmax(64px,1fr)_580px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
+      <div className="relative mx-auto grid max-w-[1120px] items-center gap-10 lg:grid-cols-[var(--col)_minmax(64px,1fr)_580px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
         <div>
           <ul aria-label="Job boards" className="flex flex-wrap gap-2 sm:gap-3 lg:flex-col">
             {boards.map((b, i) => (
               <li key={b.domain} title={b.name} className="relative w-fit lg:ml-(--x)" style={{ ['--x' as string]: `${OFFSET[i % OFFSET.length]}px` }}>
                 <span
+                  data-funnel-source
                   className="block size-[52px] overflow-hidden rounded-[14px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.08),0_6px_16px_rgb(44_13_41/0.08)]"
                   style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
                 >
                   <BrandMark src={brandIconUrl(b.domain)} className="size-full object-cover" />
                 </span>
                 <span className="sr-only">{b.name}</span>
-                {/* The start of the funnel's line, from the icon to the edge of the column. */}
-                <span aria-hidden className="home-funnel-lead absolute top-1/2 left-full hidden lg:block" style={{ width: SPREAD - OFFSET[i % OFFSET.length] }} />
               </li>
             ))}
           </ul>
         </div>
 
-        <svg aria-hidden className="home-funnel hidden w-full lg:block" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" style={{ height: HEIGHT }}>
-          {boards.map((b, i) => {
-            const y = i * (ROW + GAP) + ROW / 2;
-            return <path key={b.domain} d={`M0 ${y} C 55 ${y}, 45 ${MID}, 100 ${MID}`} />;
-          })}
-        </svg>
+        {/* The middle column only makes room for the lines, drawn over the whole grid by FunnelLines. */}
+        <div aria-hidden className="hidden lg:block" />
 
-        <div aria-hidden inert className="min-w-0">
+        <div aria-hidden inert data-funnel-target className="relative z-[1] min-w-0">
           <Card size="sm" className="gap-0 rounded-2xl py-0 text-left data-[size=sm]:gap-0 data-[size=sm]:py-0 shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
             {/* Simple and visual (founder, 8 Dec 2026): a title and the count of new offers, no filters. */}
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
@@ -98,6 +91,7 @@ export function Connect({ bare = false }: { bare?: boolean }) {
             </ul>
           </Card>
         </div>
+        <FunnelLines />
       </div>
     </Story>
   );

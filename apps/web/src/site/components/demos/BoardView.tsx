@@ -5,7 +5,7 @@ import { CompanyMark, Icon } from './parts';
 import { cn } from '@/site/lib/cn';
 
 /** Board lanes; Rejected is drawn apart, under them. */
-const LANES = BOARD_COLUMNS.filter((s) => s !== 'rejected');
+const LANES = BOARD_COLUMNS;
 
 export type BoardDrag = { id: string; x: number; y: number; width: number };
 
@@ -18,8 +18,6 @@ export type BoardViewProps = {
   compact?: boolean;
   /** Load the logos at once (the hero board is on screen from the start). */
   eager?: boolean;
-  /** Show the Rejected bin under the lanes on wide screens (off in the hero, where the card fades out at the bottom). */
-  bin?: boolean;
   drag?: BoardDrag | null;
   over?: DemoStatus | null;
   menu?: string | null;
@@ -38,10 +36,9 @@ export type BoardViewProps = {
  * the live demo (BoardDemo, ApplicationsDemo) share it, so hydration swaps identical markup.
  */
 export function BoardView(props: BoardViewProps) {
-  const { apps, mobileColumn, idPrefix, compact, drag, over, onMobileColumn, bin = true } = props;
+  const { apps, mobileColumn, idPrefix, compact, drag, over, onMobileColumn } = props;
   const count = (s: DemoStatus) => apps.filter((a) => a.status === s).length;
   const dragged = drag ? apps.find((a) => a.id === drag.id) : undefined;
-  const rejected = apps.filter((a) => a.status === 'rejected');
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
@@ -68,7 +65,7 @@ export function BoardView(props: BoardViewProps) {
         ))}
       </div>
 
-      <div className={cn('min-h-0 flex-1 gap-3', mobileColumn === 'rejected' ? 'hidden md:flex' : 'flex')}>
+      <div className={cn('min-h-0 flex-1 gap-3', 'flex')}>
         {LANES.map((s) => {
           const items = apps.filter((a) => a.status === s);
           return (
@@ -103,37 +100,6 @@ export function BoardView(props: BoardViewProps) {
         })}
       </div>
 
-      {/* Rejected sits apart, like a bin under the board (founder, 8 Dec 2026): still a drop target. */}
-      <section
-        data-col="rejected"
-        aria-label={`${STATUS_LABEL.rejected}, ${rejected.length}`}
-        className={cn(
-          // Phones: picked from the strip, the bin fills the board like any column, chips stacked.
-          'min-h-0 gap-3 rounded-xl border border-dashed border-stone-300 bg-stone-50/60 p-3 transition-[box-shadow,background-color] duration-150 max-md:flex-1 max-md:flex-col md:shrink-0 md:items-center md:px-3 md:py-2',
-          mobileColumn === 'rejected' ? 'flex' : 'hidden',
-          bin ? 'md:flex' : 'md:hidden',
-          over === 'rejected' && 'border-red-300 bg-red-50/60',
-        )}
-      >
-        <header className="flex shrink-0 items-center gap-2 text-stone-500">
-          <Icon name="trash" size={15} />
-          <h3 className="text-[13px] font-medium text-stone-700">{STATUS_LABEL.rejected}</h3>
-          <span className="text-[11px] tabular-nums">{rejected.length}</span>
-        </header>
-        <ul className="site-scroll-none flex min-h-0 min-w-0 flex-1 list-none gap-2 overflow-auto p-0.5 max-md:flex-col">
-          {rejected.length === 0 ? (
-            <li className="py-1.5 text-xs text-stone-500">Drop an application here</li>
-          ) : (
-            rejected.map((a) => (
-              <li key={a.id} data-card={a.id} onPointerDown={props.onPointerDown ? (e) => props.onPointerDown?.(e, a.id) : undefined} className={cn('flex shrink-0 items-center gap-2 rounded-lg bg-white py-1.5 pr-3 pl-1.5 opacity-75 ring-1 ring-stone-900/[0.06]', props.onPointerDown && 'md:cursor-grab', drag?.id === a.id && 'opacity-30')}>
-                <CompanyMark company={a.company} className="size-6 rounded-md" />
-                <span className="text-xs font-medium text-stone-700">{a.company.name}</span>
-                <span className="hidden text-xs text-stone-500 lg:inline">{a.title}</span>
-              </li>
-            ))
-          )}
-        </ul>
-      </section>
 
       {drag && dragged && (
         <div aria-hidden className="pointer-events-none fixed z-50 rotate-[1.5deg]" style={{ left: drag.x, top: drag.y, width: drag.width }}>

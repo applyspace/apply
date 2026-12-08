@@ -1,7 +1,7 @@
 import { DemoDay } from './DemoDay';
 import type { DemoApplication } from './data';
 import { PLACE_SHORT, RANGE, TODAY, WEEKS, ago, day, percent } from './data';
-import { CompanyMark, Icon, StatusBadge } from './parts';
+import { CompanyMark, Icon, StatusBadge, type DemoIconName } from './parts';
 import { cn } from '@/site/lib/cn';
 
 // ── Table ──────────────────────────────────────────────────────────────────
@@ -37,7 +37,7 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
         <thead className="sticky top-0 z-10 bg-white">
           <tr className="border-b border-stone-200 text-left text-xs text-stone-500">
             {/* Room for the company name (founder, 8 Dec 2026): the column keeps about a quarter of the table. */}
-            {head('company', 'Company', 'w-[44%] sm:w-[34%] lg:w-[24%]')}
+            {head('company', 'Company', 'w-[40%] sm:w-[26%] lg:w-[18%]')}
             <th scope="col" className="hidden px-4 py-2.5 font-medium lg:table-cell">
               Role
             </th>
@@ -91,7 +91,9 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
 // ── Timeline ───────────────────────────────────────────────────────────────
 
 type EventType = 'applied' | 'reply' | 'interview';
-const MARKER: Record<EventType, string> = { applied: 'bg-stone-400', reply: 'bg-brand-500', interview: 'bg-blue-500' };
+const MARKER: Record<EventType, string> = { applied: 'bg-stone-500', reply: 'bg-brand-500', interview: 'bg-blue-500' };
+/** Each event is an icon in its colour (founder, 8 Dec 2026: icons instead of dots, no legend). */
+const MARKER_ICON: Record<EventType, DemoIconName> = { applied: 'sent', reply: 'mail', interview: 'calendar' };
 const EVENT_LABEL: Record<EventType, string> = { applied: 'Applied', reply: 'Reply', interview: 'Interview' };
 
 function eventsOf(a: DemoApplication): { type: EventType; at: string }[] {
@@ -106,8 +108,6 @@ export type TimelinePick = { id: string; type: EventType } | null;
 /** Timeline layout (components/applications/TimelineLayout.tsx): one row per application, weeks, a line for today. */
 export function TimelineView({ apps, pick, onPick }: { apps: DemoApplication[]; pick: TimelinePick; onPick?: (p: TimelinePick) => void }) {
   const rows = [...apps].sort((a, b) => a.applied.localeCompare(b.applied));
-  const picked = pick ? apps.find((a) => a.id === pick.id) : undefined;
-  const pickedEvent = picked && pick ? eventsOf(picked).find((e) => e.type === pick.type) : undefined;
 
   return (
     <div className="flex h-full flex-col gap-2">
@@ -152,9 +152,11 @@ export function TimelineView({ apps, pick, onPick }: { apps: DemoApplication[]; 
                         aria-label={`${a.company.name}, ${EVENT_LABEL[e.type]}, ${day(e.at)}`}
                         aria-pressed={on}
                         onClick={onPick ? () => onPick(on ? null : { id: a.id, type: e.type }) : undefined}
-                        className={cn('absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white transition-transform hover:scale-125', MARKER[e.type], on && 'scale-125 ring-stone-950')}
+                        className={cn('absolute top-1/2 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white ring-2 ring-white transition-transform hover:scale-110', MARKER[e.type], on && 'scale-110 ring-stone-950')}
                         style={{ left: `${percent(e.at)}%` }}
-                      />
+                      >
+                        <Icon name={MARKER_ICON[e.type]} size={13} />
+                      </button>
                     );
                   })}
                 </div>
@@ -174,7 +176,9 @@ export function TimelineView({ apps, pick, onPick }: { apps: DemoApplication[]; 
           .sort((x, y) => y.e.at.localeCompare(x.e.at))
           .map(({ a, e }) => (
             <li key={`${a.id}-${e.type}`} className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-3 py-2">
-              <span aria-hidden className={cn('size-2.5 shrink-0 rounded-full', MARKER[e.type])} />
+              <span aria-hidden className={cn('flex size-6 shrink-0 items-center justify-center rounded-full text-white', MARKER[e.type])}>
+                <Icon name={MARKER_ICON[e.type]} size={13} />
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-stone-950">{a.company.name}</span>
                 <span className="block truncate text-xs text-stone-500">{EVENT_LABEL[e.type]}</span>
@@ -184,23 +188,6 @@ export function TimelineView({ apps, pick, onPick }: { apps: DemoApplication[]; 
           ))}
       </ul>
 
-      <div className="hidden min-h-6 items-center gap-4 px-1 text-xs text-stone-500 md:flex">
-        {(Object.keys(MARKER) as EventType[]).map((t) => (
-          <span key={t} className="inline-flex items-center gap-1.5">
-            <span aria-hidden className={cn('size-2 rounded-full', MARKER[t])} />
-            {EVENT_LABEL[t]}
-          </span>
-        ))}
-        <span aria-live="polite" className="ml-auto truncate text-stone-700">
-          {picked && pickedEvent ? (
-            <>
-              {picked.company.name}: {EVENT_LABEL[pickedEvent.type]} on <DemoDay iso={pickedEvent.at} />
-            </>
-          ) : (
-            'Select a marker'
-          )}
-        </span>
-      </div>
     </div>
   );
 }

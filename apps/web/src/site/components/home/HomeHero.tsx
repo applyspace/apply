@@ -43,7 +43,7 @@ export function HomeHero() {
       </div>
       <div id="download" className="home-card">
         {/* A still picture of the product (founder, 8 Dec 2026: not interactive), a true 16:9 window from sm on. */}
-        <div role="img" aria-label="The Applications board in Apply, with demo applications in Waiting, Interviewing, Accepted and the Rejected bin">
+        <div role="img" aria-label="The Applications board in Apply, with demo applications in Waiting, Interviewing and Accepted">
           <div inert className="pointer-events-none select-none">
             <AppWindow active="applications" className="sm:aspect-video">
               <HeroBoardScreen apps={APPLICATIONS} mobileColumn="waiting" idPrefix="hero" hint={null} />

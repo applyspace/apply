@@ -3,8 +3,7 @@ import { PageHeader } from './parts';
 
 /**
  * The hero screen: Applications page header (title and count only, founder 6 Dec 2026) above the Board.
- * Phones: a fixed height. From sm on, it fills a 16:9 window (founder, 8 Dec 2026); the Rejected bin sits at the
- * bottom, in the card's fade.
+ * Phones: a fixed height. From sm on, it fills a 16:9 window (founder, 8 Dec 2026) and fades out at the bottom.
  */
 export function HeroBoardScreen({ message = '', ...board }: BoardViewProps & { message?: string }) {
   return (

@@ -1313,7 +1313,6 @@ body::before {
   stroke: color-mix(in srgb, var(--foreground) 22%, transparent);
   stroke-width: 1.25;
   stroke-dasharray: 3 5;
-  vector-effect: non-scaling-stroke;
 }
 @media (prefers-reduced-motion: no-preference) {
   .home-funnel path {
@@ -1325,12 +1324,15 @@ body::before {
     stroke-dashoffset: -16;
   }
 }
-/* The few pixels from a shifted icon to the start of its line (Connect.tsx). */
-.home-funnel-lead {
-  height: 0;
-  border-top: 1.25px dashed color-mix(in srgb, var(--foreground) 22%, transparent);
+/* Offers sliding along the funnel into the list (FunnelLines.tsx, founder 8 Dec 2026). */
+.home-funnel-offer rect:first-child {
+  fill: #fff;
+  stroke: color-mix(in srgb, var(--foreground) 12%, transparent);
+  stroke-width: 1;
 }
-
+.home-funnel-offer-line {
+  fill: color-mix(in srgb, var(--foreground) 18%, transparent);
+}
 
 /* Titles of the home sections after the hero: smaller than the page titles (founder, 7 Dec 2026). */
 .home-story-title {

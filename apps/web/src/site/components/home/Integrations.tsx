@@ -24,13 +24,9 @@ export function Integrations() {
       seen.add(url);
       all.push(it);
     }
-  // Job boards first, then the tools, interleaved so the two kinds mix along the strip.
-  const boards: HomeIntegration[] = homeSections.boards.items.map((b) => ({ name: b.name, logo: { icon: b.domain }, fill: true }));
-  const mixed: HomeIntegration[] = [];
-  for (let i = 0; i < Math.max(boards.length, all.length); i++) {
-    if (boards[i]) mixed.push(boards[i]);
-    if (all[i]) mixed.push(all[i]);
-  }
+  // LinkedIn, then mail, calendar and AI: seven tiles, one row on wide screens.
+  const boards: HomeIntegration[] = homeSections.boards.items.filter((b) => b.name === 'LinkedIn').map((b) => ({ name: b.name, logo: { icon: b.domain }, fill: true }));
+  const mixed: HomeIntegration[] = [...boards, ...all];
   const label = [`Job boards: ${boards.map((b) => b.name).join(', ')}`, ...homeIntegrations.map((g) => `${g.label}: ${g.items.map((i) => i.name).join(', ')}`)].join('. ');
   return (
     <Story id="connections" story={homeStories.integrations} eyebrow="Connections">

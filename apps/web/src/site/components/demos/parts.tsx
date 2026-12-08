@@ -22,6 +22,8 @@ import {
   Search01Icon,
   Tick02Icon,
   Delete02Icon,
+  Mail01Icon,
+  SentIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus } from './data';
@@ -68,6 +70,8 @@ const ICONS = {
   tick: Tick02Icon,
   trash: Delete02Icon,
   profile: UserIcon,
+  mail: Mail01Icon,
+  sent: SentIcon,
 } satisfies Record<string, IconSvgElement>;
 
 export type DemoIconName = keyof typeof ICONS;
@@ -127,8 +131,10 @@ export function AppWindow({
     <div className={cn('flex overflow-hidden rounded-2xl border border-stone-200 bg-white text-left', className)}>
       <div aria-hidden className={cn('hidden shrink-0 flex-col border-r border-stone-200 bg-stone-50 lg:flex', rail ? 'w-14 items-center px-2 py-3' : 'w-52 p-3')}>
         <div className="flex items-center gap-2 px-2 py-1.5">
-          <span className="size-5 rounded-md bg-brand-300" />
-          {!rail && <span className="text-sm font-semibold tracking-tight text-stone-950">Apply</span>}
+          {/* The demo user's picture, an illustration (founder, 8 Dec 2026: a profile photo top left). */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny local illustration */}
+          <img src="/demo-avatar.svg" alt="" width={24} height={24} className="size-6 rounded-full ring-1 ring-stone-900/10" />
+          {!rail && <span className="text-sm font-semibold tracking-tight text-stone-950">Camille Aubert</span>}
         </div>
         <ul className="mt-4 flex list-none flex-col gap-0.5">
           {items.map((it) => (
@@ -141,10 +147,6 @@ export function AppWindow({
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex items-center gap-2 px-2 py-1.5">
-          <span className="flex size-6 items-center justify-center rounded-full bg-brand-100 text-[11px] font-semibold text-stone-950">CA</span>
-          {!rail && <span className="text-sm text-stone-700">Camille Aubert</span>}
-        </div>
       </div>
       <div className="min-w-0 flex-1">{children}</div>
     </div>

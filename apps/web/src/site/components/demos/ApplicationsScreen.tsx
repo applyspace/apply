@@ -96,7 +96,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
     return (
       <div className="min-w-0">
         <div className="-mx-4 flex justify-center-safe overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs(false)}</div>
-        {/* A true 16:9 window on wide screens, fading out at the bottom, so the Rejected bin stays in the fade (founder, 8 Dec 2026). */}
+        {/* A true 16:9 window on wide screens, fading out at the bottom (founder, 8 Dec 2026). */}
         <div className="mt-10 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-[0_24px_60px_rgb(44_13_41/0.07)] sm:mt-12 lg:aspect-video lg:[mask-image:linear-gradient(to_bottom,#000_89%,transparent)]">
           {/* A still screen (founder, 8 Dec 2026): no scroll, drag or click inside; only the view switch above works. */}
           <div inert className="pointer-events-none flex min-h-0 flex-1 flex-col select-none">

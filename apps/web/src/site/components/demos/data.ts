@@ -9,7 +9,8 @@
 export type DemoStatus = 'waiting' | 'interviewing' | 'accepted' | 'rejected' | 'ghosted';
 
 /** Board columns, in the product order (Ghosted and Withdrawn are left out to keep the demo readable). */
-export const BOARD_COLUMNS: DemoStatus[] = ['waiting', 'interviewing', 'accepted', 'rejected'];
+/** Rejected applications are not shown on the board (founder, 8 Dec 2026). */
+export const BOARD_COLUMNS: DemoStatus[] = ['waiting', 'interviewing', 'accepted'];
 
 export const STATUS_LABEL: Record<DemoStatus, string> = {
   waiting: 'Waiting for answer',

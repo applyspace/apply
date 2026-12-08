@@ -46,7 +46,7 @@ const en: Record<string, NavMenu> = {
     footer: { label: 'All features', href: '/features' },
     whatsNew: { title: 'Releases', href: '/releases' },
   },
-  // "Help" in the header (founder, 8 Dec 2026: no Resources page): the Help center and the guides.
+  // "Resources" in the header (founder, 8 Dec 2026), no Features entry here: Help center, Guides, Releases.
   '/help-center': {
     kind: 'list',
     entries: [

@@ -7,12 +7,12 @@ export const settings: SiteSettings = {
     'Apply brings your job search together: find the right offers, track your applications and prepare your interviews. Free to start.',
   nav: [
     { label: 'Product', href: '/product' },
-    { label: 'Help', href: '/help-center' },
+    { label: 'Resources', href: '/help-center' },
     { label: 'Pricing', href: '/pricing' },
   ],
   footerNav: [
     { label: 'Product', href: '/product' },
-    { label: 'Help', href: '/help-center' },
+    { label: 'Resources', href: '/help-center' },
     { label: 'Pricing', href: '/pricing' },
   ],
   social: [],
