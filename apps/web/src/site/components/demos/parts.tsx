@@ -9,6 +9,7 @@ import {
   Bookmark02Icon,
   Calendar03Icon,
   Clock01Icon,
+  Doc01Icon,
   FileUploadIcon,
   Home01Icon,
   JobSearchIcon,
@@ -18,6 +19,7 @@ import {
   Mic01Icon,
   MoreHorizontalIcon,
   Pdf01Icon,
+  Presentation01Icon,
   RefreshIcon,
   Search01Icon,
   Tick02Icon,
@@ -26,7 +28,7 @@ import {
   SentIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
-import type { Company, DemoStatus } from './data';
+import type { Company, DemoStatus, FileApp } from './data';
 import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
 import { brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
@@ -77,8 +79,36 @@ const ICONS = {
 export type DemoIconName = keyof typeof ICONS;
 
 /** Hugeicons, like the product. Decorative: the controls carry their own labels. */
-export function Icon({ name, size = 14, className }: { name: DemoIconName; size?: number; className?: string }) {
-  return <HugeiconsIcon icon={ICONS[name]} size={size} strokeWidth={1.8} className={cn('shrink-0', className)} aria-hidden />;
+export function Icon({ name, size = 14, strokeWidth = 1.8, className }: { name: DemoIconName; size?: number; strokeWidth?: number; className?: string }) {
+  return <HugeiconsIcon icon={ICONS[name]} size={size} strokeWidth={strokeWidth} className={cn('shrink-0', className)} aria-hidden />;
+}
+
+/**
+ * The app a prep file lives in (founder, 8 Dec 2026). Notion shows its Brandfetch mark. Brandfetch has no correct
+ * Google Docs or Google Slides logo (checked 8 Dec 2026), so those show a neutral document or slides icon until the
+ * official logo files are added: third-party logos are never redrawn.
+ */
+const FILE_APPS: Record<FileApp, { label: string; logo?: string; icon?: IconSvgElement }> = {
+  notion: { label: 'Notion', logo: brandSymbolUrl('notion.so') },
+  docs: { label: 'Google Docs', icon: Doc01Icon },
+  slides: { label: 'Google Slides', icon: Presentation01Icon },
+  pdf: { label: 'PDF', icon: Pdf01Icon },
+};
+
+/** A prep file's app icon, with the app's name for screen readers ("Notion: Design case notes"). */
+export function FileMark({ app }: { app: FileApp }) {
+  const a = FILE_APPS[app];
+  return (
+    <>
+      {a.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- tiny decorative logo from Brandfetch's CDN
+        <img src={a.logo} alt="" aria-hidden loading="lazy" decoding="async" className="size-4 shrink-0 object-contain" />
+      ) : (
+        a.icon && <HugeiconsIcon icon={a.icon} size={15} strokeWidth={1.8} className="shrink-0 text-stone-500" aria-hidden />
+      )}
+      <span className="sr-only">{a.label}: </span>
+    </>
+  );
 }
 
 /** Company mark: the company's Brandfetch icon when it has one, else an initial on a tint. */

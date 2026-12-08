@@ -214,6 +214,12 @@ export const OFFERS: DemoOffer[] = [
 
 export type StepState = 'done' | 'next' | 'later';
 
+/**
+ * The app a prep file lives in (founder, 8 Dec 2026: notes in Notion or Google Docs, slides in Google Slides,
+ * plain PDFs), shown as its icon on the file.
+ */
+export type FileApp = 'notion' | 'docs' | 'slides' | 'pdf';
+
 export type InterviewStep = {
   id: string;
   /** Interview stage, as in the product (HR, Manager, Design case, Team fit, Final). */
@@ -229,15 +235,13 @@ export type InterviewStep = {
   questions: string[];
   /** How it went, for past rounds. */
   debrief?: string;
-  /** Files kept with the round. */
-  files: string[];
+  /** Files kept with the round, each in its app. */
+  files: { name: string; app: FileApp }[];
 };
 
 export const PROCESS = {
   company: COMPANIES.marea,
   title: 'Senior Product Designer',
-  place: 'San Francisco · Hybrid',
-  salary: '$165-185k',
 };
 
 export const STEPS: InterviewStep[] = [
@@ -251,7 +255,10 @@ export const STEPS: InterviewStep[] = [
     people: [{ name: 'Maya Chen', role: 'Talent partner' }],
     prep: ['Two-minute pitch of my path', 'Salary range: $165-185k', 'Notice period: two weeks'],
     questions: ['How is the design team organised?', 'What does hybrid mean in practice?'],
-    files: ['john-doe-cv.pdf', 'Job post.pdf'],
+    files: [
+      { name: 'Pitch notes', app: 'notion' },
+      { name: 'john-doe-cv.pdf', app: 'pdf' },
+    ],
     debrief: 'Warm call. Team of six designers, three days a week at the office. Next: the hiring manager.',
   },
   {
@@ -264,7 +271,10 @@ export const STEPS: InterviewStep[] = [
     people: [{ name: 'Daniel Brooks', role: 'Head of Design' }],
     prep: ['Walk through the Atelier Brume booking redesign', 'One project that failed, and what changed', 'Read their latest release notes'],
     questions: ['What would success look like after six months?', 'How do designers and engineers decide together?'],
-    files: ['Atelier Brume case study.pdf', 'Portfolio 2026.pdf'],
+    files: [
+      { name: 'Atelier Brume case study', app: 'slides' },
+      { name: 'Portfolio 2026.pdf', app: 'pdf' },
+    ],
     debrief: 'Good fit on research habits. He asked for a design case on the onboarding flow.',
   },
   {
@@ -280,7 +290,11 @@ export const STEPS: InterviewStep[] = [
     ],
     prep: ['Rehearse the case in 20 minutes', 'Bring two process artefacts', 'Name one trade-off I would revisit'],
     questions: ['Which metric do you watch for onboarding?', 'Who owns the design system today?'],
-    files: ['Onboarding case brief.pdf', 'Case slides v2.key', 'Portfolio 2026.pdf'],
+    files: [
+      { name: 'Design case notes', app: 'notion' },
+      { name: 'Onboarding case brief', app: 'docs' },
+      { name: 'Case slides', app: 'slides' },
+    ],
   },
   {
     id: 's4',
@@ -300,9 +314,9 @@ export const STEPS: InterviewStep[] = [
     when: 'To be scheduled',
     format: 'Video call, 30 min',
     people: [{ name: 'Rachel Kim', role: 'Design Director' }],
-    prep: ['Summarise why Airbnb, in three sentences'],
+    prep: ['Why Airbnb, in three sentences'],
     questions: ['Where do you want the product to be in two years?'],
-    files: ['Offer comparison.numbers'],
+    files: [{ name: 'Offer comparison', app: 'notion' }],
   },
 ];
 

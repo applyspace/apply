@@ -1,6 +1,6 @@
 import { DemoDay } from './DemoDay';
 import { PROCESS, STEPS, type InterviewStep } from './data';
-import { AppWindow, CompanyMark, Icon, PageHeader } from './parts';
+import { AppWindow, CompanyMark, FileMark, Icon, PageHeader } from './parts';
 import * as motion from 'motion/react-client';
 import { cn } from '@/site/lib/cn';
 
@@ -23,12 +23,22 @@ type Handlers = {
 };
 
 const STATE_LABEL: Record<InterviewStep['state'], string> = { done: 'Done', next: 'Up next', later: 'Later' };
+// The brand tint carries ink, never purple text (founder, 10 Oct 2026).
 const STATE_TONE: Record<InterviewStep['state'], string> = {
   done: 'bg-green-50 text-green-700 ring-green-600/15',
-  next: 'bg-brand-50 text-brand-800 ring-brand-600/20',
+  next: 'bg-brand-100 text-stone-950 ring-brand-600/15',
   later: 'bg-stone-50 text-stone-600 ring-stone-900/10',
 };
-const AVATAR_TINTS = ['bg-[#fde7d9] text-[#8a3b12]', 'bg-[#e3ecfb] text-[#1d4290]', 'bg-[#e6f4ea] text-[#1f6a3a]', 'bg-[#f3e6fa] text-[#6b2a86]'];
+/**
+ * Round markers on a light tint with a coloured mark (founder, 8 Dec 2026: no solid fills): a green tick for past
+ * rounds, the number on the brand tint for the next one, a quiet number for later ones.
+ */
+const MARKER_TONE: Record<InterviewStep['state'], string> = {
+  done: 'bg-green-100 text-green-600 ring-green-600/15',
+  next: 'bg-brand-100 text-stone-950 ring-brand-600/20',
+  later: 'bg-stone-100 text-stone-500 ring-stone-900/[0.06]',
+};
+const AVATAR_TINTS = ['bg-[#fde7d9] text-[#8a3b12]', 'bg-[#e3ecfb] text-[#1d4290]', 'bg-[#e6f4ea] text-[#1f6a3a]', 'bg-brand-100 text-stone-950'];
 
 const initials = (name: string) =>
   name
@@ -98,19 +108,10 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                     )}
                     {/* Connector to the next round (desktop) */}
                     {!last && (
-                      <span aria-hidden className={cn('absolute top-[34px] left-[21px] hidden h-[calc(100%-14px)] w-px lg:block', s.state === 'done' ? 'bg-green-300' : 'bg-stone-200')} />
+                      <span aria-hidden className={cn('absolute top-[34px] left-[21px] hidden h-[calc(100%-14px)] w-px lg:block', s.state === 'done' ? 'bg-green-200' : 'bg-stone-200')} />
                     )}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        'relative z-[1] flex size-[22px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-shadow duration-300',
-                        s.state === 'done' && 'bg-green-500 text-white',
-                        s.state === 'next' && 'bg-brand-600 text-white',
-                        s.state === 'later' && 'bg-white text-stone-500 ring-1 ring-stone-300',
-                        on && 'ring-4 ring-stone-900/[0.06]',
-                      )}
-                    >
-                      {s.state === 'done' ? <Icon name="tick" size={12} /> : i + 1}
+                    <span aria-hidden className={cn('relative z-[1] flex size-[22px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ring-1 ring-inset', MARKER_TONE[s.state])}>
+                      {s.state === 'done' ? <Icon name="tick" size={13} strokeWidth={2.2} /> : i + 1}
                     </span>
                     <span className="sr-only">{STATE_LABEL[s.state]}, </span>
                     <span className="relative hidden min-w-0 sm:block">
@@ -126,20 +127,6 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                   </button>
                 );
               })}
-            </div>
-            {/* The offer behind the process */}
-            <div className="mt-auto hidden rounded-xl border border-stone-200 bg-white p-3 lg:block">
-              <div className="flex items-center gap-2.5">
-                <CompanyMark company={PROCESS.company} className="size-8 rounded-lg" />
-                <span className="min-w-0">
-                  <span className="block truncate text-[13px] font-medium text-stone-950">{PROCESS.title}</span>
-                  <span className="block truncate text-xs text-stone-500">{PROCESS.company.name}</span>
-                </span>
-              </div>
-              <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] text-stone-600">
-                <span className="rounded-md bg-stone-100 px-1.5 py-0.5">{PROCESS.place}</span>
-                <span className="rounded-md bg-stone-100 px-1.5 py-0.5 tabular-nums">{PROCESS.salary}</span>
-              </div>
             </div>
           </div>
 
@@ -162,9 +149,6 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                   </span>
                 </div>
               </div>
-              <span className="hidden text-xs tabular-nums text-stone-500 sm:block">
-                Round {state.step + 1} of {STEPS.length}
-              </span>
             </div>
 
             <div className="grid shrink-0 gap-3 md:grid-cols-2">
@@ -185,17 +169,28 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                     ))}
                   </ul>
                 </div>
-                {step.debrief ? (
+                {step.debrief && (
                   <div className="interview-rise rounded-xl bg-stone-50 p-4 ring-1 ring-stone-900/[0.05] ring-inset" style={rise(2)}>
                     <p className="text-xs font-medium text-stone-500">Debrief</p>
                     <p className="mt-2 text-[13px] leading-[1.55] text-stone-700">{step.debrief}</p>
                   </div>
-                ) : (
-                  <div className="interview-rise hidden rounded-xl border border-dashed border-stone-200 p-4 md:block" style={rise(2)}>
-                    <p className="text-xs font-medium text-stone-500">Debrief</p>
-                    <p className="mt-2 text-[13px] leading-[1.55] text-stone-400">Your notes after the round go here.</p>
-                  </div>
                 )}
+                {/* Files, each shown with the app it lives in (founder, 8 Dec 2026). */}
+                <div className="interview-rise hidden rounded-xl border border-stone-200 bg-white p-4 md:block" style={rise(3)}>
+                  <p className="text-xs font-medium text-stone-500">Files</p>
+                  {step.files.length ? (
+                    <ul className="mt-2.5 flex list-none flex-wrap gap-2">
+                      {step.files.map((f) => (
+                        <li key={f.name} className="inline-flex h-8 max-w-full items-center gap-2 rounded-full bg-stone-50 pr-3 pl-2 text-[13px] text-stone-800 ring-1 ring-stone-900/[0.06] ring-inset">
+                          <FileMark app={f.app} />
+                          <span className="truncate">{f.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-2.5 text-[13px] text-stone-400">Nothing yet. Drop a brief or slides here.</p>
+                  )}
+                </div>
               </div>
 
               <div className="flex min-w-0 flex-col gap-3">
@@ -206,9 +201,6 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                       {done}/{step.prep.length}
                     </span>
                   </div>
-                  <span aria-hidden className="mt-2 block h-1 overflow-hidden rounded-full bg-stone-100">
-                    <span className="block h-full rounded-full bg-green-500 transition-[width] duration-500" style={{ width: `${(done / step.prep.length) * 100}%` }} />
-                  </span>
                   <ul className="mt-2 flex list-none flex-col">
                     {step.prep.map((item, i) => {
                       const key = `${step.id}-${i}`;
@@ -216,8 +208,9 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                       return (
                         <li key={key}>
                           <button type="button" role="checkbox" aria-checked={on} onClick={onCheck ? () => onCheck(key) : undefined} className="-mx-1.5 flex min-h-8 w-[calc(100%+12px)] items-center gap-2.5 rounded-lg px-1.5 text-left text-[13px] hover:bg-stone-50">
-                            <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors', on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white')}>
-                              {on && <Icon name="tick" size={11} />}
+                            {/* A light tint with a coloured tick, no solid fill (founder, 8 Dec 2026). */}
+                            <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors', on ? 'border-green-600/20 bg-green-100 text-green-600' : 'border-stone-300 bg-white')}>
+                              {on && <Icon name="tick" size={11} strokeWidth={2.4} />}
                             </span>
                             <span className={cn('min-w-0 truncate', on ? 'text-stone-400 line-through decoration-stone-300' : 'text-stone-900')}>{item}</span>
                           </button>
@@ -238,22 +231,6 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                   </ul>
                 </div>
               </div>
-            </div>
-
-            <div className="interview-rise hidden shrink-0 rounded-xl border border-stone-200 bg-white p-4 md:block" style={rise(4)}>
-              <p className="text-xs font-medium text-stone-500">Files</p>
-              {step.files.length ? (
-                <ul className="mt-2.5 flex list-none flex-wrap gap-2">
-                  {step.files.map((f) => (
-                    <li key={f} className="inline-flex h-8 items-center gap-2 rounded-lg bg-stone-50 px-2.5 text-[13px] text-stone-800 ring-1 ring-stone-900/[0.06] ring-inset">
-                      <Icon name="pdf" size={14} />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-2.5 text-[13px] text-stone-400">Nothing yet. Drop a brief or slides here.</p>
-              )}
             </div>
           </div>
         </div>

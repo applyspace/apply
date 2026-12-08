@@ -50,7 +50,7 @@ export const homeStories = {
   },
   integrations: {
     title: 'Plays well with your tools.',
-    lead: 'Works with LinkedIn, your mail, your calendar and your own AI.',
+    lead: 'Works with LinkedIn, your mail, your calendar, your notes and your own AI.',
     points: [],
   },
 } satisfies Record<string, HomeStory>;
@@ -60,10 +60,11 @@ export const homeStories = {
  * (7 Dec 2026): each tile shows that product's current logo, never recoloured. Gmail, Google Calendar and Gemini are
  * Google's own assets; Claude is the Claude spark; ChatGPT is the OpenAI mark; Outlook is its `logo` mark, since its
  * `icon` is a social avatar (a blue square around a small tile). Outlook Calendar shows Outlook's mark (it has no logo
- * of its own; founder, 8 Dec 2026). Google Drive and Apple Calendar are left out: Brandfetch only
- * returns Google's G and iCloud for them. LinkedIn is a profile source, not a tool.
+ * of its own; founder, 8 Dec 2026). Notion is its symbol. Google Drive, Docs, Slides, OneDrive and Apple Calendar are
+ * left out until their official logo files are added: Brandfetch only returns Google's G, the Microsoft or Outlook
+ * marks and iCloud for them (checked 8 Dec 2026). LinkedIn is a profile source, not a tool.
  */
-/** Connections (founder, 8 Dec 2026): LinkedIn, Gmail, Google Calendar, Outlook, Claude, ChatGPT, Gemini. No docs tools. */
+/** Connections (founder, 8 Dec 2026): LinkedIn, Gmail, Google Calendar, Outlook, Notion, Claude, ChatGPT, Gemini. */
 export const homeIntegrations: HomeIntegrationGroup[] = [
   {
     label: 'Mail',
@@ -79,6 +80,11 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
       { name: 'Google Calendar', logo: { brand: 'id6O2oGzv-', asset: 'idMX2_OMSc' } },
       { name: 'Outlook Calendar', logo: { logo: 'outlook.com' } },
     ],
+  },
+  {
+    label: 'Docs',
+    // Where interview notes, slides and files live (founder, 8 Dec 2026).
+    items: [{ name: 'Notion', logo: { symbol: 'notion.so' } }],
   },
   {
     label: 'AI',

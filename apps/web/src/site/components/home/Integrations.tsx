@@ -24,7 +24,7 @@ export function Integrations() {
       seen.add(url);
       all.push(it);
     }
-  // LinkedIn, then mail, calendar and AI: seven tiles, one row on wide screens.
+  // LinkedIn, then mail, calendar, docs and AI: eight tiles, one row on wide screens.
   const boards: HomeIntegration[] = homeSections.boards.items.filter((b) => b.name === 'LinkedIn').map((b) => ({ name: b.name, logo: { icon: b.domain }, fill: true }));
   const mixed: HomeIntegration[] = [...boards, ...all];
   const label = [`Job boards: ${boards.map((b) => b.name).join(', ')}`, ...homeIntegrations.map((g) => `${g.label}: ${g.items.map((i) => i.name).join(', ')}`)].join('. ');

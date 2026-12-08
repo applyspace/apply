@@ -1377,11 +1377,17 @@ body:not(:has(#home-title))::before {
 }
 
 /* Home Integrations (founder, 8 Dec 2026): soft tiles joined by a small waisted bridge, as in their reference. */
-/* Connections (founder, 8 Dec 2026): one tight group of tiles, seven a row on wide screens, four on phones. */
+/* Connections (founder, 8 Dec 2026): one tight group of tiles, eight a row on wide screens, four on phones. */
 .integration-group {
   --tile: clamp(64px, 9vw, 96px);
   --gap: clamp(10px, 1.4vw, 14px);
-  max-width: calc(var(--tile) * 7 + var(--gap) * 6);
+  max-width: calc(var(--tile) * 8 + var(--gap) * 7);
+}
+/* Under 640px the eight tiles sit four and four, never seven and one. */
+@media (max-width: 639.98px) {
+  .integration-group {
+    max-width: calc(var(--tile) * 4 + var(--gap) * 3);
+  }
 }
 
 /* Pricing billing period (BillingToggle, founder 8 Dec 2026): both prices are rendered, the wrapper picks one. */
