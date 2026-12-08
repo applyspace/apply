@@ -42,6 +42,13 @@
     reportAuth: function (report) {
       invoke('report_auth', { report: report }).catch(function () {});
     },
+    // Opens the board's sign-in in an app window; resolves when it closes (true when signed in).
+    connectBoard: function (boardId) {
+      return invoke('connect_board', { boardId: String(boardId) });
+    },
+    getBoardStatuses: function () {
+      return invoke('get_board_statuses');
+    },
   };
 
   Object.defineProperty(window, 'apply', { value: Object.freeze(api), writable: false, configurable: false });

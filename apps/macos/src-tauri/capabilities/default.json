@@ -11,6 +11,8 @@
     "allow-get-info",
     "allow-take-auth-callback",
     "allow-reset-auth",
-    "allow-report-auth"
+    "allow-report-auth",
+    "allow-connect-board",
+    "allow-get-board-statuses"
   ]
 }

@@ -31,6 +31,13 @@ export interface DesktopBridge {
   /** Absent in shells older than the auth log: callers use optional chaining. */
   resetAuth?: () => Promise<void>;
   reportAuth?: (report: DesktopAuthReport) => void;
+  /**
+   * Mac app (Tauri) only: opens the job board's sign-in in an app window and resolves when it closes,
+   * true when the user signed in. The session stays on the device (ADR-004/ADR-006).
+   */
+  connectBoard?: (boardId: string) => Promise<boolean>;
+  /** Mac app (Tauri) only: boards connected on this device, by board id. */
+  getBoardStatuses?: () => Promise<Record<string, boolean>>;
 }
 
 /** Deep link that hands the one-time code back to the desktop app. */

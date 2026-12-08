@@ -20,6 +20,14 @@ Supabase redirect allow-list: `https://applyspace.app/auth/desktop` and `applysp
 
 Auth log: `~/Library/Logs/app.applyspace.macos/auth.log`, stage names only, never a code, token or URL.
 
+## Job boards
+
+Settings > Connections (web) calls `window.apply.connectBoard(boardId)` in the app. The app opens the board's own sign-in page in a separate window (`src-tauri/src/boards.rs`: LinkedIn, Welcome to the Jungle, HelloWork, Jobs that Make Sense). The user signs in there; the session stays in the app's web data on this Mac (ADR-004, ADR-006). The app never reads, copies or sends the cookies.
+
+When the window closes, the board counts as connected if the window ended on a page of the board that is not a sign-in page. It is a guess, and a user who closes the window from the board's home page without signing in will show as connected. Statuses are kept in `~/Library/Application Support/app.applyspace.macos/boards.json` and read by the web through `getBoardStatuses()`.
+
+Not yet: disconnecting a board, and the connectors actually fetching offers with these sessions.
+
 ## Develop
 
 Needs Rust (`rustup`) and Xcode command line tools.

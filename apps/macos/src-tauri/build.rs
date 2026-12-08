@@ -8,6 +8,8 @@ fn main() {
             "take_auth_callback",
             "reset_auth",
             "report_auth",
+            "connect_board",
+            "get_board_statuses",
         ]),
     ))
     .expect("failed to run tauri-build");

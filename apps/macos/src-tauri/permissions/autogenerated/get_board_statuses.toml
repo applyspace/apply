@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-board-statuses"
+description = "Enables the get_board_statuses command without any pre-configured scope."
+commands.allow = ["get_board_statuses"]
+
+[[permission]]
+identifier = "deny-get-board-statuses"
+description = "Denies the get_board_statuses command without any pre-configured scope."
+commands.deny = ["get_board_statuses"]

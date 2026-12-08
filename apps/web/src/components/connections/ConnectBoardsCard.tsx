@@ -4,6 +4,8 @@ import { useSyncExternalStore } from 'react';
 import { useLocale } from '@/components/providers/Providers';
 import { useSettingsModal } from '@/components/settings/SettingsModalProvider';
 import { BoardLogos } from '@/components/connections/BoardLogos';
+import { countConnected } from '@/components/connections/boards';
+import { useDeviceBoardStatuses } from '@/components/connections/connectBoard';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -25,8 +27,10 @@ export function ConnectBoardsCard({ connected, variant }: { connected: number; v
   const c = t.connectBoards;
   const { openSettings } = useSettingsModal();
   const dismissed = useSyncExternalStore(subscribe, readDismissed, () => false);
+  // Boards connected in the Mac app count too (their sessions live on the device, not on the server).
+  const onDevice = countConnected(useDeviceBoardStatuses());
 
-  if (connected > 0 || (variant === 'home' && dismissed)) return null;
+  if (connected + onDevice > 0 || (variant === 'home' && dismissed)) return null;
 
   const later = () => {
     window.localStorage.setItem(DISMISS_KEY, '1');
