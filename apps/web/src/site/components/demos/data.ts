@@ -113,7 +113,7 @@ export type DemoApplication = {
   salary: string;
 };
 
-/** "Today" of the demo, fixed so the server and the browser agree. */
+/** "Today" of the demo data. Labels are moved to the visitor's real today in the browser (DemoDay.tsx). */
 export const TODAY = '2026-10-12';
 
 export const APPLICATIONS: DemoApplication[] = [
@@ -142,6 +142,18 @@ export function day(iso: string): string {
 }
 
 const toDays = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86_400_000;
+
+/** An ISO day moved by `n` days. */
+export function shiftDay(iso: string, n: number): string {
+  return n ? new Date((toDays(iso) + n) * 86_400_000).toISOString().slice(0, 10) : iso;
+}
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** `Wed`, from an ISO day. */
+export function weekday(iso: string): string {
+  return WEEKDAYS[new Date(toDays(iso) * 86_400_000).getUTCDay()];
+}
 
 /** `today`, `yesterday`, `5 days ago`, relative to the demo's TODAY. */
 export function ago(iso: string): string {
@@ -206,7 +218,10 @@ export type InterviewStep = {
   /** Interview stage, as in the product (HR, Manager, Design case, Team fit, Final). */
   stage: string;
   state: StepState;
-  when: string;
+  /** ISO day and time of the round, or `when` for one not scheduled yet. */
+  on?: string;
+  time?: string;
+  when?: string;
   format: string;
   people: { name: string; role: string }[];
   prep: string[];
@@ -229,7 +244,8 @@ export const STEPS: InterviewStep[] = [
     id: 's1',
     stage: 'HR call',
     state: 'done',
-    when: 'Wed 23 Sep, 10:00',
+    on: '2026-09-23',
+    time: '10:00',
     format: 'Video call, 30 min',
     people: [{ name: 'Maya Chen', role: 'Talent partner' }],
     prep: ['Two-minute pitch of my path', 'Salary range: $165-185k', 'Notice period: two weeks'],
@@ -241,7 +257,8 @@ export const STEPS: InterviewStep[] = [
     id: 's2',
     stage: 'Hiring manager',
     state: 'done',
-    when: 'Thu 1 Oct, 16:30',
+    on: '2026-10-01',
+    time: '16:30',
     format: 'On site, 45 min',
     people: [{ name: 'Daniel Brooks', role: 'Head of Design' }],
     prep: ['Walk through the Atelier Brume booking redesign', 'One project that failed, and what changed', 'Read their latest release notes'],
@@ -253,7 +270,8 @@ export const STEPS: InterviewStep[] = [
     id: 's3',
     stage: 'Design case',
     state: 'next',
-    when: 'Thu 15 Oct, 14:00',
+    on: '2026-10-15',
+    time: '14:00',
     format: 'On site, 1 h, presentation',
     people: [
       { name: 'Daniel Brooks', role: 'Head of Design' },

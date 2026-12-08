@@ -1,5 +1,6 @@
+import { DemoDay } from './DemoDay';
 import type { DemoApplication, DemoStatus } from './data';
-import { BOARD_COLUMNS, PLACE_SHORT, STATUS_LABEL, STATUS_SHORT, STATUS_TONE, day } from './data';
+import { BOARD_COLUMNS, PLACE_SHORT, STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
 import { CompanyMark, Icon } from './parts';
 import { cn } from '@/site/lib/cn';
 
@@ -15,6 +16,8 @@ export type BoardViewProps = {
   /** Ids of the elements, unique per demo on the page. */
   idPrefix: string;
   compact?: boolean;
+  /** Load the logos at once (the hero board is on screen from the start). */
+  eager?: boolean;
   /** Show the Rejected bin under the lanes on wide screens (off in the hero, where the card fades out at the bottom). */
   bin?: boolean;
   drag?: BoardDrag | null;
@@ -145,6 +148,7 @@ function Card({
   a,
   ghost,
   compact,
+  eager,
   idPrefix,
   menu,
   landed,
@@ -162,7 +166,7 @@ function Card({
       onPointerDown={onPointerDown ? (e) => onPointerDown(e, a.id) : undefined}
       className={cn('relative rounded-2xl', onPointerDown && 'md:cursor-grab', ghost && 'opacity-40', landed === a.id && 'site-card-landed', hint === a.id && 'site-card-hint')}
     >
-      <CardBody a={a} compact={compact} />
+      <CardBody a={a} compact={compact} eager={eager} />
       <button
         type="button"
         data-menu-button={a.id}
@@ -201,12 +205,12 @@ function Card({
   );
 }
 
-function CardBody({ a, compact, lifted }: { a: DemoApplication; compact?: boolean; lifted?: boolean }) {
+function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?: boolean; lifted?: boolean; eager?: boolean }) {
   const place = { label: PLACE_SHORT[a.place] };
   return (
     <div className={cn('flex flex-col gap-2.5 rounded-xl bg-white p-3 ring-1 transition-shadow', lifted ? 'shadow-lg ring-stone-900/10' : 'shadow-[0_1px_2px_rgb(28_25_23/0.05)] ring-stone-900/[0.07]')}>
       <div className="flex items-center gap-2.5 pr-7">
-        <CompanyMark company={a.company} className={compact ? 'size-8' : undefined} />
+        <CompanyMark company={a.company} className={compact ? 'size-8' : undefined} eager={eager} />
         <div className="min-w-0">
           <p className="truncate text-[13px] font-medium text-stone-950">{a.title}</p>
           <p className="truncate text-xs text-stone-500 [font-weight:500]">{a.company.name}</p>
@@ -222,7 +226,7 @@ function CardBody({ a, compact, lifted }: { a: DemoApplication; compact?: boolea
       {a.interview && a.status === 'interviewing' && (
         <span className="inline-flex h-6 items-center gap-1 self-start rounded-md bg-blue-50 px-2 text-[11.5px] font-medium text-blue-700">
           <Icon name="calendar" size={12} />
-          Interview {day(a.interview)}
+          Interview <DemoDay iso={a.interview} />
         </span>
       )}
     </div>

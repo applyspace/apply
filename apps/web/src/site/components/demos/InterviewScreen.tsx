@@ -1,3 +1,4 @@
+import { DemoDay } from './DemoDay';
 import { PROCESS, STEPS, type InterviewStep } from './data';
 import { AppWindow, CompanyMark, Icon, PageHeader } from './parts';
 import * as motion from 'motion/react-client';
@@ -114,7 +115,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                     <span className="sr-only">{STATE_LABEL[s.state]}, </span>
                     <span className="relative hidden min-w-0 sm:block">
                       <span className={cn('block truncate text-[13px] leading-5 font-medium transition-colors', on ? 'text-stone-950' : 'text-stone-700')}>{s.stage}</span>
-                      <span className="hidden truncate text-xs leading-4 text-stone-500 lg:block">{s.when}</span>
+                      <span className="hidden truncate text-xs leading-4 text-stone-500 lg:block">{s.on ? <DemoDay iso={s.on} time={s.time} /> : s.when}</span>
                     </span>
                     {/* Autoplay timer under the selected round */}
                     {on && playMs ? (
@@ -153,7 +154,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-stone-600">
                   <span className="inline-flex items-center gap-1.5">
                     <Icon name="calendar" size={14} />
-                    {step.when}
+                    {step.on ? <DemoDay iso={step.on} time={step.time} /> : step.when}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Icon name="clock" size={14} />

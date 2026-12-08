@@ -22,6 +22,7 @@ export const areas: ProductArea[] = [
     slug: 'apply',
     title: 'Apply',
     features: [
+      { key: 'job-offer-insights', title: 'Job Offer Insights' },
       { key: 'resume-enhancer', title: 'Resume Enhancer' },
       { key: 'cover-letter-assistant', title: 'Cover Letter Assistant' },
       { key: 'application-autofill', title: 'Application Autofill' },

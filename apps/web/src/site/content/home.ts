@@ -31,7 +31,7 @@ export const homeStories = {
     title: 'Every offer, decoded.',
     lead: 'Read between the lines of a job post, then answer it with the right words.',
     points: [
-      { title: 'Offer insights', text: 'Must-haves and nice-to-haves, pulled out of the post for you.' },
+      { title: 'Job offer insights', text: 'Must-haves and nice-to-haves, pulled out of the post for you.' },
       { title: 'Cover letter assistant', text: 'A first draft from your profile and the offer, ready to edit.' },
       { title: 'Application autofill', text: 'Forms filled from your profile, CV and portfolio attached.' },
     ],
@@ -114,7 +114,7 @@ export const homeSections = {
     ],
   },
   apps: {
-    title: ['Wherever you search,', 'across your devices'],
+    title: ['Wherever you search,', 'across your devices.'],
     items: [
       {
         key: 'desktop',

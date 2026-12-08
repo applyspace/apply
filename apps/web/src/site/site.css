@@ -334,7 +334,8 @@
   margin: clamp(1.25rem, 2.2vw, 2rem) auto 0;
   font-size: min(15px, 3.7vw);
   line-height: 24px;
-  color: var(--color-ink-3);
+  /* A see-through ink rather than a grey (founder, 8 Dec 2026), so the lead takes the tint of the page. AA on the page. */
+  color: rgb(43 34 41 / 0.7);
 }
 .home-actions {
   display: flex;
@@ -1369,18 +1370,14 @@ body::before {
 }
 
 /* Home Integrations (founder, 8 Dec 2026): soft tiles joined by a small waisted bridge, as in their reference. */
-.integration-rows {
-  --tile: clamp(36px, 9.4vw, 104px);
-  --gap: clamp(6px, 1.8vw, 20px);
+/* Connections (founder, 8 Dec 2026): one tight group of tiles, seven a row on wide screens, four on phones. */
+.integration-group {
+  --tile: clamp(64px, 9vw, 96px);
+  --gap: clamp(10px, 1.4vw, 14px);
+  max-width: calc(var(--tile) * 7 + var(--gap) * 6);
 }
-.integration-bridge {
-  width: var(--gap);
-  height: calc(var(--tile) * 0.42);
-  background: #f2f0ec;
-  -webkit-mask:
-    radial-gradient(circle at 50% 0, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at 50% 100%, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) bottom / 100% 51% no-repeat;
-  mask:
-    radial-gradient(circle at 50% 0, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at 50% 100%, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) bottom / 100% 51% no-repeat;
-}
+
+/* Pricing billing period (BillingToggle, founder 8 Dec 2026): both prices are rendered, the wrapper picks one. */
+.billing-quarterly { display: none; }
+[data-billing='quarterly'] .billing-monthly { display: none; }
+[data-billing='quarterly'] .billing-quarterly { display: inline; }

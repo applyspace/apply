@@ -25,9 +25,11 @@ export function HomeHero() {
           </span>
         ))}
       </h1>
-      <p className="home-lead font-mono">
-        {LEAD.map((line) => (
-          <span key={line} className="block">
+      <p className="home-lead font-mono text-balance">
+        {/* Two set lines from sm on; on phones the lead wraps freely instead of breaking mid-sentence (S11). */}
+        {LEAD.map((line, i) => (
+          <span key={line} className="sm:block">
+            {i > 0 && <span className="sm:hidden"> </span>}
             {line}
           </span>
         ))}

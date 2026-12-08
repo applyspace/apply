@@ -47,9 +47,11 @@ export type PricingPlan = {
   key: PlanKey;
   name: string;
   tagline: string;
-  /** Monthly price. Shown only when priceVisible. */
+  /** Price per month, billed monthly. Shown only when priceVisible. */
   priceMonthly: number;
-  currency: 'EUR';
+  /** Price for 3 months, billed quarterly (founder, 8 Dec 2026: monthly or quarterly selector). */
+  priceQuarterly: number;
+  currency: 'USD';
   priceVisible: boolean;
   /** Caps. null means unlimited. */
   caps: { applications: number | null; searchProfiles: number | null; interviewTemplates: number | null };

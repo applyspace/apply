@@ -1,96 +1,13 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { languageField, seoFields, seoGroups } from './shared';
 
-export const siteSettings = defineType({
-  name: 'siteSettings',
-  title: 'Site settings',
-  type: 'document',
-  fields: [
-    languageField,
-    defineField({ name: 'siteName', type: 'string', initialValue: 'applyspace', validation: (r) => r.required() }),
-    defineField({ name: 'tagline', type: 'string', initialValue: 'Find the right offers, track your applications and prepare your interviews.' }),
-    defineField({ name: 'description', title: 'Default description', type: 'text', rows: 3 }),
-    defineField({ name: 'nav', title: 'Header navigation', type: 'array', of: [{ type: 'navLink' }] }),
-    defineField({ name: 'footerNav', title: 'Footer navigation', type: 'array', of: [{ type: 'navLink' }] }),
-    defineField({ name: 'social', title: 'Social profiles', type: 'array', of: [{ type: 'object', name: 'socialLink', fields: [defineField({ name: 'label', type: 'string' }), defineField({ name: 'url', type: 'url' })] }] }),
-    defineField({ name: 'contactEmail', type: 'string' }),
-  ],
-  preview: { prepare: () => ({ title: 'Site settings' }) },
-});
-
-export const page = defineType({
-  name: 'page',
-  title: 'Page',
-  type: 'document',
-  groups: seoGroups,
-  fields: [
-    languageField,
-    defineField({ name: 'slug', type: 'string', options: { list: ['home', 'product', 'pricing', 'resources'] }, validation: (r) => r.required() }),
-    defineField({ name: 'heading', title: 'H1', type: 'string', validation: (r) => r.required() }),
-    defineField({ name: 'eyebrow', type: 'string', description: 'Small line above the H1 (homepage).' }),
-    defineField({ name: 'intro', type: 'text', rows: 3 }),
-    defineField({ name: 'ctas', title: 'Hero buttons', type: 'array', of: [{ type: 'cta' }], validation: (r) => r.max(2) }),
-    defineField({ name: 'note', title: 'Hero microcopy', type: 'string', description: 'Small line under the hero buttons.' }),
-    defineField({ name: 'heroDemo', title: 'Hero live demo', type: 'productDemo' }),
-    defineField({
-      name: 'sections',
-      type: 'array',
-      of: [
-        'cardsSection', 'stepsSection', 'textSection', 'faqSection', 'plansSection', 'featuresSection', 'ctaSection',
-        'scatterSection', 'spotlightSection', 'viewsSection', 'flowSection', 'downloadSection', 'trustSection', 'factsSection',
-      ].map((type) => defineArrayMember({ type })),
-    }),
-    ...seoFields,
-  ],
-  preview: { select: { title: 'heading', subtitle: 'slug' } },
-});
-
-export const feature = defineType({
-  name: 'feature',
-  title: 'Feature',
-  type: 'document',
-  fields: [
-    languageField,
-    defineField({ name: 'anchor', title: 'Anchor id', type: 'string', description: 'Card id in the feature grid: /product#<anchor>. Lowercase, dashes. Do not change once published.', validation: (r) => r.required().regex(/^[a-z0-9-]+$/) }),
-    defineField({ name: 'theme', type: 'string', options: { list: ['track', 'prepare', 'everywhere', 'control'] }, validation: (r) => r.required() }),
-    defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
-    defineField({ name: 'summary', type: 'text', rows: 3, validation: (r) => r.required() }),
-    defineField({ name: 'bullets', type: 'array', of: [{ type: 'string' }], validation: (r) => r.max(4) }),
-    defineField({ name: 'icon', type: 'string' }),
-    defineField({ name: 'plan', title: 'Lowest plan', type: 'string', options: { list: ['free', 'plus', 'max'] }, initialValue: 'free' }),
-    defineField({ name: 'soon', title: 'Not shipped yet', type: 'boolean', description: 'Shows a "Soon" tag. Turn off when the feature ships.', initialValue: false }),
-    defineField({ name: 'order', type: 'number', initialValue: 100 }),
-  ],
-  orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
-  preview: { select: { title: 'title', subtitle: 'theme' } },
-});
-
-export const pricingPlan = defineType({
-  name: 'pricingPlan',
-  title: 'Pricing plan',
-  type: 'document',
-  fields: [
-    languageField,
-    defineField({ name: 'planKey', type: 'string', options: { list: ['free', 'plus', 'max'] }, validation: (r) => r.required() }),
-    defineField({ name: 'name', type: 'string', validation: (r) => r.required() }),
-    defineField({ name: 'tagline', type: 'string' }),
-    defineField({ name: 'priceMonthly', title: 'Monthly price (EUR)', type: 'number', validation: (r) => r.min(0) }),
-    defineField({ name: 'priceVisible', title: 'Show the price', type: 'boolean', initialValue: true }),
-    defineField({ name: 'applicationsCap', type: 'number', description: 'Leave empty for unlimited. Must match the database cap (Free 15, Plus 99).' }),
-    defineField({ name: 'searchProfilesCap', type: 'number', description: 'Leave empty for unlimited.' }),
-    defineField({ name: 'interviewTemplatesCap', type: 'number', description: 'Leave empty for unlimited.' }),
-    defineField({ name: 'intro', type: 'string', description: 'E.g. "Everything in Free, plus…"' }),
-    defineField({ name: 'features', type: 'array', of: [{ type: 'string' }] }),
-    defineField({ name: 'ctaLabel', type: 'string', initialValue: 'Start for free' }),
-    defineField({ name: 'order', type: 'number' }),
-  ],
-  orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
-  preview: { select: { title: 'name', subtitle: 'planKey' } },
-});
-
+/**
+ * Sanity holds only the guides (founder, 8 Dec 2026: store only what is useful). Navigation, pages, features and plans
+ * live in the website's code (apps/web/src/site/content).
+ */
 export const resource = defineType({
   name: 'resource',
-  title: 'Resource (article)',
+  title: 'Guide',
   type: 'document',
   groups: seoGroups,
   fields: [
@@ -99,7 +16,7 @@ export const resource = defineType({
     defineField({ name: 'slug', type: 'slug', options: { source: 'title', maxLength: 80 }, validation: (r) => r.required() }),
     defineField({ name: 'excerpt', type: 'text', rows: 3, description: 'Shown in lists and as the default meta description.', validation: (r) => r.required().max(200) }),
     defineField({ name: 'category', type: 'string', validation: (r) => r.required() }),
-    defineField({ name: 'author', type: 'string', initialValue: 'The applyspace team' }),
+    defineField({ name: 'author', type: 'string', initialValue: 'The Apply team' }),
     defineField({ name: 'publishedAt', type: 'date', validation: (r) => r.required() }),
     defineField({ name: 'updatedAt', type: 'date' }),
     defineField({ name: 'cover', type: 'image', options: { hotspot: true }, fields: [defineField({ name: 'alt', type: 'string', description: 'Required when a cover is set.', validation: (r) => r.custom((alt, ctx) => ((ctx.parent as { asset?: unknown } | undefined)?.asset && !alt ? 'Alt text is required' : true)) })] }),

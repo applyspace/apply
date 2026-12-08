@@ -17,7 +17,7 @@ const BLOCKS = [
  */
 export function ApplyStory({ bare = false }: { bare?: boolean }) {
   return (
-    <Story id="apply" story={homeStories.apply} bare={bare}>
+    <Story id="apply" story={homeStories.apply} bare={bare} eyebrow="Apply">
       <ul className="mx-auto grid max-w-[1120px] gap-6 lg:grid-cols-3 lg:gap-5">
         {BLOCKS.map((b) => (
           <li key={b.point.title}>

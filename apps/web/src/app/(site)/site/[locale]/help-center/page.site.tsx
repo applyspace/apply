@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { Closing } from '@/site/components/home/Closing';
 import { FaqList } from '@/site/components/sections/FaqList';
-import { helpIntro, helpTopics } from '@/site/content/help';
+import { helpContact, helpIntro, helpTopics } from '@/site/content/help';
 import { type Locale } from '@/site/lib/i18n';
 import { buildMetadata } from '@/site/lib/seo';
 
@@ -47,8 +48,20 @@ export default async function HelpCenterPage({ params }: Props) {
             <FaqList items={t.items} />
           </section>
         ))}
+        <section aria-labelledby="help-contact-title" className="grid gap-6 border-t border-stone-200 py-12 lg:grid-cols-[280px_1fr] lg:gap-16">
+          <h2 id="help-contact-title" className="font-display text-[28px] leading-tight text-stone-950">
+            {helpContact.title}
+          </h2>
+          <p className="text-[15px] text-stone-600">
+            {helpContact.text}{' '}
+            <a href={`mailto:${helpContact.email}`} className="font-medium text-stone-950 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-950">
+              {helpContact.email}
+            </a>
+          </p>
+        </section>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+      <Closing />
     </>
   );
 }

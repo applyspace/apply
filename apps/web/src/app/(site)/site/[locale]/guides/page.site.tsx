@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { formatDate } from '@/site/lib/dates';
+import { Closing } from '@/site/components/home/Closing';
 import Link from 'next/link';
 import { JsonLd } from '@/site/components/seo/JsonLd';
 import { ui } from '@/site/content/ui';
@@ -11,7 +13,6 @@ import { buildMetadata } from '@/site/lib/seo';
 type Props = { params: Promise<{ locale: Locale }> };
 
 const TITLE = 'Guides';
-const dateFmt = (iso: string, locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(iso));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -42,8 +43,8 @@ export default async function GuidesPage({ params }: Props) {
             {guides.map((g) => (
               <li key={g.slug} className="border-b border-stone-200">
                 <article className="group relative grid gap-3 py-10 sm:grid-cols-[200px_1fr] sm:gap-12">
-                  <p className="font-mono text-xs leading-6 tracking-wide text-stone-500 uppercase">
-                    <time dateTime={g.publishedAt}>{dateFmt(g.publishedAt, locale)}</time>
+                  <p className="font-mono text-xs leading-6 text-stone-500">
+                    <time dateTime={g.publishedAt}>{formatDate(g.publishedAt)}</time>
                     <span className="block">{t.readingTime(g.readingMinutes)}</span>
                   </p>
                   <div>
@@ -61,6 +62,7 @@ export default async function GuidesPage({ params }: Props) {
           </ul>
         )}
       </section>
+      <Closing />
     </>
   );
 }

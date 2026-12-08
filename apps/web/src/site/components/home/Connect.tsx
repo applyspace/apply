@@ -37,7 +37,7 @@ const RESULTS = [
  */
 export function Connect({ bare = false }: { bare?: boolean }) {
   return (
-    <Story id="connect" story={homeStories.connect} bare={bare}>
+    <Story id="connect" story={homeStories.connect} bare={bare} eyebrow="Find">
       <div className="mx-auto grid max-w-[1120px] items-center gap-10 lg:grid-cols-[var(--col)_minmax(64px,1fr)_580px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
         <div>
           <ul aria-label="Job boards" className="flex flex-wrap gap-2 sm:gap-3 lg:flex-col">

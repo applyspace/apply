@@ -1,10 +1,14 @@
 import { BoardView, type BoardViewProps } from './BoardView';
 import type { HubViewKey } from './copy';
 import type { PlaceKey } from './data';
-import { MapView, TableView, TimelineView, type Sort, type SortKey, type TimelinePick } from './HubViews';
+import dynamic from 'next/dynamic';
+import { TableView, TimelineView, type Sort, type SortKey, type TimelinePick } from './HubViews';
 import { AppWindow, Icon, PageHeader, type DemoIconName } from './parts';
 import * as motion from 'motion/react-client';
 import { cn } from '@/site/lib/cn';
+
+/** The map (its base map and pins) is its own chunk, fetched when the visitor opens the Map view (N3). */
+const MapView = dynamic(() => import('./MapView').then((m) => m.MapView), { loading: () => <div className="h-full" /> });
 
 export type HubViewItem = { key: HubViewKey; label: string; icon: DemoIconName; caption?: string };
 

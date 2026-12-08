@@ -74,10 +74,10 @@ export const pages: Record<PageSlug, PageContent> = {
     slug: 'home',
     seo: {
       title: 'Apply | The calm way to find your next job.',
-      description: 'Find offers, apply, and prepare your interviews in one space. Track every application on a board, table, timeline or map. Free to start.',
+      description: 'Offers from all your job boards, faster applications, clear tracking and interview prep. Free to start, on your Mac.',
     },
     heading: 'When finding a job is not a job itself',
-    intro: 'Find offers, apply, and prepare your interviews in one space.',
+    intro: 'Offers from all your sources, faster applications, clear tracking and interview prep.',
     sections: [],
   },
   product: {
@@ -109,7 +109,7 @@ export const pages: Record<PageSlug, PageContent> = {
       title: 'Pricing: Free, Plus and Max',
       description: 'Start free with 15 applications. Plus raises the cap to 99 and Max has no limits.',
     },
-    heading: 'Start free, upgrade when you need more',
+    heading: 'Start free, upgrade when you need more.',
     intro: 'Pick the room you need for your search. Change plan at any time.',
     sections: [
       {

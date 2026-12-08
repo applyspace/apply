@@ -16,4 +16,6 @@ export const settings: SiteSettings = {
     { label: 'Pricing', href: '/pricing' },
   ],
   social: [],
+  // Support contact (founder, 8 Dec 2026): footer and Help center.
+  contactEmail: 'support@applyspace.app',
 };

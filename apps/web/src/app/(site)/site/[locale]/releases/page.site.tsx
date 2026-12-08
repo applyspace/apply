@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { formatDate } from '@/site/lib/dates';
+import { Closing } from '@/site/components/home/Closing';
 import { changelog } from '@/site/content/changelog';
 import { type Locale } from '@/site/lib/i18n';
 import { buildMetadata } from '@/site/lib/seo';
@@ -9,8 +11,6 @@ const TITLE = 'Releases';
 const INTRO = 'What changed in Apply, newest first.';
 const EMPTY = 'The first public release is on its way. Every update will be listed here.';
 
-/** One date format across the site: "9 Oct 2026", in mono. */
-const dateFmt = (iso: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -37,7 +37,7 @@ export default async function ReleasesPage({ params }: Props) {
             {changelog.map((e) => (
               <li key={e.version} className="grid gap-3 border-t border-stone-200 py-10 first:border-t-0 sm:grid-cols-[180px_1fr] sm:gap-10">
                 <div className="font-mono text-[13px] text-stone-600">
-                  <time dateTime={e.date}>{dateFmt(e.date)}</time>
+                  <time dateTime={e.date}>{formatDate(e.date)}</time>
                   <p className="mt-1 text-stone-500">{e.version}</p>
                 </div>
                 <div>
@@ -53,6 +53,7 @@ export default async function ReleasesPage({ params }: Props) {
           </ol>
         )}
       </section>
+      <Closing />
     </>
   );
 }

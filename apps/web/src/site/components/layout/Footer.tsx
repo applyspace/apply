@@ -41,7 +41,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
         { label: t.footerGuides, href: internalHref(locale, '/guides') },
         { label: t.footerHelp, href: internalHref(locale, '/help-center') },
         ...settings.social.map((s) => ({ label: s.label, href: s.url, external: true })),
-        ...(settings.contactEmail ? [{ label: settings.contactEmail, href: `mailto:${settings.contactEmail}`, external: true }] : []),
+        ...(settings.contactEmail ? [{ label: t.footerContact, href: `mailto:${settings.contactEmail}`, external: true }] : []),
       ],
     },
     {

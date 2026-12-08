@@ -78,12 +78,12 @@ export function Icon({ name, size = 14, className }: { name: DemoIconName; size?
 }
 
 /** Company mark: the company's Brandfetch icon when it has one, else an initial on a tint. */
-export function CompanyMark({ company, className }: { company: Company; className?: string }) {
+export function CompanyMark({ company, className, eager }: { company: Company; className?: string; eager?: boolean }) {
   if (company.domain)
     return (
       <span aria-hidden className={cn('flex size-9 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-stone-900/[0.07]', className)}>
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny decorative logo from Brandfetch's CDN */}
-        <img src={company.symbol ? brandSymbolUrl(company.domain) : brandIconUrl(company.domain)} alt="" loading="lazy" decoding="async" className={company.symbol ? 'size-full object-contain p-[18%]' : 'size-full object-cover'} />
+        <img src={company.symbol ? brandSymbolUrl(company.domain) : brandIconUrl(company.domain)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" className={company.symbol ? 'size-full object-contain p-[18%]' : 'size-full object-cover'} />
       </span>
     );
   return (

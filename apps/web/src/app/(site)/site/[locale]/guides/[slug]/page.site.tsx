@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { formatDate } from '@/site/lib/dates';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -17,7 +18,6 @@ type Props = { params: Promise<{ locale: Locale; slug: string }> };
 // Articles published after the build are rendered on demand, then cached.
 export const dynamicParams = true;
 
-const dateFmt = (iso: string, locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(iso));
 
 export async function generateStaticParams() {
   const all = await Promise.all(locales.map(async (locale) => (await getResources(locale)).map((r) => ({ locale, slug: r.slug }))));
@@ -73,8 +73,8 @@ export default async function GuidePage({ params }: Props) {
         <h1 className="font-wordmark mt-2 text-balance text-[40px] leading-[1.05] text-stone-950 sm:text-[56px]">{r.title}</h1>
         <p className="mt-4 text-lg text-stone-600">{r.excerpt}</p>
         <p className="mt-6 text-sm text-stone-500">
-          {t.by} {r.author} · {t.published} <time dateTime={r.publishedAt}>{dateFmt(r.publishedAt, locale)}</time>
-          {r.updatedAt && r.updatedAt !== r.publishedAt && <> · {t.updated} <time dateTime={r.updatedAt}>{dateFmt(r.updatedAt, locale)}</time></>}
+          {t.by} {r.author} · {t.published} <time dateTime={r.publishedAt}>{formatDate(r.publishedAt)}</time>
+          {r.updatedAt && r.updatedAt !== r.publishedAt && <> · {t.updated} <time dateTime={r.updatedAt}>{formatDate(r.updatedAt)}</time></>}
         </p>
         {r.cover && <Image src={r.cover.url} alt={r.cover.alt} width={1400} height={788} priority sizes="(min-width: 768px) 720px, 100vw" className="mt-8 aspect-video w-full rounded-4xl object-cover" />}
         <div className="mt-8"><PortableTextBody value={r.body} /></div>

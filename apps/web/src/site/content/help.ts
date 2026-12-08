@@ -6,6 +6,9 @@ export type HelpTopic = { id: string; title: string; text: string; items: { ques
 
 export const helpIntro = { title: 'Help center', lead: 'Answers about Apply, your plan and your data.' };
 
+/** Support contact (founder, 8 Dec 2026), under the topics. */
+export const helpContact = { title: 'Still stuck?', text: 'Write to us, a person from the team answers.', email: 'support@applyspace.app' };
+
 export const helpTopics: HelpTopic[] = [
   {
     id: 'getting-started',

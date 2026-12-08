@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/site/lib/cn';
+import { brandIconUrl } from '@/lib/brandfetch';
+import { BrandMark } from './Story';
 
 /**
  * The three Apply mockups (founder, 8 Dec 2026), each a short scene that loops while it is on screen: the offer is
@@ -45,16 +47,9 @@ const shown = (v: boolean) => (v ? 'opacity-100 translate-y-0' : 'opacity-0 tran
 
 const Ico = ({ icon, className }: { icon: IconSvgElement; className?: string }) => <HugeiconsIcon icon={icon} size={14} strokeWidth={1.8} className={className} />;
 
-/** Acme's logo, drawn here: a fictional company. */
-function AcmeLogo({ className }: { className?: string }) {
-  return (
-    <span aria-hidden className={cn('flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary', className)}>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-        <path d="M12 3L21.5 20H2.5L12 3Z" fill="#fff" />
-        <path d="M12 11L16 18H8L12 11Z" fill="#2b2229" />
-      </svg>
-    </span>
-  );
+/** Airbnb's logo from Brandfetch, like every company in the demos (founder, 8 Dec 2026). */
+function AirbnbLogo({ className }: { className?: string }) {
+  return <BrandMark src={brandIconUrl('airbnb.com')} className={cn('size-9 rounded-xl object-cover', className)} />;
 }
 
 /** The cards are the website's shadcn/ui components (components/ui), drawn as still pictures: nothing in them works. */
@@ -76,9 +71,9 @@ export function OfferArt() {
     <div ref={ref}>
       <Card size="sm" className={card}>
         <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
-          <AcmeLogo className="row-span-2" />
+          <AirbnbLogo className="row-span-2" />
           <CardTitle className="text-sm font-semibold tracking-tight">Senior Product Designer</CardTitle>
-          <CardDescription className="text-xs">Acme · San Francisco · Hybrid</CardDescription>
+          <CardDescription className="text-xs">Airbnb · San Francisco · Hybrid</CardDescription>
         </CardHeader>
         <CardContent className="relative text-[12.5px] leading-[1.6] text-muted-foreground">
           {/* The reading line, sweeping down the requirements. */}
@@ -138,7 +133,7 @@ export function LetterArt() {
     <Card ref={ref} size="sm" className={card}>
       <CardHeader>
         <CardTitle className="text-sm font-semibold tracking-tight">Cover letter</CardTitle>
-        <CardDescription className="text-xs">Acme · Senior Product Designer</CardDescription>
+        <CardDescription className="text-xs">Airbnb · Senior Product Designer</CardDescription>
         <CardAction>
           {/* Fixed width, so the badge never jumps between its two words. */}
           <Badge variant="secondary" className="w-[76px] justify-center gap-1">
@@ -153,7 +148,7 @@ export function LetterArt() {
           From your profile and the job post
         </p>
         <div className="space-y-2 rounded-xl border border-border p-3 text-[12.5px] leading-[1.6] text-foreground/80">
-          <p className={cn('transition-opacity duration-300', t >= 2 ? 'opacity-100' : 'opacity-0')}>Hello Acme team,</p>
+          <p className={cn('transition-opacity duration-300', t >= 2 ? 'opacity-100' : 'opacity-0')}>Hello Airbnb team,</p>
           <p>
             {LETTER.map((w, i) => (
               <span key={i} className={cn('transition-opacity duration-200', i < words ? 'opacity-100' : 'opacity-0')}>
@@ -191,8 +186,8 @@ export function AutofillArt() {
   return (
     <Card ref={ref} size="sm" className={card}>
       <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
-        <AcmeLogo className="row-span-2 size-8 rounded-lg" />
-        <CardTitle className="text-sm font-semibold tracking-tight">Apply to Acme</CardTitle>
+        <AirbnbLogo className="row-span-2 size-8 rounded-lg" />
+        <CardTitle className="text-sm font-semibold tracking-tight">Apply to Airbnb</CardTitle>
         <CardDescription className={cn('flex items-center gap-1 text-xs transition-colors duration-500', t >= 8 ? 'text-[#2f7a4e]' : 'text-muted-foreground')}>
           <Ico icon={CheckmarkCircle02Icon} className="size-3.5" />
           {t >= 8 ? 'Filled from your profile' : 'Filling from your profile'}

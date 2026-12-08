@@ -10,6 +10,7 @@ export type Ui = {
   mainNav: string;
   footerNav: string;
   perMonth: string;
+  perQuarter: string;
   perMonthLong: string;
   free: string;
   unlimited: string;
@@ -46,6 +47,7 @@ export type Ui = {
   choosePlan: (name: string) => string;
   footerProduct: string;
   footerResources: string;
+  footerContact: string;
   footerFeatures: string;
   footerConnections: string;
   footerPricing: string;
@@ -74,6 +76,7 @@ const en: Ui = {
   mainNav: 'Main',
   footerNav: 'Footer',
   perMonth: '/mo',
+  perQuarter: '/quarter',
   perMonthLong: ' / month',
   free: 'Free',
   unlimited: 'Unlimited',
@@ -110,6 +113,7 @@ const en: Ui = {
   choosePlan: (name) => `Choose ${name}`,
   footerProduct: 'Product',
   footerResources: 'Resources',
+  footerContact: 'Contact support',
   footerFeatures: 'Features',
   footerConnections: 'Connections',
   footerPricing: 'Pricing',

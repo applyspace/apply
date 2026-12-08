@@ -39,7 +39,7 @@ const en: Record<string, NavMenu> = {
     kind: 'steps',
     steps: [
       { title: 'Find', text: 'Search across your job boards, saved criteria, alerts for new offers.', art: 'find', href: '/product/find' },
-      { title: 'Apply', text: 'Job post insights, cover letter assistant, automated applications.', art: 'apply', href: '/product/apply' },
+      { title: 'Apply', text: 'Job offer insights, cover letter assistant, application autofill.', art: 'apply', href: '/product/apply' },
       { title: 'Track', text: 'Replies from your inbox, every application followed step by step.', art: 'track', href: '/product/track' },
       { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', art: 'prepare', href: '/product/prepare' },
     ],

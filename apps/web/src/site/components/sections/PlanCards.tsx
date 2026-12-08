@@ -9,7 +9,7 @@ import { cn } from '@/site/lib/cn';
 import type { Locale } from '@/site/lib/i18n';
 import { appHref } from '@/site/lib/links';
 
-const money = (n: number) => (n === 0 ? '€0' : `€${n.toFixed(2)}`);
+const money = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
 
 // Google products are assets of the google.com brand in Brandfetch (same marks as the home's Integrations section).
 const google = (asset: string) => brandAssetUrl('id6O2oGzv-', asset);
@@ -65,9 +65,16 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
           <p className="mt-3 text-[15px] text-stone-600">{p.tagline}</p>
 
           {p.priceVisible && (
+            // Both prices are rendered; the billing selector of /pricing shows one (data-billing, site.css).
             <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
-              {money(p.priceMonthly)}
-              <span className="ml-1 font-sans text-base tracking-normal text-stone-600">{t.perMonth}</span>
+              <span className="billing-monthly">
+                {money(p.priceMonthly)}
+                <span className="ml-1 font-sans text-base tracking-normal text-stone-600">{t.perMonth}</span>
+              </span>
+              <span className="billing-quarterly">
+                {money(p.priceQuarterly)}
+                <span className="ml-1 font-sans text-base tracking-normal text-stone-600">{t.perQuarter}</span>
+              </span>
             </p>
           )}
 

@@ -39,11 +39,11 @@ export const productAreas: ProductArea[] = [
   {
     slug: 'apply',
     name: 'Apply',
-    summary: 'Job post insights, cover letter assistant, automated applications.',
+    summary: 'Job offer insights, cover letter assistant, application autofill.',
     title: 'Apply faster, with every detail right.',
     lead: 'Read the job post better, write the cover letter, then fill the form in one go.',
     features: [
-      { title: 'Job post insights', text: 'What the role asks for, what matches your profile and what is missing.' },
+      { title: 'Job offer insights', text: 'What the role asks for, what matches your profile and what is missing.' },
       { title: 'Cover letter assistant', text: 'A first draft from your profile, your resume and your experience, with your own AI account.' },
       { title: 'Application autofill', text: 'Forms filled from your resume and profile.' },
       { title: 'Your documents, ready', text: 'Resume, portfolio and profile attached to each application.' },

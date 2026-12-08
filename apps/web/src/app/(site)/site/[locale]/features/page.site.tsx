@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Closing } from '@/site/components/home/Closing';
 import { FeaturesPage, featuresMetadata } from '@/site/components/areas/FeaturesPage';
 import { type Locale } from '@/site/lib/i18n';
 
@@ -11,5 +12,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function FeaturesRoute({ params }: Props) {
   const { locale } = await params;
-  return <FeaturesPage locale={locale} />;
+  return (
+    <>
+      <FeaturesPage locale={locale} />
+      <Closing />
+    </>
+  );
 }

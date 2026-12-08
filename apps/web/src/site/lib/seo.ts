@@ -31,6 +31,8 @@ export function buildMetadata(m: PageMeta): Metadata {
   for (const l of locales) languages[hreflang[l]] = siteUrl(l, m.path);
   languages['x-default'] = siteUrl('en', m.path);
   const index = isIndexable && !m.noindex;
+  // Shared cards carry the same "<page> | Apply" title as the browser tab (founder, 8 Dec 2026).
+  const full = m.absoluteTitle ? m.title : `${m.title} | Apply`;
 
   return {
     title: m.absoluteTitle ? { absolute: m.title } : m.title,
@@ -41,12 +43,12 @@ export function buildMetadata(m: PageMeta): Metadata {
       type: m.type ?? 'website',
       url,
       siteName: 'Apply',
-      title: m.title,
+      title: full,
       description: m.description,
       locale: m.locale,
-      images: [{ url: image, width: 1200, height: 630, alt: m.title }],
+      images: [{ url: image, width: 1200, height: 630, alt: full }],
       ...(m.type === 'article' ? { publishedTime: m.publishedTime, modifiedTime: m.modifiedTime } : {}),
     },
-    twitter: { card: 'summary_large_image', title: m.title, description: m.description, images: [image] },
+    twitter: { card: 'summary_large_image', title: full, description: m.description, images: [image] },
   };
 }

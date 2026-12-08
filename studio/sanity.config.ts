@@ -8,7 +8,7 @@ import { schemaTypes } from './sanity/schemaTypes';
  */
 export default defineConfig({
   name: 'applyspace',
-  title: 'applyspace website',
+  title: 'Apply website',
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'missing-project-id',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   plugins: [
@@ -17,11 +17,7 @@ export default defineConfig({
         S.list()
           .title('Website')
           .items([
-            S.listItem().title('Site settings').child(S.documentList().title('Site settings').filter('_type == "siteSettings"')),
-            S.documentTypeListItem('page').title('Pages'),
-            S.documentTypeListItem('feature').title('Features'),
-            S.documentTypeListItem('pricingPlan').title('Pricing plans'),
-            S.documentTypeListItem('resource').title('Resources'),
+            S.documentTypeListItem('resource').title('Guides'),
           ]),
     }),
   ],

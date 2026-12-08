@@ -79,6 +79,8 @@ export function ProductAreaPage({ locale, area }: { locale: Locale; area: Produc
       <div className="pt-16 sm:pt-20">
         <Visual slug={area.slug} locale={locale} />
       </div>
+      {/* Apply's visual already carries its three captioned scenes, like on the home: no second list (founder, 8 Dec 2026). */}
+      {area.slug !== 'apply' && (
       <section aria-labelledby="product-area-features" className="px-(--gutter) pt-(--section-home)">
         <div className="mx-auto max-w-[1120px]">
           <h2 id="product-area-features" className="sr-only">
@@ -94,10 +96,11 @@ export function ProductAreaPage({ locale, area }: { locale: Locale; area: Produc
           </ul>
         </div>
       </section>
+      )}
       <section aria-labelledby="product-area-more" className="px-(--gutter) pt-(--section-home)">
         <div className="mx-auto max-w-[1120px]">
           <h2 id="product-area-more" className="font-display text-center text-[28px] leading-tight text-stone-950 sm:text-[34px]">
-            The rest of your search
+            The rest of your search.
           </h2>
           <AreaCards locale={locale} except={area.slug} className="mt-10" />
         </div>
