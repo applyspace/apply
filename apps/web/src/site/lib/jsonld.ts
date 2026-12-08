@@ -71,6 +71,6 @@ export const articleLd = (locale: Locale, r: Resource, imageUrl: string): Json =
   dateModified: r.updatedAt ?? r.publishedAt,
   author: { '@type': 'Organization', name: r.author },
   publisher: { '@id': `${SITE_URL}/#organization` },
-  mainEntityOfPage: siteUrl(locale, `/resources/${r.slug}`),
+  mainEntityOfPage: siteUrl(locale, `/guides/${r.slug}`),
   inLanguage: locale,
 });

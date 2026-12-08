@@ -15,6 +15,8 @@ export function Story({
   className,
   align = 'center',
   width = 1180,
+  eyebrow,
+  bare = false,
 }: {
   id: string;
   story: HomeStory;
@@ -22,12 +24,23 @@ export function Story({
   className?: string;
   align?: 'center' | 'left' | 'right';
   width?: number;
+  /** Small mono caps label above the title. */
+  eyebrow?: string;
+  /** Only the visual, no header: the product pages (/product/<area>) reuse the home visuals under their own hero. */
+  bare?: boolean;
 }) {
   const side = align !== 'center';
+  if (bare)
+    return (
+      <section id={id} aria-label={story.title} className={cn('px-(--gutter)', className)}>
+        <div className="mx-auto max-w-page">{children}</div>
+      </section>
+    );
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={cn('px-(--gutter) pt-(--section-home)', className)}>
       <div className="mx-auto max-w-page">
         <div className={cn('mx-auto', side ? 'max-w-(--w)' : 'max-w-[720px] text-center', align === 'right' && 'text-right')} style={side ? { ['--w' as string]: `${width}px` } : undefined}>
+          {eyebrow && <p className="mb-5 font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase">{eyebrow}</p>}
           <h2 id={`${id}-title`} className="home-story-title font-display text-balance text-stone-950">
             {story.title}
           </h2>

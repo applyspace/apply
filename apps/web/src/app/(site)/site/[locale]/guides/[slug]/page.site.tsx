@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return {};
   return buildMetadata({
     locale,
-    path: `/resources/${r.slug}`,
+    path: `/guides/${r.slug}`,
     title: r.seo?.title || r.title,
     description: r.seo?.description || r.excerpt,
     noindex: r.seo?.noindex,
@@ -41,7 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function ArticlePage({ params }: Props) {
+/** One guide (founder, 8 Dec 2026: guides live at /guides). */
+export default async function GuidePage({ params }: Props) {
   const { locale, slug } = await params;
   const [r, all] = await Promise.all([getResource(slug, locale), getResources(locale)]);
   if (!r) notFound();
@@ -55,8 +56,8 @@ export default async function ArticlePage({ params }: Props) {
           articleLd(locale, r, ogImage(r.title, r.cover?.url)),
           breadcrumbLd([
             { name: t.breadcrumbHome, url: siteUrl(locale, '/') },
-            { name: 'Resources', url: siteUrl(locale, '/resources') },
-            { name: r.title, url: siteUrl(locale, `/resources/${r.slug}`) },
+            { name: 'Guides', url: siteUrl(locale, '/guides') },
+            { name: r.title, url: siteUrl(locale, `/guides/${r.slug}`) },
           ]),
         ]}
       />
@@ -65,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
           <ol className="flex flex-wrap items-center gap-1.5">
             <li><Link href={localePath(locale, '/')} className="hover:text-stone-950">{t.breadcrumbHome}</Link></li>
             <li aria-hidden>/</li>
-            <li><Link href={localePath(locale, '/resources')} className="hover:text-stone-950">{t.allResources}</Link></li>
+            <li><Link href={localePath(locale, '/guides')} className="hover:text-stone-950">{t.allResources}</Link></li>
           </ol>
         </nav>
         <p className="mt-8 text-sm text-stone-600">{r.category} · {t.readingTime(r.readingMinutes)}</p>
@@ -78,7 +79,7 @@ export default async function ArticlePage({ params }: Props) {
         {r.cover && <Image src={r.cover.url} alt={r.cover.alt} width={1400} height={788} priority sizes="(min-width: 768px) 720px, 100vw" className="mt-8 aspect-video w-full rounded-4xl object-cover" />}
         <div className="mt-8"><PortableTextBody value={r.body} /></div>
 
-        <aside className="mt-16 rounded-4xl bg-brand-50 px-7 py-10 text-center">
+        <aside className="mt-16 rounded-4xl bg-[#f2f0ec] px-7 py-10 text-center">
           <h2 className="font-display text-2xl text-stone-950">Track your applications in Apply</h2>
           <p className="mx-auto mt-2 max-w-md text-stone-600">Free to start. Board, table, timeline and map on the same data.</p>
           <a href={appHref('/login', `article-${r.slug}`)} className={buttonStyles('primary', 'lg', 'mt-6')}>{t.startFree}</a>
@@ -90,7 +91,7 @@ export default async function ArticlePage({ params }: Props) {
             <ul className="mt-4 grid list-none gap-4 sm:grid-cols-2">
               {related.map((x) => (
                 <li key={x.slug}>
-                  <Link href={localePath(locale, `/resources/${x.slug}`)} className="block h-full rounded-3xl bg-stone-100 p-5 hover:bg-stone-200/70">
+                  <Link href={localePath(locale, `/guides/${x.slug}`)} className="block h-full rounded-3xl bg-stone-100 p-5 hover:bg-stone-200/70">
                     <span className="text-xs text-stone-600">{x.category}</span>
                     <span className="mt-1 block font-semibold tracking-tight">{x.title}</span>
                   </Link>

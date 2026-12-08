@@ -6,18 +6,18 @@ import { buildMetadata } from '@/site/lib/seo';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
-const TITLE = 'What’s new';
+const TITLE = 'Releases';
 const INTRO = 'What changed in Apply, newest first.';
 
 const dateFmt = (iso: string, locale: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return buildMetadata({ locale, path: '/whats-new', title: TITLE, description: INTRO });
+  return buildMetadata({ locale, path: '/releases', title: TITLE, description: INTRO });
 }
 
-/** What's new (founder, 7 Dec 2026): the releases, newest first, from `content/changelog.ts`. */
-export default async function WhatsNewPage({ params }: Props) {
+/** Releases (founder, 8 Dec 2026: /releases, was /whats-new): what shipped, newest first, from `content/changelog.ts`. */
+export default async function ReleasesPage({ params }: Props) {
   const { locale } = await params;
   return (
     <>

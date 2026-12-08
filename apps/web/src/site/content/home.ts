@@ -17,7 +17,8 @@ export type HomePoint = { title: string; text: string };
 export type HomeStory = { title: string; lead: string; points: HomePoint[] };
 
 export type BrandLogo = { icon: string } | { symbol: string } | { logo: string } | { brand: string; asset: string };
-export type HomeIntegrationGroup = { label: string; items: { name: string; logo: BrandLogo; fill?: boolean; size?: string }[] };
+export type HomeIntegration = { name: string; logo: BrandLogo; fill?: boolean; size?: string };
+export type HomeIntegrationGroup = { label: string; items: HomeIntegration[] };
 
 export const homeStories = {
   connect: {
@@ -49,7 +50,7 @@ export const homeStories = {
   },
   integrations: {
     title: 'Plays well with your tools.',
-    lead: 'Integrates with your mail, your calendar, your documents, and your own AI.',
+    lead: 'Works with your job boards, your mail, your calendar, your documents and your own AI.',
     points: [],
   },
 } satisfies Record<string, HomeStory>;
@@ -96,7 +97,7 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
 ];
 
 /** The last word before the footer, with the download button. */
-export const homeClosing = { title: ['Your next job won’t find itself.', 'Almost.'], lead: 'Free to start, on macOS today.' };
+export const homeClosing = { title: ['Your next job is out there.', 'Go find it.'], lead: 'Free to start, on macOS today.' };
 
 export const homeSections = {
   boards: {

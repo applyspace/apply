@@ -5,12 +5,12 @@ import { siteRoute } from './site-routing.ts';
 test('signed-out visitors get the website on / and the marketing pages, no login redirect', () => {
   assert.deepEqual(siteRoute('/', false), { kind: 'site', rewrite: '/site/en' });
   assert.deepEqual(siteRoute('/pricing', false), { kind: 'site', rewrite: '/site/en/pricing' });
-  assert.deepEqual(siteRoute('/resources/how-to-track', false), { kind: 'site', rewrite: '/site/en/resources/how-to-track' });
+  assert.deepEqual(siteRoute('/guides/how-to-track', false), { kind: 'site', rewrite: '/site/en/guides/how-to-track' });
   assert.deepEqual(siteRoute('/product', false), { kind: 'site', rewrite: '/site/en/product' });
 });
 
 test('the three product areas and the feature list are website pages', () => {
-  for (const p of ['/search', '/apply', '/process', '/features', '/whats-new']) {
+  for (const p of ['/product/find', '/product/track', '/features', '/releases']) {
     assert.deepEqual(siteRoute(p, false), { kind: 'site', rewrite: `/site/en${p}` }, p);
     assert.deepEqual(siteRoute(p, true), { kind: 'redirect', to: '/' }, p);
   }
@@ -19,7 +19,7 @@ test('the three product areas and the feature list are website pages', () => {
 test('signed-in users never see the website: / is the app, marketing pages go home', () => {
   assert.deepEqual(siteRoute('/', true), { kind: 'app' });
   assert.deepEqual(siteRoute('/pricing', true), { kind: 'redirect', to: '/' });
-  assert.deepEqual(siteRoute('/resources/x', true), { kind: 'redirect', to: '/' });
+  assert.deepEqual(siteRoute('/releases', true), { kind: 'redirect', to: '/' });
   assert.deepEqual(siteRoute('/site/en/pricing', true), { kind: 'redirect', to: '/' });
 });
 

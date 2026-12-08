@@ -15,7 +15,7 @@ import { defaultLocale, locales } from '../site/lib/i18n.ts';
 export const SITE_INTERNAL_PREFIX = '/site';
 
 /** Website pages (without locale prefix). `/search`, `/apply` and `/process` are the three product areas. */
-const PAGE_PREFIXES = ['/product', '/search', '/apply', '/process', '/features', '/pricing', '/resources', '/whats-new'];
+const PAGE_PREFIXES = ['/product', '/features', '/pricing', '/releases', '/help-center', '/guides'];
 /** Served by the website to everyone, without a session gate. */
 const PUBLIC_SITE_FILES = ['/sitemap.xml', '/robots.txt', '/og', '/api/revalidate'];
 

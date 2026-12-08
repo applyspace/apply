@@ -1346,3 +1346,20 @@ body::before {
     linear-gradient(135deg, #ffe6ec, #fbcbd5);
   box-shadow: inset 0 0 0 1px rgb(107 21 48 / 0.08);
 }
+
+/* Home Integrations (founder, 8 Dec 2026): soft tiles joined by a small waisted bridge, as in their reference. */
+.integration-rows {
+  --tile: clamp(36px, 9.4vw, 104px);
+  --gap: clamp(6px, 1.8vw, 20px);
+}
+.integration-bridge {
+  width: var(--gap);
+  height: calc(var(--tile) * 0.42);
+  background: #f2f0ec;
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 50% 0, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--gap) * 0.5), #000 calc(var(--gap) * 0.5 + 0.5px)) bottom / 100% 51% no-repeat;
+}

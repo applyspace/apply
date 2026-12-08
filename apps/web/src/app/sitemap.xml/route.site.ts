@@ -8,7 +8,7 @@ import { siteUrl } from '@/site/lib/links';
  */
 export const revalidate = 3600;
 
-const STATIC_PATHS = ['/', '/product', '/search', '/apply', '/process', '/features', '/resources', '/pricing', '/whats-new'];
+const STATIC_PATHS = ['/', '/product', '/product/find', '/product/apply', '/product/track', '/product/prepare', '/features', '/pricing', '/releases', '/help-center', '/guides'];
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -24,9 +24,7 @@ export async function GET(): Promise<Response> {
   const urls: string[] = [];
   for (const locale of locales) {
     for (const path of STATIC_PATHS) urls.push(entry(path, locale));
-    for (const r of await getResources(locale)) {
-      urls.push(entry(`/resources/${r.slug}`, locale, r.updatedAt ?? r.publishedAt));
-    }
+    for (const r of await getResources(locale)) urls.push(entry(`/guides/${r.slug}`, locale, r.updatedAt ?? r.publishedAt));
   }
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>' +

@@ -27,7 +27,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
       title: t.footerProduct,
       links: [
         { label: t.footerFeatures, href: internalHref(locale, '/product') },
-        { label: t.footerWhatsNew, href: internalHref(locale, '/whats-new') },
+        { label: t.footerWhatsNew, href: internalHref(locale, '/releases') },
         { label: t.footerPricing, href: internalHref(locale, '/pricing') },
         { label: t.footerDesktop, href: downloadHref(locale), external: true, cta: 'footer-download' },
       ],
@@ -36,8 +36,8 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
     {
       title: t.footerResources,
       links: [
-        { label: t.footerGuides, href: internalHref(locale, '/resources') },
-        { label: t.footerHelp },
+        { label: t.footerGuides, href: internalHref(locale, '/guides') },
+        { label: t.footerHelp, href: internalHref(locale, '/help-center') },
         ...settings.social.map((s) => ({ label: s.label, href: s.url, external: true })),
         ...(settings.contactEmail ? [{ label: settings.contactEmail, href: `mailto:${settings.contactEmail}`, external: true }] : []),
       ],

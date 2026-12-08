@@ -31,26 +31,28 @@ export type NavMenu =
     };
 
 /**
- * Header menus, keyed by the href of the CMS nav item they open from (`/product`, `/resources`). No "Soon" badges for
+ * Header menus, keyed by the href of the CMS nav item they open from (`/product`). No "Soon" badges for
  * now (founder, 7 Dec 2026): only the mobile app and the Chrome extension carry one, on the home.
  */
 const en: Record<string, NavMenu> = {
   '/product': {
     kind: 'steps',
     steps: [
-      { title: 'Find', text: 'Search across your job boards, saved criteria, alerts for new offers.', art: 'find', href: '/product#job-offers' },
-      { title: 'Apply', text: 'Job post insights, cover letter assistant, automated applications.', art: 'apply', href: '/product#features' },
-      { title: 'Track', text: 'Replies from your inbox, every application followed step by step.', art: 'track', href: '/product#applications' },
-      { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', art: 'prepare', href: '/product#interviews' },
+      { title: 'Find', text: 'Search across your job boards, saved criteria, alerts for new offers.', art: 'find', href: '/product/find' },
+      { title: 'Apply', text: 'Job post insights, cover letter assistant, automated applications.', art: 'apply', href: '/product/apply' },
+      { title: 'Track', text: 'Replies from your inbox, every application followed step by step.', art: 'track', href: '/product/track' },
+      { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', art: 'prepare', href: '/product/prepare' },
     ],
     footer: { label: 'All features', href: '/features' },
-    whatsNew: { title: 'What’s new?', href: '/whats-new' },
+    whatsNew: { title: 'Releases', href: '/releases' },
   },
-  '/resources': {
+  // "Help" in the header (founder, 8 Dec 2026: no Resources page): the Help center and the guides.
+  '/help-center': {
     kind: 'list',
     entries: [
-      { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/resources' },
-      { title: 'Help center', text: 'Answers to common questions.', icon: 'help' },
+      { title: 'Help center', text: 'Answers about Apply, your plan and your data.', icon: 'help', href: '/help-center' },
+      { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/guides' },
+      { title: 'Releases', text: 'What changed in Apply, newest first.', icon: 'sparkle', href: '/releases' },
     ],
   },
 };

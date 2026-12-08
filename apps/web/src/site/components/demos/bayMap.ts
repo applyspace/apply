@@ -24,7 +24,7 @@ export const BAY_LABELS: { name: string; lon: number; lat: number; kind: 'city' 
   { name: 'Oakland', lon: -122.17, lat: 37.79, kind: 'city' },
   { name: 'Palo Alto', lon: -122.17, lat: 37.425, kind: 'city' },
   { name: 'Fremont', lon: -121.98, lat: 37.55, kind: 'city' },
-  { name: 'San Jose', lon: -121.87, lat: 37.33, kind: 'city' },
+  { name: 'San Jose', lon: -121.93, lat: 37.33, kind: 'city' },
   { name: 'San Mateo', lon: -122.33, lat: 37.56, kind: 'city' },
   { name: 'San Francisco Bay', lon: -122.24, lat: 37.66, kind: 'water' },
   { name: 'Pacific Ocean', lon: -122.78, lat: 37.30, kind: 'water' },

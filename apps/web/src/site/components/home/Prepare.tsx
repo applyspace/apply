@@ -4,9 +4,9 @@ import { INTERVIEW_INITIAL, InterviewScreen } from '@/site/components/demos/Inte
 import { homeStories } from '@/site/content/home';
 
 /** Prepare (founder, 7 Dec 2026): centred, the live interview prep alone in a 16:9 window, walking through the rounds by itself. */
-export function Prepare() {
+export function Prepare({ bare = false }: { bare?: boolean }) {
   return (
-    <Story id="prepare" story={homeStories.prepare}>
+    <Story id="prepare" story={homeStories.prepare} bare={bare}>
       {/* A still screen that plays by itself (founder, 8 Dec 2026): nothing inside reacts to the pointer or the keyboard. */}
       <div inert className="pointer-events-none mx-auto max-w-[1120px] rounded-2xl shadow-[0_24px_60px_rgb(44_13_41/0.07)] select-none">
         <DemoIsland demo="interviews" label="Interview prep, walking through the rounds by itself" props={{ autoplay: true, wide: true }}>

@@ -35,9 +35,9 @@ const RESULTS = [
  * the title and lead carry the meaning. The boards are their icons alone, in tilted rounded squares; names for
  * screen readers. The results are a shadcn/ui card, drawn as a still picture.
  */
-export function Connect() {
+export function Connect({ bare = false }: { bare?: boolean }) {
   return (
-    <Story id="connect" story={homeStories.connect}>
+    <Story id="connect" story={homeStories.connect} bare={bare}>
       <div className="mx-auto grid max-w-[1120px] items-center gap-10 lg:grid-cols-[var(--col)_minmax(64px,1fr)_580px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
         <div>
           <ul aria-label="Job boards" className="flex flex-wrap gap-2 sm:gap-3 lg:flex-col">

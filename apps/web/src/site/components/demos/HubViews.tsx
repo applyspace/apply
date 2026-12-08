@@ -276,6 +276,13 @@ export function MapView({ apps, place, onPlace }: { apps: DemoApplication[]; pla
         })}
       </div>
 
+      {/* Below lg the list is hidden, so the remote applications get their own chip, out of the pins' way. */}
+      {remote.length > 0 && (
+        <span className="absolute top-3 right-3 inline-flex h-7 items-center gap-1.5 rounded-full bg-white/92 px-2.5 text-xs font-medium text-stone-700 shadow-[0_4px_12px_rgb(28_25_23/0.08)] ring-1 ring-stone-900/[0.06] lg:hidden">
+          Remote
+          <span className="tabular-nums opacity-70">{remote.length}</span>
+        </span>
+      )}
       {/* Applications at the selected place, floating over the ocean. Wide screens only: on smaller ones it would cover pins. */}
       <div className="absolute top-3 left-3 hidden max-h-[calc(100%-1.5rem)] w-[min(15rem,calc(100%-1.5rem))] flex-col gap-2 rounded-xl bg-white/92 p-3 lg:flex shadow-[0_8px_24px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06] backdrop-blur-sm">
         <p className="flex items-center gap-1.5 text-[13px] font-medium text-stone-950">
