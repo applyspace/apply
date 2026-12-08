@@ -130,9 +130,10 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   );
 }
 
+/** One plan limit on a very light row, just visible on the white card (founder, 8 Dec 2026: lighter than stone-100). */
 function CapRow({ icon, value, label }: { icon: typeof Tick02Icon; value: string; label: string }) {
   return (
-    <li className="flex items-center gap-2.5 rounded-xl bg-stone-100 px-3 py-2">
+    <li className="flex items-center gap-2.5 rounded-xl bg-stone-50 px-3 py-2">
       <span className="flex size-5 shrink-0 items-center justify-center text-stone-500">
         <HugeiconsIcon icon={icon} size={17} strokeWidth={1.8} aria-hidden />
       </span>
