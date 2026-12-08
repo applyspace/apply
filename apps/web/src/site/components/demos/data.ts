@@ -12,10 +12,11 @@ export type DemoStatus = 'waiting' | 'interviewing' | 'accepted' | 'rejected' | 
 /** Rejected applications are not shown on the board (founder, 8 Dec 2026). */
 export const BOARD_COLUMNS: DemoStatus[] = ['waiting', 'interviewing', 'accepted'];
 
+/** The site says "Offer received" for the accepted status: the company proposed a contract (founder, 8 Dec 2026). */
 export const STATUS_LABEL: Record<DemoStatus, string> = {
   waiting: 'Waiting for answer',
   interviewing: 'Interviewing',
-  accepted: 'Accepted',
+  accepted: 'Offer received',
   rejected: 'Rejected',
   ghosted: 'Ghosted',
 };
@@ -23,7 +24,7 @@ export const STATUS_LABEL: Record<DemoStatus, string> = {
 export const STATUS_SHORT: Record<DemoStatus, string> = {
   waiting: 'Waiting',
   interviewing: 'Interviewing',
-  accepted: 'Accepted',
+  accepted: 'Offer received',
   rejected: 'Rejected',
   ghosted: 'Ghosted',
 };
