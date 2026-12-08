@@ -38,9 +38,6 @@
   /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
   --bg-base: var(--color-page);
-  /* Buttons (founder, 8 Dec 2026): flat stone-950 (#2b2229), no gradient. Kept as images because buttonStyles paints them with bg-(image:...). */
-  --button-gradient: linear-gradient(var(--button-primary), var(--button-primary));
-  --button-gradient-hover: linear-gradient(var(--button-primary-hover), var(--button-primary-hover));
 
   /* Fill of the "Soon" tags (SoonBadge, the mobile menu): the same warm neutral as the greys. */
   --tile-lilac: linear-gradient(135deg, #ece6ea, #f5f2f4);
@@ -965,15 +962,17 @@ a.site-menu-all.site-menu-quiet {
 .site-hover-pill:focus-visible::before {
   opacity: 1;
 }
+/* The header pill, like the primary buttons (components/ui/buttonStyles.ts): a flat --color-stone-950, no gradient,
+ * --color-stone-900 on hover (founder, 8 Dec 2026). */
 .site-pill {
   padding: 0 20px;
   border-radius: 9999px;
-  background: var(--button-gradient);
+  background-color: var(--color-stone-950);
   color: #fff;
   transition: background-color 150ms var(--ease-site);
 }
 .site-pill:hover {
-  background: var(--button-gradient-hover);
+  background-color: var(--color-stone-900);
 }
 /* Full-width versions, in the phone menu. */
 .site-pill-block,

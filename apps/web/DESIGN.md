@@ -31,7 +31,7 @@ Imported by `src/site/site.css` and `src/app/(app)/globals.css`. Change a value 
 - Primary button: flat `stone-950` (`#2b2229`), no gradient, white text, pill. Secondary: 2px outline (`border-2 border-stone-950/20`), translucent white. "Download for macOS" (site): near-flat ink `#110d10`, darker than the primary button.
 - Hover on nav and links is a pill background, never an underline. Only inline links in body text are underlined.
 - Visuals and menu cards sit on a flat translucent pale-grey panel. No gradients and no coloured frames on them.
-- Cards on the wash are translucent white with a faint ink contour. A selected card turns white with a 2px plum ring.
+- Cards on the wash are translucent white with a faint ink contour. A selected card turns white with a 2px ink ring (`ring-primary`, stone-950).
 - Tips and guidance blocks use a pale `wash-*` fill, no border.
 - The pastel wash appears on the website and the onboarding only. The app shell is plain `#fdfcfd`.
 - No drop shadows. Elevation comes from rings and fills.

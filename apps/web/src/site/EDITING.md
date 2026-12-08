@@ -42,7 +42,7 @@ The toolbar exists in development only (`components/dev/DevToolbar.tsx`); it nev
 | A section of /product or /pricing (layout, order) | `components/sections/<Section>.tsx`, order in `content/fallback/pages.ts` |
 | The live demos on /product | `components/demos/*.tsx` |
 | Button height, padding, shape | `components/ui/buttonStyles.ts` |
-| Button colours: primary buttons and the header pill, then "Download for macOS" | `--button-primary` in `src/styles/tokens.css`, `.home-download` in `site.css` |
+| Button colours: primary buttons and the header pill (flat `--color-stone-950`, `--color-stone-900` on hover, no gradient), then "Download for macOS" | `components/ui/buttonStyles.ts` and `.site-pill`, then `.home-download`, in `site.css` |
 | The font files | `src/styles/fonts.ts` |
 
 ### Design tokens: `site.css`
