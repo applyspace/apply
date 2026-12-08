@@ -30,6 +30,8 @@ import {
   Tick02Icon,
   UserIcon,
   Xls01Icon,
+  TranslateIcon,
+  ArrowDown01Icon,
 } from '@hugeicons/core-free-icons';
 
 const ICONS: Record<string, IconSvgElement> = {
@@ -64,6 +66,8 @@ const ICONS: Record<string, IconSvgElement> = {
   profile: UserIcon,
   tick: Tick02Icon,
   mobile: SmartPhone01Icon,
+  translate: TranslateIcon,
+  chevronDown: ArrowDown01Icon,
 };
 
 /** Decorative feature icon by key (Hugeicons, like the app). Unknown keys render nothing. */

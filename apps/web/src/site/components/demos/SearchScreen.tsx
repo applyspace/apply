@@ -4,7 +4,7 @@ import { cn } from '@/site/lib/cn';
 
 export type SearchState = { query: string; contracts: Contract[]; city: City | 'Anywhere'; remote: boolean; saved: string[] };
 
-export const SEARCH_INITIAL: SearchState = { query: '', contracts: ['Permanent'], city: 'Paris', remote: false, saved: ['o2'] };
+export const SEARCH_INITIAL: SearchState = { query: '', contracts: ['Full-time'], city: 'San Francisco', remote: false, saved: ['o2'] };
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -42,7 +42,7 @@ export function SearchScreen({ state, ...h }: { state: SearchState } & Handlers)
       <PageHeader title="Job offers" count={`${results.length} ${results.length === 1 ? 'offer' : 'offers'}`}>
         <span className="ml-auto inline-flex h-7 items-center gap-1.5 rounded-full bg-brand-50 px-2.5 text-xs font-medium text-stone-950">
           <Icon name="search" size={12} />
-          Product Designer, Paris
+          Product Designer, San Francisco
         </span>
       </PageHeader>
       <div className="flex flex-col gap-3 border-b border-stone-200 p-3 sm:p-4">

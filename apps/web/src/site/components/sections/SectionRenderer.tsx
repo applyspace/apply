@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { CtaBand } from './CtaBand';
 import { Download } from './Download';
 import { Facts } from './Facts';
@@ -6,6 +7,7 @@ import { Faq } from './Faq';
 import { Features } from './Features';
 import { Flow } from './Flow';
 import { PlanCards } from './PlanCards';
+import { PlanComparison } from './PlanComparison';
 import { Scatter } from './Scatter';
 import { Spotlight } from './Spotlight';
 import { Steps } from './Steps';
@@ -36,7 +38,7 @@ function figuresIn(s: Section): number {
 
 /**
  * Renders the CMS-driven (or fallback) sections of a page, in order. Figures are numbered in page order,
- * starting at `firstFigure` (the homepage hero is Fig. 1).
+ * starting at `firstFigure`.
  */
 export function SectionRenderer({
   locale,
@@ -89,7 +91,7 @@ export function SectionRenderer({
           case 'text':
             return (
               <section key={idx} className={cn(wrap, 'pt-20')}>
-                <div className={cn('rounded-4xl px-7 py-10 sm:px-12', s.tone === 'tinted' ? 'bg-brand-50' : '')}>
+                <div className={cn('rounded-4xl px-7 py-10 sm:px-12', s.tone === 'tinted' ? 'bg-stone-100' : '')}>
                   <h2 className={h2}>{s.title}</h2>
                   <p className="mt-4 max-w-2xl text-pretty text-stone-700">{s.body}</p>
                 </div>
@@ -119,16 +121,20 @@ export function SectionRenderer({
               );
             }
             return (
-              <section key={idx} className="pt-12">
-                {s.title && (
-                  <div className={cn(wrap, 'mb-8')}>
-                    <h2 className={h2}>{s.title}</h2>
-                    {s.intro && <p className="mt-3 max-w-2xl text-stone-600">{s.intro}</p>}
-                  </div>
-                )}
-                {s.note && <p className={cn(wrap, 'mb-6 text-sm text-stone-600')}>{s.note}</p>}
-                <PlanCards locale={locale} plans={plans} variant={s.variant} />
-              </section>
+              <Fragment key={idx}>
+                <section className="pt-12">
+                  {s.title && (
+                    <div className={cn(wrap, 'mb-8')}>
+                      <h2 className={h2}>{s.title}</h2>
+                      {s.intro && <p className="mt-3 max-w-2xl text-stone-600">{s.intro}</p>}
+                    </div>
+                  )}
+                  {s.note && <p className={cn(wrap, 'mb-6 text-sm text-stone-600')}>{s.note}</p>}
+                  <PlanCards locale={locale} plans={plans} variant={s.variant} />
+                </section>
+                {/* The full comparison, open, as a section of its own under the cards and above the FAQ (founder, 8 Dec 2026). */}
+                {s.variant === 'full' && <PlanComparison locale={locale} plans={plans} />}
+              </Fragment>
             );
           case 'features':
             return <Features key={idx} locale={locale} section={s} features={features} />;

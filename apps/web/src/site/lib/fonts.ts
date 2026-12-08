@@ -1,12 +1,15 @@
 import localFont from 'next/font/local';
 
 /*
- * Website fonts, self-hosted from the npm packages already installed (geist, @fontsource-variable/fraunces; SIL OFL): the same families as Google Fonts, without a
- * network fetch at build time. Geist ships only SemiBold 600 and Bold 700 (every text is 600, art direction v3);
- * Fraunces is the italic variable font with its wght, opsz, SOFT and WONK axes, for titles.
+ * Website fonts, self-hosted. Geist and Geist Mono come from the npm package already installed (geist; SIL OFL): the
+ * same families as Google Fonts, without a network fetch at build time. Exposure (205TF) is the woff2 delivered with the Web licence, kept in ../fonts.
+ * Geist ships SemiBold 600 and Bold 700 (every text is 600), plus Medium 500 for quiet secondary lines in mockups. Geist Mono is loaded in Medium 500 only (nav and small labels, art direction v4).
+ * Exposure has a single weight (wordmark and v4 titles).
  */
 export const geist = localFont({
   src: [
+    // Medium 500 only for quiet secondary lines in mockups (founder, 8 Dec 2026), used as [font-weight:500].
+    { path: '../../../node_modules/geist/dist/fonts/geist-sans/Geist-Medium.woff2', weight: '500', style: 'normal' },
     { path: '../../../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.woff2', weight: '600', style: 'normal' },
     { path: '../../../node_modules/geist/dist/fonts/geist-sans/Geist-Bold.woff2', weight: '700', style: 'normal' },
   ],
@@ -15,9 +18,17 @@ export const geist = localFont({
   fallback: ['ui-sans-serif', 'system-ui', 'sans-serif'],
 });
 
-export const fraunces = localFont({
-  src: [{ path: '../../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2', weight: '100 900', style: 'italic' }],
-  variable: '--font-fraunces',
+export const geistMono = localFont({
+  src: [{ path: '../../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Medium.woff2', weight: '500', style: 'normal' }],
+  variable: '--font-geist-mono',
+  display: 'swap',
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+});
+
+export const exposure = localFont({
+  src: [{ path: '../fonts/205TF-Exposure-1pjchWZL.woff2', weight: '400', style: 'normal' }],
+  variable: '--font-exposure',
   display: 'swap',
   fallback: ['ui-serif', 'Georgia', 'serif'],
 });
+

@@ -1,14 +1,14 @@
 import type { PricingPlan } from '../types';
 
-/** Caps match the database: supabase/migrations (enforce_application_cap, enforce_plan_limits). */
+/** Prices in US dollars (founder, 8 Dec 2026). Caps match the database: supabase/migrations (enforce_application_cap, enforce_plan_limits). */
 const core = [
   'Application tracking',
   'Interview preparation',
-  'Resume rewrite',
-  'Fit message generation',
+  'Resume enhancer',
+  'Cover letter assistant',
   'Job alerts',
   'Application autofill',
-  'AI integrations (Claude, OpenAI, Gemini)',
+  'AI connections',
 ];
 
 export const plans: PricingPlan[] = [
@@ -17,11 +17,12 @@ export const plans: PricingPlan[] = [
     name: 'Free',
     tagline: 'Everything you need to start your search.',
     priceMonthly: 0,
-    currency: 'EUR',
+    priceQuarterly: 0,
+    currency: 'USD',
     priceVisible: true,
     caps: { applications: 15, searchProfiles: 1, interviewTemplates: 1 },
     features: core,
-    ctaLabel: 'Start for free',
+    ctaLabel: 'Start with Free',
     order: 1,
   },
   {
@@ -29,12 +30,14 @@ export const plans: PricingPlan[] = [
     name: 'Plus',
     tagline: 'More room, sharper search.',
     priceMonthly: 0.99,
-    currency: 'EUR',
+    // Quarterly about 16% under 3 monthly payments: proposal, to confirm by the founder (8 Dec 2026).
+    priceQuarterly: 2.49,
+    currency: 'USD',
     priceVisible: true,
     caps: { applications: 99, searchProfiles: 3, interviewTemplates: 3 },
     intro: 'Everything in Free, plus…',
     features: ['Advanced search filters', 'Company insights', 'Network connections', 'Reply tracking', 'Interview calendar sync'],
-    ctaLabel: 'Start for free',
+    ctaLabel: 'Start with Plus',
     order: 2,
   },
   {
@@ -42,12 +45,13 @@ export const plans: PricingPlan[] = [
     name: 'Max',
     tagline: 'No limits on anything.',
     priceMonthly: 3.99,
-    currency: 'EUR',
+    priceQuarterly: 9.99,
+    currency: 'USD',
     priceVisible: true,
     caps: { applications: null, searchProfiles: null, interviewTemplates: null },
     intro: 'Everything in Plus, plus…',
-    features: ['AI interview simulation', 'Shareable progress page', 'Custom job offers source'],
-    ctaLabel: 'Start for free',
+    features: ['Shareable progress page', 'Custom job offers source'],
+    ctaLabel: 'Start with Max',
     order: 3,
   },
 ];

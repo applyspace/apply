@@ -1,6 +1,6 @@
 import type { PageContent, PageSlug, Section } from '../types';
 
-/** Product sections shared by the homepage and /product (one source, same copy and demos). */
+/** The product sections of /product, defined once (copy and demos). */
 const searchSpotlight: Section = {
   type: 'spotlight',
   anchor: 'job-offers',
@@ -64,20 +64,20 @@ const features: Section = {
   type: 'features',
   anchor: 'features',
   eyebrow: 'All features',
-  title: 'Everything in applyspace.',
+  title: 'Everything in Apply.',
   intro: 'What you can use today, and what comes next.',
 };
 
 export const pages: Record<PageSlug, PageContent> = {
-  /** SEO of the homepage; its sections are fixed in code (home.ts, components/home). */
+  /** SEO of the homepage; the page itself is fixed in code (components/home/HomeHero.tsx). */
   home: {
     slug: 'home',
     seo: {
-      title: 'applyspace - When finding a job is not a job itself',
-      description: 'Find offers, apply, and prepare your interviews in one space. Track every application on a board, table, timeline or map. Free to start.',
+      title: 'Apply | The calm way to find your next job.',
+      description: 'Offers from all your job boards, faster applications, clear tracking and interview prep. Free to start, on your Mac.',
     },
     heading: 'When finding a job is not a job itself',
-    intro: 'Find offers, apply, and prepare your interviews in one space.',
+    intro: 'Offers from all your sources, faster applications, clear tracking and interview prep.',
     sections: [],
   },
   product: {
@@ -109,7 +109,7 @@ export const pages: Record<PageSlug, PageContent> = {
       title: 'Pricing: Free, Plus and Max',
       description: 'Start free with 15 applications. Plus raises the cap to 99 and Max has no limits.',
     },
-    heading: 'Start free, upgrade when you need more',
+    heading: 'Start free, upgrade when you need more.',
     intro: 'Pick the room you need for your search. Change plan at any time.',
     sections: [
       {
@@ -120,11 +120,11 @@ export const pages: Record<PageSlug, PageContent> = {
         type: 'faq',
         title: 'Frequently asked questions',
         items: [
-          { question: 'Is applyspace free?', answer: 'Yes. The Free plan includes application tracking, interview preparation and the core tools, with a cap of 15 applications, one search profile and one interview template.' },
+          { question: 'Is Apply free?', answer: 'Yes. The Free plan includes application tracking, interview preparation and the core tools, with a cap of 15 applications, one search profile and one interview template.' },
           { question: 'What counts as an application?', answer: 'Every application you save counts toward your cap. Free allows 15, Plus 99 and Max has no limit.' },
           { question: 'Can I change plan later?', answer: 'Yes. You can upgrade when you need more room and return to Free at any time.' },
           { question: 'What happens to my data if I go back to Free?', answer: 'Your data is kept. You return to the Free possibilities, which means a lower cap and fewer search profiles.' },
-          { question: 'Does applyspace pay for AI?', answer: 'No. AI features run on your own AI accounts (Claude, OpenAI or Gemini), so you stay in control of the cost and of your documents.' },
+          { question: 'Does Apply pay for AI?', answer: 'No. AI features run on your own AI accounts (Claude, OpenAI or Gemini), so you stay in control of the cost and of your documents.' },
           { question: 'Where is my data stored?', answer: 'Everything is stored in the cloud, in a hosted database with per-user access rules, so you find your search on any device.' },
         ],
       },

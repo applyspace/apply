@@ -1,47 +1,55 @@
-import { HeroBoardVisual } from '@/site/components/visuals/HeroBoardVisual';
-import { CtaButton } from '@/site/components/ui/CtaButton';
-import { Plume } from '@/site/components/ui/Plume';
-import type { HomeContent } from '@/site/content/types';
-import type { Locale } from '@/site/lib/i18n';
+import { APPLICATIONS } from '@/site/components/demos/data';
+import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
+import { AppWindow } from '@/site/components/demos/parts';
+import { DownloadButton } from '@/site/components/ui/DownloadButton';
+import { AppleLogo } from '@/site/components/ui/AppleLogo';
 
-/** Floating plume tiles around the headline (decorative, hidden on small screens). */
-const TILES = [
-  { tile: 'peach', top: '9%', left: '12%', size: 112, rot: '-10deg' },
-  { tile: 'green', top: '50%', left: '4%', size: 118, rot: '14deg' },
-  { tile: 'lilac', top: '30%', left: '72%', size: 112, rot: '12deg' },
-  { tile: 'pink', top: '6%', left: '86%', size: 112, rot: '-11deg' },
-  { tile: 'blue', top: '72%', left: '86%', size: 118, rot: '16deg' },
-] as const;
+/** The page title, two short lines (founder, 6 Dec 2026). */
+const TITLE = ['The calm way', 'to find your next job.'] as const;
 
-export function HomeHero({ locale, hero }: { locale: Locale; hero: HomeContent['hero'] }) {
+/** The description under the title: the former v4 tagline, two lines. */
+const LEAD = ['Offers from all your sources, faster applications,', 'clear tracking and interview prep.'] as const;
+
+/**
+ * Homepage hero, art direction v4 (founder, 6 Dec 2026): a short two-line title in Exposure (the "Apply" wordmark
+ * now sits in the header), then a wide card holding the product interface (the Applications board with demo data).
+ * It is also the `#download` anchor. Sizes and positions: `.home-*` in site.css.
+ */
+export function HomeHero() {
   return (
-    <section aria-labelledby="hero-title" className="relative px-(--gutter) pt-(--section-lg) text-center">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 mx-auto hidden h-[560px] max-w-[1440px] lg:block">
-        {TILES.map((t) => (
-          <span
-            key={t.tile}
-            className="site-tile shadow-[0_10px_24px_-14px_rgb(60_30_90/0.35)]"
-            style={{ top: t.top, left: t.left, ['--size' as string]: `${t.size}px`, ['--rot' as string]: t.rot, background: `var(--tile-${t.tile})` }}
-          >
-            <Plume className="h-auto w-[52%] text-stone-950" />
+    <section aria-labelledby="home-title" className="home-hero">
+      <h1 id="home-title" className="home-title font-wordmark">
+        {TITLE.map((line) => (
+          <span key={line} className="block">
+            {line}
           </span>
         ))}
+      </h1>
+      <p className="home-lead font-mono text-balance">
+        {/* Two set lines from sm on; on phones the lead wraps freely instead of breaking mid-sentence (S11). */}
+        {LEAD.map((line, i) => (
+          <span key={line} className="sm:block">
+            {i > 0 && <span className="sm:hidden"> </span>}
+            {line}
+          </span>
+        ))}
+      </p>
+      <div className="home-actions">
+        {/* Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, a click shows a "Coming soon" pill under the button. */}
+        <DownloadButton cta="home-download" className="home-download">
+          <AppleLogo />
+          Download for macOS
+        </DownloadButton>
       </div>
-
-      <div className="relative">
-        <h1 id="hero-title" className="font-display mx-auto max-w-[900px] text-balance text-display-xl">
-          {hero.heading}
-        </h1>
-        <p className="mx-auto mt-7 max-w-[620px] text-pretty text-lg leading-[1.45] text-stone-700 sm:text-xl">{hero.intro}</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          {hero.ctas.map((cta, i) => (
-            <CtaButton key={cta.label} cta={cta} locale={locale} placement={`hero-${i === 0 ? 'primary' : 'secondary'}`} variant={i === 0 ? 'primary' : 'secondary'} />
-          ))}
+      <div id="download" className="home-card">
+        {/* A still picture of the product (founder, 8 Dec 2026: not interactive), a true 16:9 window from sm on. */}
+        <div role="img" aria-label="The Applications board in Apply, with demo applications in Waiting, Interviewing and Offer received">
+          <div inert className="pointer-events-none select-none">
+            <AppWindow active="applications" className="sm:aspect-video">
+              <HeroBoardScreen apps={APPLICATIONS} mobileColumn="waiting" idPrefix="hero" hint={null} />
+            </AppWindow>
+          </div>
         </div>
-      </div>
-
-      <div className="relative mx-auto mt-16 max-w-[1180px] sm:mt-20">
-        <HeroBoardVisual idPrefix="hero" />
       </div>
     </section>
   );

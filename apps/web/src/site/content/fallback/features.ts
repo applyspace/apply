@@ -20,7 +20,6 @@ export const features: Feature[] = [
     bullets: ['Filters by title, place, contract and remote', 'Saved offers', 'Alerts for new offers'],
     icon: 'search',
     plan: 'free',
-    soon: true,
     order: 10,
   },
   {
@@ -66,12 +65,12 @@ export const features: Feature[] = [
   {
     key: 'writing-assistant',
     theme: 'prepare',
-    title: 'AI writing assistant',
-    summary: 'Draft cover letters and messages from the offer and your profile, then edit them your way. Claude first.',
-    bullets: ['Cover letters', 'Messages to recruiters', 'You keep the final word'],
+    title: 'Cover letter assistant',
+    // A writing assistant: you write, it writes no first draft (founder, 8 Dec 2026).
+    summary: 'Written in your own words, helped by the offer analysis and your experience.',
+    bullets: ['Cover letters', 'Resume enhancer', 'You keep the final word'],
     icon: 'pen',
     plan: 'free',
-    soon: true,
     order: 60,
   },
   {
@@ -114,7 +113,6 @@ export const features: Feature[] = [
     bullets: ['Reply tracking', 'Calendar sync'],
     icon: 'mail',
     plan: 'plus',
-    soon: true,
     order: 100,
   },
   {
@@ -125,7 +123,6 @@ export const features: Feature[] = [
     bullets: ['No AI training on your data', 'Data export', 'Account deletion'],
     icon: 'lock',
     plan: 'free',
-    soon: true,
     order: 110,
   },
 ];

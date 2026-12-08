@@ -1,7 +1,11 @@
+import { DemoDay } from './DemoDay';
 import type { DemoApplication, DemoStatus } from './data';
-import { BOARD_COLUMNS, PLACES, STATUS_LABEL, STATUS_SHORT, STATUS_TONE, day } from './data';
+import { BOARD_COLUMNS, PLACE_SHORT, STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
 import { CompanyMark, Icon } from './parts';
 import { cn } from '@/site/lib/cn';
+
+/** Board lanes; Rejected is drawn apart, under them. */
+const LANES = BOARD_COLUMNS;
 
 export type BoardDrag = { id: string; x: number; y: number; width: number };
 
@@ -12,6 +16,8 @@ export type BoardViewProps = {
   /** Ids of the elements, unique per demo on the page. */
   idPrefix: string;
   compact?: boolean;
+  /** Load the logos at once (the hero board is on screen from the start). */
+  eager?: boolean;
   drag?: BoardDrag | null;
   over?: DemoStatus | null;
   menu?: string | null;
@@ -26,8 +32,9 @@ export type BoardViewProps = {
 
 /**
  * Applications Board, as in the product (components/applications/BoardLayout.tsx): one column per status,
- * cards with the company, the role, the place and the next interview. Pure view: the static server render and
- * the live demo (BoardDemo, ApplicationsDemo) share it, so hydration swaps identical markup.
+ * cards with the company, the role, the place and the next interview, or the offer and the day to answer by. Pure
+ * view: the static server render and the live demo (BoardDemo, ApplicationsDemo) share it, so hydration swaps
+ * identical markup.
  */
 export function BoardView(props: BoardViewProps) {
   const { apps, mobileColumn, idPrefix, compact, drag, over, onMobileColumn } = props;
@@ -39,8 +46,10 @@ export function BoardView(props: BoardViewProps) {
       <p id={`${idPrefix}-hint`} className="sr-only">
         Use the menu of a card to change its status. Left and right arrows on the menu button move the card to the next column.
       </p>
-      {/* Phones: one column at a time, picked from a status strip. */}
-      <div className="site-scroll-none -mx-3 flex gap-1.5 overflow-x-auto px-3 md:hidden" role="group" aria-label="Columns">
+      {/* Phones: one column at a time, picked from a status strip. Compact chips (8 Dec 2026), so the three, "Offer
+          received" included, fit from 360px; narrower, the strip scrolls, with room at its end. The outline is an inset
+          ring, which takes no width, and the unselected labels are stone-600 for AA on the grey. */}
+      <div className="site-scroll-none -mx-3 flex gap-1 overflow-x-auto px-3 md:hidden" role="group" aria-label="Columns">
         {BOARD_COLUMNS.map((s) => (
           <button
             key={s}
@@ -49,8 +58,8 @@ export function BoardView(props: BoardViewProps) {
             data-column-chip={s}
             onClick={onMobileColumn ? () => onMobileColumn(s) : undefined}
             className={cn(
-              'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
-              mobileColumn === s ? 'border-transparent bg-stone-950 text-white' : 'border-stone-200 bg-white text-stone-600',
+              'inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium ring-1 ring-inset transition-colors',
+              mobileColumn === s ? 'bg-white text-stone-900 shadow-sm ring-stone-300' : 'bg-stone-100 text-stone-600 ring-transparent',
             )}
           >
             {STATUS_SHORT[s]}
@@ -59,8 +68,8 @@ export function BoardView(props: BoardViewProps) {
         ))}
       </div>
 
-      <div className="flex min-h-0 flex-1 gap-3">
-        {BOARD_COLUMNS.map((s) => {
+      <div className={cn('min-h-0 flex-1 gap-3', 'flex')}>
+        {LANES.map((s) => {
           const items = apps.filter((a) => a.status === s);
           return (
             <section
@@ -68,15 +77,15 @@ export function BoardView(props: BoardViewProps) {
               data-col={s}
               aria-label={`${STATUS_LABEL[s]}, ${items.length}`}
               className={cn(
-                'min-h-0 min-w-0 flex-1 flex-col rounded-2xl bg-stone-100/70 p-2 transition-[box-shadow,background-color] duration-150 md:flex',
+                'min-h-0 min-w-0 flex-1 flex-col rounded-xl bg-stone-50 p-1.5 ring-1 ring-stone-900/[0.04] transition-[box-shadow,background-color] duration-150 md:flex',
                 mobileColumn === s ? 'flex' : 'hidden',
                 over === s && 'bg-brand-50 ring-2 ring-brand-300',
               )}
             >
-              <header className="flex items-center gap-2 px-2 py-1.5">
+              <header className="flex items-center gap-2 px-2 pt-1 pb-2">
                 <span aria-hidden className={cn('size-2 rounded-full', STATUS_TONE[s].dot)} />
-                <h3 className="truncate text-sm font-medium text-stone-950">{STATUS_LABEL[s]}</h3>
-                <span className="text-xs tabular-nums text-stone-500">{items.length}</span>
+                <h3 className="truncate text-[13px] font-medium text-stone-900">{STATUS_LABEL[s]}</h3>
+                <span className="ml-auto rounded-md bg-white px-1.5 text-[11px] tabular-nums text-stone-500 ring-1 ring-stone-900/[0.06]">{items.length}</span>
               </header>
               <ul className="site-scroll-quiet flex min-h-0 list-none flex-col gap-2 overflow-y-auto p-0.5">
                 {items.length === 0 ? (
@@ -94,6 +103,7 @@ export function BoardView(props: BoardViewProps) {
         })}
       </div>
 
+
       {drag && dragged && (
         <div aria-hidden className="pointer-events-none fixed z-50 rotate-[1.5deg]" style={{ left: drag.x, top: drag.y, width: drag.width }}>
           <CardBody a={dragged} compact={compact} lifted />
@@ -107,6 +117,7 @@ function Card({
   a,
   ghost,
   compact,
+  eager,
   idPrefix,
   menu,
   landed,
@@ -124,7 +135,7 @@ function Card({
       onPointerDown={onPointerDown ? (e) => onPointerDown(e, a.id) : undefined}
       className={cn('relative rounded-2xl', onPointerDown && 'md:cursor-grab', ghost && 'opacity-40', landed === a.id && 'site-card-landed', hint === a.id && 'site-card-hint')}
     >
-      <CardBody a={a} compact={compact} />
+      <CardBody a={a} compact={compact} eager={eager} />
       <button
         type="button"
         data-menu-button={a.id}
@@ -163,25 +174,43 @@ function Card({
   );
 }
 
-function CardBody({ a, compact, lifted }: { a: DemoApplication; compact?: boolean; lifted?: boolean }) {
-  const place = PLACES[a.place];
+function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?: boolean; lifted?: boolean; eager?: boolean }) {
+  const place = { label: PLACE_SHORT[a.place] };
+  // An offer (founder, 8 Dec 2026): its amount takes the place of the posted range, and the day to answer by is the
+  // card's chip, in the emerald of its column, as the interview day is on the cards of the column before.
+  const offer = a.status === 'accepted' ? a.offer : undefined;
   return (
-    <div className={cn('flex flex-col gap-2.5 rounded-2xl border bg-white p-3', lifted ? 'border-stone-400' : 'border-stone-200')}>
+    <div className={cn('flex flex-col gap-2.5 rounded-xl bg-white p-3 ring-1 transition-shadow', lifted ? 'shadow-lg ring-stone-900/10' : 'shadow-[0_1px_2px_rgb(28_25_23/0.05)] ring-stone-900/[0.07]')}>
       <div className="flex items-center gap-2.5 pr-7">
-        <CompanyMark company={a.company} className={compact ? 'size-8' : undefined} />
+        <CompanyMark company={a.company} className={compact ? 'size-8' : undefined} eager={eager} />
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-stone-950">{a.company.name}</p>
-          <p className="truncate text-[13px] text-stone-500">{a.title}</p>
+          <p className="truncate text-[13px] font-medium text-stone-950">{a.title}</p>
+          <p className="truncate text-xs text-stone-500 [font-weight:500]">{a.company.name}</p>
         </div>
       </div>
-      <p className="flex items-center gap-1.5 text-xs text-stone-500">
-        <Icon name="pin" size={13} />
-        <span className="truncate">{place.label}</span>
-      </p>
+      <div className="flex items-center gap-2 text-[11.5px] text-stone-500 [font-weight:500]">
+        <span className="flex min-w-0 items-center gap-1">
+          <Icon name="pin" size={12} />
+          <span className="truncate">{place.label}</span>
+        </span>
+        {offer ? (
+          <span className="ml-auto shrink-0">
+            <span className="font-semibold text-stone-950 tabular-nums">{offer.amount}</span> offer
+          </span>
+        ) : (
+          <span className="ml-auto shrink-0 tabular-nums">{a.salary}</span>
+        )}
+      </div>
       {a.interview && a.status === 'interviewing' && (
-        <span className="inline-flex h-6 items-center gap-1 self-start rounded-full bg-blue-50 px-2 text-xs font-medium text-blue-700">
+        <span className="inline-flex h-6 items-center gap-1 self-start rounded-md bg-blue-50 px-2 text-[11.5px] font-medium text-blue-700">
           <Icon name="calendar" size={12} />
-          Interview {day(a.interview)}
+          Interview <DemoDay iso={a.interview} />
+        </span>
+      )}
+      {offer && (
+        <span className="inline-flex h-6 items-center gap-1 self-start rounded-md bg-emerald-50 px-2 text-[11.5px] font-medium text-emerald-700">
+          <Icon name="clock" size={12} />
+          Reply by <DemoDay iso={offer.replyBy} />
         </span>
       )}
     </div>

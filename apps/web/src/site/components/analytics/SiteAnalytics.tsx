@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { buttonStyles } from '@/site/components/ui/buttonStyles';
 
 /**
  * Website cookie consent and analytics, out of the first load (SiteAnalyticsLoader fetches this island when the
- * browser is idle, or when "Cookie settings" is pressed). It shows a non-modal banner at the bottom centre while no
+ * browser is idle, or when "Cookie settings" is pressed). It shows a non-modal card at the bottom centre while no
  * choice is stored. posthog-js is fetched only after the visitor accepts (or already accepted analytics in the app), and
  * only page views and CTA clicks are sent (no autocapture, no session replay, no surveys). The website's choice is
  * stored apart from the app's, because the app consent also covers identification by email: accepting here does
@@ -133,35 +132,41 @@ export function SiteAnalytics({ labels, reopen }: { labels: ConsentLabels; reope
 
   if (!open) return null;
 
+  // Layout and sizes from the founder's banner on playboardgamesonline.app (6 Dec 2026), in the site's light palette.
   return (
-    <section
-      ref={ref}
-      tabIndex={-1}
-      role="region"
-      aria-labelledby="cookie-title"
-      aria-describedby="cookie-body"
-      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
-      className="site-banner fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-[760px] flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-5 text-stone-950 shadow-[0_12px_32px_-12px_rgb(60_30_90/0.22)] outline-none sm:flex-row sm:items-center sm:gap-6 sm:p-5 sm:pl-6"
-    >
-      <div className="min-w-0 flex-1 text-sm leading-[1.55]">
-        <p id="cookie-title" className="text-stone-950">
-          {labels.title}
-        </p>
-        <p id="cookie-body" className="mt-1 text-stone-600">
-          {labels.body}{' '}
-          <a href={labels.policyHref} className="text-stone-950 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-950">
-            {labels.policy}
-          </a>
-        </p>
-      </div>
-      <div className="grid shrink-0 grid-cols-2 gap-2">
-        <button type="button" onClick={() => choose(false)} className={buttonStyles('secondary', 'md')}>
-          {labels.decline}
-        </button>
-        <button type="button" onClick={() => choose(true)} className={buttonStyles('secondary', 'md')}>
-          {labels.accept}
-        </button>
-      </div>
-    </section>
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-4 sm:px-6 sm:pb-6">
+      <section
+        ref={ref}
+        tabIndex={-1}
+        role="region"
+        aria-labelledby="cookie-title"
+        aria-describedby="cookie-body"
+        onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+        className="site-banner pointer-events-auto relative mx-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-[31px] bg-white text-stone-950 shadow-[0_0_0_1px_rgb(44_13_41/0.08),0_8px_24px_-6px_rgb(44_13_41/0.18)] outline-none"
+      >
+        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto p-4 sm:gap-4 sm:p-5 lg:flex-row lg:items-center lg:gap-8 lg:p-6">
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
+            <h2 id="cookie-title" className="text-base text-stone-950">
+              {labels.title}
+            </h2>
+            <p id="cookie-body" className="text-sm text-stone-600">
+              {labels.body}{' '}
+              <a href={labels.policyHref} className="text-stone-950 underline underline-offset-4 hover:no-underline">
+                {labels.policy}
+              </a>
+              .
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 lg:w-max lg:shrink-0">
+            <button type="button" onClick={() => choose(false)} className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl bg-stone-100 px-4 text-sm text-stone-950 transition-colors hover:bg-stone-200 active:translate-y-px">
+              {labels.decline}
+            </button>
+            <button type="button" onClick={() => choose(true)} className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl bg-stone-950 px-4 text-sm text-white transition-colors hover:bg-stone-800 active:translate-y-px">
+              {labels.accept}
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

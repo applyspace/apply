@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { Apps } from '@/site/components/home/Apps';
-import { Bento } from '@/site/components/home/Bento';
-import { Boards } from '@/site/components/home/Boards';
+import { ApplyStory } from '@/site/components/home/ApplyStory';
 import { Closing } from '@/site/components/home/Closing';
+import { Connect } from '@/site/components/home/Connect';
 import { HomeHero } from '@/site/components/home/HomeHero';
-import { Views } from '@/site/components/home/Views';
+import { Integrations } from '@/site/components/home/Integrations';
+import { Prepare } from '@/site/components/home/Prepare';
+import { Track } from '@/site/components/home/Track';
 import { JsonLd } from '@/site/components/seo/JsonLd';
 import { ui } from '@/site/content/ui';
-import { getFeatures, getHome, getPage, getPlans } from '@/site/lib/content';
+import { getFeatures, getPage, getPlans } from '@/site/lib/content';
 import { type Locale } from '@/site/lib/i18n';
 import { softwareApplicationLd } from '@/site/lib/jsonld';
 import { buildMetadata } from '@/site/lib/seo';
@@ -21,23 +23,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Homepage, art direction v3 (11 Oct 2026) after the founder feedback: Hero, job boards, bento of features, views,
- * apps, closing call. No pricing, FAQ or steps here. Copy in content/fallback/home.ts.
+ * Homepage, art direction v4 (founder, 7 Dec 2026): the hero, then one idea per section: connect your job boards,
+ * apply, track, prepare, integrations, your devices, and a closing word. SEO still comes from the `home` page document.
  */
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
-  const [home, features, plans] = await Promise.all([getHome(locale), getFeatures(locale), getPlans(locale)]);
-  const t = ui[locale];
+  const [features, plans] = await Promise.all([getFeatures(locale), getPlans(locale)]);
 
   return (
     <>
       <JsonLd data={softwareApplicationLd(locale, features, plans)} />
-      <HomeHero locale={locale} hero={home.hero} />
-      <Boards boards={home.boards} soon={t.soon} />
-      <Bento locale={locale} bento={home.bento} soon={t.soon} />
-      <Views views={home.views} />
-      <Apps locale={locale} apps={home.apps} soon={t.soon} />
-      <Closing locale={locale} closing={home.closing} />
+      <HomeHero />
+      <Connect />
+      <ApplyStory />
+      <Track figureLabel={ui[locale].figure} />
+      <Prepare />
+      <Integrations />
+      <Apps locale={locale} soon={ui[locale].soon} />
+      <Closing />
     </>
   );
 }

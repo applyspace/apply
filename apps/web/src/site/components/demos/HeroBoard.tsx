@@ -1,36 +1,25 @@
 import { BoardView, type BoardViewProps } from './BoardView';
 import { HUB_VIEWS } from './copy';
-import { Icon, PageHeader } from './parts';
-import { cn } from '@/site/lib/cn';
+import { Icon, PageHeader, ViewPills } from './parts';
 
 /**
- * The hero screen: Applications page header (count, layout switch, affordance line) above the Board.
- * Fixed height, so moving cards never shifts the page.
+ * The hero screen: the Applications page header above the Board. The header holds the title and count, the view
+ * switch with Board selected (the same pills as the Track section) and a "New" button on the right (founder, 8 Dec
+ * 2026), all still. On phones the pills show icons only, on a row of their own under the title.
+ * Phones: a fixed height. From sm on, it fills a 16:9 window (founder, 8 Dec 2026) and fades out at the bottom.
  */
 export function HeroBoardScreen({ message = '', ...board }: BoardViewProps & { message?: string }) {
   return (
-    <div className="flex h-[430px] flex-col sm:h-[470px]">
+    <div className="flex h-[430px] flex-col sm:h-full">
       <PageHeader title="Applications" count={String(board.apps.length)}>
-        <span aria-hidden className="hidden items-center gap-0.5 rounded-lg bg-stone-100 p-0.5 sm:inline-flex">
-          {HUB_VIEWS.map((v, i) => (
-            <span key={v.key} className={cn('inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium', i === 0 ? 'bg-white text-stone-950 ring-1 ring-stone-200' : 'text-stone-500')}>
-              <Icon name={v.icon} size={13} />
-              {v.label}
-            </span>
-          ))}
-        </span>
-        <span className="ml-auto hidden items-center gap-1.5 text-xs text-stone-500 md:inline-flex">
-          <Icon name="board" size={13} />
-          Drag a card to another column
-        </span>
-        <span className="ml-auto inline-flex items-center gap-1 text-xs text-stone-500 md:hidden">
-          Tap
-          <Icon name="more" size={13} />
-          to move a card
+        <ViewPills views={HUB_VIEWS} active="board" className="max-sm:order-last" />
+        <span className="ml-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-stone-950 px-3 text-[13px] font-medium text-white">
+          <Icon name="add" size={14} strokeWidth={2} />
+          New
         </span>
       </PageHeader>
       <div className="min-h-0 flex-1 p-3">
-        <BoardView {...board} />
+        <BoardView eager {...board} />
       </div>
       <p aria-live="polite" className="sr-only">
         {message}

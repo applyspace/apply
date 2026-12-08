@@ -8,9 +8,10 @@ import { cn } from '@/site/lib/cn';
 import { DESKTOP_DOWNLOAD_URL } from '@/site/lib/env';
 import type { Locale } from '@/site/lib/i18n';
 import { appHref } from '@/site/lib/links';
+import { AppleLogo } from '@/site/components/ui/AppleLogo';
 
 const PROFILES = [
-  { name: 'Product Designer, Paris', meta: 'Permanent · Hybrid', found: '6 new offers' },
+  { name: 'Product Designer, San Francisco', meta: 'Full-time · Hybrid', found: '6 new offers' },
   { name: 'Senior UX Designer', meta: 'Remote · Freelance', found: '2 new offers' },
 ];
 
@@ -45,7 +46,7 @@ export function Download({ locale, section }: { locale: Locale; section: Extract
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {DESKTOP_DOWNLOAD_URL ? (
               <a href={DESKTOP_DOWNLOAD_URL} data-cta="download-section" className={buttonStyles('primary', 'lg', 'w-full sm:w-auto')}>
-                <FeatureIcon name="apple" size={18} />
+                <AppleLogo />
                 {t.download}
               </a>
             ) : (
@@ -62,13 +63,13 @@ export function Download({ locale, section }: { locale: Locale; section: Extract
               <span className="size-2.5 rounded-full bg-stone-300" />
               <span className="size-2.5 rounded-full bg-stone-300" />
               <span className="size-2.5 rounded-full bg-stone-300" />
-              <span className="ml-3 text-xs font-medium text-stone-500">applyspace for macOS</span>
+              <span className="ml-3 text-xs font-medium text-stone-500">Apply for macOS</span>
             </div>
             <div className="flex flex-col gap-3 p-4 sm:p-5">
               <p className="text-xs font-medium uppercase tracking-[0.06em] text-stone-500">Search profiles</p>
               {PROFILES.map((p, i) => (
                 <div key={p.name} className="flex items-center gap-3 rounded-xl border border-stone-200 p-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-stone-950">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-950">
                     <Icon name="search" size={16} />
                   </span>
                   <span className="min-w-0 flex-1">

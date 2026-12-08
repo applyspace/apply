@@ -1,73 +1,57 @@
 import type { Locale } from '@/site/lib/i18n';
 
-/** An entry of a header menu. No `href`: there is no page yet, so it renders as text with a "Soon" pill. */
-export type NavMenuEntry = { title: string; text: string; icon: string; href?: string; soon?: boolean };
-export type NavMenuGroup = { title?: string; items: NavMenuEntry[] };
-export type NavMenu = {
-  groups: NavMenuGroup[];
-  /** Small card on the side of the menu (large screens). */
-  featured?: { title: string; text: string; href: string; cta: string; kind: 'download' | 'internal' };
-  /** Link at the bottom of the menu, e.g. every feature. */
-  footer?: { label: string; href: string };
-};
+/** An entry of a list menu. No `href`: there is no page yet, so it renders as text with a "Soon" pill. */
+export type NavListEntry = { title: string; text: string; icon: string; href?: string; soon?: boolean };
 
 /**
- * Header menus, keyed by the href of the CMS nav item they open from (`/product`, `/resources`). Planned features
- * keep `soon: true` (same rule as content/fallback/features.ts): flip it when they ship.
+ * A header menu. `cards`: the Features card, with a label at the top left, a link to every feature at the top right
+ * and one card per product area below (the areas come from content/fallback/areas.ts, not from here). `columns`: the
+ * Product mega menu (founder, 7 Dec 2026: back to the v3 layout), entries in columns with a featured card on the
+ * right. `list`: a plain list of entries.
+ */
+export type NavMenu =
+  | { kind: 'cards'; label: string; cta: { label: string; href: string } }
+  | {
+      kind: 'columns';
+      /** One column per step of the search (Find, Apply, Track, Prepare), each with its own icon tile colour. */
+      groups: { title: string; entries: NavListEntry[] }[];
+      /** Card on the right side of the menu. */
+      featured?: { title: string; text: string; href: string; cta: string; kind: 'download' | 'internal' };
+      /** Link under the columns. */
+      footer?: { label: string; href: string };
+    }
+  | { kind: 'list'; entries: NavListEntry[] }
+  | {
+      kind: 'steps';
+      /** Product menu (founder, 7 Dec 2026): four big blocks, one per step of the search, each a title and one line. */
+      steps: { title: string; text: string; art: 'find' | 'apply' | 'track' | 'prepare'; href: string }[];
+      footer?: { label: string; href: string };
+      /** Right of the footer link (founder, 7 Dec 2026: in place of the download button). No page yet: plain text. */
+      whatsNew?: { title: string; href?: string };
+    };
+
+/**
+ * Header menus, keyed by the href of the CMS nav item they open from (`/product`). No "Soon" badges for
+ * now (founder, 7 Dec 2026): only the mobile app and the Chrome extension carry one, on the home.
  */
 const en: Record<string, NavMenu> = {
   '/product': {
-    groups: [
-      {
-        title: 'Find',
-        items: [
-          { title: 'Board search', text: 'One search across the job boards you choose.', icon: 'search', href: '/product#job-offers', soon: true },
-          { title: 'Job alerts', text: 'Hear about new matching offers first.', icon: 'bell', href: '/product#job-offers', soon: true },
-        ],
-      },
-      {
-        title: 'Apply',
-        items: [
-          { title: 'Resume & profile', text: 'Import your resume, review your profile.', icon: 'upload', href: '/product#profile' },
-          { title: 'Offer analysis', text: 'See how each offer fits your profile.', icon: 'ai', href: '/product#features', soon: true },
-          { title: 'Cover letters', text: 'A first draft from the offer and you.', icon: 'pen', href: '/product#features', soon: true },
-          { title: 'Autofill', text: 'Fill application forms from your profile.', icon: 'browser', href: '/product#features', soon: true },
-        ],
-      },
-      {
-        title: 'Track',
-        items: [
-          { title: 'Applications', text: 'Board, table, timeline and map views.', icon: 'board', href: '/product#applications' },
-          { title: 'Home overview', text: 'What matters today, on one page.', icon: 'home', href: '/product#features' },
-          { title: 'Inbox sync', text: 'Replies and interviews, kept in sync.', icon: 'mail', href: '/product#features', soon: true },
-        ],
-      },
-      {
-        title: 'Prepare',
-        items: [
-          { title: 'Interviews', text: 'Rounds, people, notes and questions.', icon: 'interview', href: '/product#interviews' },
-          { title: 'Templates', text: 'Start each interview type from a template.', icon: 'check', href: '/product#interviews' },
-        ],
-      },
+    kind: 'steps',
+    steps: [
+      { title: 'Find', text: 'Search across your job boards, saved criteria, alerts for new offers.', art: 'find', href: '/product/find' },
+      { title: 'Apply', text: 'Job offer insights, cover letter assistant, application autofill.', art: 'apply', href: '/product/apply' },
+      { title: 'Track', text: 'Replies from your inbox, every application followed step by step.', art: 'track', href: '/product/track' },
+      { title: 'Prepare', text: 'Interview rounds, people to meet, notes and questions.', art: 'prepare', href: '/product/prepare' },
     ],
-    featured: {
-      title: 'apply for macOS',
-      text: 'Your searches run on your Mac, with your own job board sessions.',
-      href: '/download',
-      cta: 'Download for macOS',
-      kind: 'download',
-    },
-    footer: { label: 'See every feature', href: '/product' },
+    footer: { label: 'All features', href: '/features' },
+    whatsNew: { title: "What's new", href: '/releases' },
   },
-  '/resources': {
-    groups: [
-      {
-        items: [
-          { title: 'What’s new', text: 'Every update to apply.', icon: 'sparkle', soon: true },
-          { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/resources' },
-          { title: 'Help center', text: 'Answers to common questions.', icon: 'help', soon: true },
-        ],
-      },
+  // "Resources" in the header (founder, 8 Dec 2026), Guides then Help center, no Features or Releases.
+  '/help-center': {
+    kind: 'list',
+    entries: [
+      { title: 'Guides', text: 'Practical guides for your job search.', icon: 'note', href: '/guides' },
+      { title: 'Help center', text: 'Answers to your questions about Apply.', icon: 'help', href: '/help-center' },
     ],
   },
 };

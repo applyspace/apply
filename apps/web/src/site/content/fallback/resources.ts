@@ -9,7 +9,7 @@ export const resources: Resource[] = [
     excerpt: 'A simple system: four statuses, one follow-up rhythm and a weekly review that takes ten minutes.',
     category: 'Tracking',
     publishedAt: '2026-10-10',
-    author: 'The applyspace team',
+    author: 'The Apply team',
     readingMinutes: 4,
     body: [
       p('Most people start a job search with a spreadsheet and abandon it by week three. The problem is rarely the tool. It is that the system asks for too much, so it falls behind, and an out-of-date list is worse than none.'),
@@ -44,7 +44,7 @@ export const resources: Resource[] = [
     excerpt: 'What to read, what to prepare and what to ask, in the days before the interview and on the day itself.',
     category: 'Interviews',
     publishedAt: '2026-10-10',
-    author: 'The applyspace team',
+    author: 'The Apply team',
     readingMinutes: 4,
     body: [
       p('Good preparation is mostly small, repeatable steps. This checklist works for a first call as well as a final round.'),
