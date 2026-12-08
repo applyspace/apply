@@ -1,11 +1,11 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Briefcase01Icon, Note01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { FeatureName } from '@/site/components/sections/FeatureLogos';
 import { BilledNote, RollingPrice } from '@/site/components/sections/RollingPrice';
 import { PlanTag } from '@/site/components/ui/PlanTag';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PricingPlan } from '@/site/content/types';
 import { ui } from '@/site/content/ui';
-import { brandAssetUrl, brandLogoMarkUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
 import type { Locale } from '@/site/lib/i18n';
 import { appHref } from '@/site/lib/links';
@@ -13,38 +13,6 @@ import { appHref } from '@/site/lib/links';
 const money = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
 /** A quarter's price per month, to the cent: the big price always stays per month, so quarterly shows the saving. */
 const quarterPerMonth = (quarter: number) => Math.round((quarter / 3) * 100) / 100;
-
-// Google products are assets of the google.com brand in Brandfetch (same marks as the home's Integrations section).
-const google = (asset: string) => brandAssetUrl('id6O2oGzv-', asset);
-
-/**
- * Logos next to the features that connect to an outside account (founder, 8 Dec 2026, as in the app's onboarding):
- * only the services Apply really integrates with. Matched on the feature text, so Sanity copy keeps working.
- */
-const FEATURE_LOGOS: { match: RegExp; logos: { name: string; src: string }[] }[] = [
-  {
-    match: /^AI (integrations|connections)/i,
-    logos: [
-      { name: 'Claude', src: brandSymbolUrl('claude.ai') },
-      { name: 'ChatGPT', src: brandSymbolUrl('openai.com') },
-      { name: 'Gemini', src: google('idYgLxDNTi') },
-    ],
-  },
-  {
-    match: /^Reply tracking/i,
-    logos: [
-      { name: 'Gmail', src: google('idBP5ltu-a') },
-      { name: 'Outlook', src: brandLogoMarkUrl('outlook.com') },
-    ],
-  },
-  {
-    match: /calendar sync/i,
-    logos: [
-      { name: 'Google Calendar', src: google('idMX2_OMSc') },
-      { name: 'Outlook', src: brandLogoMarkUrl('outlook.com') },
-    ],
-  },
-];
 
 export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: PricingPlan[]; variant: 'compact' | 'full' }) {
   const t = ui[locale];
@@ -94,35 +62,14 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
             <div className="mt-6 flex-1">
               {p.intro && <p className="mb-3 text-[15px] text-stone-600">{p.intro}</p>}
               <ul className="space-y-2 text-[15px]">
-                {p.features.map((f) => {
-                  const logos = FEATURE_LOGOS.find((l) => l.match.test(f))?.logos;
-                  return (
-                    <li key={f} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center text-stone-950">
-                        <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} aria-hidden />
-                      </span>
-                      <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-                        {/* The logos name the services, so the list in brackets goes (it stays for screen readers). */}
-                        {logos ? f.replace(/\s*\(.*\)\s*$/, '') : f}
-                        {logos && (
-                          // The first logo on top, the next ones tucked behind it; a hairline, no white ring (founder, 8 Dec 2026).
-                          <span className="isolate flex -space-x-1.5" role="img" aria-label={logos.map((l) => l.name).join(', ')}>
-                            {logos.map((l, i) => (
-                              <span
-                                key={l.name}
-                                className="relative flex size-6 items-center justify-center overflow-hidden rounded-full bg-white outline-1 -outline-offset-1 outline-stone-900/10"
-                                style={{ zIndex: logos.length - i }}
-                              >
-                                {/* eslint-disable-next-line @next/next/no-img-element -- tiny brand mark from Brandfetch's CDN, never recoloured */}
-                                <img src={l.src} alt="" loading="lazy" decoding="async" className="size-4 object-contain" />
-                              </span>
-                            ))}
-                          </span>
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
+                {p.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center text-stone-950">
+                      <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} aria-hidden />
+                    </span>
+                    <FeatureName feature={f} />
+                  </li>
+                ))}
               </ul>
             </div>
           )}

@@ -6,6 +6,7 @@ import { Faq } from './Faq';
 import { Features } from './Features';
 import { Flow } from './Flow';
 import { PlanCards } from './PlanCards';
+import { PlanComparison } from './PlanComparison';
 import { Scatter } from './Scatter';
 import { Spotlight } from './Spotlight';
 import { Steps } from './Steps';
@@ -128,6 +129,8 @@ export function SectionRenderer({
                 )}
                 {s.note && <p className={cn(wrap, 'mb-6 text-sm text-stone-600')}>{s.note}</p>}
                 <PlanCards locale={locale} plans={plans} variant={s.variant} />
+                {/* The full comparison behind its button, under the cards and above the FAQ (founder, 8 Dec 2026). */}
+                {s.variant === 'full' && <PlanComparison locale={locale} plans={plans} />}
               </section>
             );
           case 'features':

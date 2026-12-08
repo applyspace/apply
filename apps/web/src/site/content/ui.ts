@@ -31,6 +31,13 @@ export type Ui = {
   breadcrumbHome: string;
   allResources: string;
   comparePlans: string;
+  /** The plan comparison under the plan cards of /pricing. */
+  compareShow: string;
+  compareHide: string;
+  compareCaption: string;
+  compareFeature: string;
+  included: string;
+  notIncluded: string;
   noArticles: string;
   notFoundTitle: string;
   notFoundText: string;
@@ -97,6 +104,12 @@ const en: Ui = {
   breadcrumbHome: 'Home',
   allResources: 'All guides',
   comparePlans: 'Compare plans',
+  compareShow: 'See full plan comparison',
+  compareHide: 'Hide plan comparison',
+  compareCaption: 'What each plan includes',
+  compareFeature: 'Feature',
+  included: 'Included',
+  notIncluded: 'Not included',
   noArticles: 'No guides yet.',
   // A light joke, not a wall of text (founder, 8 Dec 2026).
   notFoundTitle: 'This page didn’t get the job.',

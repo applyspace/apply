@@ -1,11 +1,15 @@
 import { cn } from '@/site/lib/cn';
 import type { PlanKey } from '@/site/content/types';
 
-export const PLAN_STYLES: Record<PlanKey, { tag: string; tint: string }> = {
-  free: { tag: 'bg-stone-100 text-stone-950', tint: 'bg-stone-50' },
+/**
+ * Per plan: the tag, the light tint of its column in the plan comparison of /pricing, and the chip behind a check
+ * there (the tag's own wash).
+ */
+export const PLAN_STYLES: Record<PlanKey, { tag: string; tint: string; check: string }> = {
+  free: { tag: 'bg-stone-100 text-stone-950', tint: 'bg-stone-50', check: 'bg-stone-200/80 text-stone-950' },
   // Plus and Max tags carry a colour wash drawn like the page background (founder, 8 Dec 2026): blue, then pink-red.
-  plus: { tag: 'plan-tag-plus text-[#13315c]', tint: 'bg-stone-50' },
-  max: { tag: 'plan-tag-max text-[#6b1530]', tint: 'bg-stone-50' },
+  plus: { tag: 'plan-tag-plus text-[#13315c]', tint: 'bg-[#f4f8fe]', check: 'plan-tag-plus text-[#13315c]' },
+  max: { tag: 'plan-tag-max text-[#6b1530]', tint: 'bg-[#fef5f7]', check: 'plan-tag-max text-[#6b1530]' },
 };
 
 /** Plan name as a tag: Free neutral, Plus a blue wash, Max a pink-red wash (founder, 8 Dec 2026). */
