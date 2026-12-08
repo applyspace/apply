@@ -66,7 +66,8 @@ export const features: Feature[] = [
     key: 'writing-assistant',
     theme: 'prepare',
     title: 'Cover letter assistant',
-    summary: 'A first draft of your cover letter from the offer and your profile, with your own AI account. You keep the final word.',
+    // A writing assistant: you write, it writes no first draft (founder, 8 Dec 2026).
+    summary: 'You write your cover letter, helped by the offer analysis and your experience, with your own AI account.',
     bullets: ['Cover letters', 'Resume enhancer', 'You keep the final word'],
     icon: 'pen',
     plan: 'free',

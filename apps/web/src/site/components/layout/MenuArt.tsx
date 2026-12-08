@@ -38,7 +38,7 @@ function Apply() {
           <span className="h-2.5 w-px bg-stone-900" />
         </span>
       </div>
-      <span className="mt-2.5 inline-flex rounded-full bg-stone-950 px-2 py-0.5 text-[9px] font-medium text-white">Draft ready</span>
+      <span className="mt-2.5 inline-flex rounded-full bg-stone-950 px-2 py-0.5 text-[9px] font-medium text-white">2 suggestions</span>
     </div>
   );
 }
