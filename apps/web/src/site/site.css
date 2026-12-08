@@ -73,11 +73,6 @@
   /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
   --bg-base: #fdfcfd;
-  /* Buttons (primary and the header pill): the logo's aubergine #3D012D, flat (founder, 8 Dec 2026). White text is
-   * about 17:1. Kept as one-colour gradients for the bg-image utilities; the hover lifts it slightly. */
-  --button-gradient: linear-gradient(#3d012d, #3d012d);
-  --button-gradient-hover: linear-gradient(#49103a, #49103a);
-
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
   --card: #ffffff;
@@ -1034,15 +1029,17 @@ a.site-menu-all.site-menu-quiet {
 .site-hover-pill:focus-visible::before {
   opacity: 1;
 }
+/* The header pill, like the primary buttons (components/ui/buttonStyles.ts): a flat --color-stone-950, no gradient,
+ * --color-stone-900 on hover (founder, 8 Dec 2026). */
 .site-pill {
   padding: 0 20px;
   border-radius: 9999px;
-  background: var(--button-gradient);
+  background-color: var(--color-stone-950);
   color: #fff;
   transition: background-color 150ms var(--ease-site);
 }
 .site-pill:hover {
-  background: var(--button-gradient-hover);
+  background-color: var(--color-stone-900);
 }
 /* Full-width versions, in the phone menu. */
 .site-pill-block,
