@@ -68,7 +68,7 @@
   /* Sidebar */
   --sidebar: #faf9f9;
   --sidebar-foreground: #2b2229;
-  --sidebar-primary: #3d012d;
+  --sidebar-primary: var(--color-stone-950);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f5f3f4;
   --sidebar-accent-foreground: #2b2229;

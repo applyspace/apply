@@ -67,7 +67,7 @@ Spacing in use: the home hero ends with `--section-xl` (its top and the gaps bet
 
 The header has its own variables on `.site-header` (HEADER block of `site.css`, not in `@theme`): `--axis` (height of the line the plume, nav and buttons sit on), `--pad-l` / `--pad-r` (side margins), `--nav-gap`, and `--menu-width` (width of the Features card).
 
-Colours come from the shared tokens in `src/styles/tokens.css` (see `apps/web/DESIGN.md`): text is the ink `#2b2229` or the `stone-*` greys; `#3D012D` is for the logo and the primary button only; the `brand-*` lilac is for backgrounds only, never for text.
+Colours come from the shared tokens in `src/styles/tokens.css` (see `apps/web/DESIGN.md`): text is the ink `#2b2229` or the `stone-*` greys; `#3D012D` is for the logo only; primary buttons are flat `stone-950`; the `brand-*` lilac is for backgrounds only, never for text.
 
 Two things to know:
 - A new `--text-*`, `--radius-*` or `--container-*` name must also be added to `lib/cn.ts`, otherwise `cn()` does not recognise it (a `text-body` next to a text colour would be dropped). `pnpm --filter web test` fails until it is.

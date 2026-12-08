@@ -38,7 +38,7 @@
   /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
   --bg-base: var(--color-page);
-  /* Buttons (founder, 8 Dec 2026): flat logo plum #3D012D. Kept as images because buttonStyles paints them with bg-(image:...). */
+  /* Buttons (founder, 8 Dec 2026): flat stone-950 (#2b2229), no gradient. Kept as images because buttonStyles paints them with bg-(image:...). */
   --button-gradient: linear-gradient(var(--button-primary), var(--button-primary));
   --button-gradient-hover: linear-gradient(var(--button-primary-hover), var(--button-primary-hover));
 

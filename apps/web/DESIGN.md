@@ -11,7 +11,8 @@ Imported by `src/site/site.css` and `src/app/(app)/globals.css`. Change a value 
 | `stone-50…950` | warm plum greys, `#2b2229` at 950 | every grey, border and text. Replaces Tailwind's stone in the app too |
 | `ink` / `--foreground` | `#2b2229` | all text. Never purple text |
 | `--ink-soft` | ink at 70 % | leads and muted text on the pastel wash |
-| `plum` / `--primary` / `--button-primary` | `#3D012D` (hover `#49103a`) | the logo and the primary button. Also checked boxes and the selected ring. Nothing else |
+| `plum` | `#3D012D` | the logo and the plume only. Nothing else |
+| `--primary` / `--button-primary` | `stone-950` `#2b2229` (hover `stone-900`) | primary buttons, checked boxes, the selected ring. Flat, no gradient |
 | `brand-50…950` | lilac | backgrounds and charts only |
 | `plan-*` | Free `#f5f3f4`, Plus `#e5e0fe`, Max `#fee2e8` (ink `#6b1530`) | plan tags and check chips |
 | `wash-*` | butter, sky, violet, pink, mint | pale fills for icon tiles, tips and illustrations |
@@ -27,7 +28,7 @@ Imported by `src/site/site.css` and `src/app/(app)/globals.css`. Change a value 
 ## Rules
 
 - Titles end with a period (questions keep their question mark). Title and subtitle on one line each when they fit.
-- Primary button: flat `#3D012D`, white text, pill. Secondary: 2px outline (`border-2 border-stone-950/20`), translucent white. "Download for macOS" (site): near-flat ink `#110d10`, darker than the primary button.
+- Primary button: flat `stone-950` (`#2b2229`), no gradient, white text, pill. Secondary: 2px outline (`border-2 border-stone-950/20`), translucent white. "Download for macOS" (site): near-flat ink `#110d10`, darker than the primary button.
 - Hover on nav and links is a pill background, never an underline. Only inline links in body text are underlined.
 - Visuals and menu cards sit on a flat translucent pale-grey panel. No gradients and no coloured frames on them.
 - Cards on the wash are translucent white with a faint ink contour. A selected card turns white with a 2px plum ring.

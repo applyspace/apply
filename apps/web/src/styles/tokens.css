@@ -25,9 +25,8 @@
   --color-ink-2: #564f54;
   --color-ink-3: #6e666b;
 
-  /* Logo plum: the logo (never recoloured) and the primary button (founder, 8 Dec 2026). Nothing else. */
+  /* Logo plum: the logo and the plume only, never recoloured (founder, 8 Dec 2026). Nothing else. */
   --color-plum: #3d012d;
-  --color-plum-hover: #49103a;
 
   /* Brand lilac: backgrounds only (charts, soft tiles), never text. */
   --color-brand-50: oklch(0.975 0.015 311);
@@ -78,8 +77,8 @@
   --card-foreground: #2b2229;
   --popover: #ffffff;
   --popover-foreground: #2b2229;
-  /* Primary = logo plum (founder, 8 Dec 2026): primary buttons, checked boxes, the selected chip. */
-  --primary: #3d012d;
+  /* Primary = ink stone-950, flat (founder, 8 Dec 2026, 19:19 Paris): primary buttons, checked boxes, the selected chip. */
+  --primary: var(--color-stone-950);
   --primary-foreground: #ffffff;
   --secondary: #f5f3f4;
   --secondary-foreground: #2b2229;
@@ -90,10 +89,10 @@
   --input: #ebe8ea;
   --destructive: #b42318;
 
-  /* Primary button: flat logo plum, white text. Button variant "default" reads --primary; the site's
+  /* Primary button: flat stone-950, no gradient, white text. Button variant "default" reads --primary; the site's
    * buttonStyles('primary') and download button read these. */
-  --button-primary: #3d012d;
-  --button-primary-hover: #49103a;
+  --button-primary: var(--color-stone-950);
+  --button-primary-hover: var(--color-stone-900);
 
   /* Leads and muted text on the pastel wash: a see-through ink, never a flat grey, so it stays AA on pink. */
   --ink-soft: rgb(43 34 41 / 0.7);
