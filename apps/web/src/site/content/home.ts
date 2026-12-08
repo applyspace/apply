@@ -27,13 +27,13 @@ export const homeStories = {
     points: [],
   },
   apply: {
-    // Shorter title, "Application autofill"; captions written longer, about three lines (founder, 8 Dec 2026).
+    // Shorter title, "Application autofill"; captions fill two full lines, never more (founder, 8 Dec 2026).
     title: 'Every offer, decoded.',
     lead: 'Read between the lines of a job post, then answer it with the right words.',
     points: [
-      { title: 'Job offer insights', text: 'Must-haves, nice-to-haves and the details between the lines, pulled out of the post and matched against your profile, so you know where you stand before you apply.' },
-      { title: 'Cover letter assistant', text: 'A first draft written from your profile, your resume and the offer, with your own AI account. It sounds like you, and you keep the final word.' },
-      { title: 'Application autofill', text: 'Application forms filled in from your profile, with your resume and portfolio attached. You check every field, then send it in one go.' },
+      { title: 'Job offer insights', text: 'Must-haves and nice-to-haves pulled out of the post, matched against your profile before you apply.' },
+      { title: 'Cover letter assistant', text: 'A first draft from your profile, your resume and the offer, written with your own AI account.' },
+      { title: 'Application autofill', text: 'Forms filled in from your profile, resume and portfolio attached. Check every field, then send.' },
     ],
   },
   track: {
