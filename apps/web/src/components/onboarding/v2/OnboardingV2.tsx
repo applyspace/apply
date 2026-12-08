@@ -21,7 +21,6 @@ import { ChoiceCard, TagSearch, toggle } from '@/components/onboarding/v2/fields
 import { CompanyStep, ContractStep } from '@/components/onboarding/v2/CriteriaSteps';
 import { OnboardingTopBar } from '@/components/onboarding/v2/OnboardingTopBar';
 import { PlanStep } from '@/components/onboarding/v2/PlanStep';
-import { PlatformsStep } from '@/components/onboarding/v2/PlatformsStep';
 import { ResumePrefillSummary, useResumeImport } from '@/components/onboarding/v2/ResumePrefill';
 import { saveImportedFile } from '@/components/onboarding/v2/saveImportedFile';
 import { StepHeader } from '@/components/onboarding/v2/StepHeader';
@@ -55,7 +54,7 @@ function LevelBars({ level }: { level: number }) {
   );
 }
 
-const STEPS = ['import', 'status', 'role', 'location', 'contract', 'company', 'platforms', 'plan'] as const;
+const STEPS = ['import', 'status', 'role', 'location', 'contract', 'company', 'plan'] as const;
 
 /**
  * Onboarding (v2 screens): built with the app's own shadcn components and Hugeicons.
@@ -75,10 +74,8 @@ export function OnboardingV2() {
   const [currency, setCurrency] = useState('EUR');
   const [sizes, setSizes] = useState<string[]>([]);
   const [sectors, setSectors] = useState<string[]>([]);
-  const [platforms, setPlatforms] = useState<string[]>([]);
   // "See more" stays open when the user comes back to a step.
   const [moreSectors, setMoreSectors] = useState(false);
-  const [morePlatforms, setMorePlatforms] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   // The picked resume is parsed on the server; the role step is prefilled (title and seniority) unless the user already chose.
   const resumeImport = useResumeImport(file, (prefill) => {
@@ -118,7 +115,6 @@ export function OnboardingV2() {
     location: places.length > 0,
     contract: contracts.length > 0,
     company: true,
-    platforms: platforms.length > 0,
     plan: true,
   }[current];
 
@@ -186,7 +182,6 @@ export function OnboardingV2() {
           <ContractStep contracts={contracts} onContracts={setContracts} minSalary={minSalary} onMinSalary={setMinSalary} currency={currency} onCurrency={setCurrency} />
         )}
         {current === 'company' && <CompanyStep sizes={sizes} onSizes={setSizes} sectors={sectors} onSectors={setSectors} showAll={moreSectors} onShowAll={setMoreSectors} />}
-        {current === 'platforms' && <PlatformsStep places={places} values={platforms} onChange={setPlatforms} expanded={morePlatforms} onExpanded={setMorePlatforms} />}
         {current === 'plan' && saveError && (
           <p role="alert" className="mx-auto mb-4 max-w-xl text-center text-sm text-destructive">
             {saveError} Your answers are kept: pick a plan again to retry.
@@ -200,7 +195,7 @@ export function OnboardingV2() {
               startFinishing(async () => {
                 setSaveError(null);
                 // Every answer goes to the first search profile before onboarding is stamped as done.
-                const saved = await saveOnboardingAnswers({ status, titles, levels, places, workplaces, contracts, minSalaryK: minSalary, currency, sizes, sectors, platforms, selectedPlan: plan });
+                const saved = await saveOnboardingAnswers({ status, titles, levels, places, workplaces, contracts, minSalaryK: minSalary, currency, sizes, sectors, selectedPlan: plan });
                 if (!saved.ok) {
                   analytics.capture('onboarding_save_failed', { reason: saved.reason });
                   // Signed out (demo, desktop): nothing to attach to, carry on. Any other failure stays here so the answers are not lost.
