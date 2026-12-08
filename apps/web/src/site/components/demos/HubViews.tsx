@@ -76,6 +76,10 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
                   <>
                     Interview <DemoDay iso={a.interview} />
                   </>
+                ) : a.offer && a.status === 'accepted' ? (
+                  <>
+                    Reply by <DemoDay iso={a.offer.replyBy} />
+                  </>
                 ) : (
                   '-'
                 )}
@@ -90,17 +94,23 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
 
 // ── Timeline ───────────────────────────────────────────────────────────────
 
-type EventType = 'applied' | 'reply' | 'interview';
-// Soft pairs, a light tint behind a 600 icon (founder, 8 Dec 2026: softer, no white).
-const MARKER: Record<EventType, string> = { applied: 'bg-stone-100 text-stone-600', reply: 'bg-brand-100 text-brand-600', interview: 'bg-blue-100 text-blue-600' };
+type EventType = 'applied' | 'reply' | 'interview' | 'offer';
+// Soft pairs, a light tint behind a 600 icon (founder, 8 Dec 2026: softer, no white); the offer in the emerald of its card.
+const MARKER: Record<EventType, string> = {
+  applied: 'bg-stone-100 text-stone-600',
+  reply: 'bg-brand-100 text-brand-600',
+  interview: 'bg-blue-100 text-blue-600',
+  offer: 'bg-emerald-100 text-emerald-600',
+};
 /** Each event is an icon in its colour (founder, 8 Dec 2026: icons instead of dots, no legend). */
-const MARKER_ICON: Record<EventType, DemoIconName> = { applied: 'sent', reply: 'mail', interview: 'calendar' };
-const EVENT_LABEL: Record<EventType, string> = { applied: 'Applied', reply: 'Reply', interview: 'Interview' };
+const MARKER_ICON: Record<EventType, DemoIconName> = { applied: 'sent', reply: 'mail', interview: 'calendar', offer: 'tick' };
+const EVENT_LABEL: Record<EventType, string> = { applied: 'Applied', reply: 'Reply', interview: 'Interview', offer: 'Offer received' };
 
 function eventsOf(a: DemoApplication): { type: EventType; at: string }[] {
   const list: { type: EventType; at: string }[] = [{ type: 'applied', at: a.applied }];
   if (a.replied) list.push({ type: 'reply', at: a.replied });
   if (a.interview && a.status === 'interviewing') list.push({ type: 'interview', at: a.interview });
+  if (a.offer && a.status === 'accepted') list.push({ type: 'offer', at: a.offer.received });
   return list;
 }
 

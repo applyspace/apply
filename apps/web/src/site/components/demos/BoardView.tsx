@@ -32,8 +32,9 @@ export type BoardViewProps = {
 
 /**
  * Applications Board, as in the product (components/applications/BoardLayout.tsx): one column per status,
- * cards with the company, the role, the place and the next interview. Pure view: the static server render and
- * the live demo (BoardDemo, ApplicationsDemo) share it, so hydration swaps identical markup.
+ * cards with the company, the role, the place and the next interview, or the offer and the day to answer by. Pure
+ * view: the static server render and the live demo (BoardDemo, ApplicationsDemo) share it, so hydration swaps
+ * identical markup.
  */
 export function BoardView(props: BoardViewProps) {
   const { apps, mobileColumn, idPrefix, compact, drag, over, onMobileColumn } = props;
@@ -176,7 +177,7 @@ function Card({
 function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?: boolean; lifted?: boolean; eager?: boolean }) {
   const place = { label: PLACE_SHORT[a.place] };
   return (
-    <div className={cn('flex flex-col gap-2.5 rounded-xl bg-white p-3 ring-1 transition-shadow', lifted ? 'shadow-lg ring-stone-900/10' : 'shadow-[0_1px_2px_rgb(28_25_23/0.05)] ring-stone-900/[0.07]')}>
+    <div className={cn('@container flex flex-col gap-2.5 rounded-xl bg-white p-3 ring-1 transition-shadow', lifted ? 'shadow-lg ring-stone-900/10' : 'shadow-[0_1px_2px_rgb(28_25_23/0.05)] ring-stone-900/[0.07]')}>
       <div className="flex items-center gap-2.5 pr-7">
         <CompanyMark company={a.company} className={compact ? 'size-8' : undefined} eager={eager} />
         <div className="min-w-0">
@@ -195,6 +196,17 @@ function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?:
         <span className="inline-flex h-6 items-center gap-1 self-start rounded-md bg-blue-50 px-2 text-[11.5px] font-medium text-blue-700">
           <Icon name="calendar" size={12} />
           Interview <DemoDay iso={a.interview} />
+        </span>
+      )}
+      {/* An offer (8 Dec 2026): a light emerald block across the card, the amount on the left and the day to answer by
+       * on the right; on a narrow card (the board's three columns on tablets), one under the other. */}
+      {a.offer && a.status === 'accepted' && (
+        <span className="flex flex-col items-start gap-0.5 rounded-md bg-emerald-50 px-2 py-1.5 text-[11.5px] leading-4 font-medium whitespace-nowrap text-emerald-700 @min-[11.5rem]:h-7 @min-[11.5rem]:flex-row @min-[11.5rem]:items-center @min-[11.5rem]:gap-2 @min-[11.5rem]:py-0">
+          <span className="font-semibold tabular-nums">{a.offer.amount} offer</span>
+          <span className="flex items-center gap-1 @min-[11.5rem]:ml-auto">
+            <Icon name="clock" size={12} />
+            Reply by <DemoDay iso={a.offer.replyBy} />
+          </span>
         </span>
       )}
     </div>

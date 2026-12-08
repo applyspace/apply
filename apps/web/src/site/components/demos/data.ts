@@ -113,6 +113,11 @@ export type DemoApplication = {
   replied?: string;
   interview?: string;
   salary: string;
+  /**
+   * The company's offer, once it has made one ("Offer received"): its amount, the day it came and the day to answer by
+   * (8 Dec 2026). A light emerald block on the board card, the next step in the table, an event on the timeline.
+   */
+  offer?: { amount: string; received: string; replyBy: string };
 };
 
 /** "Today" of the demo data. Labels are moved to the visitor's real today in the browser (DemoDay.tsx). */
@@ -123,7 +128,7 @@ export const APPLICATIONS: DemoApplication[] = [
   { id: 'a2', company: COMPANIES.kiwimo, title: 'Product Designer', place: 'ssf', status: 'waiting', applied: '2026-10-06', salary: '$150-170k' },
   { id: 'a3', company: COMPANIES.brindille, title: 'Product Designer, Growth', place: 'remote', status: 'waiting', applied: '2026-10-02', salary: '$120-135k' },
   { id: 'a4', company: COMPANIES.opaline, title: 'Lead Product Designer', place: 'menlo', status: 'interviewing', applied: '2026-09-10', replied: '2026-09-17', interview: '2026-10-20', salary: '$190-215k' },
-  { id: 'a5', company: COMPANIES.nordlys, title: 'UX/UI Designer', place: 'losgatos', status: 'accepted', applied: '2026-09-01', replied: '2026-09-05', salary: '$170-190k' },
+  { id: 'a5', company: COMPANIES.nordlys, title: 'UX/UI Designer', place: 'losgatos', status: 'accepted', applied: '2026-09-01', replied: '2026-09-05', salary: '$170-190k', offer: { amount: '$184k', received: '2026-10-09', replyBy: '2026-10-16' } },
   { id: 'a6', company: COMPANIES.cobaltine, title: 'Design System Designer', place: 'remote', status: 'waiting', applied: '2026-09-29', salary: '$130-145k' },
   { id: 'a7', company: COMPANIES.papillote, title: 'Product Designer', place: 'remote', status: 'rejected', applied: '2026-09-08', replied: '2026-09-22', salary: '$115-130k' },
   { id: 'a8', company: COMPANIES.vergerie, title: 'Senior UX Designer', place: 'sf', status: 'interviewing', applied: '2026-09-24', replied: '2026-10-01', interview: '2026-10-14', salary: '$155-175k' },
