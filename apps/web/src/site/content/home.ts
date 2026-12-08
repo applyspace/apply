@@ -27,12 +27,13 @@ export const homeStories = {
     points: [],
   },
   apply: {
-    // Shorter title, "Application autofill"; captions fill two full lines, never more (founder, 8 Dec 2026).
-    title: 'Every offer, decoded.',
+    // The caption titles are short sentences, the old title one of them (8 Dec 2026); the texts fill two full lines,
+    // never more (founder, 8 Dec 2026). The feature names stay as they are everywhere else (menu, plans, /features).
+    title: 'Make every application count.',
     points: [
-      { title: 'Job offer insights', text: 'Must-haves and nice-to-haves pulled out of the post, matched against your profile before you apply.' },
-      { title: 'Cover letter assistant', text: 'A first draft from your profile, your resume and the offer, written with your own AI account.' },
-      { title: 'Application autofill', text: 'Forms filled in from your profile, resume and portfolio attached. Check every field, then send.' },
+      { title: 'Every offer, decoded.', text: 'Must-haves and nice-to-haves pulled out of the post, matched against your profile before you apply.' },
+      { title: 'Your first draft, already written.', text: 'A first draft from your profile, your resume and the offer, written with your own AI account.' },
+      { title: 'Forms that fill themselves.', text: 'Forms filled in from your profile, resume and portfolio attached. Check every field, then send.' },
     ],
   },
   track: {
