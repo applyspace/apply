@@ -10,7 +10,6 @@ import type { ProductArea } from '@/site/content/types';
 import type { Locale } from '@/site/lib/i18n';
 import { internalHref } from '@/site/lib/links';
 import { cn } from '@/site/lib/cn';
-import { AREA_WASH } from '@/site/lib/wash';
 
 function Entry({ entry, locale, soon, tile }: { entry: NavListEntry; locale: Locale; soon: string; tile?: number }) {
   const body = (
@@ -38,7 +37,7 @@ function Entry({ entry, locale, soon, tile }: { entry: NavListEntry; locale: Loc
 
 /**
  * Content of a header menu, rendered on the server and passed to DesktopNav. `cards` (Product): the label "Features"
- * top left, "All features" top right, then one card per product area: a soft colour wash with its drawing, its name and its first features. `list`
+ * top left, "All features" top right, then one card per product area: its drawing on the grey panel, its name and its first features. `list`
  * (Resources): one list of entries. `steps` (Product, founder 7 Dec 2026): four big blocks, Find, Apply, Track and
  * Prepare, each a title and one line, no featured card. `columns`: the v3 mega menu, four columns, a featured card and a footer link.
  */
@@ -92,7 +91,7 @@ export function NavPanel({
           {menu.steps.map((step) => (
             <li key={step.title}>
               <Link href={internalHref(locale, step.href)} className="site-menu-card">
-                <span className={cn('site-menu-art', AREA_WASH[step.art])}>
+                <span className="site-menu-art">
                   <MenuArt name={step.art} />
                 </span>
                 <span className="site-menu-title">
@@ -170,7 +169,7 @@ export function NavPanel({
         {areas.map((area) => (
           <li key={area.slug}>
             <Link href={internalHref(locale, `/${area.slug}`)} className="site-menu-card">
-              <span className={cn('site-menu-art', AREA_WASH[area.slug])}>
+              <span className="site-menu-art">
                 <span className="site-menu-chip">
                   <AreaArt slug={area.slug} />
                 </span>

@@ -748,7 +748,7 @@ html[data-scrolled] .site-header::before {
   color: var(--ink);
 }
 
-/* Product menu (steps, founder 7 Dec 2026): four illustrated cards (a tiny interface on a grainy wash, .site-menu-art),
+/* Product menu (steps, founder 7 Dec 2026): four illustrated cards (a tiny interface on the grey panel, .site-menu-art),
  * a small title with an arrow and two lines of text; under them "All features →" and What's new. */
 .site-menu-cards.site-menu-cards-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -924,7 +924,7 @@ a.site-menu-all.site-menu-quiet {
 .site-menu-card:focus-visible {
   background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
-/* Each area's picture on its own pale wash (.wash-* below, founder 8 Dec 2026), which zooms in a little on hover. */
+/* Each area's picture on the grey panel of every illustration (--art-panel). */
 .site-menu-art {
   position: relative;
   display: grid;
@@ -932,16 +932,10 @@ a.site-menu-all.site-menu-quiet {
   height: 148px;
   overflow: hidden;
   border-radius: 14px;
-  isolation: isolate;
+  background: var(--art-panel);
   color: var(--ink);
 }
-.site-menu-art::before {
-  transition: transform 400ms var(--ease-site);
-}
-.site-menu-card:hover .site-menu-art::before {
-  transform: scale(1.08);
-}
-/* The drawing sits on a small white card, like a piece of the interface on the wash. */
+/* The drawing sits on a small white card, like a piece of the interface on the panel. */
 .site-menu-chip {
   display: grid;
   place-items: center;
@@ -983,7 +977,6 @@ a.site-menu-all.site-menu-quiet {
   color: var(--muted-foreground);
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-menu-art::before,
   .site-menu-title svg {
     transition: none;
   }
@@ -1209,11 +1202,12 @@ a.site-menu-all.site-menu-quiet {
   color: var(--muted-foreground);
 }
 
-/* The apps' pictures (Apps.tsx) on pale washes (.wash-*), like the Product menu's. Each picture (AppArt.tsx) is drawn
- * in em on a stage 36em wide, so it keeps its proportions at any card width. */
+/* The apps' pictures (Apps.tsx) on the grey panel, like the Product menu's. Each picture (AppArt.tsx) is drawn in em
+ * on a stage 36em wide, so it keeps its proportions at any card width. */
 .home-app-art {
   position: relative;
   overflow: hidden;
+  background: var(--art-panel);
   aspect-ratio: 16 / 10;
   container-type: inline-size;
 }
@@ -1256,61 +1250,14 @@ body::before {
 }
 
 /*
- * Pale washes behind the illustrations (founder, 8 Dec 2026): the page wash's style (soft blotches of a main hue and a
- * neighbour, blurred, with a light grain), much paler, so the white mockups on them stay readable; no flat fill.
- * Use `.wash` with one main hue: .wash-blue (to violet), .wash-yellow (to orange), .wash-green (to blue), .wash-pink
- * (to violet), .wash-violet (to blue), .wash-orange (to pink). `.wash-side-<hue>` swaps the neighbour, e.g. the Chrome
- * extension's `.wash-blue.wash-side-green`. The element needs `position: relative` (or absolute) and keeps its content
- * above the wash.
+ * The panel behind every illustration (founder, 8 Dec 2026, after a try with pale gradients): one flat, translucent
+ * grey, a tint of the ink, so it reads the same on white, on the page's wash and on the menu's glass. No gradient, no
+ * colour. The Product menu cards and the /product area cards (.site-menu-art), the home Apps cards (.home-app-art)
+ * and the Apply panels (.home-apply-panel).
  */
 :root {
-  --pale-yellow: #fcf1cb;
-  --pale-orange: #fce1cf;
-  --pale-pink: #fadae9;
-  --pale-violet: #e8defb;
-  --pale-blue: #dae7fc;
-  --pale-green: #d7f1e2;
+  --art-panel: color-mix(in srgb, var(--foreground) 5%, transparent);
 }
-.wash {
-  isolation: isolate;
-  overflow: hidden;
-}
-.wash::before {
-  content: '';
-  position: absolute;
-  inset: -24px;
-  z-index: -2;
-  background:
-    radial-gradient(42% 52% at 16% 18%, var(--wash-main) 0 38%, transparent 74%),
-    radial-gradient(38% 50% at 86% 16%, var(--wash-side) 0 34%, transparent 74%),
-    radial-gradient(46% 48% at 72% 86%, var(--wash-main) 0 34%, transparent 74%),
-    radial-gradient(34% 42% at 22% 92%, var(--wash-side) 0 30%, transparent 74%),
-    radial-gradient(30% 36% at 50% 48%, #fff 0 30%, transparent 74%),
-    linear-gradient(155deg, color-mix(in srgb, var(--wash-main) 55%, #fff), color-mix(in srgb, var(--wash-side) 45%, #fff));
-  filter: blur(16px);
-}
-.wash::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.3;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
-.wash-yellow { --wash-main: var(--pale-yellow); --wash-side: var(--pale-orange); }
-.wash-orange { --wash-main: var(--pale-orange); --wash-side: var(--pale-pink); }
-.wash-pink { --wash-main: var(--pale-pink); --wash-side: var(--pale-violet); }
-.wash-violet { --wash-main: var(--pale-violet); --wash-side: var(--pale-blue); }
-.wash-blue { --wash-main: var(--pale-blue); --wash-side: var(--pale-violet); }
-.wash-green { --wash-main: var(--pale-green); --wash-side: var(--pale-blue); }
-.wash-side-yellow { --wash-side: var(--pale-yellow); }
-.wash-side-orange { --wash-side: var(--pale-orange); }
-.wash-side-pink { --wash-side: var(--pale-pink); }
-.wash-side-violet { --wash-side: var(--pale-violet); }
-.wash-side-blue { --wash-side: var(--pale-blue); }
-.wash-side-green { --wash-side: var(--pale-green); }
 
 /* Home, Connect (founder, 7 Dec 2026): the funnel's lines, from each job board into the list of results. */
 .home-funnel path {
@@ -1345,16 +1292,16 @@ body::before {
   line-height: 1.05;
 }
 
-/* Home, Apply (founder, 7 Dec 2026): three blocks, each a piece of interface on a panel, now on Apply's pale wash
- * (yellow to orange, .wash-yellow, founder 8 Dec 2026) instead of a flat warm grey. */
+/* Home, Apply (founder, 7 Dec 2026): three blocks, each a piece of interface on the grey panel (--art-panel). */
 .home-apply-panel {
   position: relative;
   height: 400px;
   padding: 28px 24px 0;
   border-radius: 24px;
   overflow: hidden;
+  background: var(--art-panel);
 }
-/* Below lg a panel spans the column: the card keeps its desktop width, centred on the wash. */
+/* Below lg a panel spans the column: the card keeps its desktop width, centred on the panel. */
 .home-apply-panel > * {
   max-width: 380px;
   margin-inline: auto;

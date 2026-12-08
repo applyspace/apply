@@ -4,8 +4,8 @@ import { Plume } from '@/site/components/ui/Plume';
 import { cn } from '@/site/lib/cn';
 
 /*
- * The Apps section's pictures (founder, 8 Dec 2026): small, inert pieces of the real product on each card's colour
- * wash, from the demo data (John Doe, the offers, the Airbnb process) with the companies' Brandfetch icons. Everything
+ * The Apps section's pictures (founder, 8 Dec 2026): small, inert pieces of the real product on each card's grey
+ * panel, from the demo data (John Doe, the offers, the Airbnb process) with the companies' Brandfetch icons. Everything
  * is sized in em on a stage 36em wide (`.home-app-stage`, site.css), so a picture shrinks with its card.
  */
 
