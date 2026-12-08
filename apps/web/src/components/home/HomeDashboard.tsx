@@ -22,6 +22,7 @@ import type { HomeDashboard as HomeDashboardModel, ProfileItem } from '@/lib/hom
 import type { Locale, T } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { HomeCard, HomeCardEmpty, HomeCardHeader } from './HomeCard';
+import { ConnectBoardsCard } from '@/components/connections/ConnectBoardsCard';
 
 type HomeT = T['home'];
 
@@ -44,7 +45,7 @@ const PROFILE_HREF: Record<ProfileItem, string> = {
 const ROW_LINK =
   'flex items-center gap-3 rounded-xl px-2 py-2 -mx-2 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none';
 
-export function HomeDashboard({ data, canCreate }: { data: HomeDashboardModel; canCreate: boolean }) {
+export function HomeDashboard({ data, canCreate, connectedBoards = 0 }: { data: HomeDashboardModel; canCreate: boolean; connectedBoards?: number }) {
   const { t: dict, locale } = useLocale();
   const t = dict.home;
   const isNew = data.totals.applications === 0;
@@ -73,6 +74,8 @@ export function HomeDashboard({ data, canCreate }: { data: HomeDashboardModel; c
           )}
         </div>
       </header>
+
+      {canCreate && <ConnectBoardsCard connected={connectedBoards} variant="home" />}
 
       {isNew && <EmptyBanner t={t} />}
 

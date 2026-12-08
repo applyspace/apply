@@ -89,5 +89,11 @@ export async function checkSourceConnected(source: Source): Promise<boolean> {
   }
 }
 
+/** How many job boards have a session on this device (0 on the demo and on hosted deployments). */
+export async function countConnectedSources(sources: Source[]): Promise<number> {
+  const connected = await Promise.all(sources.map((src) => checkSourceConnected(src)));
+  return connected.filter(Boolean).length;
+}
+
 // Re-export the composed-schema row types so consumers don't reach into @apply/db.
 export type { Source };
