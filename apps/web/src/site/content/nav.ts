@@ -46,13 +46,12 @@ const en: Record<string, NavMenu> = {
     footer: { label: 'All features', href: '/features' },
     whatsNew: { title: 'Releases', href: '/releases' },
   },
-  // "Resources" in the header (founder, 8 Dec 2026), no Features entry here: Help center, Guides, Releases.
+  // "Resources" in the header (founder, 8 Dec 2026), Guides then Help center, no Features or Releases.
   '/help-center': {
     kind: 'list',
     entries: [
-      { title: 'Help center', text: 'Answers about Apply, your plan and your data.', icon: 'help', href: '/help-center' },
       { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/guides' },
-      { title: 'Releases', text: 'What changed in Apply, newest first.', icon: 'sparkle', href: '/releases' },
+      { title: 'Help center', text: 'Answers about Apply, your plan and your data.', icon: 'help', href: '/help-center' },
     ],
   },
 };
