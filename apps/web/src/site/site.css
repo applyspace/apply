@@ -427,12 +427,6 @@
   }
 }
 
-@keyframes interview-timer {
-  from {
-    transform: scaleX(0);
-  }
-}
-
 @keyframes site-dialog-in {
   from {
     opacity: 0;
@@ -446,12 +440,10 @@
     animation: site-dialog-in 200ms var(--ease-site);
   }
 
-  /* Interview rounds (home Prepare): blocks rise in one after the other, the selected round shows the autoplay timer. */
+  /* Interview rounds (home Prepare): blocks rise in one after the other. The autoplay shows no timer (founder,
+     8 Dec 2026). */
   .interview-rise {
     animation: interview-rise 420ms var(--ease-site) both;
-  }
-  .interview-timer {
-    animation: interview-timer linear both;
   }
 
   /* Tab panel cross-fade (Applications views). */

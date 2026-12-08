@@ -16,8 +16,6 @@ type Handlers = {
   onStep?: (i: number) => void;
   onStepKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
   onCheck?: (key: string) => void;
-  /** Milliseconds before the demo moves on by itself: the selected round shows a progress bar for that long. */
-  playMs?: number;
   /** Home: a true 16:9 window that fades out at the bottom (founder, 8 Dec 2026). */
   wide?: boolean;
 };
@@ -56,7 +54,7 @@ const rise = (i: number): React.CSSProperties => ({ animationDelay: `${i * 70}ms
  * between rounds). Left: the rounds as a vertical stepper (ARIA tabs). Right: the selected round, with the people,
  * the prep checklist, the questions and, for past rounds, the debrief.
  */
-export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs, wide = false }: { state: InterviewState } & Handlers) {
+export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, wide = false }: { state: InterviewState } & Handlers) {
   const step = STEPS[state.step];
   const done = step.prep.filter((_, i) => state.checked.includes(`${step.id}-${i}`)).length;
   return (
@@ -118,12 +116,6 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
                       <span className={cn('block truncate text-[13px] leading-5 font-medium transition-colors', on ? 'text-stone-950' : 'text-stone-700')}>{s.stage}</span>
                       <span className="hidden truncate text-xs leading-4 text-stone-500 lg:block">{s.on ? <DemoDay iso={s.on} time={s.time} /> : s.when}</span>
                     </span>
-                    {/* Autoplay timer under the selected round */}
-                    {on && playMs ? (
-                      <span aria-hidden className="absolute inset-x-2.5 bottom-0 h-0.5 overflow-hidden rounded-full bg-stone-100">
-                        <span key={s.id} className="interview-timer block h-full origin-left rounded-full bg-stone-400" style={{ animationDuration: `${playMs}ms` }} />
-                      </span>
-                    ) : null}
                   </button>
                 );
               })}
