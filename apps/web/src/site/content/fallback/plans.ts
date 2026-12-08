@@ -8,7 +8,7 @@ const core = [
   'Fit message generation',
   'Job alerts',
   'Application autofill',
-  'AI integrations',
+  'AI connections',
 ];
 
 export const plans: PricingPlan[] = [

@@ -1,6 +1,6 @@
 import { AppleLogo } from '@/site/components/ui/AppleLogo';
 import { homeClosing } from '@/site/content/home';
-import { downloadHref } from '@/site/lib/links';
+import { DownloadButton } from '@/site/components/ui/DownloadButton';
 
 /** The last word before the footer (founder, 7 Dec 2026), with the same Download button as the hero. */
 export function Closing() {
@@ -15,10 +15,10 @@ export function Closing() {
       </h2>
       <p className="home-lead font-mono">{homeClosing.lead}</p>
       <div className="home-actions">
-        <a href={downloadHref()} data-cta="home-closing-download" className="home-download">
+        <DownloadButton cta="home-closing-download" className="home-download">
           <AppleLogo />
           Download for macOS
-        </a>
+        </DownloadButton>
       </div>
     </section>
   );

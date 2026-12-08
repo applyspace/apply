@@ -20,7 +20,7 @@ const google = (asset: string) => brandAssetUrl('id6O2oGzv-', asset);
  */
 const FEATURE_LOGOS: { match: RegExp; logos: { name: string; src: string }[] }[] = [
   {
-    match: /^AI integrations/i,
+    match: /^AI (integrations|connections)/i,
     logos: [
       { name: 'Claude', src: brandSymbolUrl('claude.ai') },
       { name: 'ChatGPT', src: brandSymbolUrl('openai.com') },

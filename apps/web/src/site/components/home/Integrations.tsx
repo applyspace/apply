@@ -38,7 +38,7 @@ export function Integrations() {
   const even = rows[0].length === rows[1].length;
   const label = [`Job boards: ${boards.map((b) => b.name).join(', ')}`, ...homeIntegrations.map((g) => `${g.label}: ${g.items.map((i) => i.name).join(', ')}`)].join('. ');
   return (
-    <Story id="integrations" story={homeStories.integrations} eyebrow="Integrations">
+    <Story id="connections" story={homeStories.integrations} eyebrow="Connections">
       <div role="img" aria-label={label} className="integration-rows mx-auto flex max-w-[1000px] flex-col items-center gap-(--gap)">
         {rows.map((row, r) => (
           <ul key={r} className="flex list-none p-0" style={even ? { transform: `translateX(calc((var(--tile) + var(--gap)) / ${r ? 4 : -4}))` } : undefined}>

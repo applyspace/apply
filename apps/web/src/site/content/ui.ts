@@ -32,6 +32,7 @@ export type Ui = {
   notFoundTitle: string;
   notFoundText: string;
   backHome: string;
+  notFoundProduct: string;
   copyright: (year: number) => string;
   featuresTitle: string;
   /** Title of /features, label above the area titles and breadcrumb name. */
@@ -46,6 +47,7 @@ export type Ui = {
   footerProduct: string;
   footerResources: string;
   footerFeatures: string;
+  footerConnections: string;
   footerPricing: string;
   footerDesktop: string;
   footerGuides: string;
@@ -91,9 +93,11 @@ const en: Ui = {
   allResources: 'All guides',
   comparePlans: 'Compare plans',
   noArticles: 'No guides yet.',
-  notFoundTitle: 'Page not found',
-  notFoundText: 'The page you are looking for does not exist or has moved.',
+  // A light joke, not a wall of text (founder, 8 Dec 2026).
+  notFoundTitle: 'This page didn’t get the job.',
+  notFoundText: 'It moved on, or never existed. Your next job is still out there, and we can help you find it.',
   backHome: 'Back to home',
+  notFoundProduct: 'See how it works',
   copyright: (year) => `© ${year} Apply, All Rights Reserved`,
   featuresTitle: 'Everything in Apply.',
   featuresHeading: 'Features',
@@ -105,8 +109,9 @@ const en: Ui = {
   startPlan: 'Start free',
   choosePlan: (name) => `Choose ${name}`,
   footerProduct: 'Product',
-  footerResources: 'Support',
+  footerResources: 'Resources',
   footerFeatures: 'Features',
+  footerConnections: 'Connections',
   footerPricing: 'Pricing',
   footerDesktop: 'Download',
   footerGuides: 'Guides',

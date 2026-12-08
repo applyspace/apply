@@ -9,7 +9,8 @@ import { AppleLogo } from '@/site/components/ui/AppleLogo';
 import { type ProductArea, type ProductAreaSlug, productAreas } from '@/site/content/product';
 import { ui } from '@/site/content/ui';
 import type { Locale } from '@/site/lib/i18n';
-import { downloadHref, internalHref } from '@/site/lib/links';
+import { internalHref } from '@/site/lib/links';
+import { DownloadButton } from '@/site/components/ui/DownloadButton';
 
 /** The home visual of each step, reused as the page's main picture (still, like on the home). */
 function Visual({ slug, locale }: { slug: ProductAreaSlug; locale: Locale }) {
@@ -58,10 +59,10 @@ export function ProductHero({ eyebrow, title, lead, id }: { eyebrow?: string; ti
       </h1>
       <p className="home-lead font-mono">{lead}</p>
       <div className="home-actions">
-        <a href={downloadHref()} data-cta="product-download" className="home-download">
+        <DownloadButton cta="product-download" className="home-download">
           <AppleLogo />
           Download for macOS
-        </a>
+        </DownloadButton>
       </div>
     </section>
   );

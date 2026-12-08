@@ -15,7 +15,12 @@ import { defaultLocale, locales } from '../site/lib/i18n.ts';
 export const SITE_INTERNAL_PREFIX = '/site';
 
 /** Website pages (without locale prefix). `/search`, `/apply` and `/process` are the three product areas. */
-const PAGE_PREFIXES = ['/product', '/features', '/pricing', '/releases', '/help-center', '/guides'];
+const PAGE_PREFIXES = ['/product', '/features', '/pricing', '/releases', '/help-center', '/guides', '/privacy', '/terms'];
+/**
+ * The app's own paths. A signed-out visitor on any other unknown path gets the website's 404 (founder, 8 Dec 2026)
+ * instead of the sign-in page: add a new app route here, or signed-out visitors will see a 404 on it.
+ */
+const APP_PREFIXES = ['/login', '/auth', '/api', '/onboarding', '/profile-import', '/offers', '/applications', '/interviews', '/profiles', '/settings', '/integrations', '/demo'];
 /** Served by the website to everyone, without a session gate. */
 const PUBLIC_SITE_FILES = ['/sitemap.xml', '/robots.txt', '/og', '/api/revalidate'];
 
@@ -60,7 +65,12 @@ export function siteRoute(pathname: string, signedIn: boolean, siteEnabled = tru
   }
 
   const { locale, rest, prefixed } = splitLocale(pathname);
-  if (!isSitePage(rest)) return { kind: 'app' };
+  if (!isSitePage(rest)) {
+    const isApp = pathname.startsWith('/_') || APP_PREFIXES.some((p) => under(pathname, p));
+    // Unknown path, signed out: the website renders its 404 (catch-all route under app/(site)).
+    if (signedIn || isApp) return { kind: 'app' };
+    return { kind: 'site', rewrite: `${SITE_INTERNAL_PREFIX}/${locale}${rest}` };
+  }
   if (signedIn) return pathname === '/' ? { kind: 'app' } : { kind: 'redirect', to: '/' };
   if (prefixed && locale === defaultLocale) return { kind: 'redirect', to: rest };
   return { kind: 'site', rewrite: `${SITE_INTERNAL_PREFIX}/${locale}${rest === '/' ? '' : rest}` };

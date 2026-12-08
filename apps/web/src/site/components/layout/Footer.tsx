@@ -5,6 +5,7 @@ import { FeatureIcon } from '@/site/components/ui/icons';
 import { ui } from '@/site/content/ui';
 import { type Locale } from '@/site/lib/i18n';
 import { downloadHref, internalHref } from '@/site/lib/links';
+import { DownloadButton } from '@/site/components/ui/DownloadButton';
 
 const linkCls = 'inline-flex min-h-7 items-center text-stone-950 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-stone-400 focus-visible:rounded-sm';
 /** Footer grey: a mauve grey drawn from the plum of the logo (founder, 7 Dec 2026), AA on the page background. */
@@ -13,7 +14,7 @@ const mutedCls = `inline-flex min-h-7 items-center ${muted} transition-colors ho
 const headCls = `text-[13px] ${muted}`;
 
 /** No `href`: the page does not exist yet, so the entry shows as plain text (no Soon badges for now, founder 7 Dec 2026). */
-type FooterLink = { label: string; href?: string; external?: boolean; cta?: string };
+type FooterLink = { label: string; href?: string; external?: boolean; cta?: string; download?: boolean };
 
 /**
  * Footer modelled on Notion's (founder, 7 Dec 2026): the Apply logo top left with the tagline in the display serif
@@ -27,9 +28,10 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
       title: t.footerProduct,
       links: [
         { label: t.footerFeatures, href: internalHref(locale, '/product') },
+        { label: t.footerConnections, href: internalHref(locale, '/product#connections') },
         { label: t.footerWhatsNew, href: internalHref(locale, '/releases') },
         { label: t.footerPricing, href: internalHref(locale, '/pricing') },
-        { label: t.footerDesktop, href: downloadHref(locale), external: true, cta: 'footer-download' },
+        { label: t.footerDesktop, href: downloadHref(locale), external: true, cta: 'footer-download', download: true },
       ],
       more: { label: t.footerExplore, href: internalHref(locale, '/features') },
     },
@@ -58,6 +60,12 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
         {arrow && <span aria-hidden className="ml-1.5">→</span>}
       </>
     );
+    if (l.download)
+      return (
+        <DownloadButton cta={l.cta ?? 'footer-download'} className={`${cls} cursor-pointer`} align="start">
+          {body}
+        </DownloadButton>
+      );
     if (!l.href)
       return (
         <span className="inline-flex min-h-7 items-center text-stone-950">{l.label}</span>

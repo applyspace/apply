@@ -4,6 +4,7 @@ import { AppleLogo } from './AppleLogo';
 import type { Cta } from '@/site/content/types';
 import type { Locale } from '@/site/lib/i18n';
 import { ctaHref } from '@/site/lib/links';
+import { DownloadButton } from './DownloadButton';
 
 /**
  * A CMS call to action as a button: internal pages through next/link, app and download links as plain anchors.
@@ -18,6 +19,13 @@ export function CtaButton({ cta, locale, placement, variant = 'primary', classNa
       {cta.label}
     </>
   );
+  if (cta.kind === 'download') {
+    return (
+      <DownloadButton cta={placement} className={cls} align="start">
+        {label}
+      </DownloadButton>
+    );
+  }
   if (cta.kind === 'internal' || !cta.kind) {
     return (
       <Link href={href} className={cls} data-cta={placement}>

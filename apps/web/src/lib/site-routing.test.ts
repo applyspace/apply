@@ -40,8 +40,15 @@ test('SEO files and the CMS webhook are public for everyone', () => {
 });
 
 test('app paths stay in the app', () => {
-  for (const p of ['/login', '/auth/callback', '/offers', '/applications', '/productivity', '/pricings', '/sitemap', '/searching', '/processes', '/featured']) {
+  for (const p of ['/login', '/auth/callback', '/offers', '/applications', '/settings', '/api/settings', '/onboarding', '/_next/data/x.json']) {
     assert.deepEqual(siteRoute(p, false), { kind: 'app' }, p);
+    assert.deepEqual(siteRoute(p, true), { kind: 'app' }, p);
+  }
+});
+
+test('unknown paths: the website 404 when signed out, the app when signed in', () => {
+  for (const p of ['/productivity', '/pricings', '/searching', '/processes', '/featured', '/search', '/resources', '/whats-new']) {
+    assert.deepEqual(siteRoute(p, false), { kind: 'site', rewrite: `/site/en${p}` }, p);
     assert.deepEqual(siteRoute(p, true), { kind: 'app' }, p);
   }
 });

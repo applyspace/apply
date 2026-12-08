@@ -1,7 +1,7 @@
 import { APPLICATIONS } from '@/site/components/demos/data';
 import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
 import { AppWindow } from '@/site/components/demos/parts';
-import { downloadHref } from '@/site/lib/links';
+import { DownloadButton } from '@/site/components/ui/DownloadButton';
 import { AppleLogo } from '@/site/components/ui/AppleLogo';
 
 /** The page title, two short lines (founder, 6 Dec 2026). */
@@ -33,11 +33,11 @@ export function HomeHero() {
         ))}
       </p>
       <div className="home-actions">
-        {/* Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, it scrolls to the product card below (#download). */}
-        <a href={downloadHref()} data-cta="home-download" className="home-download">
+        {/* Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, a click shows a "Coming soon" pill under the button. */}
+        <DownloadButton cta="home-download" className="home-download">
           <AppleLogo />
           Download for macOS
-        </a>
+        </DownloadButton>
       </div>
       <div id="download" className="home-card">
         {/* A still picture of the product (founder, 8 Dec 2026: not interactive), a true 16:9 window from sm on. */}
