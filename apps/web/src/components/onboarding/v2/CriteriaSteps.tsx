@@ -308,7 +308,7 @@ export function CompanyStep({
   showAll: boolean;
   onShowAll: (next: boolean) => void;
 }) {
-  // Collapsed: exactly three full rows of tags (the top sectors first, then the rest fills the third row). "See more" opens the inner scroll, same pattern as the platforms step.
+  // Collapsed: exactly three full rows of tags (the top sectors first, then the rest fills the third row). "See more" opens the inner scroll.
   const ordered = [...SECTORS.filter((s) => s.top), ...SECTORS.filter((s) => !s.top)];
   const list = ordered;
   const { ref: listRef, scrollable, scrolled } = useOverflow<HTMLDivElement>([showAll], 60);

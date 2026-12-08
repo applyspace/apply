@@ -118,7 +118,8 @@ export interface OnboardingAnswers {
   currency: string;
   sizes: string[];
   sectors: string[];
-  platforms: string[];
+  /** Job boards to search. Optional: onboarding no longer asks, boards are connected later from the device. Left out, the search keeps its boards. */
+  platforms?: string[];
   /** Plan picked on the last page (an intent: it grants nothing). */
   selectedPlan?: string | null;
 }

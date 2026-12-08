@@ -807,7 +807,7 @@ export async function saveOnboardingAnswers(s: SupabaseScope, a: OnboardingAnswe
   const levels = Array.from(new Set(uniqueClean(a.levels).map((l) => LEVEL_MAP[l]).filter(Boolean)));
   const sizes = uniqueClean(a.sizes).filter((x) => COMPANY_SIZES.includes(x));
   const sectors = uniqueClean(a.sectors, 50);
-  const platforms = uniqueClean(a.platforms).map(slugify);
+  const platforms = a.platforms ? uniqueClean(a.platforms).map(slugify) : null;
   const currency = /^[A-Z]{3}$/.test(a.currency) ? a.currency : 'EUR';
   const salaryMin = Number.isFinite(a.minSalaryK) && a.minSalaryK > 0 ? Math.round(a.minSalaryK) * 1000 : null;
 
@@ -840,7 +840,7 @@ export async function saveOnboardingAnswers(s: SupabaseScope, a: OnboardingAnswe
     must(await s.supabase.from('profiles').update({ job_title: firstTitle }).eq('id', profile.id), 'profiles');
   }
 
-  const base = { search_title: firstTitle, location: places[0] ?? null, contract_types: contracts, experience_levels: levels, enabled_platforms: platforms };
+  const base = { search_title: firstTitle, location: places[0] ?? null, contract_types: contracts, experience_levels: levels, ...(platforms ? { enabled_platforms: platforms } : {}) };
   const full = {
     ...base,
     job_titles: titles,
