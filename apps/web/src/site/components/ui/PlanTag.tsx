@@ -7,7 +7,7 @@ import type { PlanKey } from '@/site/content/types';
  */
 export const PLAN_STYLES: Record<PlanKey, { tag: string; check: string }> = {
   free: { tag: 'bg-stone-100 text-stone-950', check: 'bg-stone-200/80 text-stone-950' },
-  // Plus and Max tags carry a soft two-stop gradient (founder, 8 Dec 2026): a violet, then pink-red (.plan-tag-*).
+  // Plus and Max tags: a flat soft violet and a flat soft pink-red, no gradient (founder, 8 Dec 2026) (.plan-tag-*).
   plus: { tag: 'plan-tag-plus text-stone-950', check: 'bg-[#ede9fe] text-stone-950' },
   max: { tag: 'plan-tag-max text-[#6b1530]', check: 'bg-[#fde0e6] text-[#6b1530]' },
 };

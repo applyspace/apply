@@ -59,75 +59,79 @@ export function PlanComparison({ locale, plans }: { locale: Locale; plans: Prici
 
   return (
     <section id="plans-and-features" aria-labelledby="plans-and-features-title" className={cn(wrapPlans, 'pt-20 sm:pt-32')}>
-      <h2 id="plans-and-features-title" className={h2}>
-        {t.compareTitle}
-      </h2>
-      <table aria-labelledby="plans-and-features-title" className="mt-8 w-full table-fixed border-collapse text-[13px] text-stone-950 sm:mt-12 sm:text-[15px]">
-        <colgroup>
-          <col className="w-[35%] sm:w-[34%]" />
-          {plans.map((p) => (
-            <col key={p.key} />
-          ))}
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">
-              <span className="sr-only">{t.compareFeature}</span>
-            </th>
+      {/* The title sits in the table's empty first column, level with the plan tags (founder, 8 Dec 2026): its capitals
+          span the tags' height (4px up). On phones, where that column is narrow, it stays above the table. */}
+      <div className="relative">
+        <h2 id="plans-and-features-title" className={cn(h2, 'sm:absolute sm:-top-1 sm:left-0 sm:w-[34%] sm:pr-4')}>
+          {t.compareTitle}
+        </h2>
+        <table aria-labelledby="plans-and-features-title" className="mt-8 w-full table-fixed border-collapse text-[13px] text-stone-950 sm:mt-0 sm:text-[15px]">
+          <colgroup>
+            <col className="w-[35%] sm:w-[34%]" />
             {plans.map((p) => (
-              <th key={p.key} scope="col" className="pb-4 pl-2 text-left align-bottom sm:px-4 sm:pb-0">
-                <PlanTag plan={p.key} label={t.planTag[p.key]} size="sm" className="sm:px-4 sm:py-1 sm:text-lg" />
-              </th>
+              <col key={p.key} />
             ))}
-          </tr>
-          {/* Each plan's price and button in a row of their own, so a column's header stays the plan's name. */}
-          <tr>
-            <td />
-            {plans.map((p) => (
-              <td key={p.key} className="pl-2 align-top sm:px-4 sm:pb-6">
-                {p.priceVisible && (
-                  <p className="font-display mt-5 hidden text-[30px] leading-none tabular-nums sm:block">
-                    <RollingPrice {...shownPrices(p, t.perMonth)} />
-                  </p>
-                )}
-                {/* "Start with <plan>", as on the cards (founder, 8 Dec 2026). */}
-                <a
-                  href={appHref('/login', `pricing-table-${p.key}`)}
-                  className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'md', 'mt-6 hidden w-full lg:inline-flex')}
-                >
-                  {`Start with ${p.name}`}
-                </a>
-              </td>
-            ))}
-          </tr>
-        </thead>
-        {groups.map((g) => (
-          <tbody key={g.key}>
-            <tr className="border-b border-stone-200">
-              {/* The group's name in mono capitals, like the eyebrows of the home's sections. */}
-              <th
-                scope="rowgroup"
-                colSpan={plans.length + 1}
-                className="pt-10 pb-3 text-left font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase sm:pt-12"
-              >
-                {t.compareGroups[g.key]}
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span className="sr-only">{t.compareFeature}</span>
               </th>
-            </tr>
-            {g.rows.map((row) => (
-              <tr key={row.label} className="border-b border-stone-200">
-                <th scope="row" className="py-3.5 pr-3 text-left align-middle font-normal sm:py-4">
-                  {row.feature ? <FeatureName feature={row.label} /> : row.label}
+              {plans.map((p) => (
+                <th key={p.key} scope="col" className="pb-4 pl-2 text-left align-bottom sm:px-4 sm:pb-0">
+                  <PlanTag plan={p.key} label={t.planTag[p.key]} size="sm" className="sm:px-4 sm:py-1 sm:text-lg" />
                 </th>
-                {row.cells.map((c, i) => (
-                  <td key={plans[i].key} className="py-3.5 pl-2 align-middle sm:px-4 sm:py-4">
-                    <Mark cell={c} plan={plans[i].key} included={t.included} missing={t.notIncluded} />
-                  </td>
-                ))}
+              ))}
+            </tr>
+            {/* Each plan's price and button in a row of their own, so a column's header stays the plan's name. */}
+            <tr>
+              <td />
+              {plans.map((p) => (
+                <td key={p.key} className="pl-2 align-top sm:px-4 sm:pb-6">
+                  {p.priceVisible && (
+                    <p className="font-display mt-5 hidden text-[30px] leading-none tabular-nums sm:block">
+                      <RollingPrice {...shownPrices(p, t.perMonth)} />
+                    </p>
+                  )}
+                  {/* "Start with <plan>", as on the cards (founder, 8 Dec 2026). */}
+                  <a
+                    href={appHref('/login', `pricing-table-${p.key}`)}
+                    className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'md', 'mt-6 hidden w-full lg:inline-flex')}
+                  >
+                    {`Start with ${p.name}`}
+                  </a>
+                </td>
+              ))}
+            </tr>
+          </thead>
+          {groups.map((g) => (
+            <tbody key={g.key}>
+              <tr className="border-b border-stone-200">
+                {/* The group's name in mono capitals, like the eyebrows of the home's sections. */}
+                <th
+                  scope="rowgroup"
+                  colSpan={plans.length + 1}
+                  className="pt-10 pb-3 text-left font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase sm:pt-12"
+                >
+                  {t.compareGroups[g.key]}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        ))}
-      </table>
+              {g.rows.map((row) => (
+                <tr key={row.label} className="border-b border-stone-200">
+                  <th scope="row" className="py-3.5 pr-3 text-left align-middle font-normal sm:py-4">
+                    {row.feature ? <FeatureName feature={row.label} /> : row.label}
+                  </th>
+                  {row.cells.map((c, i) => (
+                    <td key={plans[i].key} className="py-3.5 pl-2 align-middle sm:px-4 sm:py-4">
+                      <Mark cell={c} plan={plans[i].key} included={t.included} missing={t.notIncluded} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
     </section>
   );
 }

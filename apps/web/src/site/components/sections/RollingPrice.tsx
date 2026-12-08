@@ -70,11 +70,3 @@ function Slot({ char, dir, delay, reduce }: { char: string; dir: number; delay: 
     </motion.span>
   );
 }
-
-/**
- * The small line under a paid plan's price, which follows the billing selector too: how the plan is billed
- * ("Billed monthly", "$2.49 billed every quarter"). Server-rendered on the monthly line.
- */
-export function BilledNote({ monthly, quarterly }: { monthly: string; quarterly: string }) {
-  return useBilling() === 'quarterly' ? quarterly : monthly;
-}

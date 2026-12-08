@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Briefcase01Icon, Note01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { FeatureName } from '@/site/components/sections/FeatureLogos';
-import { BilledNote, RollingPrice } from '@/site/components/sections/RollingPrice';
+import { RollingPrice } from '@/site/components/sections/RollingPrice';
 import { PlanTag } from '@/site/components/ui/PlanTag';
 import { wrapPlans } from '@/site/components/sections/styles';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
@@ -39,16 +39,11 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
 
           {p.priceVisible && (
             // The billing selector of /pricing picks the price, always shown per month (8 Dec 2026): quarterly is the
-            // quarter's price divided by three, so its digits roll down to it (RollingPrice). The line under it says how
-            // the plan is billed; Free has none, but the line keeps its height so the three cards stay aligned.
-            <>
-              <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
-                <RollingPrice {...shownPrices(p, t.perMonth)} />
-              </p>
-              <p className="mt-2 min-h-5 font-mono text-[12px] leading-5 text-stone-600">
-                {p.priceMonthly > 0 && <BilledNote monthly={t.billedMonthly} quarterly={t.billedQuarterly(money(p.priceQuarterly))} />}
-              </p>
-            </>
+            // quarter's price divided by three, so its digits roll down to it (RollingPrice). Nothing under it: the
+            // price per month is enough (founder, 8 Dec 2026).
+            <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
+              <RollingPrice {...shownPrices(p, t.perMonth)} />
+            </p>
           )}
 
           {/* Each limit with its icon, on a small row of its own rather than between rules (founder, 8 Dec 2026). */}
