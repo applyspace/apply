@@ -34,7 +34,7 @@ export const homeStories = {
     title: 'Make every application count.',
     points: [
       { title: 'Every offer, decoded.', text: 'Must-haves and nice-to-haves pulled from the post and matched against your profile.' },
-      { title: 'A letter that sounds like you.', text: 'Written in your own words, helped by the offer analysis and your experience.' },
+      { title: 'Every letter, tailored by you.', text: 'Written in your own words, helped by the offer analysis and your experience.' },
       { title: 'Every form, filled in seconds.', text: 'Name, contacts, resume, portfolio and cover letter: every field filled in, ready to apply.' },
     ],
   },
