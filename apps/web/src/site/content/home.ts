@@ -33,9 +33,9 @@ export const homeStories = {
     // it writes no first draft (founder, 8 Dec 2026).
     title: 'Make every application count.',
     points: [
-      { title: 'Every offer, decoded.', text: 'Must-haves and nice-to-haves pulled out of the post, matched against your profile before you apply.' },
+      { title: 'Every offer, decoded.', text: 'Must-haves and nice-to-haves pulled from the post and matched against your profile.' },
       { title: 'A letter that sounds like you.', text: 'You write it, with the offer’s must-haves and your own experience right beside you.' },
-      { title: 'Every form, filled in seconds.', text: 'Name, contact details, resume, portfolio and cover letter: every field filled in automatically, ready to apply.' },
+      { title: 'Every form, filled in seconds.', text: 'Name, contacts, resume, portfolio and cover letter: every field filled in, ready to apply.' },
     ],
   },
   track: {
