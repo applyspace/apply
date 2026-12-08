@@ -16,7 +16,8 @@ export type HomeApp = { key: 'desktop' | 'mobile' | 'extension'; title: string; 
 export type HomePoint = { title: string; text: string };
 export type HomeStory = { title: string; lead: string; points: HomePoint[] };
 
-export type BrandLogo = { icon: string } | { symbol: string } | { logo: string } | { brand: string; asset: string };
+/** A logo from Brandfetch (by domain: icon, symbol or logo; or a brand's library asset), or an official file in `public/brands`. */
+export type BrandLogo = { icon: string } | { symbol: string } | { logo: string } | { brand: string; asset: string } | { src: string };
 export type HomeIntegration = { name: string; logo: BrandLogo; fill?: boolean; size?: string };
 export type HomeIntegrationGroup = { label: string; items: HomeIntegration[] };
 
@@ -60,13 +61,14 @@ export const homeStories = {
  * (7 Dec 2026): each tile shows that product's current logo, never recoloured. Gmail, Google Calendar and Gemini are
  * Google's own assets; Claude is the Claude spark; ChatGPT is the OpenAI mark; Outlook is its `logo` mark, since its
  * `icon` is a social avatar (a blue square around a small tile). Outlook Calendar shows Outlook's mark (it has no logo
- * of its own; founder, 8 Dec 2026). Notion is its symbol; Google Drive is Google's own asset. OneDrive and Apple
- * Calendar are left out: Brandfetch only returns the Microsoft or Outlook marks and iCloud for them (checked 8 Dec
- * 2026). LinkedIn is a profile source, not a tool.
+ * of its own; founder, 8 Dec 2026). Notion is its symbol; Google Drive is Google's own asset. Brandfetch only returns
+ * the Microsoft or Outlook marks for OneDrive, so its logo is the official app icon from Microsoft's OneDrive page
+ * (`public/brands/onedrive.svg`, OneDrive-Icon-FY26.svg, founder's go, 8 Dec 2026). Apple Calendar is left out:
+ * Brandfetch only returns iCloud. LinkedIn is a profile source, not a tool.
  */
 /**
- * Connections (founder, 8 Dec 2026): LinkedIn, Gmail, Google Calendar, Outlook, Notion, Google Drive, Claude,
- * ChatGPT, Gemini.
+ * Connections (founder, 8 Dec 2026): LinkedIn, Gmail, Google Calendar, Outlook, Notion, Google Drive, OneDrive,
+ * Claude, ChatGPT, Gemini.
  */
 export const homeIntegrations: HomeIntegrationGroup[] = [
   {
@@ -90,6 +92,7 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
     items: [
       { name: 'Notion', logo: { symbol: 'notion.so' } },
       { name: 'Google Drive', logo: { brand: 'id6O2oGzv-', asset: 'idncaAgFGT' } },
+      { name: 'OneDrive', logo: { src: '/brands/onedrive.svg' } },
     ],
   },
   {

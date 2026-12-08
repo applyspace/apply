@@ -4,7 +4,7 @@ import type { BrandLogo, HomeIntegration } from '@/site/content/home';
 import { homeIntegrations, homeSections, homeStories } from '@/site/content/home';
 
 const logoUrl = (l: BrandLogo) =>
-  'icon' in l ? brandIconUrl(l.icon) : 'symbol' in l ? brandSymbolUrl(l.symbol) : 'logo' in l ? brandLogoMarkUrl(l.logo) : brandAssetUrl(l.brand, l.asset);
+  'src' in l ? l.src : 'icon' in l ? brandIconUrl(l.icon) : 'symbol' in l ? brandSymbolUrl(l.symbol) : 'logo' in l ? brandLogoMarkUrl(l.logo) : brandAssetUrl(l.brand, l.asset);
 
 /** Logos whose mark sits small in its file get a bigger box (same hints as before: size-12, size-14). */
 const SCALE: Record<string, string> = { 'size-12': '64%', 'size-14': '74%' };
@@ -42,7 +42,7 @@ export function Integrations() {
       seen.add(url);
       all.push(it);
     }
-  // LinkedIn, then mail, calendar, docs and AI: nine tiles in one row.
+  // LinkedIn, then mail, calendar, docs and AI: ten tiles, one row (two rows of five on phones).
   const boards: HomeIntegration[] = homeSections.boards.items.filter((b) => b.name === 'LinkedIn').map((b) => ({ name: b.name, logo: { icon: b.domain }, fill: true }));
   const mixed: HomeIntegration[] = [...boards, ...all];
   const label = [`Job boards: ${boards.map((b) => b.name).join(', ')}`, ...homeIntegrations.map((g) => `${g.label}: ${g.items.map((i) => i.name).join(', ')}`)].join('. ');

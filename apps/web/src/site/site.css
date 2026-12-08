@@ -1379,11 +1379,11 @@ body:not(:has(#home-title))::before {
 /* Home Integrations (founder, 8 Dec 2026): soft tiles joined by a small waisted bridge, as in their reference. */
 /*
  * Connections (founder, 8 Dec 2026): one row of tiles that overlap and tilt a little (--r, --y from Integrations.tsx),
- * each held apart from the one under it by a white ring. The tile shrinks with the screen so the nine stay on one
- * row down to 320px. On hover a tile straightens and lifts (motion-safe only).
+ * each held apart from the one under it by a white ring. The tile shrinks with the screen so the ten stay on one
+ * row from 640px; under that they sit five and five. On hover a tile straightens and lifts (motion-safe only).
  */
 .integration-group {
-  --tile: clamp(36px, 11.5vw, 96px);
+  --tile: clamp(56px, 11vw, 96px);
 }
 .integration-tile {
   transform: translateY(calc(var(--tile) * var(--y, 0))) rotate(var(--r, 0deg));
@@ -1393,6 +1393,17 @@ body:not(:has(#home-title))::before {
 }
 .integration-tile + .integration-tile {
   margin-left: calc(var(--tile) * -0.18);
+}
+@media (max-width: 639.98px) {
+  .integration-group {
+    --tile: clamp(52px, 16vw, 72px);
+    flex-wrap: wrap;
+    row-gap: calc(var(--tile) * 0.16);
+    max-width: calc(var(--tile) * 4.28 + 16px);
+  }
+  .integration-tile:nth-child(5n + 1) {
+    margin-left: 0;
+  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .integration-tile {
