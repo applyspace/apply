@@ -101,7 +101,7 @@ const en: Ui = {
   breadcrumbHome: 'Home',
   allResources: 'All guides',
   comparePlans: 'Compare plans',
-  compareTitle: 'Plans and features',
+  compareTitle: 'Plans & features',
   compareFeature: 'Feature',
   // Named like the home's sections (Find, Apply, Track, Prepare, Connections).
   compareGroups: { find: 'Find', apply: 'Apply', track: 'Track', prepare: 'Prepare', connections: 'Connections', more: 'More' },

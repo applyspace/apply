@@ -1,6 +1,6 @@
 /** Shared class names of the website sections (12-column grid, 1200px content, 8px rhythm). */
 export const wrap = 'mx-auto w-full max-w-[1248px] px-4 sm:px-6';
-/** The width of /pricing: the plan cards, "Plans and features" and the FAQ share one left edge (8 Dec 2026). */
+/** The width of /pricing: the plan cards, "Plans & features" and the FAQ share one left edge (8 Dec 2026). */
 export const wrapPlans = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6';
 /** Plain section: space above only, so consecutive sections never double their padding. */
 export const sectionTop = 'pt-20 sm:pt-32';

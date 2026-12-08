@@ -34,7 +34,7 @@ const GROUPS: Group[] = [
 const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
- * "Plans and features" (founder, 8 Dec 2026, after Notion's pricing page): the full comparison, open under the plan
+ * "Plans & features" (founder, 8 Dec 2026, after Notion's pricing page): the full comparison, open under the plan
  * cards of /pricing and as wide as them, its title on the left. One column per plan, headed by its tag, then its price
  * (from sm, following the billing selector) and its button (from lg); then the rows by group, a hairline under each.
  * In a group the limit comes first, then the features in the order of the plans that bring them, each included in the
