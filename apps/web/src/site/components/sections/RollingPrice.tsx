@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useBilling } from './BillingToggle';
 
-/** A price as a plan card shows it: the amount ("$2.49"), its unit ("/quarter") and the number behind it. */
+/** A price as a plan card shows it: the amount ("$0.83"), its unit ("/mo") and the number behind it. */
 export type ShownPrice = { value: number; amount: string; unit: string };
 
 /** The app's motion theme (short, damped spring, no bounce), and the delay between two characters. */
@@ -69,4 +69,12 @@ function Slot({ char, dir, delay, reduce }: { char: string; dir: number; delay: 
       </AnimatePresence>
     </motion.span>
   );
+}
+
+/**
+ * The small line under a paid plan's price, which follows the billing selector too: how the plan is billed
+ * ("Billed monthly", "$2.49 billed every quarter"). Server-rendered on the monthly line.
+ */
+export function BilledNote({ monthly, quarterly }: { monthly: string; quarterly: string }) {
+  return useBilling() === 'quarterly' ? quarterly : monthly;
 }

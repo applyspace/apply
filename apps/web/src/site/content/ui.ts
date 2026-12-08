@@ -10,7 +10,9 @@ export type Ui = {
   mainNav: string;
   footerNav: string;
   perMonth: string;
-  perQuarter: string;
+  /** The line under a paid plan's price, monthly and quarterly (the big price always stays per month). */
+  billedMonthly: string;
+  billedQuarterly: (amount: string) => string;
   perMonthLong: string;
   free: string;
   unlimited: string;
@@ -75,7 +77,8 @@ const en: Ui = {
   mainNav: 'Main',
   footerNav: 'Footer',
   perMonth: '/mo',
-  perQuarter: '/quarter',
+  billedMonthly: 'Billed monthly',
+  billedQuarterly: (amount) => `${amount} billed every quarter`,
   perMonthLong: ' / month',
   free: 'Free',
   unlimited: 'Unlimited',

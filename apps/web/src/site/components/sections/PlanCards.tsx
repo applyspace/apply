@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Briefcase01Icon, Note01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
-import { RollingPrice } from '@/site/components/sections/RollingPrice';
+import { BilledNote, RollingPrice } from '@/site/components/sections/RollingPrice';
 import { PlanTag } from '@/site/components/ui/PlanTag';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PricingPlan } from '@/site/content/types';
@@ -11,6 +11,8 @@ import type { Locale } from '@/site/lib/i18n';
 import { appHref } from '@/site/lib/links';
 
 const money = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
+/** A quarter's price per month, to the cent: the big price always stays per month, so quarterly shows the saving. */
+const quarterPerMonth = (quarter: number) => Math.round((quarter / 3) * 100) / 100;
 
 // Google products are assets of the google.com brand in Brandfetch (same marks as the home's Integrations section).
 const google = (asset: string) => brandAssetUrl('id6O2oGzv-', asset);
@@ -61,13 +63,20 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
           <p className="mt-3 font-mono text-[13px] text-pretty text-stone-600">{p.tagline}</p>
 
           {p.priceVisible && (
-            // The billing selector of /pricing picks the price; its digits roll when it changes (RollingPrice).
-            <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
-              <RollingPrice
-                monthly={{ value: p.priceMonthly, amount: money(p.priceMonthly), unit: t.perMonth }}
-                quarterly={{ value: p.priceQuarterly, amount: money(p.priceQuarterly), unit: t.perQuarter }}
-              />
-            </p>
+            // The billing selector of /pricing picks the price, always shown per month (8 Dec 2026): quarterly is the
+            // quarter's price divided by three, so its digits roll down to it (RollingPrice). The line under it says how
+            // the plan is billed; Free has none, but the line keeps its height so the three cards stay aligned.
+            <>
+              <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
+                <RollingPrice
+                  monthly={{ value: p.priceMonthly, amount: money(p.priceMonthly), unit: t.perMonth }}
+                  quarterly={{ value: quarterPerMonth(p.priceQuarterly), amount: money(quarterPerMonth(p.priceQuarterly)), unit: t.perMonth }}
+                />
+              </p>
+              <p className="mt-2 min-h-5 font-mono text-[12px] leading-5 text-stone-600">
+                {p.priceMonthly > 0 && <BilledNote monthly={t.billedMonthly} quarterly={t.billedQuarterly(money(p.priceQuarterly))} />}
+              </p>
+            </>
           )}
 
           {/* Each limit with its icon, on a small row of its own rather than between rules (founder, 8 Dec 2026). */}
