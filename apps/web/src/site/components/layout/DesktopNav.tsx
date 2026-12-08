@@ -14,7 +14,7 @@ const FOCUSABLE = 'a[href], button:not([disabled])';
  * ArrowDown; Escape closes and returns focus to the trigger; ArrowUp/ArrowDown move through a panel,
  * ArrowLeft/ArrowRight across the top items; leaving the item (pointer or focus) closes it. Panels are
  * server-rendered: before hydration or without JavaScript, CSS opens them on hover and focus (site.css, `.site-nav`),
- * so every link stays reachable. The triggers carry no chevron: the open item gets an underline.
+ * so every link stays reachable. The triggers carry no chevron: the open item keeps its soft pill.
  */
 export function DesktopNav({ items, label }: { items: DesktopNavItem[]; label: string }) {
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
