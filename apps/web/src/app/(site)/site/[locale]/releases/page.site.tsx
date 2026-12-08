@@ -31,7 +31,7 @@ export default async function ReleasesPage({ params }: Props) {
       </section>
       <section className="mx-auto max-w-[880px] px-(--gutter) pt-14 pb-24 sm:pt-20">
         {changelog.length === 0 ? (
-          <p className="mx-auto max-w-md rounded-[20px] bg-stone-900/[0.03] px-6 py-10 text-center text-[15px] leading-[1.6] text-stone-600">{EMPTY}</p>
+          <p className="mx-auto max-w-md rounded-[20px] bg-stone-900/[0.03] px-6 py-10 text-center text-[15px] leading-[1.6] text-stone-950/70">{EMPTY}</p>
         ) : (
           <ol>
             {changelog.map((e) => (

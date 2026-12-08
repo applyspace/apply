@@ -45,7 +45,7 @@ export async function FeaturesPage({ locale }: { locale: Locale }) {
                 </svg>
               </Link>
             </h2>
-            <p className="mt-2 text-[15px] text-stone-600">{area.summary}</p>
+            <p className="mt-2 text-[15px] text-stone-950/70">{area.summary}</p>
             <ul className="mt-8 grid list-none gap-x-10 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {area.features.map((f) => (
                 <li key={f.title} className="border-t border-stone-200 pt-5">

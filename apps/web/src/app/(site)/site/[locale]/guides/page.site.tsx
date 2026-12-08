@@ -43,12 +43,12 @@ export default async function GuidesPage({ params }: Props) {
             {guides.map((g) => (
               <li key={g.slug} className="border-b border-stone-200">
                 <article className="group relative grid gap-3 py-10 sm:grid-cols-[200px_1fr] sm:gap-12">
-                  <p className="font-mono text-xs leading-6 text-stone-500">
+                  <p className="font-mono text-xs leading-6 text-stone-950/70">
                     <time dateTime={g.publishedAt}>{formatDate(g.publishedAt)}</time>
                     <span className="block">{t.readingTime(g.readingMinutes)}</span>
                   </p>
                   <div>
-                    <p className="text-[13px] text-stone-500">{g.category}</p>
+                    <p className="text-[13px] text-stone-950/70">{g.category}</p>
                     <h2 className="font-display mt-1 text-[26px] leading-tight text-balance text-stone-950 sm:text-[30px]">
                       <Link href={localePath(locale, `/guides/${g.slug}`)} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-stone-300 group-hover:underline-offset-4">
                         {g.title}

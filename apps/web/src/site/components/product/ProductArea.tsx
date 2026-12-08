@@ -53,7 +53,7 @@ export function AreaCards({ locale, except, className }: { locale: Locale; excep
 export function ProductHero({ eyebrow, title, lead, id }: { eyebrow?: string; title: string; lead: string; id: string }) {
   return (
     <section aria-labelledby={id} className="home-hero px-(--gutter)" style={{ paddingBottom: 0 }}>
-      {eyebrow && <p className="mb-5 font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase">{eyebrow}</p>}
+      {eyebrow && <p className="mb-5 font-mono text-xs font-medium tracking-[0.12em] text-stone-950/70 uppercase">{eyebrow}</p>}
       <h1 id={id} className="home-title font-wordmark max-w-[960px]">
         {title}
       </h1>

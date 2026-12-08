@@ -47,7 +47,7 @@ export function BillingToggle({ saving = 0 }: { saving?: number }) {
           role="radio"
           aria-checked={billing === o.key}
           onClick={() => setBilling(o.key)}
-          className={cn('relative inline-flex h-9 items-center rounded-full px-4 font-mono text-[13px] font-medium transition-colors', billing === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-600 hover:text-stone-950')}
+          className={cn('relative inline-flex h-9 items-center rounded-full px-4 font-mono text-[13px] font-medium transition-colors', billing === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-700 hover:text-stone-950')}
         >
           {o.label}
           {/* A label pinned on the top right corner (founder, 8 Dec 2026), soft tint with dark text like the plan tags. */}

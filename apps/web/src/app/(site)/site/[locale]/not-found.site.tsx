@@ -12,7 +12,7 @@ export default function NotFound() {
   const t = ui.en;
   return (
     <section className="home-hero px-(--gutter) pb-(--section-lg)">
-      <p className="mb-5 font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase">404</p>
+      <p className="mb-5 font-mono text-xs font-medium tracking-[0.12em] text-stone-950/70 uppercase">404</p>
       <h1 className="home-title font-wordmark max-w-[860px]">{t.notFoundTitle}</h1>
       <p className="home-lead mx-auto max-w-xl font-mono text-pretty">{t.notFoundText}</p>
       <div className="home-actions flex flex-wrap justify-center gap-3">

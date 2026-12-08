@@ -22,8 +22,9 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   return (
     <ul className="mx-auto grid max-w-[1280px] list-none gap-6 px-4 sm:px-6 md:grid-cols-3">
       {plans.map((p) => (
-        // White cards with one contour for all three; the colour lives in the plan tag (founder, 8 Dec 2026).
-        <li key={p.key} className="relative isolate flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white p-7">
+        // Translucent white cards, so the page's wash shows through, with one contour for all three; the colour lives in
+        // the plan tag (founder, 8 Dec 2026).
+        <li key={p.key} className="relative isolate flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/60 p-7 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <PlanTag plan={p.key} label={t.planTag[p.key]} size="md" />
           </div>
@@ -86,10 +87,13 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   );
 }
 
-/** One plan limit on a very light row, just visible on the white card (founder, 8 Dec 2026: lighter than stone-100). */
+/**
+ * One plan limit on a very light row, just visible on the card (founder, 8 Dec 2026: lighter than stone-100). A faint
+ * ink tint rather than a grey, so it stays light over the translucent card and the wash behind it.
+ */
 function CapRow({ icon, value, label }: { icon: typeof Tick02Icon; value: string; label: string }) {
   return (
-    <li className="flex items-center gap-2.5 rounded-xl bg-stone-50 px-3 py-2">
+    <li className="flex items-center gap-2.5 rounded-xl bg-stone-950/[0.03] px-3 py-2">
       <span className="flex size-5 shrink-0 items-center justify-center text-stone-500">
         <HugeiconsIcon icon={icon} size={17} strokeWidth={1.8} aria-hidden />
       </span>
