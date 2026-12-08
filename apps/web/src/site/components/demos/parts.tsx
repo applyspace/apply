@@ -159,7 +159,7 @@ export function ViewPills({ views, active, className }: { views: { key: string; 
       {views.map((v) => (
         <span
           key={v.key}
-          className={cn('inline-flex h-8 shrink-0 items-center gap-1.5 px-2 text-[13px] font-medium sm:px-3', v.key === active ? cn(VIEW_SWITCH.chip, 'text-stone-950') : 'rounded-full text-stone-500')}
+          className={cn('inline-flex h-8 shrink-0 items-center gap-1.5 px-2 text-[13px] font-medium sm:px-3', v.key === active ? cn(VIEW_SWITCH.chip, 'text-stone-950') : 'rounded-full text-stone-600')}
         >
           <Icon name={v.icon} size={15} />
           <span className="max-sm:sr-only">{v.label}</span>

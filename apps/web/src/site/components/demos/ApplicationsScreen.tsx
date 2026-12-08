@@ -58,7 +58,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
             className={cn(
               'relative inline-flex shrink-0 items-center rounded-full font-medium transition-colors duration-200',
               small ? 'h-8 px-3 text-[13px]' : 'h-10 px-2.5 text-[13px] sm:h-11 sm:px-5 sm:text-sm',
-              on ? 'text-stone-950' : 'text-stone-500 hover:text-stone-900',
+              on ? 'text-stone-950' : 'text-stone-600 hover:text-stone-900',
             )}
           >
             {/* Softer than a black pill (founder, 8 Dec 2026): a white chip on the grey track, sliding to the selected view (motion). */}

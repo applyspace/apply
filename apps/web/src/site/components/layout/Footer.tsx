@@ -8,8 +8,9 @@ import { downloadHref, internalHref } from '@/site/lib/links';
 import { DownloadButton } from '@/site/components/ui/DownloadButton';
 
 const linkCls = 'inline-flex min-h-7 items-center text-stone-950 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-stone-400 focus-visible:rounded-sm';
-/** Footer grey: a mauve grey drawn from the plum of the logo (founder, 7 Dec 2026), AA on the page background. */
-const muted = 'text-[#80707b]';
+/** Footer grey: a mauve grey drawn from the plum of the logo (founder, 7 Dec 2026), one step darker for AA (4.5:1) on
+ * the page background (8 Dec 2026). */
+const muted = 'text-[#7a6a75]';
 const mutedCls = `inline-flex min-h-7 items-center ${muted} transition-colors hover:text-stone-950 focus-visible:rounded-sm`;
 const headCls = `text-[13px] ${muted}`;
 

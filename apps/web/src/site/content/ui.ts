@@ -116,7 +116,7 @@ const en: Ui = {
   notFoundText: 'It moved on, or never existed. Your next job is still out there, and we can help you find it.',
   backHome: 'Back to home',
   notFoundProduct: 'See how it works',
-  copyright: (year) => `© ${year} Apply, All Rights Reserved`,
+  copyright: (year) => `© ${year} Apply`,
   featuresTitle: 'Everything in Apply.',
   featuresHeading: 'Features',
   soon: 'Soon',
