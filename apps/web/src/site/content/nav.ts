@@ -50,8 +50,8 @@ const en: Record<string, NavMenu> = {
   '/help-center': {
     kind: 'list',
     entries: [
-      { title: 'Guides', text: 'Practical guides for a calmer job search.', icon: 'note', href: '/guides' },
-      { title: 'Help center', text: 'Answers about Apply, your plan and your data.', icon: 'help', href: '/help-center' },
+      { title: 'Guides', text: 'Practical guides for your job search.', icon: 'note', href: '/guides' },
+      { title: 'Help center', text: 'Answers to your questions about Apply.', icon: 'help', href: '/help-center' },
     ],
   },
 };
