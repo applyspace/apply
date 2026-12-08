@@ -10,9 +10,10 @@ const logoUrl = (l: BrandLogo) =>
 const SCALE: Record<string, string> = { 'size-12': '114%', 'size-14': '132%' };
 
 /**
- * Connections (founder, 8 Dec 2026): the brand icons alone, straight, in one row with even gaps (`.integration-group`
- * in site.css). No tiles, no shadows, no animation, no overlap, no tilt. Job boards and tools mix in the row. Every
- * product appears once (Outlook stands for mail and calendar). The names are only for screen readers.
+ * Connections (founder, 8 Dec 2026): the brand icons alone, straight, on two rows of five, the second shifted by half a
+ * step (`.integration-group` in site.css). No tiles, no shadows, no animation, no overlap, no tilt. Job boards and
+ * tools mix in the rows. Every product appears once (Outlook stands for mail and calendar). The names are only for
+ * screen readers.
  */
 export function Integrations() {
   const seen = new Set<string>();
@@ -24,13 +25,13 @@ export function Integrations() {
       seen.add(url);
       all.push(it);
     }
-  // LinkedIn, then mail, calendar, docs and AI: ten icons, one row (two rows of five on phones).
+  // LinkedIn, then mail, calendar, docs and AI: ten icons, two rows of five.
   const boards: HomeIntegration[] = homeSections.boards.items.filter((b) => b.name === 'LinkedIn').map((b) => ({ name: b.name, logo: { icon: b.domain }, fill: true }));
   const mixed: HomeIntegration[] = [...boards, ...all];
   const label = [`Job boards: ${boards.map((b) => b.name).join(', ')}`, ...homeIntegrations.map((g) => `${g.label}: ${g.items.map((i) => i.name).join(', ')}`)].join('. ');
   return (
     <Story id="connections" story={homeStories.integrations} eyebrow="Connections">
-      <ul role="img" aria-label={label} className="integration-group mx-auto flex list-none justify-center p-0">
+      <ul role="img" aria-label={label} className="integration-group mx-auto list-none p-0">
         {mixed.map((it) => (
           <li key={it.name} className="flex size-(--icon) shrink-0 items-center justify-center">
             <span className="flex shrink-0 items-center justify-center" style={{ width: SCALE[it.size ?? ''] ?? '100%', height: SCALE[it.size ?? ''] ?? '100%' }}>

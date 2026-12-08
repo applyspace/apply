@@ -60,7 +60,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, playMs,
   const step = STEPS[state.step];
   const done = step.prep.filter((_, i) => state.checked.includes(`${step.id}-${i}`)).length;
   return (
-    <AppWindow active="interviews" rail className={cn(wide && 'lg:aspect-video lg:[mask-image:linear-gradient(to_bottom,#000_86%,transparent)]')}>
+    <AppWindow active="interviews" rail className={cn(wide && 'lg:aspect-video lg:[mask-image:var(--window-fade)]')}>
       <div className="flex h-full flex-col">
         <PageHeader title="Interviews">
           <span className="ml-auto inline-flex min-w-0 items-center gap-2.5 text-[13px] text-stone-500">
