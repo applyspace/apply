@@ -20,6 +20,7 @@ import {
   Mic01Icon,
   MoreHorizontalIcon,
   Pdf01Icon,
+  PencilEdit02Icon,
   RefreshIcon,
   Search01Icon,
   Tick02Icon,
@@ -68,6 +69,7 @@ const ICONS = {
   map: MapsLocation01Icon,
   interview: Mic01Icon,
   more: MoreHorizontalIcon,
+  compose: PencilEdit02Icon,
   pdf: Pdf01Icon,
   again: RefreshIcon,
   search: Search01Icon,
@@ -178,9 +180,10 @@ function SideIcon({ name }: { name: DemoIconName }) {
 
 /**
  * The product window: a quiet sidebar (large screens) and the page area. Server-rendered around the live demos.
- * Sidebar (founder, 8 Dec 2026, on their reference): the sidebar toggle and the inbox on the top row, the "Search or
- * ask" field under them, the pages, and the account at the bottom with help on its right (no chevron). The icons-only
- * rail stacks the same: toggle, inbox and search at the top, the avatar and help at the bottom.
+ * Sidebar (founder, 8 Dec 2026, on their reference): the sidebar toggle on the left of the top row, the inbox and a
+ * compose icon on its right, the "Search or ask" field under them, the pages, and the account at the bottom with help
+ * on its right (no chevron). The icons-only rail stacks the same: toggle, inbox, compose and search at the top, the
+ * avatar and help at the bottom.
  */
 export function AppWindow({
   active,
@@ -206,7 +209,10 @@ export function AppWindow({
       <div aria-hidden className={cn('hidden shrink-0 flex-col border-r border-stone-200 bg-stone-50 lg:flex', rail ? 'w-14 items-center px-2 py-3' : 'w-52 p-3')}>
         <div className={cn('flex', rail ? 'flex-col items-center gap-0.5' : 'items-center justify-between')}>
           <SideIcon name="sidebar" />
-          <SideIcon name="inbox" />
+          <span className={cn('flex', rail ? 'flex-col items-center gap-0.5' : 'items-center')}>
+            <SideIcon name="inbox" />
+            <SideIcon name="compose" />
+          </span>
           {rail && <SideIcon name="search" />}
         </div>
         {!rail && (
