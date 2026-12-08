@@ -100,8 +100,6 @@ export default function LoginPage() {
             {t.auth.headlineLine2}
           </h1>
 
-          <p className="mt-4 text-sm text-stone-700 xl:whitespace-nowrap">{t.auth.tagline}</p>
-
           <div className="mt-8 flex w-full max-w-[22rem] flex-col gap-2.5 rounded-3xl border border-stone-200 bg-white p-4">
             <Button
               onClick={() => handleSignIn("google")}
