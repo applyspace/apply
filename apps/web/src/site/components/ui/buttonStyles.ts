@@ -7,8 +7,8 @@ type Size = 'md' | 'lg';
 const SHADCN_VARIANT = { primary: 'default', secondary: 'outline', ghost: 'ghost' } as const;
 
 /**
- * Website buttons on top of the shadcn/ui Button (components/ui/button, tokens in site.css): a soft ink pill with a light
- * vertical gradient (primary, --button-gradient), outlined pill (secondary), Geist SemiBold. Returns classes for links and buttons.
+ * Website buttons on top of the shadcn/ui Button (components/ui/button, tokens in site.css): a flat aubergine pill, #3D012D
+ * (primary, --button-gradient), outlined pill (secondary), Geist SemiBold. Returns classes for links and buttons.
  */
 export function buttonStyles(variant: Variant = 'primary', size: Size = 'md', className?: string) {
   return cn(

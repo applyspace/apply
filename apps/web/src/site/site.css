@@ -73,10 +73,10 @@
   /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
   --bg-base: #fdfcfd;
-  /* Buttons (primary and the header pill): a soft warm ink, less black (founder, 8 Dec 2026), a light vertical
-   * gradient that ends on the text ink. White text stays far above AA (about 13:1). */
-  --button-gradient: linear-gradient(180deg, #3a2f37, #2b2229);
-  --button-gradient-hover: linear-gradient(180deg, #463a42, #372d34);
+  /* Buttons (primary and the header pill): the logo's aubergine #3D012D, flat (founder, 8 Dec 2026). White text is
+   * about 17:1. Kept as one-colour gradients for the bg-image utilities; the hover lifts it slightly. */
+  --button-gradient: linear-gradient(#3d012d, #3d012d);
+  --button-gradient-hover: linear-gradient(#49103a, #49103a);
 
 
   /* shadcn/ui tokens (components/ui), mapped to the website palette. */
