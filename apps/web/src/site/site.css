@@ -1307,20 +1307,14 @@ body::before {
   margin-inline: auto;
 }
 
-/* Plan tags (founder, 8 Dec 2026): Plus and Max on a pastel wash drawn like the page background, two colour themes
- * (Plus blue, Max pink-red), with a faint inner contour. */
+/* Plan tags (founder, 8 Dec 2026): Plus a soft violet (from the Tailwind violet scale, closer to violet than blue),
+ * Max its pink-red; each a gentle two-stop gradient with no blotches, and a faint inner contour. */
 .plan-tag-plus {
-  background:
-    radial-gradient(80% 120% at 85% 0%, #b9d3fa 20%, transparent 70%),
-    radial-gradient(70% 110% at 10% 100%, #d4e3fd 20%, transparent 70%),
-    linear-gradient(135deg, #e6efff, #cfe0fb);
-  box-shadow: inset 0 0 0 1px rgb(19 49 92 / 0.08);
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  box-shadow: inset 0 0 0 1px rgb(76 29 149 / 0.08);
 }
 .plan-tag-max {
-  background:
-    radial-gradient(80% 120% at 85% 0%, #f9b9c9 20%, transparent 70%),
-    radial-gradient(70% 110% at 10% 100%, #fcd3df 20%, transparent 70%),
-    linear-gradient(135deg, #ffe6ec, #fbcbd5);
+  background: linear-gradient(135deg, #ffedf1, #fcd7df);
   box-shadow: inset 0 0 0 1px rgb(107 21 48 / 0.08);
 }
 
