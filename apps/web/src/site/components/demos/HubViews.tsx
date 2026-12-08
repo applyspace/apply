@@ -276,8 +276,8 @@ export function MapView({ apps, place, onPlace }: { apps: DemoApplication[]; pla
         })}
       </div>
 
-      {/* Applications at the selected place, floating over the ocean. */}
-      <div className="absolute top-3 left-3 flex max-h-[calc(100%-1.5rem)] w-[min(15rem,calc(100%-1.5rem))] flex-col gap-2 rounded-xl bg-white/92 p-3 shadow-[0_8px_24px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06] backdrop-blur-sm">
+      {/* Applications at the selected place, floating over the ocean. Wide screens only: on smaller ones it would cover pins. */}
+      <div className="absolute top-3 left-3 hidden max-h-[calc(100%-1.5rem)] w-[min(15rem,calc(100%-1.5rem))] flex-col gap-2 rounded-xl bg-white/92 p-3 lg:flex shadow-[0_8px_24px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06] backdrop-blur-sm">
         <p className="flex items-center gap-1.5 text-[13px] font-medium text-stone-950">
           <Icon name="pin" size={14} />
           <span className="truncate">{PLACES[place].label}</span>

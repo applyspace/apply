@@ -451,6 +451,13 @@
   scrollbar-color: var(--color-stone-300) transparent;
 }
 
+/* Still screens (inert, founder 8 Dec 2026: no scroll, no drag) never show a scrollbar. */
+[inert] .site-scroll-quiet,
+[inert] .site-scroll-none {
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
 .site-scroll-none {
   scrollbar-width: none;
 }

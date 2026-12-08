@@ -111,7 +111,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
         <PageHeader title="Applications" count={String(p.board.apps.length)}>
           <div className="-mr-2 ml-auto max-w-full overflow-x-auto">{tabs(true)}</div>
         </PageHeader>
-        {panel}
+        <div inert className="pointer-events-none contents select-none">{panel}</div>
         {live}
       </div>
     );
@@ -120,10 +120,13 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
       <div className="-mx-4 flex justify-center-safe overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs(false)}</div>
 
       <AppWindow active="applications" className="mt-8 sm:mt-10">
-        <PageHeader title="Applications" count={String(p.board.apps.length)}>
-          <span className="ml-auto hidden text-xs text-stone-500 sm:inline">{p.board.apps.filter((a) => a.status === 'interviewing').length} in interviews</span>
-        </PageHeader>
-        {panel}
+        {/* A still screen (founder, 8 Dec 2026): only the view switch above works. */}
+        <div inert className="pointer-events-none contents select-none">
+          <PageHeader title="Applications" count={String(p.board.apps.length)}>
+            <span className="ml-auto hidden text-xs text-stone-500 sm:inline">{p.board.apps.filter((a) => a.status === 'interviewing').length} in interviews</span>
+          </PageHeader>
+          {panel}
+        </div>
       </AppWindow>
       <figcaption className="mt-3 text-[13px] leading-snug text-stone-600">
         {p.figure !== undefined ? `${p.figureLabel} ${p.figure} - ` : ''}
