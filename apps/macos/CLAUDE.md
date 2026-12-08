@@ -1,0 +1,10 @@
+# apps/macos — Claude instructions
+
+> Overview, sign-in flow and release steps: [README.md](./README.md). Git conventions: root [CLAUDE.md](../../CLAUDE.md).
+
+- Tauri 2, Rust in `src-tauri/src`: `lib.rs` (window, commands, deep link), `auth.rs` (pure, unit-tested: callback parsing, inbox, log lines), `bridge.js` (injected `window.apply`).
+- The window loads the hosted app; no web build ships in the bundle. Keep it that way unless the founder decides otherwise.
+- The bridge contract is `apps/web/src/lib/desktop.ts` (`DesktopBridge`). Change both sides together, and add any new command to `build.rs` and `capabilities/default.json`.
+- Never log a code, token or URL. Never handle Apple signing credentials: signing is the owner's step (README).
+- Tests: `pnpm --filter @apply/macos test` (needs WebKitGTK headers on Linux; CI job `macos-app`).
+- Release tag: `macos-vX.Y.Z` (workflow `macos-release.yml`).

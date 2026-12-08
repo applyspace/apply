@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-report-auth"
+description = "Enables the report_auth command without any pre-configured scope."
+commands.allow = ["report_auth"]
+
+[[permission]]
+identifier = "deny-report-auth"
+description = "Denies the report_auth command without any pre-configured scope."
+commands.deny = ["report_auth"]

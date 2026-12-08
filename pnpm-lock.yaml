@@ -33,6 +33,8 @@ importers:
         specifier: ^7.2.0
         version: 7.2.0
 
+  apps/macos: {}
+
   apps/web:
     dependencies:
       '@apply/core':

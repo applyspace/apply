@@ -1,0 +1,13 @@
+{
+  "name": "@apply/macos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm dlx @tauri-apps/cli@2.13.0 dev",
+    "build": "pnpm dlx @tauri-apps/cli@2.13.0 build",
+    "icon": "node scripts/make-icon.mjs && pnpm dlx @tauri-apps/cli@2.13.0 icon src-tauri/icons/source.png -o src-tauri/icons",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml"
+  }
+}

@@ -6,7 +6,8 @@
 
 ```
 apps/web         → Next.js app (see apps/web/CLAUDE.md)
-apps/desktop     → Electron shell (see apps/desktop/CLAUDE.md)
+apps/desktop     → Electron shell (see apps/desktop/CLAUDE.md), to be replaced by apps/macos
+apps/macos       → Tauri macOS app on the hosted web app (see apps/macos/CLAUDE.md)
 apps/mobile      → Expo app, not started
 packages/db      → Local offers cache, SQLite (see packages/db/CLAUDE.md)
 packages/scraper → Playwright scraper (legacy, unused)
@@ -18,7 +19,7 @@ studio/          → Sanity Studio (website content), own pnpm root, see studio/
 
 - Apps use release branching: branch from `release/x.y`, open the pull request into that release branch. `release/x.y` is merged into `main` and tagged. No `develop` branch.
 - The site uses environment branching: `staging` and `production`.
-- Tags: `web-vX.Y.Z`, `desktop-vX.Y.Z`, `ios-vX.Y.Z`, `extension-vX.Y.Z`. SemVer, `0.x` until launch.
+- Tags: `web-vX.Y.Z`, `desktop-vX.Y.Z`, `macos-vX.Y.Z`, `ios-vX.Y.Z`, `extension-vX.Y.Z`. SemVer, `0.x` until launch.
 
 ## Git conventions
 

@@ -7,6 +7,7 @@ import { useState, useSyncExternalStore } from "react";
 import { DESKTOP_AUTH_BRIDGE, getDesktopBridge } from "@/lib/desktop";
 import { analytics } from '@/lib/analytics';
 import { OffersPreview } from "@/components/auth/OffersPreview";
+import { DesktopIntro, desktopIntroSeen } from "@/components/auth/DesktopIntro";
 import { ApplyLogo } from "@/components/brand/ApplyLogo";
 import { Button } from "@/components/ui/button";
 import { AppleIcon } from "@/components/icons/AppleIcon";
@@ -34,6 +35,8 @@ export default function LoginPage() {
     () => getDesktopBridge() !== null,
     () => false,
   );
+  // Desktop app, first launch: two intro screens come before this sign-in screen.
+  const [introDone, setIntroDone] = useState(false);
   const [failed, setFailed] = useState(searchParams.get("error") !== null);
   // Desktop only: the browser was opened but nothing came back to the app in time.
   const [noReturn, setNoReturn] = useState(false);
@@ -84,6 +87,10 @@ export default function LoginPage() {
   }
 
   const disabled = pending !== null || !isSupabaseConfigured;
+
+  if (inDesktop && !introDone && !desktopIntroSeen()) {
+    return <DesktopIntro onDone={() => setIntroDone(true)} />;
+  }
 
   return (
     <div className="grid min-h-screen bg-white text-stone-950 lg:grid-cols-2">

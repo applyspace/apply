@@ -50,3 +50,13 @@ export function getDesktopBridge(): DesktopBridge | null {
     ? (bridge as DesktopBridge)
     : null;
 }
+
+/**
+ * Token the macOS app (apps/macos, Tauri) adds to its user agent. It loads the hosted app, so the
+ * proxy uses it to send a signed-out window to the sign-in screen instead of the public website.
+ */
+export const DESKTOP_USER_AGENT_TOKEN = 'ApplyDesktop/';
+
+export function isDesktopUserAgent(userAgent: string | null | undefined): boolean {
+  return typeof userAgent === 'string' && userAgent.includes(DESKTOP_USER_AGENT_TOKEN);
+}
