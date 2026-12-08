@@ -78,8 +78,8 @@ const SECTION_GROUPS: SectionMeta[][] = [
   [
     {
       id: 'connectors',
-      label: 'Connectors',
-      description: 'Connect the job boards Apply searches for you.',
+      label: 'Connections',
+      description: 'The job boards we search for you, connected from your Mac.',
       icon: Plug01Icon,
     },
   ],
