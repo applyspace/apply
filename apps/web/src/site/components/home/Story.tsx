@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { HomePoint, HomeStory } from '@/site/content/home';
 import { cn } from '@/site/lib/cn';
 
@@ -80,7 +80,7 @@ export function PointList({ points }: { points: HomePoint[] }) {
  * A brand logo (Brandfetch) as a plain image, contained in its box: no letter underneath, so a transparent mark
  * shows on the box's own background and nothing is cropped.
  */
-export function BrandMark({ src, className }: { src: string; className?: string }) {
+export function BrandMark({ src, className, style }: { src: string; className?: string; style?: CSSProperties }) {
   // eslint-disable-next-line @next/next/no-img-element -- remote SVG/WebP logos from Brandfetch's CDN, tiny and decorative
-  return <img src={src} alt="" loading="lazy" decoding="async" className={cn('size-9 shrink-0 object-contain', className)} />;
+  return <img src={src} alt="" loading="lazy" decoding="async" className={cn('size-9 shrink-0 object-contain', className)} style={style} />;
 }

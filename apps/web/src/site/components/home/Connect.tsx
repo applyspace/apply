@@ -81,10 +81,15 @@ export function Connect({ bare = false }: { bare?: boolean }) {
                       {r.company} · {r.meta}
                     </p>
                   </div>
-                  {/* Sources overlap, each with a light grey border (founder, 8 Dec 2026). */}
-                  <span className="hidden shrink-0 -space-x-1.5 sm:flex">
-                    {r.sources.map((src) => (
-                      <BrandMark key={src} src={brandIconUrl(domain(src))} className="size-6 rounded-[7px] border border-stone-200 bg-white object-cover ring-2 ring-white" />
+                  {/* Sources overlap, the first on top; a hairline drawn over the icon's edge, no white ring (founder, 8 Dec 2026). */}
+                  <span className="isolate hidden shrink-0 -space-x-1.5 sm:flex">
+                    {r.sources.map((src, i) => (
+                      <BrandMark
+                        key={src}
+                        src={brandIconUrl(domain(src))}
+                        className="relative size-6 rounded-[7px] bg-white object-cover outline-1 -outline-offset-1 outline-stone-900/10"
+                        style={{ zIndex: r.sources.length - i }}
+                      />
                     ))}
                   </span>
                 </li>
