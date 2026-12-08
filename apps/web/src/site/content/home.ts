@@ -23,8 +23,8 @@ export type HomeIntegrationGroup = { label: string; items: HomeIntegration[] };
 
 export const homeStories = {
   connect: {
-    title: 'Bring your job boards. We’ll do the searching.',
-    lead: 'Connect the job boards you already use. Every offer lands in one list.',
+    title: 'Connect your job boards. We’ll do the searching.',
+    lead: 'Apply aggregates the job boards you already use. Every offer lands in one list.',
     points: [],
   },
   apply: {
