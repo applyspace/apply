@@ -3,7 +3,7 @@ import type { HubViewKey } from './copy';
 import type { PlaceKey } from './data';
 import dynamic from 'next/dynamic';
 import { TableView, TimelineView, type Sort, type SortKey, type TimelinePick } from './HubViews';
-import { AppWindow, Icon, PageHeader, type DemoIconName } from './parts';
+import { AppWindow, Icon, PageHeader, VIEW_SWITCH, type DemoIconName } from './parts';
 import * as motion from 'motion/react-client';
 import { cn } from '@/site/lib/cn';
 
@@ -41,7 +41,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
   const current = p.views.find((v) => v.key === p.active) ?? p.views[0];
   const id = p.board.idPrefix;
   const tabs = (small: boolean) => (
-    <div role="tablist" aria-label="Applications layouts" className={cn('inline-flex shrink-0 gap-1 rounded-full bg-stone-100/80 ring-1 ring-stone-900/[0.04]', small ? 'p-0.5' : 'p-1')}>
+    <div role="tablist" aria-label="Applications layouts" className={cn(VIEW_SWITCH.track, small ? 'p-0.5' : 'p-1')}>
       {p.views.map((v) => {
         const on = v.key === current.key;
         return (
@@ -67,7 +67,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
                 aria-hidden
                 layoutId={`${id}-view-pill`}
                 transition={{ type: 'spring', bounce: 0.18, duration: 0.45 }}
-                className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06]"
+                className={cn('absolute inset-0', VIEW_SWITCH.chip)}
               />
             )}
             <span className={cn('relative inline-flex items-center', small ? 'gap-1.5' : 'gap-1.5 sm:gap-2')}>

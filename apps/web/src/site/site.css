@@ -1389,17 +1389,14 @@ body:not(:has(#home-title))::before {
 }
 
 /*
- * Connections (founder, 8 Dec 2026): the brand icons alone, no tiles, no shadows and no animation, in one row with even
- * gaps; each keeps a small fixed tilt and shift (--r, --y from Integrations.tsx). The icons shrink with the screen so
- * the ten stay on one row from 640px; under that they sit five and five.
+ * Connections (founder, 8 Dec 2026): the brand icons alone and straight, no tiles, no shadows, no tilt and no
+ * animation, in one row with even gaps. The icons shrink with the screen so the ten stay on one row from 640px; under
+ * that they sit five and five.
  */
 .integration-group {
   --icon: clamp(40px, 4.6vw, 56px);
   --gap: clamp(20px, 3vw, 40px);
   gap: var(--gap);
-}
-.integration-icon {
-  transform: translateY(calc(var(--icon) * var(--y, 0))) rotate(var(--r, 0deg));
 }
 @media (max-width: 639.98px) {
   .integration-group {

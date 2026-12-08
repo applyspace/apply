@@ -10,7 +10,9 @@ import {
   Calendar03Icon,
   Clock01Icon,
   FileUploadIcon,
+  HelpCircleIcon,
   Home01Icon,
+  InboxIcon,
   JobSearchIcon,
   KanbanIcon,
   Location06Icon,
@@ -24,6 +26,7 @@ import {
   Delete02Icon,
   Mail01Icon,
   SentIcon,
+  SidebarLeftIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus, FileApp } from './data';
@@ -56,7 +59,9 @@ const ICONS = {
   timeline: TimelineBarsIcon,
   clock: Clock01Icon,
   upload: FileUploadIcon,
+  help: HelpCircleIcon,
   home: Home01Icon,
+  inbox: InboxIcon,
   offers: JobSearchIcon,
   board: KanbanIcon,
   pin: Location06Icon,
@@ -72,6 +77,7 @@ const ICONS = {
   profile: UserIcon,
   mail: Mail01Icon,
   sent: SentIcon,
+  sidebar: SidebarLeftIcon,
 } satisfies Record<string, IconSvgElement>;
 
 export type DemoIconName = keyof typeof ICONS;
@@ -135,7 +141,47 @@ export function StatusBadge({ status, className }: { status: DemoStatus; classNa
   );
 }
 
-/** The product window: a quiet sidebar (large screens) and the page area. Server-rendered around the live demos. */
+/** The look of the Applications view switch, shared by the live switch (ApplicationsScreen) and the still one (hero). */
+export const VIEW_SWITCH = {
+  track: 'inline-flex shrink-0 gap-1 rounded-full bg-stone-100/80 ring-1 ring-stone-900/[0.04]',
+  chip: 'rounded-full bg-white shadow-[0_1px_3px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06]',
+};
+
+/**
+ * The view switch as a still picture (the hero, founder, 8 Dec 2026): the same pills as the live switch, small, one
+ * selected, nothing to click. Icons only on phones.
+ */
+export function ViewPills({ views, active, className }: { views: { key: string; label: string; icon: DemoIconName }[]; active: string; className?: string }) {
+  return (
+    <span className={cn(VIEW_SWITCH.track, 'p-0.5', className)}>
+      {views.map((v) => (
+        <span
+          key={v.key}
+          className={cn('inline-flex h-8 shrink-0 items-center gap-1.5 px-2 text-[13px] font-medium sm:px-3', v.key === active ? cn(VIEW_SWITCH.chip, 'text-stone-950') : 'rounded-full text-stone-500')}
+        >
+          <Icon name={v.icon} size={15} />
+          <span className="max-sm:sr-only">{v.label}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** A quiet square for one sidebar icon (toggle, inbox, help), the size of a nav row. */
+function SideIcon({ name }: { name: DemoIconName }) {
+  return (
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg text-stone-500">
+      <Icon name={name} size={17} />
+    </span>
+  );
+}
+
+/**
+ * The product window: a quiet sidebar (large screens) and the page area. Server-rendered around the live demos.
+ * Sidebar (founder, 8 Dec 2026, on their reference): the sidebar toggle and the inbox on the top row, the "Search or
+ * ask" field under them, the pages, and the account at the bottom with help on its right (no chevron). The icons-only
+ * rail stacks the same: toggle, inbox and search at the top, the avatar and help at the bottom.
+ */
 export function AppWindow({
   active,
   rail = false,
@@ -158,13 +204,18 @@ export function AppWindow({
   return (
     <div className={cn('flex overflow-hidden rounded-2xl border border-stone-200 bg-white text-left', className)}>
       <div aria-hidden className={cn('hidden shrink-0 flex-col border-r border-stone-200 bg-stone-50 lg:flex', rail ? 'w-14 items-center px-2 py-3' : 'w-52 p-3')}>
-        <div className="flex items-center gap-2 px-2 py-1.5">
-          {/* The demo user's photo (founder, 8 Dec 2026: John Doe, a clean and smiling LinkedIn-style portrait; Unsplash
-              photo 1633332755192-727a05c4013d, Unsplash License). */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- tiny local photo */}
-          <img src="/demo-avatar.jpg" alt="" width={24} height={24} className="size-6 rounded-full ring-1 ring-stone-900/10" />
-          {!rail && <span className="text-sm font-semibold tracking-tight text-stone-950">John Doe</span>}
+        <div className={cn('flex', rail ? 'flex-col items-center gap-0.5' : 'items-center justify-between')}>
+          <SideIcon name="sidebar" />
+          <SideIcon name="inbox" />
+          {rail && <SideIcon name="search" />}
         </div>
+        {!rail && (
+          <div className="mt-2 flex h-8 items-center gap-2 rounded-lg bg-white px-2 text-[13px] text-stone-500 ring-1 ring-stone-200">
+            <Icon name="search" size={15} />
+            <span className="min-w-0 flex-1 truncate">Search or ask</span>
+            <span className="rounded-md bg-stone-100 px-1.5 text-[11px] leading-[18px] font-medium text-stone-500">⌘K</span>
+          </div>
+        )}
         <ul className="mt-4 flex list-none flex-col gap-0.5">
           {items.map((it) => (
             <li
@@ -176,6 +227,16 @@ export function AppWindow({
             </li>
           ))}
         </ul>
+        <div className={cn('mt-auto flex pt-3', rail ? 'flex-col items-center gap-1' : 'items-center justify-between gap-2')}>
+          <span className={cn('flex min-w-0 items-center gap-2', rail ? 'py-1' : 'px-2')}>
+            {/* The demo user's photo (founder, 8 Dec 2026: John Doe, a clean and smiling LinkedIn-style portrait; Unsplash
+                photo 1633332755192-727a05c4013d, Unsplash License). */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny local photo */}
+            <img src="/demo-avatar.jpg" alt="" width={24} height={24} className="size-6 shrink-0 rounded-full ring-1 ring-stone-900/10" />
+            {!rail && <span className="truncate text-sm font-semibold tracking-tight text-stone-950">John Doe</span>}
+          </span>
+          <SideIcon name="help" />
+        </div>
       </div>
       <div className="min-w-0 flex-1">{children}</div>
     </div>

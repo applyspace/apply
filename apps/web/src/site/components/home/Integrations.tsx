@@ -10,26 +10,9 @@ const logoUrl = (l: BrandLogo) =>
 const SCALE: Record<string, string> = { 'size-12': '114%', 'size-14': '132%' };
 
 /**
- * Each icon's tilt in degrees and its small vertical shift (a share of the icon), in order. A fixed list, not
- * random, so the server and the browser draw the same row.
- */
-const TILT: [number, number][] = [
-  [-5, 0.03],
-  [3, -0.04],
-  [-2, 0.01],
-  [6, -0.02],
-  [-4, 0.04],
-  [2, -0.01],
-  [-6, 0.02],
-  [4, -0.03],
-  [-3, 0.02],
-  [5, -0.02],
-];
-
-/**
- * Connections (founder, 8 Dec 2026): the brand icons alone, in one row with even gaps, each tilted a little
- * (`.integration-icon` in site.css). No tiles, no shadows, no animation, no overlap. Job boards and tools mix in the
- * row. Every product appears once (Outlook stands for mail and calendar). The names are only for screen readers.
+ * Connections (founder, 8 Dec 2026): the brand icons alone, straight, in one row with even gaps (`.integration-group`
+ * in site.css). No tiles, no shadows, no animation, no overlap, no tilt. Job boards and tools mix in the row. Every
+ * product appears once (Outlook stands for mail and calendar). The names are only for screen readers.
  */
 export function Integrations() {
   const seen = new Set<string>();
@@ -48,12 +31,8 @@ export function Integrations() {
   return (
     <Story id="connections" story={homeStories.integrations} eyebrow="Connections">
       <ul role="img" aria-label={label} className="integration-group mx-auto flex list-none justify-center p-0">
-        {mixed.map((it, i) => (
-          <li
-            key={it.name}
-            className="integration-icon flex size-(--icon) shrink-0 items-center justify-center"
-            style={{ ['--r' as string]: `${TILT[i % TILT.length][0]}deg`, ['--y' as string]: TILT[i % TILT.length][1] }}
-          >
+        {mixed.map((it) => (
+          <li key={it.name} className="flex size-(--icon) shrink-0 items-center justify-center">
             <span className="flex shrink-0 items-center justify-center" style={{ width: SCALE[it.size ?? ''] ?? '100%', height: SCALE[it.size ?? ''] ?? '100%' }}>
               <BrandMark src={logoUrl(it.logo)} className={it.fill ? 'size-full rounded-[24%] object-cover' : 'size-full'} />
             </span>

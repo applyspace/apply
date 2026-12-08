@@ -50,9 +50,9 @@ export const homeStories = {
     points: [],
   },
   integrations: {
-    // What each tool brings, on two lines at most (founder, 8 Dec 2026).
+    // The founder's subtitle (8 Dec 2026), two balanced lines at most.
     title: 'Works with the tools you already use.',
-    lead: 'Your LinkedIn profile, replies from your inbox, interviews in your calendar, notes in your docs and your own AI.',
+    lead: 'Your inbox, calendar, docs and AI, all in sync with your job search.',
     points: [],
   },
 } satisfies Record<string, HomeStory>;
