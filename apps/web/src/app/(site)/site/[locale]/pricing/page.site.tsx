@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Closing } from '@/site/components/home/Closing';
 import { JsonLd } from '@/site/components/seo/JsonLd';
 import { Hero } from '@/site/components/sections/Hero';
 import { SectionRenderer } from '@/site/components/sections/SectionRenderer';
@@ -25,7 +26,9 @@ export default async function PricingPage({ params }: Props) {
     <>
       <JsonLd data={breadcrumbLd([{ name: t.breadcrumbHome, url: siteUrl(locale, '/') }, { name: page.heading, url: siteUrl(locale, '/pricing') }])} />
       <Hero locale={locale} heading={page.heading} intro={page.intro} ctas={page.ctas} monoIntro />
-      <SectionRenderer locale={locale} sections={page.sections} features={features} plans={plans} />
+      {/* v4 (founder, 8 Dec 2026): the plans and the FAQ, then the same closing as every page, in place of the CTA band. */}
+      <SectionRenderer locale={locale} sections={page.sections.filter((s) => s.type !== 'cta')} features={features} plans={plans} />
+      <Closing />
     </>
   );
 }
