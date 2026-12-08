@@ -1026,6 +1026,27 @@ a.site-menu-all.site-menu-quiet {
 .site-signin:focus-visible::before {
   opacity: 1;
 }
+/* The same soft pill for links outside the header (the footer's, the sections' "… →" links), 10px around the text,
+ * never an underline (8 Dec 2026). --pill-y trims it inside a tall touch target. The ink is --foreground here: --ink
+ * only exists inside the header. */
+.site-hover-pill {
+  position: relative;
+  isolation: isolate;
+}
+.site-hover-pill::before {
+  content: '';
+  position: absolute;
+  inset: var(--pill-y, 0px) -10px;
+  z-index: -1;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+  opacity: 0;
+  transition: opacity 150ms var(--ease-site);
+}
+.site-hover-pill:hover::before,
+.site-hover-pill:focus-visible::before {
+  opacity: 1;
+}
 .site-pill {
   padding: 0 20px;
   border-radius: 9999px;

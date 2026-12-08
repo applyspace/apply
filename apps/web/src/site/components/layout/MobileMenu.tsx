@@ -113,8 +113,12 @@ export function MobileMenu({
                         </div>
                       ))}
                       {item.footer && (
-                        <Link href={item.footer.href} className="mt-2 inline-flex min-h-10 items-center text-body underline decoration-stone-300 underline-offset-4">
+                        // No underline, the arrow of the desktop menu instead (8 Dec 2026).
+                        <Link href={item.footer.href} className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-body text-stone-950">
                           {item.footer.label}
+                          <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                          </svg>
                         </Link>
                       )}
                     </div>
