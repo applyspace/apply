@@ -1306,6 +1306,11 @@ body::before {
   mask-image: linear-gradient(#000 70%, transparent);
   pointer-events: none;
 }
+/* Every page but the home (founder, 8 Dec 2026): the same wash, much quieter and closer to white. */
+body:not(:has(#home-title))::before {
+  opacity: 0.35;
+  height: calc(clamp(560px, 48vw, 900px) + 80px);
+}
 
 /* Home, Connect (founder, 7 Dec 2026): the funnel's lines, from each job board into the list of results. */
 .home-funnel path {
