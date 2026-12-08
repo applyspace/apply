@@ -1,12 +1,12 @@
+import { AppArt } from './AppArt';
 import { SoonBadge } from './SoonBadge';
 import { CtaButton } from '@/site/components/ui/CtaButton';
-import { DeviceVisual } from '@/site/components/visuals/devices';
 import { homeSections } from '@/site/content/home';
 import type { Locale } from '@/site/lib/i18n';
 
 /**
- * The apps (founder, 7 Dec 2026, from the v3 home): desktop app, mobile app and Chrome extension, each with a device
- * sketch on its own soft colour wash (`.home-app-art` in site.css).
+ * The apps (founder, 7 Dec 2026, from the v3 home): desktop app, mobile app and Chrome extension, each with a small
+ * piece of the product (AppArt, founder 8 Dec 2026) on its own soft colour wash (`.home-app-art` in site.css).
  */
 export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
   const apps = homeSections.apps;
@@ -22,8 +22,8 @@ export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
         <ul className="mx-auto mt-12 grid max-w-[1120px] gap-4 sm:mt-16 md:grid-cols-3">
           {apps.items.map((app) => (
             <li key={app.key} className="flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white">
-              <div className="home-app-art px-6 pt-6" data-app={app.key}>
-                <DeviceVisual name={app.key} />
+              <div className="home-app-art" data-app={app.key}>
+                <AppArt name={app.key} />
               </div>
               <div className="flex flex-1 flex-col p-6 sm:p-7">
                 <div className="flex items-center gap-2.5">

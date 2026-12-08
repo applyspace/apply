@@ -50,8 +50,9 @@ export const homeStories = {
     points: [],
   },
   integrations: {
-    title: 'Plays well with your tools.',
-    lead: 'Works with LinkedIn, your mail, your calendar, your docs and your own AI.',
+    // What each tool brings, on two lines at most (founder, 8 Dec 2026).
+    title: 'Works with the tools you already use.',
+    lead: 'Your LinkedIn profile, replies from your inbox, interviews in your calendar, notes in your docs and your own AI.',
     points: [],
   },
 } satisfies Record<string, HomeStory>;
@@ -92,7 +93,8 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
     items: [
       { name: 'Notion', logo: { symbol: 'notion.so' } },
       { name: 'Google Drive', logo: { brand: 'id6O2oGzv-', asset: 'idncaAgFGT' } },
-      { name: 'OneDrive', logo: { src: '/brands/onedrive.svg' } },
+      // The cloud is wide and short: drawn a little bigger so it weighs as much as its neighbours.
+      { name: 'OneDrive', logo: { src: '/brands/onedrive.svg' }, size: 'size-12' },
     ],
   },
   {
@@ -128,21 +130,22 @@ export const homeSections = {
       {
         key: 'desktop',
         title: 'Desktop app',
-        text: 'Runs your searches on your Mac with your own job board sessions. Same account as the web.',
+        // Each card's text on two lines at most on desktop (founder, 8 Dec 2026).
+        text: 'Runs your searches on your Mac, signed in to your own job boards.',
         cta: { label: 'Download for macOS', href: '/download', kind: 'download' },
       },
       {
         key: 'mobile',
         title: 'Mobile app',
         soon: true,
-        text: 'Check an application or read your prep notes on the way to an interview.',
+        text: 'Brings your applications and prep notes along to every interview.',
         cta: { label: 'Get notified', href: '/login', kind: 'app' },
       },
       {
         key: 'extension',
         title: 'Chrome extension',
         soon: true,
-        text: 'Save an offer from any page and fill application forms from your profile.',
+        text: 'Saves offers from any page and fills forms from your profile.',
         cta: { label: 'Get notified', href: '/login', kind: 'app' },
       },
     ] satisfies HomeApp[],

@@ -1243,12 +1243,24 @@ a.site-menu-all:hover {
   color: var(--muted-foreground);
 }
 
-/* Home sections under the hero (Boards.tsx, Apps.tsx): the lead in Geist Mono like the hero's, and the apps' sketches
+/* Home sections under the hero (Boards.tsx, Apps.tsx): the lead in Geist Mono like the hero's, and the apps' pictures
  * on soft colour washes (lilac, peach, blue), in the family of the Product menu's. */
 .home-section-lead {
   font-size: min(15px, 3.7vw);
   line-height: 24px;
   color: var(--color-ink-3);
+}
+/* Each picture (AppArt.tsx) is drawn in em on a stage 36em wide, so it keeps its proportions at any card width. */
+.home-app-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  container-type: inline-size;
+}
+.home-app-stage {
+  position: absolute;
+  inset: 0;
+  font-size: calc(100cqw / 36);
 }
 .home-app-art[data-app="desktop"] {
   background: linear-gradient(135deg, #e6dafa, #f1eafc);
@@ -1258,23 +1270,6 @@ a.site-menu-all:hover {
 }
 .home-app-art[data-app="extension"] {
   background: linear-gradient(135deg, #cfdffb, #e4edfc);
-}
-/* Product sketches (components/visuals): inline SVG set in Geist. */
-.site-visual {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.site-visual text {
-  font-family: var(--font-geist-sans), -apple-system, "Helvetica Neue", Arial, sans-serif;
-  fill: var(--foreground);
-  font-weight: var(--body-weight);
-}
-.site-visual .m {
-  fill: var(--muted-foreground);
-}
-.site-visual .l {
-  fill: var(--color-stone-400);
 }
 
 /* The founder's pastel wash behind the top of every page, drawn in CSS from their reference image (7 Dec 2026):
@@ -1376,42 +1371,26 @@ body:not(:has(#home-title))::before {
   box-shadow: inset 0 0 0 1px rgb(107 21 48 / 0.08);
 }
 
-/* Home Integrations (founder, 8 Dec 2026): soft tiles joined by a small waisted bridge, as in their reference. */
 /*
- * Connections (founder, 8 Dec 2026): one row of tiles that overlap and tilt a little (--r, --y from Integrations.tsx),
- * each held apart from the one under it by a white ring. The tile shrinks with the screen so the ten stay on one
- * row from 640px; under that they sit five and five. On hover a tile straightens and lifts (motion-safe only).
+ * Connections (founder, 8 Dec 2026): the brand icons alone, no tiles, no shadows and no animation, in one row with even
+ * gaps; each keeps a small fixed tilt and shift (--r, --y from Integrations.tsx). The icons shrink with the screen so
+ * the ten stay on one row from 640px; under that they sit five and five.
  */
 .integration-group {
-  --tile: clamp(56px, 11vw, 96px);
+  --icon: clamp(40px, 4.6vw, 56px);
+  --gap: clamp(20px, 3vw, 40px);
+  gap: var(--gap);
 }
-.integration-tile {
-  transform: translateY(calc(var(--tile) * var(--y, 0))) rotate(var(--r, 0deg));
-  box-shadow:
-    0 0 0 3px #fff,
-    0 12px 24px -12px rgb(44 13 41 / 0.28);
-}
-.integration-tile + .integration-tile {
-  margin-left: calc(var(--tile) * -0.18);
+.integration-icon {
+  transform: translateY(calc(var(--icon) * var(--y, 0))) rotate(var(--r, 0deg));
 }
 @media (max-width: 639.98px) {
   .integration-group {
-    --tile: clamp(52px, 16vw, 72px);
+    --icon: clamp(40px, 12vw, 52px);
+    --gap: clamp(16px, 5vw, 28px);
     flex-wrap: wrap;
-    row-gap: calc(var(--tile) * 0.16);
-    max-width: calc(var(--tile) * 4.28 + 16px);
-  }
-  .integration-tile:nth-child(5n + 1) {
-    margin-left: 0;
-  }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .integration-tile {
-    transition: transform 300ms var(--ease-site);
-  }
-  .integration-tile:hover {
-    z-index: 1;
-    transform: translateY(calc(var(--tile) * -0.08)) rotate(0deg);
+    row-gap: calc(var(--gap) * 1.2);
+    max-width: calc(var(--icon) * 5 + var(--gap) * 4 + 1px);
   }
 }
 
