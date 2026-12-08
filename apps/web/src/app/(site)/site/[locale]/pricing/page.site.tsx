@@ -23,6 +23,10 @@ export default async function PricingPage({ params }: Props) {
   const { locale } = await params;
   const [page, features, plans] = await Promise.all([getPage('pricing', locale), getFeatures(locale), getPlans(locale)]);
   const t = ui[locale];
+  // The quarterly saving on the selector badge: the smallest one across the paid plans against three monthly payments,
+  // rounded down, so it stays true for every plan (16% for Plus and Max today).
+  const paid = plans.filter((p) => p.priceMonthly > 0);
+  const saving = paid.length ? Math.min(...paid.map((p) => Math.floor((1 - p.priceQuarterly / (3 * p.priceMonthly)) * 100))) : 0;
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: t.breadcrumbHome, url: siteUrl(locale, '/') }, { name: page.heading, url: siteUrl(locale, '/pricing') }])} />
@@ -30,7 +34,7 @@ export default async function PricingPage({ params }: Props) {
           and the FAQ, then the same closing as every page. */}
       <div data-billing="monthly">
         <PageHeader title={page.heading}>
-          <BillingToggle />
+          <BillingToggle saving={saving} />
         </PageHeader>
         <SectionRenderer locale={locale} sections={page.sections.filter((s) => s.type !== 'cta')} features={features} plans={plans} />
       </div>
