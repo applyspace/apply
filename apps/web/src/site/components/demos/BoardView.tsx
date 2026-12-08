@@ -176,8 +176,11 @@ function Card({
 
 function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?: boolean; lifted?: boolean; eager?: boolean }) {
   const place = { label: PLACE_SHORT[a.place] };
+  // An offer (founder, 8 Dec 2026): its amount takes the place of the posted range, and the day to answer by is the
+  // card's chip, in the emerald of its column, as the interview day is on the cards of the column before.
+  const offer = a.status === 'accepted' ? a.offer : undefined;
   return (
-    <div className={cn('@container flex flex-col gap-2.5 rounded-xl bg-white p-3 ring-1 transition-shadow', lifted ? 'shadow-lg ring-stone-900/10' : 'shadow-[0_1px_2px_rgb(28_25_23/0.05)] ring-stone-900/[0.07]')}>
+    <div className={cn('flex flex-col gap-2.5 rounded-xl bg-white p-3 ring-1 transition-shadow', lifted ? 'shadow-lg ring-stone-900/10' : 'shadow-[0_1px_2px_rgb(28_25_23/0.05)] ring-stone-900/[0.07]')}>
       <div className="flex items-center gap-2.5 pr-7">
         <CompanyMark company={a.company} className={compact ? 'size-8' : undefined} eager={eager} />
         <div className="min-w-0">
@@ -190,7 +193,13 @@ function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?:
           <Icon name="pin" size={12} />
           <span className="truncate">{place.label}</span>
         </span>
-        <span className="ml-auto shrink-0 tabular-nums">{a.salary}</span>
+        {offer ? (
+          <span className="ml-auto shrink-0">
+            <span className="font-semibold text-stone-950 tabular-nums">{offer.amount}</span> offer
+          </span>
+        ) : (
+          <span className="ml-auto shrink-0 tabular-nums">{a.salary}</span>
+        )}
       </div>
       {a.interview && a.status === 'interviewing' && (
         <span className="inline-flex h-6 items-center gap-1 self-start rounded-md bg-blue-50 px-2 text-[11.5px] font-medium text-blue-700">
@@ -198,15 +207,10 @@ function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?:
           Interview <DemoDay iso={a.interview} />
         </span>
       )}
-      {/* An offer (8 Dec 2026): a light emerald block across the card, the amount on the left and the day to answer by
-       * on the right; on a narrow card (the board's three columns on tablets), one under the other. */}
-      {a.offer && a.status === 'accepted' && (
-        <span className="flex flex-col items-start gap-0.5 rounded-md bg-emerald-50 px-2 py-1.5 text-[11.5px] leading-4 font-medium whitespace-nowrap text-emerald-700 @min-[11.5rem]:h-7 @min-[11.5rem]:flex-row @min-[11.5rem]:items-center @min-[11.5rem]:gap-2 @min-[11.5rem]:py-0">
-          <span className="font-semibold tabular-nums">{a.offer.amount} offer</span>
-          <span className="flex items-center gap-1 @min-[11.5rem]:ml-auto">
-            <Icon name="clock" size={12} />
-            Reply by <DemoDay iso={a.offer.replyBy} />
-          </span>
+      {offer && (
+        <span className="inline-flex h-6 items-center gap-1 self-start rounded-md bg-emerald-50 px-2 text-[11.5px] font-medium text-emerald-700">
+          <Icon name="clock" size={12} />
+          Reply by <DemoDay iso={offer.replyBy} />
         </span>
       )}
     </div>
