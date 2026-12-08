@@ -1209,14 +1209,8 @@ a.site-menu-all.site-menu-quiet {
   color: var(--muted-foreground);
 }
 
-/* Home sections under the hero (Boards.tsx, Apps.tsx): the lead in Geist Mono like the hero's, and the apps' pictures
- * on pale washes (.wash-*), like the Product menu's. */
-.home-section-lead {
-  font-size: min(15px, 3.7vw);
-  line-height: 24px;
-  color: var(--color-ink-3);
-}
-/* Each picture (AppArt.tsx) is drawn in em on a stage 36em wide, so it keeps its proportions at any card width. */
+/* The apps' pictures (Apps.tsx) on pale washes (.wash-*), like the Product menu's. Each picture (AppArt.tsx) is drawn
+ * in em on a stage 36em wide, so it keeps its proportions at any card width. */
 .home-app-art {
   position: relative;
   overflow: hidden;

@@ -4,17 +4,17 @@ import type { Cta } from './types';
  * Home sections under the hero (founder, 7 Dec 2026): connect your job boards, apply, track, prepare, integrations,
  * your devices, closing. The boards list below feeds the Connect section.
  * Words taken from the v3 home (content/fallback/home.ts on main). Keep it truthful: `soon: true` on anything not
- * shipped shows a "Soon" badge. Brand names of the job boards appear only here. The boards lead stays on two lines at
- * most (founder, 7 Dec 2026).
+ * shipped shows a "Soon" badge. Brand names of the job boards appear only here. No lead under the section titles
+ * (founder, 8 Dec 2026): a small eyebrow and the title, then the visual.
  */
 export type HomeApp = { key: 'desktop' | 'mobile' | 'extension'; title: string; text: string; soon?: boolean; cta: Cta };
 
 /**
- * The home sections after the hero (founder, 7 Dec 2026): a centred title and lead, then a visual laid out left and
- * right, with each point written where it belongs in the visual (as a caption or a legend), not in columns below.
+ * The home sections after the hero (founder, 7 Dec 2026): a centred title, then a visual laid out left and right, with
+ * each point written where it belongs in the visual (as a caption or a legend), not in columns below.
  */
 export type HomePoint = { title: string; text: string };
-export type HomeStory = { title: string; lead: string; points: HomePoint[] };
+export type HomeStory = { title: string; points: HomePoint[] };
 
 /** A logo from Brandfetch (by domain: icon, symbol or logo; or a brand's library asset), or an official file in `public/brands`. */
 export type BrandLogo = { icon: string } | { symbol: string } | { logo: string } | { brand: string; asset: string } | { src: string };
@@ -24,13 +24,11 @@ export type HomeIntegrationGroup = { label: string; items: HomeIntegration[] };
 export const homeStories = {
   connect: {
     title: 'Connect your job boards. We’ll do the searching.',
-    lead: 'We aggregate the job boards you already use. Every offer lands in one list.',
     points: [],
   },
   apply: {
     // Shorter title, "Application autofill"; captions fill two full lines, never more (founder, 8 Dec 2026).
     title: 'Every offer, decoded.',
-    lead: 'Read between the lines of a job post, then answer it with the right words.',
     points: [
       { title: 'Job offer insights', text: 'Must-haves and nice-to-haves pulled out of the post, matched against your profile before you apply.' },
       { title: 'Cover letter assistant', text: 'A first draft from your profile, your resume and the offer, written with your own AI account.' },
@@ -38,21 +36,17 @@ export const homeStories = {
     ],
   },
   track: {
-    // Centred, the view switch in place of a lead, no points (founder, 7 Dec 2026).
+    // Centred, the view switch right under the title, no points (founder, 7 Dec 2026).
     title: 'The right view for every application.',
-    lead: '',
     points: [],
   },
   prepare: {
     // Shorter title, centred, the demo plays the rounds by itself (founder, 7 Dec 2026).
     title: 'Walk into every interview ready.',
-    lead: 'Every round, the people you’ll meet, your notes and the questions to ask.',
     points: [],
   },
   integrations: {
-    // Reworded at the founder's request (8 Dec 2026, their words still to confirm), two balanced lines at most.
     title: 'Works with the tools you already use.',
-    lead: 'Your inbox, calendar, docs and AI, all in sync with your job search.',
     points: [],
   },
 } satisfies Record<string, HomeStory>;

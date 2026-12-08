@@ -3,10 +3,10 @@ import type { HomePoint, HomeStory } from '@/site/content/home';
 import { cn } from '@/site/lib/cn';
 
 /**
- * One home section after the hero (founder, 7 Dec 2026): a centred Exposure title and Geist Mono lead, then the
- * visual, laid out freely (left and right). No coloured frames, no columns of text under the visual. `align="left"`
- * or `"right"` puts the title and a one-line lead on that side (founder, 7 Dec 2026: after Connect, the sections
- * alternate left and right). `width` matches the header box to the content below it.
+ * One home section after the hero (founder, 7 Dec 2026): a small mono eyebrow and a centred Exposure title, then the
+ * visual, laid out freely (left and right). No lead under the title (founder, 8 Dec 2026). No coloured frames, no
+ * columns of text under the visual. `align="left"` or `"right"` puts the title on that side (founder, 7 Dec 2026:
+ * after Connect, the sections alternate left and right). `width` matches the header box to the content below it.
  */
 export function Story({
   id,
@@ -17,6 +17,7 @@ export function Story({
   width = 1180,
   eyebrow,
   bare = false,
+  tight = false,
 }: {
   id: string;
   story: HomeStory;
@@ -28,6 +29,8 @@ export function Story({
   eyebrow?: string;
   /** Only the visual, no header: the product pages (/product/<area>) reuse the home visuals under their own hero. */
   bare?: boolean;
+  /** The visual opens with its own control (Track's view switch), so it sits closer to the title. */
+  tight?: boolean;
 }) {
   const side = align !== 'center';
   if (bare)
@@ -44,10 +47,8 @@ export function Story({
           <h2 id={`${id}-title`} className="home-story-title font-display text-balance text-stone-950">
             {story.title}
           </h2>
-          {story.lead && <p className={cn('home-section-lead font-mono mt-5', side ? 'text-pretty lg:whitespace-nowrap' : 'mx-auto max-w-[600px] text-balance')}>{story.lead}</p>}
         </div>
-        {/* Without a lead, the visual's own control (Track's view switch) stands in its place, right under the title. */}
-        <div className={story.lead ? 'mt-12 sm:mt-16' : 'mt-8'}>{children}</div>
+        <div className={tight ? 'mt-8' : 'mt-12 sm:mt-16'}>{children}</div>
       </div>
     </section>
   );
