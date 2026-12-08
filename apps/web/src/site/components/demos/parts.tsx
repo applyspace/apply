@@ -10,7 +10,6 @@ import {
   Calendar03Icon,
   Clock01Icon,
   FileUploadIcon,
-  HelpCircleIcon,
   Home01Icon,
   InboxIcon,
   JobSearchIcon,
@@ -60,7 +59,6 @@ const ICONS = {
   timeline: TimelineBarsIcon,
   clock: Clock01Icon,
   upload: FileUploadIcon,
-  help: HelpCircleIcon,
   home: Home01Icon,
   inbox: InboxIcon,
   offers: JobSearchIcon,
@@ -169,7 +167,7 @@ export function ViewPills({ views, active, className }: { views: { key: string; 
   );
 }
 
-/** A quiet square for one sidebar icon (toggle, inbox, help), the size of a nav row. */
+/** A quiet square for one sidebar icon (toggle, inbox, compose), the size of a nav row. */
 function SideIcon({ name }: { name: DemoIconName }) {
   return (
     <span className="flex size-8 shrink-0 items-center justify-center rounded-lg text-stone-500">
@@ -181,9 +179,9 @@ function SideIcon({ name }: { name: DemoIconName }) {
 /**
  * The product window: a quiet sidebar (large screens) and the page area. Server-rendered around the live demos.
  * Sidebar (founder, 8 Dec 2026, on their reference): the sidebar toggle on the left of the top row, the inbox and a
- * compose icon on its right, the "Search or ask" field under them, the pages, and the account at the bottom with help
- * on its right (no chevron). The icons-only rail stacks the same: toggle, inbox, compose and search at the top, the
- * avatar and help at the bottom.
+ * compose icon on its right, the "Search or ask" field under them, then the pages. The icons-only rail stacks the same:
+ * toggle, inbox, compose and search at the top, then the pages. Nothing at the bottom: the windows' bottom fade always
+ * covers it, so the account and help were taken out (founder, 8 Dec 2026).
  */
 export function AppWindow({
   active,
@@ -233,16 +231,6 @@ export function AppWindow({
             </li>
           ))}
         </ul>
-        <div className={cn('mt-auto flex pt-3', rail ? 'flex-col items-center gap-1' : 'items-center justify-between gap-2')}>
-          <span className={cn('flex min-w-0 items-center gap-2', rail ? 'py-1' : 'px-2')}>
-            {/* The demo user's photo (founder, 8 Dec 2026: John Doe, a clean and smiling LinkedIn-style portrait; Unsplash
-                photo 1633332755192-727a05c4013d, Unsplash License). */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- tiny local photo */}
-            <img src="/demo-avatar.jpg" alt="" width={24} height={24} className="size-6 shrink-0 rounded-full ring-1 ring-stone-900/10" />
-            {!rail && <span className="truncate text-sm font-semibold tracking-tight text-stone-950">John Doe</span>}
-          </span>
-          <SideIcon name="help" />
-        </div>
       </div>
       <div className="min-w-0 flex-1">{children}</div>
     </div>
