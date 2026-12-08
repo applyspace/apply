@@ -43,7 +43,7 @@ The toolbar exists in development only (`components/dev/DevToolbar.tsx`); it nev
 | The live demos on /product | `components/demos/*.tsx` |
 | Button height, padding, shape | `components/ui/buttonStyles.ts` |
 | Button colours: primary buttons and the header pill (flat `--color-stone-950`, `--color-stone-900` on hover, no gradient), then "Download for macOS" | `components/ui/buttonStyles.ts` and `.site-pill`, then `.home-download`, in `site.css` |
-| The font files | `lib/fonts.ts` |
+| The font files | `src/styles/fonts.ts` |
 
 ### Design tokens: `site.css`
 
@@ -60,14 +60,14 @@ Six numbered sections, in this order: colours, fonts, font sizes, spacing, radii
 | `--bg-base` | Page background (`body` rule): a flat near white. The site uses flat colours, no gradients |
 | `--pink` | Soft accent (menu cards, button hover) |
 | `--tile-lilac` | Flat lilac of the "Soon" tags |
-| `--display-weight / -tracking / -variation`, `--body-tracking` | Fraunces Italic for the v3 titles (`.font-display`), Geist SemiBold for the rest |
+| `--body-tracking` | Geist SemiBold for every text; titles use `.font-display` (Exposure), defined in `src/styles/tokens.css` |
 | `--font-wordmark`, `--wordmark-tracking`, `--font-mono`, `--mono-tracking` | Art direction v4: Exposure (`.font-wordmark`, -9 %) for the wordmark and the page titles, Geist Mono Medium (`.font-mono`, -3 %) for small labels |
 
 Spacing in use: the home hero ends with `--section-xl` (its top and the gaps between the wordmark, the tagline and the card are fixed in the `.home-*` rules and scale with the width, 1512px being the reference); the product pages use `--section-md` and `--section-xl`. `--section-xs / -sm / -lg` are not used by any component today: they stay as the rhythm scale for the next sections.
 
 The header has its own variables on `.site-header` (HEADER block of `site.css`, not in `@theme`): `--axis` (height of the line the plume, nav and buttons sit on), `--pad-l` / `--pad-r` (side margins), `--nav-gap`, and `--menu-width` (width of the Features card).
 
-Colours of text are the `stone-*` greys and the ink `#2C0D29`; the `brand-*` lilac is for backgrounds only, never for text.
+Colours come from the shared tokens in `src/styles/tokens.css` (see `apps/web/DESIGN.md`): text is the ink `#2b2229` or the `stone-*` greys; `#3D012D` is for the logo only; primary buttons are flat `stone-950`; the `brand-*` lilac is for backgrounds only, never for text.
 
 Two things to know:
 - A new `--text-*`, `--radius-*` or `--container-*` name must also be added to `lib/cn.ts`, otherwise `cn()` does not recognise it (a `text-body` next to a text colour would be dropped). `pnpm --filter web test` fails until it is.

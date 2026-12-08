@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { Fraunces, Geist } from 'next/font/google';
 import './globals.css';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { DesktopAuthBridge } from '@/components/auth/DesktopAuthBridge';
@@ -8,10 +7,10 @@ import { Providers } from '@/components/providers/Providers';
 import { getCurrentUser } from '@/lib/auth';
 import { isDemoRequest } from '@/lib/hosted';
 import { cn } from "@/lib/utils";
+import { exposure, geistApp, geistMono } from '@/styles/fonts';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
-// Display serif for headlines (sign-in landing). Variable axes give the soft, chunky cut.
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-display', axes: ['SOFT', 'WONK', 'opsz'] });
+// Fonts and colours are shared with the website (src/styles): Geist for text, Geist Mono for leads, Exposure for big
+// titles (.font-display). Fraunces is gone (design system, 8 Dec 2026).
 
 // Force dynamic rendering for the whole tree — this Electron app has zero
 // static content: every page reads the Supabase session at request time.
@@ -37,7 +36,7 @@ export default async function RootLayout({
   const demo = await isDemoRequest();
 
   return (
-    <html lang={initialLocale} className={cn("font-sans", geist.variable, fraunces.variable)}>
+    <html lang={initialLocale} className={cn("font-sans", geistApp.variable, geistMono.variable, exposure.variable)}>
       <body className="antialiased tracking-[-0.011em]">
         <Providers user={user} initialLocale={initialLocale} demo={demo}>
           <DesktopAuthBridge />

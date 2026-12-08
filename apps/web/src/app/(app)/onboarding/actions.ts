@@ -128,7 +128,7 @@ export async function registerDocument(input: DocumentUploadInput): Promise<Acti
       throw new candidate.InvalidInputError('Upload a PDF or a Word (.docx) file.');
     }
     if (!(input.sizeBytes > 0 && input.sizeBytes <= CV_MAX_BYTES)) {
-      throw new candidate.InvalidInputError('The file must be 10 MB or smaller.');
+      throw new candidate.InvalidInputError('The file must be 3 MB or smaller.');
     }
     if (input.kind !== 'cv' && input.kind !== 'other') {
       throw new candidate.InvalidInputError('Unknown document type.');

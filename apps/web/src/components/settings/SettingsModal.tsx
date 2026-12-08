@@ -155,7 +155,7 @@ export function SettingsModal({ firstName, lastName, statuses }: SettingsModalPr
 
             <header className="mb-8 pr-10">
               <h2
-                className="font-[family-name:var(--font-display)] text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em]"
+                className="font-display text-[2rem] leading-[1.05]"
                 style={{ fontVariationSettings: '"SOFT" 100, "WONK" 1, "opsz" 64' }}
               >
                 {active.label}

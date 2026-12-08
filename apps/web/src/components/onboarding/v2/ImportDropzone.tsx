@@ -59,11 +59,11 @@ export function ImportDropzone({
           onFile(e.dataTransfer.files[0] ?? null);
         }}
         className={cn(
-          'flex min-h-52 w-full flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-border bg-card px-6 py-8 text-center transition-colors',
-          dragging && 'border-foreground bg-muted',
+          'flex min-h-52 w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-stone-950/[0.12] bg-white/50 px-6 py-8 text-center backdrop-blur-sm transition-colors',
+          dragging && 'border-primary bg-white',
         )}
       >
-        <span className="flex size-14 items-center justify-center rounded-full bg-muted text-foreground">
+        <span className="flex size-14 items-center justify-center rounded-2xl bg-wash-violet text-stone-900">
           <HugeiconsIcon icon={CloudUploadIcon} size={24} strokeWidth={1.8} />
         </span>
         <div className="space-y-1">
@@ -77,14 +77,14 @@ export function ImportDropzone({
       </div>
 
       {source === 'linkedin' && (
-        <div className="flex w-full items-start gap-3 rounded-3xl bg-blue-50 px-5 py-3 text-sm text-blue-900">
-          <HugeiconsIcon icon={BulbIcon} size={20} strokeWidth={1.8} className="mt-0.5 shrink-0 text-blue-600" />
+        <div className="flex w-full items-start gap-3 rounded-3xl bg-wash-sky/70 px-5 py-3 text-sm text-stone-900">
+          <HugeiconsIcon icon={BulbIcon} size={20} strokeWidth={1.8} className="mt-0.5 shrink-0 text-stone-700" />
           <div>
             <p className="font-medium">Export your LinkedIn profile as a PDF</p>
-            <ol className="mt-1.5 list-decimal space-y-0.5 pl-4 text-blue-800">
+            <ol className="mt-1.5 list-decimal space-y-0.5 pl-4 text-stone-700">
               <li>
                 Go to{' '}
-                <a href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener noreferrer" className="font-medium text-blue-900 underline underline-offset-2">
+                <a href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener noreferrer" className="font-medium text-stone-950 underline underline-offset-2">
                   your profile on LinkedIn
                 </a>
                 .

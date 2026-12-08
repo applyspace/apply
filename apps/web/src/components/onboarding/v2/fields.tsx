@@ -9,8 +9,15 @@ import { motion } from 'motion/react';
 import { motionTheme } from '@/lib/motion-theme';
 import { cn } from '@/lib/utils';
 
-/** Segmented look for the official ToggleGroup: a muted pill track with a white pill on the selected item, no shadow. */
-export const SEGMENT_GROUP = 'rounded-full bg-muted p-1';
+/**
+ * Selectable surfaces of the onboarding (design system, 8 Dec 2026): translucent white cards on the page wash with a
+ * faint ink contour; the selected one turns white with a 2px plum ring (the primary colour).
+ */
+export const CARD = 'bg-white/60 ring-1 ring-stone-950/[0.07] backdrop-blur-sm hover:bg-white/90';
+export const CARD_ON = 'bg-white ring-2 ring-primary hover:bg-white';
+
+/** Segmented look for the official ToggleGroup: a faint ink track with a white pill on the selected item, no shadow. */
+export const SEGMENT_GROUP = 'rounded-full bg-stone-950/[0.05] p-1';
 export const SEGMENT_ITEM = 'relative isolate rounded-full border-0 bg-transparent px-5 text-muted-foreground hover:bg-background/60 hover:text-foreground aria-pressed:bg-transparent aria-pressed:text-foreground aria-pressed:hover:bg-transparent';
 
 /** First letter in capitals, the rest untouched (acronyms stay as they are). */
@@ -69,10 +76,10 @@ export function TagSearch({
           autoCapitalize="sentences"
           placeholder={placeholder}
           aria-label={placeholder}
-          className="h-14 rounded-full pr-6 pl-13 text-base md:text-base"
+          className="h-14 rounded-full border-0 bg-white/70 pr-6 pl-13 text-base ring-1 ring-stone-950/[0.07] backdrop-blur-sm md:text-base"
         />
         {matches.length > 0 && (
-          <ul className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-3xl bg-popover p-1 text-left ring-1 ring-foreground/5">
+          <ul className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-3xl bg-popover p-1 text-left ring-1 ring-stone-950/[0.07]">
             {matches.map((m) => (
               <li key={m}>
                 <button
@@ -93,7 +100,7 @@ export function TagSearch({
       {values.length > 0 && (
         <div className="mt-4 flex flex-wrap justify-start gap-2">
           {values.map((v) => (
-            <Button key={v} variant="secondary" size="lg" onClick={() => onChange(values.filter((x) => x !== v))}>
+            <Button key={v} variant="secondary" size="lg" className="bg-white ring-1 ring-stone-950/[0.07] hover:bg-white/80" onClick={() => onChange(values.filter((x) => x !== v))}>
               {capitalize(v)}
               <HugeiconsIcon icon={Cancel01Icon} size={14} strokeWidth={2} data-icon="inline-end" />
             </Button>
@@ -112,8 +119,8 @@ export function ChoiceCard({ selected, onClick, children }: { selected: boolean;
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        'flex h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl bg-card px-4 text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/30',
-        selected && 'bg-muted ring-2 ring-foreground hover:bg-muted',
+        'flex h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
+        selected ? CARD_ON : CARD,
       )}
     >
       {children}

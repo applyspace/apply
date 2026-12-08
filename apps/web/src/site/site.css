@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Shared design tokens (colours, families, primary button), also imported by the app: src/styles/tokens.css. */
+@import "../styles/tokens.css";
 /* Dark styles of the shadcn/ui components only under .dark, as in the app (the site has no dark theme). */
 @custom-variant dark (&:is(.dark *));
 
@@ -7,12 +9,8 @@
  * Components use these by name and hard-code none of them, so to restyle by hand change a value in this part of the
  * file. EDITING.md says which token drives what, and where the copy, menus, layouts and visuals live.
  *
- * Art direction v4 (14 Oct 2026, in progress): plum ink #2C0D29, pink #FFB8EC, Exposure for the wordmark and the big
- * titles, Geist Mono Medium for small labels, Geist SemiBold (600) for every other text, a header with no bar
- * (section "Header" below) and a mint-white page with a pink wash (the body rule). The home is on v4; the content of
- * /product, /pricing and /resources still follows art direction v3 (11 Oct 2026: Fraunces Italic titles). The stone
- * scale keeps its aubergine tint so every page follows the same palette; only 600 and 700 of Geist are loaded, so the
- * lighter weights resolve to 600.
+ * Shared colours, families and the primary button come from src/styles/tokens.css (design system, 8 Dec 2026; rules in
+ * apps/web/DESIGN.md). This file keeps the website's own tokens: sizes, spacing, radii, header, washes, motion.
  *
  * A name declared in `@theme` is also a Tailwind class: --text-display-md is text-display-md, --radius-card is
  * rounded-card, --container-page is max-w-page, --color-hairline is border-hairline. `@theme static` makes Tailwind
@@ -23,38 +21,7 @@
 
 /* 1. COLOURS ------------------------------------------------------------------------------------------------- */
 
-@theme {
-  /* Ink and greys: the stone scale. One warm, barely-plum neutral hue shared by the ink, the greys and the borders
-   * (founder, 7 Dec 2026, after Granola): no lilac tint any more. Text is ink or a stone grey, never purple. */
-  --color-stone-50: #faf9f9;
-  --color-stone-100: #f5f3f4;
-  --color-stone-200: #ebe8ea;
-  --color-stone-300: #dbd6d9;
-  --color-stone-400: #b6afb3;
-  --color-stone-500: #8c8489;
-  --color-stone-600: #6e666b;
-  --color-stone-700: #564f54;
-  --color-stone-800: #433c41;
-  --color-stone-900: #362f34;
-  --color-stone-950: #2b2229;
-
-  --color-ink: #2b2229;
-  --color-ink-2: #564f54;
-  --color-ink-3: #6e666b;
-
-  /* Brand lilac: for backgrounds only, never for text. */
-  --color-brand-50: oklch(0.975 0.015 311);
-  --color-brand-100: oklch(0.945 0.035 311);
-  --color-brand-200: oklch(0.905 0.068 311);
-  --color-brand-300: oklch(0.843 0.106 311);
-  --color-brand-400: oklch(0.76 0.15 310);
-  --color-brand-500: oklch(0.66 0.19 310);
-  --color-brand-600: oklch(0.55 0.2 309);
-  --color-brand-700: oklch(0.45 0.17 309);
-  --color-brand-800: oklch(0.36 0.13 309);
-  --color-brand-900: oklch(0.28 0.095 309);
-  --color-brand-950: oklch(0.204 0.062 309);
-}
+/* The stone scale, ink, logo plum, brand lilac and plan colours live in src/styles/tokens.css. */
 
 @theme static {
   /* Footer divider (components/layout/Footer.tsx). */
@@ -62,31 +29,15 @@
 }
 
 :root {
+  /* Shared shadcn/ui tokens and the primary button are in src/styles/tokens.css; the site only sets its own here. */
   --background: #ffffff;
-  --foreground: #2b2229;
-  --border: #ebe8ea;
-  --ring: #6e666b;
 
   /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
   --pink: #ebe5e9;
 
   /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
-  --bg-base: #fdfcfd;
-
-  /* shadcn/ui tokens (components/ui), mapped to the website palette. */
-  --card: #ffffff;
-  --card-foreground: #2b2229;
-  --primary: #2b2229;
-  --primary-foreground: #ffffff;
-  --secondary: #f5f3f4;
-  --secondary-foreground: #2b2229;
-  --muted: #f5f3f4;
-  --muted-foreground: #6e666b;
-  --accent: #f1edf0;
-  --accent-foreground: #2b2229;
-  --input: #ebe8ea;
-  --destructive: #b42318;
+  --bg-base: var(--color-page);
 
   /* Fill of the "Soon" tags (SoonBadge, the mobile menu): the same warm neutral as the greys. */
   --tile-lilac: linear-gradient(135deg, #ece6ea, #f5f2f4);
@@ -120,11 +71,7 @@
 /* 2. FONTS --------------------------------------------------------------------------------------------------- */
 
 @theme {
-  /* Families, loaded in lib/fonts.ts: Geist for text, Geist Mono for small labels, Exposure for the wordmark and v4 titles, Fraunces for the v3 titles. */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-wordmark: var(--font-exposure), ui-serif, Georgia, serif;
-  --font-display: var(--font-sans);
+  /* Families (Geist, Geist Mono, Exposure) are in src/styles/tokens.css, loaded by src/styles/fonts.ts. */
 
   /* Only 600 and 700 are loaded, so every lighter weight resolves to 600. */
   --font-weight-thin: 600;
@@ -139,10 +86,6 @@
   --body-weight: 600;
   --body-tracking: -0.011em;
 
-  /* Titles (.font-display): Fraunces Italic 360, soft and wonky, display optical size. */
-  --display-weight: 360;
-  --display-tracking: -0.035em;
-  --display-variation: "SOFT" 100, "WONK" 1, "opsz" 144;
 
   /* Art direction v4: Exposure for the wordmark and titles (.font-wordmark, -9 %), Geist Mono for small labels (.font-mono, -3 %). */
   --wordmark-tracking: -0.09em;
@@ -269,16 +212,6 @@
 /* Default border width 1.6px, like the app. Unlayered so it wins over the utilities layer; side borders and explicit widths are untouched. */
 .border:not([class~="border-0"]):not([class*=":border-0"]) {
   border-width: 1.6px;
-}
-
-/* Section titles (founder, 7 Dec 2026, after Granola): the same Exposure serif as the page titles, a little less tight.
- * Exposure has a single weight, so no synthesised bold. */
-.font-display {
-  font-family: var(--font-wordmark);
-  font-style: normal;
-  font-weight: 400;
-  font-synthesis: none;
-  letter-spacing: -0.05em;
 }
 
 /* Exposure has a single weight: the 600 body weight must not make the browser fake a bold. */
@@ -1326,11 +1259,11 @@ body::before {
 /* Plan tags (founder, 8 Dec 2026): Plus a soft violet (from the Tailwind violet scale, closer to violet than blue),
  * Max its pink-red; flat, no gradient (founder, 8 Dec 2026), with a faint inner contour. */
 .plan-tag-plus {
-  background: #e5e0fe;
+  background: var(--color-plan-plus);
   box-shadow: inset 0 0 0 1px rgb(76 29 149 / 0.08);
 }
 .plan-tag-max {
-  background: #fee2e8;
+  background: var(--color-plan-max);
   box-shadow: inset 0 0 0 1px rgb(107 21 48 / 0.08);
 }
 

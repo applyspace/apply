@@ -130,7 +130,7 @@ export function DocumentsPanel({ showFitMessages = true }: { showFitMessages?: b
   function upload(file: File, userId: string) {
     const mimeType = cvMimeType(file);
     if (!mimeType) return setError('Upload a PDF or a Word (.docx) file.');
-    if (file.size > CV_MAX_BYTES) return setError('The file must be 10 MB or smaller.');
+    if (file.size > CV_MAX_BYTES) return setError('The file must be 3 MB or smaller.');
 
     return act(async () => {
       const extension = mimeType === CV_MIME_TYPES.pdf ? 'pdf' : 'docx';
@@ -200,7 +200,7 @@ export function DocumentsPanel({ showFitMessages = true }: { showFitMessages?: b
         <div className="flex items-end justify-between gap-4">
           <div>
             <h3 className="text-base font-semibold tracking-[-0.01em] text-stone-950">CV</h3>
-            <p className="mt-0.5 text-sm text-stone-600">PDF or Word (.docx), up to 10 MB.</p>
+            <p className="mt-0.5 text-sm text-stone-600">PDF or Word (.docx), up to 3 MB.</p>
           </div>
           <input
             ref={fileInput}

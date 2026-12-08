@@ -25,7 +25,8 @@ export const CV_MIME_TYPES = {
   pdf: 'application/pdf',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 } as const;
-export const CV_MAX_BYTES = 10 * 1024 * 1024;
+/** Resume upload limit: 3 MB, as the onboarding and profile say (founder decision; the storage bucket allows 10 MB). */
+export const CV_MAX_BYTES = 3 * 1024 * 1024;
 export const DOCUMENTS_BUCKET = 'documents';
 
 export interface Account {

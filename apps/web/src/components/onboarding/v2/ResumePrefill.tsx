@@ -117,7 +117,7 @@ export function ResumePrefillSummary({ importState }: { importState: ResumeImpor
     .replace('{skills}', String(resume.skills.length));
 
   return (
-    <div className="mx-auto mt-4 flex w-full max-w-xl items-center justify-between gap-4 rounded-3xl bg-muted px-5 py-3 text-sm">
+    <div className="mx-auto mt-4 flex w-full max-w-xl items-center justify-between gap-4 rounded-3xl bg-white/70 px-5 py-3 text-sm ring-1 ring-stone-950/[0.07]">
       <div className="min-w-0">
         <p className="truncate font-medium">{[name, resume.jobTitle?.value].filter(Boolean).join(' · ') || copy.title}</p>
         <p className="truncate text-muted-foreground">{confirmed ? copy.confirmedNote : counts}</p>
