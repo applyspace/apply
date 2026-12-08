@@ -9,7 +9,7 @@ import { Header } from '@/site/components/layout/Header';
 import { JsonLd } from '@/site/components/seo/JsonLd';
 import { ui } from '@/site/content/ui';
 import { getSiteSettings } from '@/site/lib/content';
-import { exposure, geist, geistMono } from '@/site/lib/fonts';
+import { exposure, geist, geistMono } from '@/styles/fonts';
 import { SITE_URL, isIndexable } from '@/site/lib/env';
 import { isLocale, locales } from '@/site/lib/i18n';
 import { internalHref } from '@/site/lib/links';

@@ -1,0 +1,110 @@
+/*
+ * APPLY DESIGN TOKENS: the one source of colours and font families for the website (src/site/site.css) and the app
+ * (src/app/(app)/globals.css). Both files import this one right after Tailwind; change a value here and both follow.
+ * The rules that go with these tokens are in apps/web/DESIGN.md (founder decisions, 8 Dec 2026).
+ *
+ * Light theme only: no dark mode for the alpha (decision 7).
+ */
+
+@theme {
+  /* Ink and greys: one warm, barely-plum neutral scale shared by text, greys and borders (decisions 1 and 2).
+   * It replaces Tailwind's yellowish stone in the app too. Text is ink or a stone grey, never purple. */
+  --color-stone-50: #faf9f9;
+  --color-stone-100: #f5f3f4;
+  --color-stone-200: #ebe8ea;
+  --color-stone-300: #dbd6d9;
+  --color-stone-400: #b6afb3;
+  --color-stone-500: #8c8489;
+  --color-stone-600: #6e666b;
+  --color-stone-700: #564f54;
+  --color-stone-800: #433c41;
+  --color-stone-900: #362f34;
+  --color-stone-950: #2b2229;
+
+  --color-ink: #2b2229;
+  --color-ink-2: #564f54;
+  --color-ink-3: #6e666b;
+
+  /* Logo plum: the logo (never recoloured) and the primary button (founder, 8 Dec 2026). Nothing else. */
+  --color-plum: #3d012d;
+  --color-plum-hover: #520a3e;
+
+  /* Brand lilac: backgrounds only (charts, soft tiles), never text. */
+  --color-brand-50: oklch(0.975 0.015 311);
+  --color-brand-100: oklch(0.945 0.035 311);
+  --color-brand-200: oklch(0.905 0.068 311);
+  --color-brand-300: oklch(0.843 0.106 311);
+  --color-brand-400: oklch(0.76 0.15 310);
+  --color-brand-500: oklch(0.66 0.19 310);
+  --color-brand-600: oklch(0.55 0.2 309);
+  --color-brand-700: oklch(0.45 0.17 309);
+  --color-brand-800: oklch(0.36 0.13 309);
+  --color-brand-900: oklch(0.28 0.095 309);
+  --color-brand-950: oklch(0.204 0.062 309);
+
+  /* Plans (decision 6): Free neutral, Plus a flat soft violet, Max a flat soft pink-red. Tag fill, check chip, ink. */
+  --color-plan-free: #f5f3f4;
+  --color-plan-free-check: #ebe8ea;
+  --color-plan-plus: #e5e0fe;
+  --color-plan-plus-check: #ede9fe;
+  --color-plan-max: #fee2e8;
+  --color-plan-max-check: #fde0e6;
+  --color-plan-max-ink: #6b1530;
+
+  /* Pale pastel fills for icon tiles, tips and illustrations (no border, no gradient): one hue per idea. */
+  --color-wash-butter: #fbefca;
+  --color-wash-sky: #dfe9fc;
+  --color-wash-violet: #ece4fb;
+  --color-wash-pink: #fbe0f3;
+  --color-wash-mint: #e3f3e9;
+
+  /* Page background under everything (decision 4). The pastel wash is drawn only on the site and the onboarding. */
+  --color-page: #fdfcfd;
+
+  /* Families. The variables come from next/font in src/site/lib/fonts.ts, loaded by both root layouts.
+   * Geist for text and titles, Geist Mono for leads and descriptions, Exposure for the logo and the onboarding step
+   * titles (decision 3, founder 8 Dec 2026). */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-wordmark: var(--font-exposure), ui-serif, Georgia, serif;
+}
+
+:root {
+  /* shadcn/ui semantic tokens (components/ui), shared by site and app. */
+  --foreground: #2b2229;
+  --border: #ebe8ea;
+  --ring: #6e666b;
+  --card: #ffffff;
+  --card-foreground: #2b2229;
+  --popover: #ffffff;
+  --popover-foreground: #2b2229;
+  /* Primary = logo plum (founder, 8 Dec 2026): primary buttons, checked boxes, the selected chip. */
+  --primary: #3d012d;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f3f4;
+  --secondary-foreground: #2b2229;
+  --muted: #f5f3f4;
+  --muted-foreground: #6e666b;
+  --accent: #f1edf0;
+  --accent-foreground: #2b2229;
+  --input: #ebe8ea;
+  --destructive: #b42318;
+
+  /* Primary button: flat logo plum, white text. Button variant "default" reads --primary; the site's
+   * buttonStyles('primary') and download button read these. */
+  --button-primary: #3d012d;
+  --button-primary-hover: #520a3e;
+
+  /* Leads and muted text on the pastel wash: a see-through ink, never a flat grey, so it stays AA on pink. */
+  --ink-soft: rgb(43 34 41 / 0.7);
+}
+
+/* Titles in Exposure (decision 3): page and section titles on the site, big titles in the app, onboarding step
+ * titles. Exposure has a single weight, so never ask for a bold (no synthesised bold). Unlayered on purpose. */
+.font-display {
+  font-family: var(--font-wordmark);
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.05em;
+}

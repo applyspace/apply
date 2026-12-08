@@ -6,10 +6,10 @@ import type { PlanKey } from '@/site/content/types';
  * gradient on the checks).
  */
 export const PLAN_STYLES: Record<PlanKey, { tag: string; check: string }> = {
-  free: { tag: 'bg-stone-100 text-stone-950', check: 'bg-stone-200/80 text-stone-950' },
+  free: { tag: 'bg-plan-free text-stone-950', check: 'bg-plan-free-check text-stone-950' },
   // Plus and Max tags: a flat soft violet and a flat soft pink-red, no gradient (founder, 8 Dec 2026) (.plan-tag-*).
-  plus: { tag: 'plan-tag-plus text-stone-950', check: 'bg-[#ede9fe] text-stone-950' },
-  max: { tag: 'plan-tag-max text-[#6b1530]', check: 'bg-[#fde0e6] text-[#6b1530]' },
+  plus: { tag: 'plan-tag-plus text-stone-950', check: 'bg-plan-plus-check text-stone-950' },
+  max: { tag: 'plan-tag-max text-plan-max-ink', check: 'bg-plan-max-check text-plan-max-ink' },
 };
 
 /** Plan name as a tag: Free neutral, Plus a soft violet, Max a soft pink-red (founder, 8 Dec 2026). */

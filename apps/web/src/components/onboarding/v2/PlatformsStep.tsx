@@ -8,7 +8,7 @@ import { BrandLogo } from '@/components/onboarding/v2/BrandLogo';
 import { StepHeader } from '@/components/onboarding/v2/StepHeader';
 import { FADE_BOTH, FADE_BOTTOM, useOverflow } from '@/components/onboarding/v2/useOverflow';
 import { cn } from '@/lib/utils';
-import { toggle } from '@/components/onboarding/v2/fields';
+import { CARD, CARD_ON, toggle } from '@/components/onboarding/v2/fields';
 
 type PlatformOption = { name: string; domain: string; description: string; franceOnly?: boolean };
 
@@ -76,8 +76,8 @@ export function PlatformsStep({
                 aria-pressed={selected}
                 onClick={() => onChange(toggle(values, p.name))}
                 className={cn(
-                  'flex items-start gap-3 rounded-2xl bg-card p-4 text-left ring-1 ring-foreground/10 transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/30',
-                  selected && 'bg-muted ring-2 ring-foreground hover:bg-muted',
+                  'flex items-start gap-3 rounded-2xl p-4 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
+                  selected ? CARD_ON : CARD,
                 )}
               >
                 <BrandLogo name={p.name} domain={p.domain} className="size-10 text-sm" />

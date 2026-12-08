@@ -5,33 +5,19 @@ import { AnimatePresence, motion } from 'motion/react';
 import { RollingText } from '@/components/onboarding/v2/RollingText';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import {
-  AiMagicIcon,
   ArrowDown01Icon,
   ArrowUp01Icon,
-  Building03Icon,
-  Calendar03Icon,
-  FileCheckCornerIcon,
-  JobSearchIcon,
-  Link01Icon,
-  DatabaseAddIcon,
-  NotepadTextDashedIcon,
-  CheckListIcon,
-  CursorMagicSelection01Icon,
-  File01Icon,
-  FilterIcon,
-  Mail01Icon,
-  Message01Icon,
-  Mic01Icon,
-  Notification01Icon,
+  Briefcase01Icon,
+  Note01Icon,
+  Search01Icon,
   Tick02Icon,
-  UserMultiple02Icon,
 } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { brandAssetUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { StepHeader } from '@/components/onboarding/v2/StepHeader';
 import { SEGMENT_GROUP, SEGMENT_ITEM, SegmentPill } from '@/components/onboarding/v2/fields';
+import { PLANS, formatPlanPrice, quarterPerMonth, type PlanCaps, type PlanKey } from '@apply/core/plans';
 import { cn } from '@/lib/utils';
 
 type Logo = { name: string; domain: string; src?: string };
@@ -48,120 +34,33 @@ const AI_TOOLS: Logo[] = [
 const MAIL_TOOLS: Logo[] = [{ name: 'Gmail', domain: 'google.com', src: google('idBP5ltu-a') }];
 const CALENDAR_TOOLS: Logo[] = [{ name: 'Google Calendar', domain: 'google.com', src: google('idMX2_OMSc') }];
 
-/**
- * Billing periods. The discount is hypothetical: -15% for 3 months keeps Apply profitable
- * because the payment fee is a fixed part of every charge, so fewer, larger charges leave more margin.
- */
-const PERIODS = [
-  { value: 'month', label: 'Monthly', discount: 0, note: 'Billed monthly' },
-  { value: 'quarter', label: 'Quarterly', discount: 0.15, note: 'Billed quarterly' },
-] as const;
-type Period = (typeof PERIODS)[number]['value'];
+type Period = 'monthly' | 'quarterly';
 
-type Feature = { text: string; icon: IconSvgElement; logos?: Logo[] };
-
-/** Ordered like a job search: find, prepare, apply, track, interview, then the AI accounts that power it. */
-const CORE_FEATURES: Feature[] = [
-  { text: 'Job alerts', icon: Notification01Icon },
-  { text: 'Resume rewrite', icon: File01Icon },
-  { text: 'Fit message generation', icon: Message01Icon },
-  { text: 'Application autofill', icon: CursorMagicSelection01Icon },
-  { text: 'Application tracking', icon: CheckListIcon },
-  { text: 'Interview preparation', icon: Mic01Icon },
-  { text: 'AI Integrations', icon: AiMagicIcon, logos: AI_TOOLS },
-];
-
-const PLUS_FEATURES: Feature[] = [
-  { text: 'Advanced search filters', icon: FilterIcon },
-  { text: 'Company insights', icon: Building03Icon },
-  { text: 'Network connections', icon: UserMultiple02Icon },
-  { text: 'Reply tracking', icon: Mail01Icon, logos: MAIL_TOOLS },
-  { text: 'Interview calendar sync', icon: Calendar03Icon, logos: CALENDAR_TOOLS },
-];
-
-const MAX_FEATURES: Feature[] = [
-  { text: 'Shareable progress page', icon: Link01Icon },
-  { text: 'Custom job offers source', icon: DatabaseAddIcon },
-];
-
-type Plan = {
-  key: string;
-  name: string;
-  tagline: string;
-  accent: string;
-  /** Colors of the name tag (Free sky, Plus brand, Max red), the column tint and the check chips. */
-  tag: string;
-  tint: string;
-  card: string;
-  ring: string;
-  muted: string;
-  price: number;
-  limits: string[];
-  intro: string | null;
-  features: Feature[];
+/** Logos shown next to a feature name (they connect to these accounts). */
+const FEATURE_LOGOS: Record<string, Logo[]> = {
+  'AI connections': AI_TOOLS,
+  'Reply tracking': MAIL_TOOLS,
+  'Interview calendar sync': CALENDAR_TOOLS,
 };
 
-const PLANS: Plan[] = [
-  {
-    key: 'free',
-    name: 'Free',
-    tagline: 'Everything you need to start your search.',
-    accent: 'text-foreground',
-    tag: 'bg-sky-200 text-sky-950',
-    tint: 'bg-sky-50',
-    card: 'bg-stone-100',
-    ring: '#f5f5f4',
-    muted: 'text-foreground/70',
-    price: 0,
-    limits: ['15 applications', '1 search profile', '1 interview template'],
-    intro: null,
-    features: CORE_FEATURES,
-  },
-  {
-    key: 'plus',
-    name: 'Plus',
-    tagline: 'More room, sharper search.',
-    accent: 'text-foreground',
-    tag: 'bg-brand-300 text-brand-950',
-    tint: 'bg-brand-50',
-    card: 'border border-stone-200 bg-transparent',
-    ring: '#f3e3ff',
-    muted: 'text-foreground/70',
-    price: 0.99,
-    limits: ['99 applications', '3 search profiles', '3 interview templates'],
-    intro: 'Everything in Free, plus…',
-    features: PLUS_FEATURES,
-  },
-  {
-    key: 'max',
-    name: 'Max',
-    tagline: 'No limits on anything.',
-    accent: 'text-foreground',
-    tag: 'bg-red-200 text-red-950',
-    tint: 'bg-red-50',
-    card: 'border border-stone-200 bg-transparent',
-    ring: '#fdecf5',
-    muted: 'text-foreground/70',
-    price: 3.99,
-    limits: ['Unlimited applications', 'Unlimited search profiles', 'Unlimited interview templates'],
-    intro: 'Everything in Plus, plus…',
-    features: MAX_FEATURES,
-  },
+/** Tag, check chip and ink of each plan, from the design system tokens (same as /pricing). */
+const PLAN_STYLE: Record<PlanKey, { tag: string; check: string }> = {
+  free: { tag: 'bg-plan-free text-stone-950', check: 'bg-plan-free-check text-stone-950' },
+  plus: { tag: 'bg-plan-plus text-stone-950 ring-1 ring-inset ring-violet-900/[0.08]', check: 'bg-plan-plus-check text-stone-950' },
+  max: { tag: 'bg-plan-max text-plan-max-ink ring-1 ring-inset ring-plan-max-ink/[0.08]', check: 'bg-plan-max-check text-plan-max-ink' },
+};
+
+const CAPS: { key: keyof PlanCaps; icon: IconSvgElement; one: string; many: string }[] = [
+  { key: 'applications', icon: Briefcase01Icon, one: 'application', many: 'applications' },
+  { key: 'searchProfiles', icon: Search01Icon, one: 'search profile', many: 'search profiles' },
+  { key: 'interviewTemplates', icon: Note01Icon, one: 'interview template', many: 'interview templates' },
 ];
+const capValue = (n: number | null) => (n === null ? 'Unlimited' : String(n));
+const capLabel = (c: (typeof CAPS)[number], n: number | null) => (n === 1 ? c.one : c.many);
 
-const LIMIT_ICONS = [FileCheckCornerIcon, JobSearchIcon, NotepadTextDashedIcon];
-
-/** Rows of the full comparison table: true is a check, a string is shown as is, undefined is empty. */
-const COMPARISON: { label: string; values: [boolean | string | undefined, boolean | string | undefined, boolean | string | undefined] }[] = [
-  { label: 'Applications', values: ['15', '99', 'Unlimited'] },
-  { label: 'Search profiles', values: ['1', '3', 'Unlimited'] },
-  { label: 'Interview templates', values: ['1', '3', 'Unlimited'] },
-  ...CORE_FEATURES.map((f) => ({ label: f.text, values: [true, true, true] as [boolean, boolean, boolean] })),
-  ...PLUS_FEATURES.map((f) => ({ label: f.text, values: [undefined, true, true] as [undefined, boolean, boolean] })),
-  ...MAX_FEATURES.map((f) => ({ label: f.text, values: [undefined, undefined, true] as [undefined, undefined, boolean] })),
-];
-
-const euro = (n: number) => (n === 0 ? '€0' : `€${n.toFixed(2)}`);
+/** Price per month for the billing period, as /pricing shows it. */
+const perMonth = (p: (typeof PLANS)[number], period: Period) => (period === 'monthly' ? p.priceMonthly : quarterPerMonth(p.priceQuarterly));
+const saving = Math.round((1 - PLANS[1].priceQuarterly / (PLANS[1].priceMonthly * 3)) * 100);
 
 const LOGO_SIZE = 18;
 const LOGO_OVERLAP = 6;
@@ -189,149 +88,164 @@ function InlineLogos({ logos }: { logos: Logo[] }) {
   );
 }
 
-/** Plan name as a colored tag, same family as the Popular badge. */
-function PlanTag({ plan, size = 'lg' }: { plan: Plan; size?: 'md' | 'lg' }) {
+/** Plan name as a tag: Free neutral, Plus a soft violet, Max a soft pink-red (same as /pricing). */
+function PlanTag({ plan, size = 'md' }: { plan: PlanKey; size?: 'sm' | 'md' }) {
+  const name = PLANS.find((p) => p.key === plan)?.name;
   return (
-    <span className={cn('inline-flex items-center rounded-full font-semibold tracking-tight', plan.tag, size === 'lg' ? 'px-5 py-1.5 text-2xl' : 'px-4 py-1 text-lg')}>
-      {plan.name}
+    <span className={cn('inline-flex items-center rounded-full font-semibold tracking-tight', PLAN_STYLE[plan].tag, size === 'md' ? 'px-4 py-1 text-lg' : 'px-2.5 py-0.5 text-xs')}>
+      {name}
     </span>
   );
 }
 
-/** Free is a soft stone fill with the black button; Plus and Max are transparent with a light stone border and a transparent button. The select button sits at the bottom. */
-function PlanCard({ plan, period, onSelect }: { plan: Plan; period: (typeof PERIODS)[number]; onSelect: (plan: string) => void }) {
-  const perMonth = plan.price * (1 - period.discount);
+/**
+ * One plan, like the cards of /pricing (design system, 8 Dec 2026): a bright translucent card, the tag, the description
+ * in Geist Mono, the price per month in Exposure, the three limits on faint rows, the features, then the button
+ * (primary for Free, outlined for the paid plans). Plans are not purchasable yet: every button moves forward.
+ */
+function PlanCard({ plan, period, onSelect }: { plan: (typeof PLANS)[number]; period: Period; onSelect: (plan: string) => void }) {
   return (
-    <Card className={cn('gap-0 rounded-4xl py-0 ring-0', plan.card)}>
-      <div className="flex flex-1 flex-col gap-6 px-7 pt-7 pb-7">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2.5">
-            <PlanTag plan={plan} />
-          </div>
-          <p className={cn('text-sm', plan.muted)}>{plan.tagline}</p>
-        </div>
+    <li className="flex flex-col rounded-3xl border border-stone-200 bg-white/85 p-7 backdrop-blur-xl">
+      <div className="flex items-center gap-2">
+        <PlanTag plan={plan.key} />
+      </div>
+      <p className="mt-3 font-mono text-[13px] [font-weight:500] text-pretty text-stone-600">{plan.tagline}</p>
 
-        <div className="-mt-2 -mb-1 h-px w-full bg-foreground/20" aria-hidden />
+      <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
+        <RollingText value={formatPlanPrice(perMonth(plan, period))} />
+        <span className="ml-1 font-sans text-base tracking-normal text-stone-500">/mo</span>
+      </p>
 
-        <div>
-          <p className="font-sans text-4xl font-medium tabular-nums">
-            <RollingText value={euro(perMonth)} />
-            <span className={cn('text-base font-normal', plan.muted)}>/mo</span>
-          </p>
-          <p className={cn('mt-1 text-sm', plan.muted)}>{plan.price === 0 ? 'No card needed' : period.note}</p>
-        </div>
+      <ul className="mt-6 space-y-1.5 text-[15px]">
+        {CAPS.map((c) => (
+          <li key={c.key} className="flex items-center gap-2.5 rounded-xl bg-stone-950/[0.03] px-3 py-2">
+            <HugeiconsIcon icon={c.icon} size={17} strokeWidth={1.8} className="shrink-0 text-stone-500" aria-hidden />
+            <span>
+              <strong className="font-semibold">{capValue(plan.caps[c.key])}</strong> {capLabel(c, plan.caps[c.key])}
+            </span>
+          </li>
+        ))}
+      </ul>
 
-        <ul className="space-y-2 text-sm">
-          {plan.limits.map((text, i) => (
-            <li key={text} className="flex items-center gap-3 rounded-xl border border-foreground/10 bg-white/60 px-3.5 py-2.5">
-              <HugeiconsIcon icon={LIMIT_ICONS[i]} size={18} strokeWidth={1.8} className={cn('shrink-0', plan.accent)} />
-              {text}
+      <div className="mt-6 flex-1">
+        {plan.intro && <p className="mb-3 text-[15px] text-stone-600">{plan.intro}</p>}
+        <ul className="space-y-2 text-[15px]">
+          {plan.features.map((f) => (
+            <li key={f} className="flex items-center gap-2.5">
+              <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} className="shrink-0 text-stone-950" aria-hidden />
+              <span className="flex items-center">
+                {f}
+                {FEATURE_LOGOS[f] && <InlineLogos logos={FEATURE_LOGOS[f]} />}
+              </span>
             </li>
           ))}
         </ul>
-
-        <div className="flex-1">
-          {plan.intro && <p className={cn('mb-3 text-sm italic', plan.muted)}>{plan.intro}</p>}
-          <ul className="space-y-1 text-sm">
-            {plan.features.map((f) => (
-              <li key={f.text} className="flex items-center gap-3">
-                <HugeiconsIcon icon={Tick02Icon} size={18} strokeWidth={2} className={cn('shrink-0', plan.accent)} />
-                <span className="flex items-center">
-                  {f.text}
-                  {f.logos && <InlineLogos logos={f.logos} />}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <Button variant={plan.key === 'free' ? 'default' : 'outline'} size="lg" className={cn('mt-4 h-12 w-full', plan.key !== 'free' && 'bg-transparent')} onClick={() => onSelect(plan.key)}>
-          Select plan
-        </Button>
       </div>
-    </Card>
+
+      <Button
+        variant={plan.key === 'free' ? 'default' : 'outline'}
+        size="lg"
+        className={cn('mt-8 h-[50px] w-full rounded-full text-base font-semibold', plan.key === 'free' ? 'hover:bg-(--button-primary-hover)' : 'border-2 border-stone-950/20 bg-white/70 hover:bg-white')}
+        onClick={() => onSelect(plan.key)}
+      >
+        {`Start with ${plan.name}`}
+      </Button>
+    </li>
   );
 }
 
-/** Full comparison: one tinted column per plan, continuous from the tag down to the last row, rounded only on the outer corners of the whole block. A black dash marks a feature the plan does not have. */
+/** Every feature once, with the first plan that brings it, then included in the plans after it. */
+const FEATURE_ROWS = (() => {
+  const seen = new Set<string>();
+  return PLANS.flatMap((p, i) => p.features.filter((f) => !seen.has(f) && seen.add(f)).map((name) => ({ name, from: i })));
+})();
+
+/**
+ * Full comparison, like "Plans and features" on /pricing: left-aligned, one column per plan headed by its tag, the
+ * limits first, then each feature with a check on the plan's flat colour or a pale dash. A real table.
+ */
 function ComparisonTable() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
-  const last = COMPARISON.length - 1;
-  const corner = (i: number, edge: 'top' | 'bottom') =>
-    i === 0 ? (edge === 'top' ? 'rounded-tl-3xl' : 'rounded-bl-3xl') : i === PLANS.length - 1 ? (edge === 'top' ? 'rounded-tr-3xl' : 'rounded-br-3xl') : '';
+  const cell = 'border-b border-stone-950/[0.06] py-3 text-center';
   return (
-    <div ref={ref} className="mx-auto mt-6 max-w-4xl scroll-mt-8 pb-20">
-      <div className="relative">
-        {/* One continuous tinted layer per plan, behind the rows: no seam can show between two cells. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 grid grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <span />
-          {PLANS.map((p, i) => (
-            <span key={p.key} className={cn(p.tint, corner(i, 'top'), corner(i, 'bottom'))} />
-          ))}
-        </div>
-        <div className="relative grid grid-cols-[1.6fr_1fr_1fr_1fr] items-center text-sm">
-          <span />
-          {PLANS.map((p) => (
-            <span key={p.key} className="flex justify-center pt-5 pb-4">
-              <PlanTag plan={p} size="md" />
-            </span>
-          ))}
-          {COMPARISON.map((row, r) => (
-            <div key={row.label} className="contents">
-              <span className="py-2.5 pr-4">{row.label}</span>
-              {row.values.map((v, i) => (
-                <span key={i} className={cn('flex justify-center py-2.5', r === last && 'pb-4')}>
-                  {v === true ? (
-                    <span className={cn('flex size-6 items-center justify-center rounded-full', PLANS[i].tag)}>
-                      <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2.5} />
-                    </span>
-                  ) : v === undefined ? (
-                    <span className="my-2.5 h-[1.5px] w-3.5 rounded-full bg-foreground/45" aria-label="Not included" />
-                  ) : (
-                    <span className="font-medium">{v}</span>
-                  )}
-                </span>
+    <div ref={ref} className="mx-auto mt-6 max-w-5xl scroll-mt-8 pb-20">
+      <table className="w-full table-fixed border-collapse text-left text-[15px]">
+        <caption className="font-display mb-6 text-left text-[34px] leading-tight">Plans and features</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="w-[40%] pb-4"><span className="sr-only">Feature</span></th>
+            {PLANS.map((p) => (
+              <th key={p.key} scope="col" className="pb-4 text-center">
+                <PlanTag plan={p.key} size="sm" />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {CAPS.map((c) => (
+            <tr key={c.key}>
+              <th scope="row" className="border-b border-stone-950/[0.06] py-3 pr-4 font-semibold">{c.many.charAt(0).toUpperCase() + c.many.slice(1)}</th>
+              {PLANS.map((p) => (
+                <td key={p.key} className={cn(cell, 'font-semibold tabular-nums')}>{capValue(p.caps[c.key])}</td>
               ))}
-            </div>
+            </tr>
           ))}
-        </div>
-      </div>
+          {FEATURE_ROWS.map((f) => (
+            <tr key={f.name}>
+              <th scope="row" className="border-b border-stone-950/[0.06] py-3 pr-4 font-normal">{f.name}</th>
+              {PLANS.map((p, i) => (
+                <td key={p.key} className={cell}>
+                  {i >= f.from ? (
+                    <span className={cn('mx-auto flex size-6 items-center justify-center rounded-full', PLAN_STYLE[p.key].check)}>
+                      <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2.5} aria-label="Included" />
+                    </span>
+                  ) : (
+                    <span className="mx-auto block h-[1.5px] w-3.5 rounded-full bg-stone-950/25" aria-label="Not included" />
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
 
-/** Final step. Plans are not selectable cards: each "Select plan" button moves forward. Billing is fictional for now. */
+/** Final step. Plans are not purchasable yet: each "Start with" button moves forward. Same plans as /pricing. */
 export function PlanStep({ onSelect }: { onSelect: (plan: string) => void }) {
-  const [periodKey, setPeriodKey] = useState<Period>('month');
+  const [period, setPeriod] = useState<Period>('monthly');
   const [compare, setCompare] = useState(false);
-  const period = PERIODS.find((p) => p.value === periodKey) ?? PERIODS[0];
 
   return (
     <>
-      <StepHeader title="Choose the plan that fits your search" subtitle="Start free and upgrade whenever you need more." />
-      <div className="mb-6 flex justify-center">
-        <ToggleGroup spacing={1} className={SEGMENT_GROUP} value={[periodKey]} onValueChange={(v) => v[0] && setPeriodKey(v[0] as Period)} aria-label="Billing period">
-          {PERIODS.map((p) => (
-            <ToggleGroupItem key={p.value} value={p.value} className={cn(SEGMENT_ITEM, 'relative h-10 px-5 text-sm')}>
-              {periodKey === p.value && <SegmentPill group="period" />}
-              {p.label}
-              {p.discount > 0 && <span className="absolute -top-2.5 -right-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">-{Math.round(p.discount * 100)}%</span>}
+      <StepHeader title="Choose the plan that fits your search." subtitle="Start free and upgrade whenever you need more." />
+      <div className="mb-8 flex justify-center">
+        <ToggleGroup spacing={1} className={SEGMENT_GROUP} value={[period]} onValueChange={(v) => v[0] && setPeriod(v[0] as Period)} aria-label="Billing period">
+          {(['monthly', 'quarterly'] as const).map((p) => (
+            <ToggleGroupItem key={p} value={p} className={cn(SEGMENT_ITEM, 'relative h-10 px-5 text-sm')}>
+              {period === p && <SegmentPill group="period" />}
+              {p === 'monthly' ? 'Monthly' : 'Quarterly'}
+              {p === 'quarterly' && (
+                <span className="absolute -top-3 -right-4 rotate-6 rounded-full bg-wash-mint px-2 py-0.5 font-mono text-[11px] [font-weight:500] text-stone-900">-{saving}%</span>
+              )}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
       </div>
-      <div className="mx-auto grid max-w-6xl grid-cols-3 items-stretch gap-5">
+      <ul className="mx-auto grid max-w-6xl list-none grid-cols-1 gap-6 md:grid-cols-3">
         {PLANS.map((p) => (
           <PlanCard key={p.key} plan={p} period={period} onSelect={onSelect} />
         ))}
-      </div>
+      </ul>
       <div className="mt-8 flex justify-center pb-6">
         <Button
           variant="ghost"
           size="lg"
+          className="font-semibold hover:bg-stone-950/[0.05]"
           onClick={() => {
             if (compare) window.scrollTo({ top: 0, behavior: 'smooth' });
             setCompare(!compare);

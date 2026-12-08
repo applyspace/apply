@@ -13,6 +13,7 @@
     "./demo-identity": "./src/demo/identity.ts",
     "./linkedin": "./src/linkedin.ts",
     "./offers": "./src/offers.ts",
+    "./plans": "./src/plans.ts",
     "./platforms": "./src/platforms.ts",
     "./profiles": "./src/profiles.ts",
     "./records": "./src/records.ts",

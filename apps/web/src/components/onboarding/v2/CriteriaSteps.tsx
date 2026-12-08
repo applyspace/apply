@@ -49,7 +49,7 @@ import { RollingText } from '@/components/onboarding/v2/RollingText';
 import { FADE_BOTH, FADE_BOTTOM, useOverflow } from '@/components/onboarding/v2/useOverflow';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Slider } from '@/components/ui/slider';
-import { ChoiceCard, toggle } from '@/components/onboarding/v2/fields';
+import { CARD, CARD_ON, ChoiceCard, toggle } from '@/components/onboarding/v2/fields';
 import { StepHeader } from '@/components/onboarding/v2/StepHeader';
 import { cn } from '@/lib/utils';
 
@@ -85,15 +85,16 @@ const SIZES: { label: string; icon: IconSvgElement }[] = [
 ];
 
 type Tone = 'blue' | 'emerald' | 'rose' | 'orange' | 'violet' | 'teal' | 'amber' | 'slate';
+// Pale pastel fills from the design system (tokens.css --color-wash-*), the icon in the ink: no saturated Tailwind hues.
 const TONES: Record<Tone, string> = {
-  blue: 'bg-blue-100 text-blue-600',
-  emerald: 'bg-emerald-100 text-emerald-600',
-  rose: 'bg-rose-100 text-rose-600',
-  orange: 'bg-orange-100 text-orange-600',
-  violet: 'bg-violet-100 text-violet-600',
-  teal: 'bg-teal-100 text-teal-600',
-  amber: 'bg-amber-100 text-amber-600',
-  slate: 'bg-slate-100 text-slate-600',
+  blue: 'bg-wash-sky text-stone-800',
+  emerald: 'bg-wash-mint text-stone-800',
+  rose: 'bg-wash-pink text-stone-800',
+  orange: 'bg-wash-butter text-stone-800',
+  violet: 'bg-wash-violet text-stone-800',
+  teal: 'bg-wash-mint text-stone-800',
+  amber: 'bg-wash-butter text-stone-800',
+  slate: 'bg-stone-100 text-stone-800',
 };
 
 /**
@@ -160,7 +161,7 @@ function SalaryArea({ value }: { value: number }) {
   const area = `${line} L${W},${H} L0,${H} Z`;
   const from = Math.min(Math.max(((value - SALARY_MIN) / (SALARY_MAX - SALARY_MIN)) * W, 0), W);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-12 w-full text-brand-400" aria-hidden>
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-12 w-full text-brand-300" aria-hidden>
       <defs>
         <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="5%" stopColor="currentColor" stopOpacity="0.8" />
@@ -323,8 +324,8 @@ export function CompanyStep({
               aria-pressed={sizes.includes(s.label)}
               onClick={() => onSizes(toggle(sizes, s.label))}
               className={cn(
-                'flex h-24 w-32 flex-col items-center justify-center gap-2.5 rounded-xl bg-card text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/30',
-                sizes.includes(s.label) && 'bg-muted ring-2 ring-foreground hover:bg-muted',
+                'flex h-24 w-32 flex-col items-center justify-center gap-2.5 rounded-xl text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
+                sizes.includes(s.label) ? CARD_ON : CARD,
               )}
             >
               <HugeiconsIcon icon={s.icon} size={26} strokeWidth={1.6} />
@@ -353,8 +354,8 @@ export function CompanyStep({
                 aria-pressed={selected}
                 onClick={() => onSectors(toggle(sectors, s.label))}
                 className={cn(
-                  'flex h-9 items-center gap-2 rounded-full bg-card pr-3.5 pl-1.5 text-sm font-medium ring-1 ring-foreground/10 transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/30',
-                  selected && 'bg-muted ring-2 ring-foreground hover:bg-muted',
+                  'flex h-9 items-center gap-2 rounded-full pr-3.5 pl-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
+                  selected ? CARD_ON : CARD,
                 )}
               >
                 <span className={cn('flex size-6 items-center justify-center rounded-full', TONES[s.tone])}>

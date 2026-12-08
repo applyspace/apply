@@ -2,14 +2,17 @@
 
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import { Checkbox } from '@/components/ui/checkbox';
+import { CARD, CARD_ON } from '@/components/onboarding/v2/fields';
 import { cn } from '@/lib/utils';
 
 export type OptionTone = 'amber' | 'sky' | 'stone';
 
-const TONES: Record<OptionTone, { card: string; selected: string; icon: string; check: string }> = {
-  amber: { card: 'bg-amber-50 ring-amber-200 hover:bg-amber-100/70', selected: 'bg-amber-100 ring-2 ring-amber-500 hover:bg-amber-100', icon: 'bg-amber-200 text-amber-900', check: 'rounded-full bg-amber-200 data-checked:border-amber-500 data-checked:bg-amber-500 data-checked:text-white dark:data-checked:bg-amber-500' },
-  sky: { card: 'bg-sky-50 ring-sky-200 hover:bg-sky-100/70', selected: 'bg-sky-100 ring-2 ring-sky-500 hover:bg-sky-100', icon: 'bg-sky-200 text-sky-900', check: 'rounded-full bg-sky-200 data-checked:border-sky-500 data-checked:bg-sky-500 data-checked:text-white dark:data-checked:bg-sky-500' },
-  stone: { card: 'bg-stone-100 ring-stone-200 hover:bg-stone-200/60', selected: 'bg-stone-200 ring-2 ring-stone-500 hover:bg-stone-200', icon: 'bg-stone-300 text-stone-900', check: 'rounded-full bg-stone-300 data-checked:border-stone-500 data-checked:bg-stone-500 data-checked:text-white dark:data-checked:bg-stone-500' },
+// Design system (8 Dec 2026): one translucent card for every tone; the tone only colours the icon tile, with a pale
+// pastel fill (tokens.css --color-wash-*). The selected row turns white with the plum ring and a plum check.
+const TONES: Record<OptionTone, string> = {
+  amber: 'bg-wash-butter',
+  sky: 'bg-wash-sky',
+  stone: 'bg-stone-100',
 };
 
 /** A full-width selectable row: icon, title, description, checkbox. Used one under the other. */
@@ -35,18 +38,18 @@ export function OptionRow({
       aria-checked={selected}
       onClick={onSelect}
       className={cn(
-        'flex w-full items-center gap-5 rounded-[2rem] px-7 py-6 text-left ring-1 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
-        selected ? TONES[tone].selected : TONES[tone].card,
+        'flex w-full items-center gap-5 rounded-[2rem] px-7 py-6 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
+        selected ? CARD_ON : CARD,
       )}
     >
-      <span className={cn('flex size-14 shrink-0 items-center justify-center rounded-2xl', TONES[tone].icon)}>
+      <span className={cn('flex size-14 shrink-0 items-center justify-center rounded-2xl', TONES[tone], 'text-stone-900')}>
         <HugeiconsIcon icon={icon} size={28} strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-xl font-medium">{title}</span>
         <span className="block text-base text-muted-foreground">{description}</span>
       </span>
-      <Checkbox checked={selected} tabIndex={-1} aria-hidden className={cn('pointer-events-none size-6 rounded-full', TONES[tone].check)} />
+      <Checkbox checked={selected} tabIndex={-1} aria-hidden className="pointer-events-none size-6 rounded-full bg-stone-950/[0.06]" />
     </button>
   );
 }

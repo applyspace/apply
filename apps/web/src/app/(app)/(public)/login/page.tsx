@@ -92,7 +92,7 @@ export default function LoginPage() {
           <ApplyLogo className="mb-12 h-7 w-auto text-stone-950" />
 
           <h1
-            className="font-[family-name:var(--font-display)] text-[3rem] font-semibold leading-[1.02] tracking-[-0.04em]"
+            className="font-display text-[3rem] leading-[1.02]"
             style={{ fontVariationSettings: '"SOFT" 100, "WONK" 1, "opsz" 64' }}
           >
             {t.auth.headlineLine1}

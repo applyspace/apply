@@ -126,14 +126,16 @@ export function OnboardingV2() {
     <div className={cn('relative flex flex-col bg-background text-foreground', last ? 'min-h-dvh' : 'h-dvh overflow-clip')}>
       {/* The plan page scrolls normally, without a visible scrollbar. */}
       <style>{'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'}</style>
+      {/* The website's pastel wash behind the top of every step (design system, 8 Dec 2026). */}
+      <div aria-hidden className="onboarding-wash" />
       <OnboardingTopBar />
       {/* Keeps the content where it was before the logo moved into the top bar. */}
       {!last && <div className="h-8 pt-12 pb-[16vh] box-content" aria-hidden />}
 
-      <main className={cn('mx-auto w-full flex-1 px-6', last ? 'max-w-6xl pt-24' : 'max-w-4xl min-h-0 pt-[2vh]')}>
+      <main className={cn('relative z-[1] mx-auto w-full flex-1 px-6', last ? 'max-w-6xl pt-24' : 'max-w-4xl min-h-0 pt-[2vh]')}>
         {current === 'import' && (
           <>
-            <StepHeader title="Start from what you already have" subtitle="Import your resume or LinkedIn profile to prefill your details." />
+            <StepHeader title="Start from what you already have." subtitle="Import your resume or LinkedIn profile to prefill your details." />
             <ImportDropzone file={file} onFile={setFile} />
             <ResumePrefillSummary importState={resumeImport} />
           </>
@@ -154,7 +156,7 @@ export function OnboardingV2() {
           <>
             <StepHeader title="Which roles are you after?" subtitle="Your job titles and seniority shape the offers we show you." />
             <TagSearch placeholder="Search a job title" fetchSuggestions={suggestJobTitles} values={titles} onChange={setTitles} />
-            <div className="mx-auto mt-10 flex max-w-3xl flex-nowrap justify-center gap-4 border-t pt-10">
+            <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3 border-t pt-10 sm:flex-nowrap sm:gap-4">
               {LEVELS.map((l, i) => (
                 <ChoiceCard key={l} selected={levels.includes(l)} onClick={() => setLevels(toggle(levels, l))}>
                   <LevelBars level={i + 1} />
@@ -231,14 +233,14 @@ export function OnboardingV2() {
       {last ? null : (
         <div className="fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-background from-70% to-transparent px-6 pt-10 pb-[10vh]">
           <div className="relative mx-auto flex max-w-xl items-center justify-between">
-            <Button variant="outline" size="icon-lg" aria-label="Back" className={cn(step === 0 && 'invisible')} onClick={() => setStep(step - 1)}>
+            <Button variant="outline" size="icon-lg" aria-label="Back" className={cn('border-2 border-stone-950/20 bg-white/70 hover:bg-white', step === 0 && 'invisible')} onClick={() => setStep(step - 1)}>
               <HugeiconsIcon icon={ArrowLeft01Icon} size={20} strokeWidth={1.8} />
             </Button>
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="lg" onClick={() => advance('skip')}>
+              <Button variant="ghost" size="lg" className="h-11 px-5 font-semibold hover:bg-stone-950/[0.05]" onClick={() => advance('skip')}>
                 Skip this step
               </Button>
-              <Button size="lg" disabled={!canNext} onClick={() => advance('next')}>
+              <Button size="lg" className="h-11 px-6 font-semibold hover:bg-(--button-primary-hover)" disabled={!canNext} onClick={() => advance('next')}>
                 Next
               </Button>
             </div>
