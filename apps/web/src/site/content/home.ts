@@ -50,7 +50,7 @@ export const homeStories = {
     points: [],
   },
   integrations: {
-    // The founder's subtitle (8 Dec 2026), two balanced lines at most.
+    // Reworded at the founder's request (8 Dec 2026, their words still to confirm), two balanced lines at most.
     title: 'Works with the tools you already use.',
     lead: 'Your inbox, calendar, docs and AI, all in sync with your job search.',
     points: [],
