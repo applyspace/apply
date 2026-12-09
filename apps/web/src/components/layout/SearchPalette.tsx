@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import { Dialog } from '@base-ui/react/dialog';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
+  FileCheckIcon,
   Home01Icon,
   JobSearchIcon,
-  KanbanIcon,
-  Mic01Icon,
+  MessageMultiple02Icon,
   Search01Icon,
   Settings01Icon,
   UserIcon,
@@ -63,8 +63,8 @@ export function SearchPalette({
     return [
       { id: 'p-home', group: copy.pages, label: t.nav.home, icon: Home01Icon, run: go('/') },
       { id: 'p-offers', group: copy.pages, label: t.nav.offers, icon: JobSearchIcon, run: go('/offers') },
-      { id: 'p-apps', group: copy.pages, label: t.nav.applications, icon: KanbanIcon, run: go('/applications') },
-      { id: 'p-interviews', group: copy.pages, label: t.nav.interviews, icon: Mic01Icon, run: go('/interviews') },
+      { id: 'p-apps', group: copy.pages, label: t.nav.applications, icon: FileCheckIcon, run: go('/applications') },
+      { id: 'p-interviews', group: copy.pages, label: t.nav.interviews, icon: MessageMultiple02Icon, run: go('/interviews') },
       { id: 'p-profile', group: copy.pages, label: t.sidebar.profile, icon: UserIcon, run: () => openSettings('profile') },
       { id: 'p-settings', group: copy.pages, label: t.nav.settings, icon: Settings01Icon, run: () => openSettings('general') },
       ...searches.map((s) => ({
@@ -79,7 +79,7 @@ export function SearchPalette({
         group: t.nav.applications,
         label: a.company.name,
         hint: a.jobTitle,
-        icon: KanbanIcon,
+        icon: FileCheckIcon,
         run: go(`/applications/${entrySlug([a.company.name, a.jobTitle], a.id)}`),
       })),
       ...interviews.map((i) => ({
@@ -87,7 +87,7 @@ export function SearchPalette({
         group: t.nav.interviews,
         label: i.application.company.name,
         hint: i.application.jobTitle,
-        icon: Mic01Icon,
+        icon: MessageMultiple02Icon,
         run: go(`/interviews/${entrySlug([i.application.company.name, i.application.jobTitle], i.id)}`),
       })),
     ];

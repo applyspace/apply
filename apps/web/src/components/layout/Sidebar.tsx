@@ -6,12 +6,12 @@ import { useCallback, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   Add01Icon,
+  FileCheckIcon,
   Home01Icon,
   InboxIcon,
   JobSearchIcon,
-  KanbanIcon,
   Menu01Icon,
-  Mic01Icon,
+  MessageMultiple02Icon,
   PencilEdit02Icon,
   Search01Icon,
   SidebarLeftIcon,
@@ -396,7 +396,7 @@ function SidebarBody({
           )}
 
           <NavItem
-            icon={KanbanIcon}
+            icon={FileCheckIcon}
             label={t.nav.applications}
             href="/applications"
             active={isNavActive(pathname, '/applications')}
@@ -406,7 +406,7 @@ function SidebarBody({
             countLabel={t.sidebar.applicationsActive.replace('{n}', String(activeApps))}
           />
           <NavItem
-            icon={Mic01Icon}
+            icon={MessageMultiple02Icon}
             label={t.nav.interviews}
             href="/interviews"
             active={isNavActive(pathname, '/interviews')}
