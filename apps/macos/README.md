@@ -2,21 +2,20 @@
 
 A native macOS window on the hosted Apply app. Rust shell (Tauri 2) in `src-tauri`, no bundled web build: the window loads `https://applyspace.app`, so the app is always the version in production.
 
-## First launch
+## First launch and sign-in
 
-1. A local launcher page (`launcher/index.html`) opens `https://applyspace.app/login`, or says the Mac is offline.
-2. On first launch the sign-in page shows two intro screens (`apps/web/src/components/auth/DesktopIntro.tsx`), then the sign-in screen: Google, LinkedIn, email. "Skip" jumps to sign-in. Seen once per Mac (`localStorage` key `apply.desktop.introSeen`).
-3. Signed in, the same window is the app. Signed out, the web proxy sends the window to `/login`, never to the website (user agent token `ApplyDesktop/`, see `apps/web/src/lib/desktop.ts`).
+Like Notion's desktop app (founder, 9 Dec 2026):
 
-## Sign-in
+1. A local launcher page (`launcher/index.html`) opens `https://applyspace.app/login`, or says the Mac is offline. Signed out, the web proxy always sends the window there, never to the website (user agent token `ApplyDesktop/`, see `apps/web/src/lib/desktop.ts`).
+2. The app shows a minimal centred screen: logo, title, one **Continue in browser** button (`apps/web/src/components/auth/DesktopSignIn.tsx`).
+3. The button starts a PKCE flow in the app (the verifier stays in the app) and opens `/auth/desktop/sign-in?challenge=…` in the browser, where the user picks Google, LinkedIn or email (`BrowserSignIn.tsx`, `lib/desktop-signin.ts`).
+4. Supabase sends the browser to `https://applyspace.app/auth/desktop`, which asks the browser to open Apply (`applyspace://auth/callback?code=…`). The app keeps the one-time code (`src-tauri/src/auth.rs`), wakes the page, and `DesktopAuthBridge` exchanges it. The app lands on Home.
 
-Google refuses sign-in inside embedded web views, so the app signs in through the system browser, like the Electron app did:
+The browser never holds the session, and only the app that started the flow can finish it. Google refuses sign-in inside embedded web views, which is another reason the sign-in runs in the browser.
 
-`/login` → system browser → Supabase → `https://applyspace.app/auth/desktop` ("Open Apply" button) → `applyspace://auth/callback?code=…` → the app keeps the one-time code (`src-tauri/src/auth.rs`) and wakes the page → the page exchanges it (`DesktopAuthBridge`).
+The bridge is `window.apply`, injected on the app's origin only (`src-tauri/src/bridge.js`), with the same methods as the Electron preload. The hosted app may call the commands listed in `src-tauri/capabilities/default.json` and nothing else. Links to other sites open in the system browser.
 
-The bridge is `window.apply`, injected on the app's origin only (`src-tauri/src/bridge.js`), with the same methods as the Electron preload. The hosted app may call five commands and nothing else (`src-tauri/capabilities/default.json`). Links to other sites open in the system browser.
-
-Supabase redirect allow-list: `https://applyspace.app/auth/desktop` and `applyspace://auth/callback` (already there for the Electron app).
+Supabase: the redirect allow-list must contain `https://applyspace.app/auth/desktop` and `applyspace://auth/callback` (already there for the Electron app). Email sign-in also needs the Email provider enabled (magic link).
 
 Auth log: `~/Library/Logs/app.applyspace.macos/auth.log`, stage names only, never a code, token or URL.
 
