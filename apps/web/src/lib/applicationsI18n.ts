@@ -85,7 +85,7 @@ const en = {
   },
   form: {
     pageTitle: 'New application',
-    pageSubtitle: 'Add an application you sent outside Applyspace.',
+    pageSubtitle: 'Add an application you sent outside Apply.',
     fromOffer: 'Prefilled from the offer. Check the details, then add it.',
     back: 'Back to applications',
     open: 'New application',
@@ -196,7 +196,7 @@ const fr: typeof en = {
   },
   form: {
     pageTitle: 'Nouvelle candidature',
-    pageSubtitle: 'Ajoutez une candidature envoyée en dehors de Applyspace.',
+    pageSubtitle: 'Ajoutez une candidature envoyée en dehors d’Apply.',
     fromOffer: "Pré-remplie depuis l'offre. Vérifiez les détails, puis ajoutez-la.",
     back: 'Retour aux candidatures',
     open: 'Nouvelle candidature',

@@ -1,5 +1,5 @@
 /**
- * Seeds (or resets) the ApplySpace demo account in Supabase.
+ * Seeds (or resets) the Apply demo account in Supabase.
  *
  *   pnpm demo:seed                       dry run: prints the plan, touches nothing, no network call
  *   pnpm demo:seed --apply --confirm-project <ref> [--reset] [--create-user] [--files-only] [--anchor YYYY-MM-DD]
@@ -53,7 +53,7 @@ if (!projectRef) fail('NEXT_PUBLIC_SUPABASE_URL must look like https://<project-
 const PLACEHOLDER_USER = '00000000-0000-4000-8000-000000000000';
 const preview = buildDemoDataset({ anchor, userId: PLACEHOLDER_USER });
 
-console.log(`ApplySpace demo seed
+console.log(`Apply demo seed
   project   ${projectRef}
   demo user ${email}
   anchor    ${anchor}${anchor === DEFAULT_ANCHOR ? ' (same as the default of pnpm demo:sql)' : ''}

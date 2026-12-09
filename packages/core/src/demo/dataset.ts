@@ -225,7 +225,7 @@ function describeOffer(offer: OfferFixture, company: CompanyFixture, index: numb
     'Ce que nous proposons',
     ...pick(PERKS, index, 3).map((p) => `- ${p}`),
     '',
-    'Offre fictive créée pour la démonstration d’ApplySpace.',
+    'Offre fictive créée pour la démonstration d’Apply.',
   ];
   return lines.join('\n');
 }
@@ -402,7 +402,7 @@ export function buildDemoDataset({ anchor, userId }: BuildOptions): DemoDataset 
     if (d.file) {
       storagePath = `${u}/${d.file}`;
       const bytes = buildPlaceholderPdf(d.name, [
-        'Document fictif créé pour la démonstration d’ApplySpace.',
+        'Document fictif créé pour la démonstration d’Apply.',
         `Personne : ${PERSONA.firstName} ${PERSONA.lastName} (fictive).`,
         'Aucune donnée réelle.',
       ]);
