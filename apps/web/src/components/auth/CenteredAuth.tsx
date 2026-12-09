@@ -22,7 +22,7 @@ export function CenteredAuth({
       <div aria-hidden className="onboarding-wash" />
       <div className="relative z-10 flex w-full flex-col items-center">
         <ApplyMark className="h-9 w-auto" />
-        <h1 className="mt-10 font-display text-balance text-[clamp(2.5rem,5vw,4rem)] leading-[1.02] [letter-spacing:-0.09em]">
+        <h1 className="mt-10 font-display text-balance text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.05] [letter-spacing:-0.09em]">
           {lines.map((line) => (
             <span key={line} className="block">
               {line}

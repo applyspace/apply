@@ -26,7 +26,7 @@ export function BrowserSignIn() {
 
   if (!isValidChallenge(challenge) || !isSupabaseConfigured) {
     return (
-      <CenteredAuth title={t.auth.browserTitle} subtitle={t.auth.browserInvalid}>
+      <CenteredAuth title={t.auth.desktopTitle} subtitle={t.auth.browserInvalid}>
         {null}
       </CenteredAuth>
     );
@@ -56,7 +56,7 @@ export function BrowserSignIn() {
   }
 
   return (
-    <CenteredAuth title={t.auth.browserTitle} subtitle={t.auth.browserSubtitle}>
+    <CenteredAuth title={t.auth.desktopTitle} subtitle={t.auth.desktopSubtitle}>
       <Button variant="outline" className={OUTLINE} onClick={() => go('google')}>
         <GoogleIcon className="size-4 shrink-0" />
         {t.auth.signInWithGoogle}
