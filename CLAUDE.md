@@ -50,6 +50,13 @@ emoji(scope): message
 | 🚧 | `:construction:` | Work in progress |
 | 🔖 | `:bookmark:` | Release / version tag |
 
+**Mandatory wording rule (commits, PR titles, PR descriptions, code comments, docs):**
+
+- Describe the change in plain dev and product terms only: what changed and why, e.g. `💄(desktop): redesign the installer window`, `✨(web): redesign sign-in`.
+- Never name design references, inspirations or other products the change was modelled on (no "X-style", "like X's screen").
+- Never quote or paraphrase conversations, feedback or requests: no "founder asked", "per feedback", dates of discussions, screenshots or links that were shared as references.
+- Check every commit message and PR text against this rule before it is created or pushed.
+
 Examples:
 ```
 ✨(scraper): add HelloWork scraper

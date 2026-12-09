@@ -1,5 +1,5 @@
 /**
- * Mac app sign-in through the browser (founder, 9 Dec 2026, like Notion's "Continue in browser").
+ * Mac app sign-in through the browser ("Continue in browser").
  *
  * The app starts a PKCE flow, so the verifier stays in the app's own storage, and opens the browser on
  * `/auth/desktop/sign-in?challenge=...` with only the public code challenge. There the user picks Google,

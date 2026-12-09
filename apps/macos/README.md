@@ -4,7 +4,7 @@ A native macOS window on the hosted Apply app. Rust shell (Tauri 2) in `src-taur
 
 ## First launch and sign-in
 
-Like Notion's desktop app (founder, 9 Dec 2026):
+The sign-in runs in the system browser and comes back to the app:
 
 1. A local launcher page (`launcher/index.html`) opens `https://applyspace.app/login`, or says the Mac is offline. Signed out, the web proxy always sends the window there, never to the website (user agent token `ApplyDesktop/`, see `apps/web/src/lib/desktop.ts`).
 2. The app shows a minimal centred screen: logo, title, one **Continue in browser** button (`apps/web/src/components/auth/DesktopSignIn.tsx`).
@@ -45,7 +45,15 @@ Actions > **macOS release** > Run workflow builds `Apply_<version>_aarch64.dmg` 
 
 ### Signing and notarization (owner only)
 
-The build is ad-hoc signed (`signingIdentity: "-"`), so macOS asks for right-click > Open on first launch. Developer ID signing and notarization need the owner's Apple Developer account. Claude never handles these credentials.
+The build is ad-hoc signed (`signingIdentity: "-"`), so macOS blocks its first launch. Each newly downloaded build is blocked once.
+
+- **macOS 15 and later:** right-click > Open no longer works.
+  1. Click **Done** in the "Apply.app Not Opened" dialog.
+  2. Open System Settings > Privacy & Security and click **Open Anyway** next to the Apply.app line.
+  3. Confirm, then open the app again.
+- **macOS 14 and earlier:** right-click > Open is enough.
+
+Developer ID signing and notarization remove this step. They need the owner's Apple Developer account.
 
 1. In the Apple Developer account, create a **Developer ID Application** certificate and export it as a `.p12`.
 2. In GitHub (Settings > Secrets and variables > Actions > Secrets), add `APPLE_CERTIFICATE` (the `.p12` in base64), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY` (e.g. `Developer ID Application: Name (TEAMID)`), and for notarization `APPLE_ID`, `APPLE_PASSWORD` (an app-specific password) and `APPLE_TEAM_ID`.
@@ -53,10 +61,14 @@ The build is ad-hoc signed (`signingIdentity: "-"`), so macOS asks for right-cli
 
 ## Relation to the Electron app
 
-`apps/desktop` (Electron) still exists and registers the same `applyspace://` scheme. Install only one of the two on a Mac, or macOS may hand the sign-in link to the other one. Once this app is validated, `apps/desktop` and its workflow can be removed.
+`apps/desktop` (Electron) still exists and registers the same `applyspace://` scheme. Its packaged app claims the scheme each time it launches. A dev run claims it only with `APPLY_ELECTRON_DEEPLINK=1`. Install only one of the two on a Mac, or macOS may hand the sign-in link to the other one. Once this app is validated, `apps/desktop` and its workflow can be removed.
 
 ## Not yet
 
 - Auto-update (needs signing first).
 - Intel Macs (add the `x86_64-apple-darwin` target when someone needs it).
 - Links with `target="_blank"` inside the app do nothing yet: use `window.apply.openExternal`.
+
+## Installer window
+
+The .dmg opens on a 660 x 420 window, the pastel wash with a light grain, Apply.app on the left, a wavy plum (#3D012D) arrow that fades in, Applications on the right, and "Drag Apply to Applications" in Geist Mono below. The background is `src-tauri/dmg-background.jpg`, set under `bundle.macOS.dmg` in `tauri.conf.json`. Icons and text are placed so that the content is centred when Finder shows its status bar and path bar; with Finder's default settings it sits slightly higher.

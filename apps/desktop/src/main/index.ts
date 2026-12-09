@@ -31,9 +31,13 @@ let nextServer: NextServer | null = null;
 // system browser after Google/LinkedIn sign-in. Only the validated one-time code
 // is forwarded to the renderer, which finishes the Supabase PKCE exchange.
 // -----------------------------------------------------------------------------
-// Dev (`electron dist/main/index.js`) must register the script path too.
+// Dev (`electron dist/main/index.js`) must register the script path too. The Tauri app (apps/macos)
+// replaces this one and uses the same scheme, so a dev run only claims it when asked
+// (APPLY_ELECTRON_DEEPLINK=1); otherwise the bare Electron binary steals the sign-in link from Apply.app.
 if (process.defaultApp && process.argv[1]) {
-  app.setAsDefaultProtocolClient(AUTH_SCHEME, process.execPath, [path.resolve(process.argv[1])]);
+  if (process.env.APPLY_ELECTRON_DEEPLINK === '1') {
+    app.setAsDefaultProtocolClient(AUTH_SCHEME, process.execPath, [path.resolve(process.argv[1])]);
+  }
 } else {
   app.setAsDefaultProtocolClient(AUTH_SCHEME);
 }
