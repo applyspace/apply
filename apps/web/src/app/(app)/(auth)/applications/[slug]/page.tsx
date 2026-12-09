@@ -7,7 +7,7 @@ const STATUS_LABEL: Record<string, string> = {
   interviewing: 'Interviewing',
   accepted: 'Offer received',
   rejected: 'Rejected',
-  ghosted: 'Rejected',
+  ghosted: 'Waiting for answer',
   withdrawn: 'Withdrawn',
 };
 

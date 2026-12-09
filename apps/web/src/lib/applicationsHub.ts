@@ -15,22 +15,25 @@ import { entrySlug } from './slug.ts';
 
 /**
  * Statuses shown in the app. 'ghosted' stays valid in the database but is shown
- * as rejected: no answer counts as a no (see `hubStatus`).
+ * as waiting: no answer yet (see `hubStatus`).
  */
 export const HUB_STATUSES: readonly ApplicationStatus[] = [
   'waiting',
   'interviewing',
   'accepted',
   'withdrawn',
-  // Last: on the Board, rejected applications sit apart, under the columns.
+  // Last two: on the Board they sit apart, in the bin under the columns.
   'rejected',
 ];
 
 /** Statuses that count as finished: the application no longer needs action. */
 export const CLOSED_STATUSES: readonly ApplicationStatus[] = ['rejected', 'ghosted', 'withdrawn'];
 
-/** Status as the app shows it: an application without an answer is shown as rejected. */
-export const hubStatus = (status: ApplicationStatus): ApplicationStatus => (status === 'ghosted' ? 'rejected' : status);
+/** Status as the app shows it: an application without an answer is still waiting. */
+export const hubStatus = (status: ApplicationStatus): ApplicationStatus => (status === 'ghosted' ? 'waiting' : status);
+
+/** Statuses kept in the Board's bin, under the columns. */
+export const BIN_STATUSES: readonly ApplicationStatus[] = ['withdrawn', 'rejected'];
 
 export const isClosed = (status: ApplicationStatus) => CLOSED_STATUSES.includes(status);
 

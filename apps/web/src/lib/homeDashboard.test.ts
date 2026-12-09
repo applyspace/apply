@@ -50,6 +50,8 @@ test('follow-ups: close deadlines first, then the longest waits; closed and rece
     list.map((f) => [f.companyName, f.reason, f.days]),
     [
       ['Tandem', 'deadline', 3],
+      // Ghosted in the data, shown as still waiting.
+      ['Pollen', 'stale', 45],
       ['Kite Mobility', 'stale', 25],
       ['Paperplane', 'stale', 18],
     ],
@@ -103,11 +105,11 @@ test('the dashboard model of the demo has every widget filled', () => {
   assert.equal(d.firstName, 'Camille');
   assert.equal(d.totals.applications, 11);
   assert.equal(d.statusCounts.waiting + d.statusCounts.interviewing, d.totals.active);
-  assert.deepEqual(d.statusCounts, { waiting: 4, interviewing: 3, accepted: 1, rejected: 2, withdrawn: 1 });
+  assert.deepEqual(d.statusCounts, { waiting: 5, interviewing: 3, accepted: 1, rejected: 1, withdrawn: 1 });
   // interviewing (3) + accepted + rejected; Brume and Atlas also had interviews.
   assert.equal(d.totals.answers, 5);
   assert.equal(d.totals.upcomingInterviews, 3);
-  assert.equal(d.followUpCount, 3);
+  assert.equal(d.followUpCount, 4);
   assert.ok(d.offers.length <= 4 && d.totals.newOffers >= d.offers.length);
 });
 

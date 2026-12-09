@@ -17,6 +17,11 @@ const en = {
   layoutSoon: 'Coming soon',
   layoutLabel: 'Layout',
   search: 'Search company, title or place',
+  searchShort: 'Search',
+  clearSearch: 'Clear search',
+  filter: 'Filter',
+  filterStatus: 'Status',
+  bin: 'Rejected or withdrawn',
   needsAttention: 'Needs attention',
   clearFilters: 'Clear filters',
   statuses: {
@@ -123,6 +128,11 @@ const fr: typeof en = {
   layoutSoon: 'Bientôt disponible',
   layoutLabel: 'Affichage',
   search: 'Rechercher une entreprise, un poste ou un lieu',
+  searchShort: 'Rechercher',
+  clearSearch: 'Effacer la recherche',
+  filter: 'Filtrer',
+  filterStatus: 'Statut',
+  bin: 'Refusées ou retirées',
   needsAttention: 'À relancer',
   clearFilters: 'Effacer les filtres',
   statuses: {

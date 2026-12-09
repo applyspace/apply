@@ -4,14 +4,14 @@ import { useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDown01Icon } from '@hugeicons/core-free-icons';
 import type { ApplicationStatus } from '@apply/core/applications';
-import { HUB_STATUSES, byStatus, countByStatus, type HubApplication } from '@/lib/applicationsHub';
+import { BIN_STATUSES, HUB_STATUSES, byStatus, countByStatus, type HubApplication } from '@/lib/applicationsHub';
 import { useHubT } from '@/lib/applicationsI18n';
 import { cn } from '@/lib/utils';
 import { ApplicationCard } from './ApplicationCard';
 import { StatusIcon } from './StatusIcon';
 
-/** Board columns; rejected applications sit apart, in the bin under them. */
-const COLUMNS = HUB_STATUSES.filter((s) => s !== 'rejected');
+/** Board columns; rejected and withdrawn applications sit apart, in the bin under them. */
+const COLUMNS = HUB_STATUSES.filter((s) => !BIN_STATUSES.includes(s));
 
 /** Drop target props for one status: highlights while a card is over it, moves the card on drop. */
 function useDrop(applications: HubApplication[], onMove: (id: string, status: ApplicationStatus) => void) {
@@ -28,14 +28,16 @@ function useDrop(applications: HubApplication[], onMove: (id: string, status: Ap
       setOver(null);
       const id = e.dataTransfer.getData('text/plain');
       const dropped = applications.find((a) => a.id === id);
-      if (dropped && dropped.status !== s) onMove(id, s);
+      // Moving within the bin changes nothing.
+      const withinBin = s === 'rejected' && BIN_STATUSES.includes(dropped?.status ?? 'waiting');
+      if (dropped && dropped.status !== s && !withinBin) onMove(id, s);
     },
   });
   return { over, props };
 }
 
 /**
- * One column per status, the rejected ones in a bin at the bottom (folded by default). Cards move by drag and
+ * One column per open status, the rejected and withdrawn ones in a bin at the bottom (folded by default). Cards move by drag and
  * drop (desktop) or by their menu (everywhere).
  */
 export function BoardLayout({
@@ -54,7 +56,9 @@ export function BoardLayout({
   const [binOpen, setBinOpen] = useState(false);
   const { over, props } = useDrop(applications, onMove);
   const counts = countByStatus(applications);
-  const rejected = byStatus(applications, 'rejected');
+  const binned = applications
+    .filter((a) => BIN_STATUSES.includes(a.status))
+    .sort((x, y) => y.appliedAt.localeCompare(x.appliedAt));
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -116,9 +120,9 @@ export function BoardLayout({
         })}
       </div>
 
-      {/* The bin: rejected applications, under the columns. Drop a card on it to reject it. */}
+      {/* The bin: rejected and withdrawn applications, under the columns. Drop a card on it to reject it. */}
       <section
-        aria-label={t.statuses.rejected}
+        aria-label={t.bin}
         {...props('rejected')}
         className={cn(
           'shrink-0 rounded-xl bg-stone-50 p-1.5 ring-1 ring-stone-900/[0.04] transition-[box-shadow,background-color] duration-150',
@@ -132,11 +136,11 @@ export function BoardLayout({
           className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
         >
           <StatusIcon status="rejected" />
-          <h2 className="text-[13px] font-medium text-foreground">{t.statuses.rejected}</h2>
+          <h2 className="text-[13px] font-medium text-foreground">{t.bin}</h2>
           <span className="rounded-md bg-background px-1.5 text-[11px] tabular-nums text-muted-foreground ring-1 ring-stone-900/[0.06]">
-            {rejected.length}
+            {binned.length}
           </span>
-          {rejected.length > 0 && (
+          {binned.length > 0 && (
             <HugeiconsIcon
               icon={ArrowDown01Icon}
               size={14}
@@ -144,9 +148,9 @@ export function BoardLayout({
             />
           )}
         </button>
-        {binOpen && rejected.length > 0 && (
+        {binOpen && binned.length > 0 && (
           <div className="mt-1.5 grid grid-cols-1 gap-2 p-0.5 opacity-80 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {rejected.map((a) => (
+            {binned.map((a) => (
               <ApplicationCard key={a.id} application={a} now={now} onOpen={onOpen} onMove={onMove} />
             ))}
           </div>
