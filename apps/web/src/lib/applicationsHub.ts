@@ -60,6 +60,9 @@ export interface HubApplication {
   notes: string | null;
   /** Soonest interview that is scheduled and not completed yet. */
   nextInterviewAt: string | null;
+  /** Posted salary of the offer, yearly in euros, when known. */
+  salaryMinEur?: number | null;
+  salaryMaxEur?: number | null;
   interviews: HubInterview[];
 }
 
@@ -104,6 +107,8 @@ export function toHubApplications(
       respondedAt: a.respondedAt ?? null,
       notes: blankToNull(a.notes),
       nextInterviewAt: upcoming?.scheduledAt ?? null,
+      salaryMinEur: a.offer?.salaryMinEur ?? null,
+      salaryMaxEur: a.offer?.salaryMaxEur ?? null,
       interviews: list,
     };
   });
@@ -169,4 +174,12 @@ export function countByStatus(apps: HubApplication[]): Record<ApplicationStatus,
   const counts = Object.fromEntries(HUB_STATUSES.map((s) => [s, 0])) as Record<ApplicationStatus, number>;
   for (const a of apps) counts[a.status] += 1;
   return counts;
+}
+
+/** "€45-55k", "€60k" or null: the offer's posted range, short. */
+export function formatSalary(min: number | null | undefined, max: number | null | undefined): string | null {
+  const k = (n: number) => `${Math.round(n / 1000)}k`;
+  if (min && max && Math.round(min / 1000) !== Math.round(max / 1000)) return `€${Math.round(min / 1000)}-${k(max)}`;
+  const one = min || max;
+  return one ? `€${k(one)}` : null;
 }

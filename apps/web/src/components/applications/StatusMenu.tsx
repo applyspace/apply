@@ -44,13 +44,18 @@ export function StatusMenu({
       ) : (
         <DropdownMenuTrigger
           className={cn(
-            'inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
+            'group/badge inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
             STATUS_TONE[status].badge,
             className,
           )}
         >
+          <span aria-hidden className={cn('size-1.5 rounded-full', STATUS_TONE[status].dot)} />
           {t.statuses[status]}
-          <HugeiconsIcon icon={ArrowDown01Icon} size={12} />
+          <HugeiconsIcon
+            icon={ArrowDown01Icon}
+            size={12}
+            className="-ml-0.5 opacity-0 transition-opacity group-hover/badge:opacity-70 group-focus-visible/badge:opacity-70 group-data-popup-open/badge:opacity-70"
+          />
         </DropdownMenuTrigger>
       )}
       <DropdownMenuContent align="end" className="min-w-52">

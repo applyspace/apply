@@ -66,10 +66,10 @@ const en = {
   chooseColumns: 'Show columns',
   columnNames: {
     company: 'Company',
-    title: 'Title',
+    title: 'Role',
     status: 'Status',
     applied: 'Applied',
-    location: 'Location',
+    location: 'Place',
     nextStep: 'Next step',
     link: 'Link',
   },

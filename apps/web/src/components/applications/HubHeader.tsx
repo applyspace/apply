@@ -1,7 +1,8 @@
 'use client';
 
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import { KanbanIcon, Table01Icon, ChartGanttIcon, MapPinpoint01Icon, Search01Icon } from '@hugeicons/core-free-icons';
+import { KanbanIcon, MapsLocation01Icon, Search01Icon } from '@hugeicons/core-free-icons';
+import { motion } from 'motion/react';
 import type { ApplicationStatus } from '@apply/core/applications';
 import { Input } from '@/components/ui/input';
 import { HUB_LAYOUTS, HUB_STATUSES, type HubFilters, type HubLayout } from '@/lib/applicationsHub';
@@ -9,12 +10,26 @@ import { useHubT } from '@/lib/applicationsI18n';
 import { cn } from '@/lib/utils';
 import { STATUS_TONE } from './statusTone';
 
+const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
+
+/** A table: a frame, a header row and a first column. */
+const TableGridIcon: IconSvgElement = [
+  ['rect', { x: '3', y: '4', width: '18', height: '16', rx: '3', ...stroke, key: '0' }],
+  ['path', { d: 'M3 9.5H21M3 14.75H21M9 9.5V20', ...stroke, key: '1' }],
+];
+
+/** A timeline: three staggered bars, one under the other. */
+const TimelineBarsIcon: IconSvgElement = [['path', { d: 'M4 6.5H13M8 12H18M11 17.5H20', ...stroke, strokeWidth: '2.5', key: '0' }]];
+
 const LAYOUT_ICON: Record<HubLayout, IconSvgElement> = {
   board: KanbanIcon,
-  table: Table01Icon,
-  timeline: ChartGanttIcon,
-  map: MapPinpoint01Icon,
+  table: TableGridIcon,
+  timeline: TimelineBarsIcon,
+  map: MapsLocation01Icon,
 };
+
+/** Soft chip look shared by the view switch and the filters: a white chip on a light grey track. */
+const CHIP_ON = 'bg-background text-foreground shadow-[0_1px_3px_rgb(28_25_23/0.1)] ring-1 ring-stone-900/[0.06]';
 
 /** Title, plan meter, layout switcher, search and status chips: shared by every layout. */
 export function HubHeader({
@@ -67,25 +82,41 @@ export function HubHeader({
         </div>
 
         <div className="flex items-center gap-3">
-          <div role="group" aria-label={t.layoutLabel} className="flex items-center gap-0.5 rounded-full border bg-background p-0.5">
+          <div
+            role="group"
+            aria-label={t.layoutLabel}
+            className="flex items-center gap-1 rounded-full bg-stone-100/80 p-0.5 ring-1 ring-stone-900/[0.04]"
+          >
             {HUB_LAYOUTS.map((l) => {
               const available = availableLayouts.includes(l);
+              const on = layout === l;
               return (
                 <button
                   key={l}
                   type="button"
                   disabled={!available}
-                  aria-pressed={layout === l}
+                  aria-pressed={on}
                   title={available ? t.layouts[l] : `${t.layouts[l]} - ${t.layoutSoon}`}
                   onClick={() => onLayoutChange(l)}
                   className={cn(
-                    'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-40',
-                    layout === l ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                    'relative inline-flex h-8 items-center rounded-full px-3 text-[13px] font-medium outline-none transition-colors duration-200 focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-40',
+                    on ? 'text-foreground' : 'text-stone-600 hover:text-foreground',
                   )}
                 >
-                  <HugeiconsIcon icon={LAYOUT_ICON[l]} size={15} />
-                  <span className="hidden sm:inline">{t.layouts[l]}</span>
-                  <span className="sr-only sm:hidden">{t.layouts[l]}</span>
+                  {/* The white chip slides to the selected view. */}
+                  {on && (
+                    <motion.span
+                      aria-hidden
+                      layoutId="hub-layout-pill"
+                      transition={{ type: 'spring', bounce: 0.18, duration: 0.45 }}
+                      className={cn('absolute inset-0 rounded-full', CHIP_ON)}
+                    />
+                  )}
+                  <span className="relative inline-flex items-center gap-1.5">
+                    <HugeiconsIcon icon={LAYOUT_ICON[l]} size={15} strokeWidth={1.8} />
+                    <span className="hidden sm:inline">{t.layouts[l]}</span>
+                    <span className="sr-only sm:hidden">{t.layouts[l]}</span>
+                  </span>
                 </button>
               );
             })}
@@ -106,7 +137,7 @@ export function HubHeader({
             onChange={(e) => onFiltersChange({ ...filters, query: e.target.value })}
             placeholder={t.search}
             aria-label={t.search}
-            className="pl-9"
+            className="h-8 rounded-full border-transparent bg-stone-100/80 pl-9 text-[13px] shadow-none"
           />
         </div>
         {HUB_STATUSES.map((s) => (
@@ -116,10 +147,8 @@ export function HubHeader({
             aria-pressed={filters.statuses.includes(s)}
             onClick={() => toggleStatus(s)}
             className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
-              filters.statuses.includes(s)
-                ? 'border-transparent bg-primary text-primary-foreground'
-                : 'bg-background text-muted-foreground hover:text-foreground',
+              'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors',
+              filters.statuses.includes(s) ? CHIP_ON : 'bg-stone-100/80 text-stone-600 hover:text-foreground',
             )}
           >
             <span className={cn('size-1.5 rounded-full', STATUS_TONE[s].dot)} />
@@ -132,10 +161,8 @@ export function HubHeader({
           aria-pressed={filters.attention}
           onClick={() => onFiltersChange({ ...filters, attention: !filters.attention })}
           className={cn(
-            'inline-flex h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors',
-            filters.attention
-              ? 'border-transparent bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
-              : 'bg-background text-muted-foreground hover:text-foreground',
+            'inline-flex h-8 items-center rounded-full px-3 text-xs font-medium transition-colors',
+            filters.attention ? 'bg-amber-100 text-amber-800' : 'bg-stone-100/80 text-stone-600 hover:text-foreground',
           )}
         >
           {t.needsAttention}

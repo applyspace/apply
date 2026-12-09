@@ -37,8 +37,8 @@ export function BoardLayout({
             aria-selected={active === s}
             onClick={() => setActive(s)}
             className={cn(
-              'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors',
-              active === s ? 'border-transparent bg-primary text-primary-foreground' : 'bg-background text-muted-foreground',
+              'inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium ring-1 ring-inset transition-colors',
+              active === s ? 'bg-background text-foreground shadow-sm ring-stone-300' : 'bg-stone-100 text-stone-600 ring-transparent',
             )}
           >
             {t.statusesShort[s]}
@@ -68,20 +68,22 @@ export function BoardLayout({
                 if (dropped && dropped.status !== s) onMove(id, s);
               }}
               className={cn(
-                'min-w-0 flex-col rounded-2xl bg-muted/50 p-2 md:flex md:w-72 md:shrink-0',
+                'min-w-0 flex-col rounded-xl bg-stone-50 p-1.5 ring-1 ring-stone-900/[0.04] transition-[box-shadow,background-color] duration-150 md:flex md:w-72 md:shrink-0',
                 active === s ? 'flex w-full' : 'hidden',
                 isClosed(s) && 'opacity-90',
-                dragOver === s && 'ring-2 ring-ring/40',
+                dragOver === s && 'bg-brand-50 ring-2 ring-brand-300',
               )}
             >
-              <header className="flex items-center gap-2 px-2 py-1.5">
-                <span className={cn('size-2 rounded-full', STATUS_TONE[s].dot)} />
-                <h2 className="text-sm font-medium text-foreground">{t.statuses[s]}</h2>
-                <span className="text-xs tabular-nums text-muted-foreground">{counts[s]}</span>
+              <header className="flex items-center gap-2 px-2 pt-1 pb-2">
+                <span aria-hidden className={cn('size-2 rounded-full', STATUS_TONE[s].dot)} />
+                <h2 className="truncate text-[13px] font-medium text-foreground">{t.statuses[s]}</h2>
+                <span className="ml-auto rounded-md bg-background px-1.5 text-[11px] tabular-nums text-muted-foreground ring-1 ring-stone-900/[0.06]">
+                  {counts[s]}
+                </span>
               </header>
               <div className="flex flex-col gap-2 overflow-y-auto p-0.5">
                 {items.length === 0 ? (
-                  <p className="rounded-xl border border-dashed px-3 py-6 text-center text-xs text-muted-foreground">
+                  <p className="rounded-xl border border-dashed border-stone-300 px-3 py-6 text-center text-xs text-muted-foreground">
                     {t.emptyColumn}
                   </p>
                 ) : (
