@@ -226,6 +226,11 @@ export type StepState = 'done' | 'next' | 'later';
  */
 export type FileApp = 'notion' | 'docs' | 'slides' | 'pdf';
 
+/** Someone met in a round: one portrait, or several stacked for a group. Photos live in public/site/people. */
+export type Person = { name: string; role: string; photos: string[] };
+
+const photo = (slug: string) => `/site/people/${slug}.webp`;
+
 export type InterviewStep = {
   id: string;
   /** Interview stage, as in the product (HR, Manager, Design case, Team fit, Final). */
@@ -236,7 +241,11 @@ export type InterviewStep = {
   time?: string;
   when?: string;
   format: string;
-  people: { name: string; role: string }[];
+  /**
+   * The people met in the round, each with a portrait (founder, 9 Dec 2026: real photos, names that reflect the
+   * diversity of a Bay Area team and fit each face). A team shows several faces stacked.
+   */
+  people: Person[];
   prep: string[];
   questions: string[];
   /** How it went, for past rounds. */
@@ -258,7 +267,7 @@ export const STEPS: InterviewStep[] = [
     on: '2026-09-23',
     time: '10:00',
     format: 'Video call, 30 min',
-    people: [{ name: 'Maya Chen', role: 'Talent partner' }],
+    people: [{ name: 'Camila Reyes', role: 'Talent partner', photos: [photo('camila-reyes')] }],
     prep: ['Two-minute pitch of my path', 'Salary range: $165-185k', 'Notice period: two weeks'],
     questions: ['How is the design team organised?', 'What does hybrid mean in practice?'],
     files: [
@@ -274,7 +283,7 @@ export const STEPS: InterviewStep[] = [
     on: '2026-10-01',
     time: '16:30',
     format: 'On site, 45 min',
-    people: [{ name: 'Daniel Brooks', role: 'Head of Design' }],
+    people: [{ name: 'Kofi Mensah', role: 'Head of Design', photos: [photo('kofi-mensah')] }],
     prep: ['Walk through the Atelier Brume booking redesign', 'One project that failed, and what changed', 'Read their latest release notes'],
     questions: ['What would success look like after six months?', 'How do designers and engineers decide together?'],
     files: [
@@ -291,8 +300,8 @@ export const STEPS: InterviewStep[] = [
     time: '14:00',
     format: 'On site, 1 h, presentation',
     people: [
-      { name: 'Daniel Brooks', role: 'Head of Design' },
-      { name: 'Priya Nair', role: 'Product manager' },
+      { name: 'Kofi Mensah', role: 'Head of Design', photos: [photo('kofi-mensah')] },
+      { name: 'Mai Nguyen', role: 'Product manager', photos: [photo('mai-nguyen')] },
     ],
     prep: ['Rehearse the case in 20 minutes', 'Bring two process artefacts', 'Name one trade-off I would revisit'],
     questions: ['Which metric do you watch for onboarding?', 'Who owns the design system today?'],
@@ -308,7 +317,7 @@ export const STEPS: InterviewStep[] = [
     state: 'later',
     when: 'To be scheduled',
     format: 'Lunch with the team',
-    people: [{ name: 'Product team', role: 'Designers and engineers' }],
+    people: [{ name: 'Product team', role: 'Designers and engineers', photos: [photo('team-1'), photo('team-2'), photo('team-3')] }],
     prep: ['Ask how critiques run', 'Note what they enjoy in the week'],
     questions: ['What is a typical week like?'],
     files: [],
@@ -319,7 +328,7 @@ export const STEPS: InterviewStep[] = [
     state: 'later',
     when: 'To be scheduled',
     format: 'Video call, 30 min',
-    people: [{ name: 'Rachel Kim', role: 'Design Director' }],
+    people: [{ name: 'Amara Okafor', role: 'Design Director', photos: [photo('amara-okafor')] }],
     prep: ['Why Airbnb, in three sentences'],
     questions: ['Where do you want the product to be in two years?'],
     files: [{ name: 'Offer comparison', app: 'notion' }],

@@ -36,16 +36,6 @@ const MARKER_TONE: Record<InterviewStep['state'], string> = {
   next: 'bg-brand-100 text-stone-950 ring-brand-600/20',
   later: 'bg-stone-100 text-stone-500 ring-stone-900/[0.06]',
 };
-const AVATAR_TINTS = ['bg-[#fde7d9] text-[#8a3b12]', 'bg-[#e3ecfb] text-[#1d4290]', 'bg-[#e6f4ea] text-[#1f6a3a]', 'bg-brand-100 text-stone-950'];
-
-const initials = (name: string) =>
-  name
-    .split(' ')
-    .map((w) => w[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-
 /** Each block of the round panel rises in, one after the other, when the round changes (CSS, motion-safe only). */
 const rise = (i: number): React.CSSProperties => ({ animationDelay: `${i * 70}ms` });
 
@@ -148,10 +138,14 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, wide = 
                 <div className="interview-rise rounded-xl border border-stone-200 bg-white p-4" style={rise(1)}>
                   <p className="text-xs font-medium text-stone-500">{step.state === 'done' ? 'You met' : 'You’ll meet'}</p>
                   <ul className="mt-3 flex list-none flex-col gap-2.5">
-                    {step.people.map((p, i) => (
+                    {step.people.map((p) => (
                       <li key={p.name} className="flex items-center gap-3">
-                        <span aria-hidden className={cn('flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold', AVATAR_TINTS[(state.step + i) % AVATAR_TINTS.length])}>
-                          {initials(p.name)}
+                        {/* Portraits (founder, 9 Dec 2026): one face per person, a few stacked faces for a team. */}
+                        <span aria-hidden className="flex shrink-0 -space-x-2.5">
+                          {p.photos.map((src) => (
+                            // eslint-disable-next-line @next/next/no-img-element -- tiny static demo portraits
+                            <img key={src} src={src} alt="" width={32} height={32} loading="lazy" decoding="async" draggable={false} className="size-8 rounded-full bg-stone-100 object-cover ring-2 ring-white" />
+                          ))}
                         </span>
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-medium text-stone-950">{p.name}</span>
