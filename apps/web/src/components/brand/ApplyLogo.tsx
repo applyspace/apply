@@ -27,3 +27,12 @@ export function ApplyLogo({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** The plume alone (the pictogram), cropped from the same file. Used where the wordmark would repeat the title. */
+export function ApplyMark({ className }: { className?: string }) {
+  return (
+    <svg role="img" aria-label="Apply" viewBox="0.5 4.9 23 15" fill="none" className={className}>
+      <path d={PLUME} fill="#3D012D" />
+    </svg>
+  );
+}
