@@ -7,11 +7,13 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import {
   Add01Icon,
   Home01Icon,
+  InboxIcon,
   JobSearchIcon,
   KanbanIcon,
   Menu01Icon,
   Mic01Icon,
   PencilEdit02Icon,
+  Search01Icon,
   SidebarLeftIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
@@ -210,6 +212,10 @@ interface SidebarDataProps {
   lastName: string;
   /** Account plan, or null when nobody is signed in (demo, desktop). */
   plan: AccountPlan | null;
+  /** Opens the search (Cmd/Ctrl+K). */
+  onOpenSearch: () => void;
+  /** Opens the inbox (product updates for now). */
+  onOpenInbox: () => void;
 }
 
 function SidebarBody({
@@ -223,6 +229,8 @@ function SidebarBody({
   firstName,
   lastName,
   plan,
+  onOpenSearch,
+  onOpenInbox,
 }: SidebarDataProps & {
   collapsed: boolean;
   /** Called after any navigation, so the mobile sheet can close. */
@@ -275,15 +283,43 @@ function SidebarBody({
             <ApplyLogo className="h-5 w-auto" />
           </Link>
         )}
-        {canCreate && (
+        <span className={cn('flex', collapsed ? 'flex-col items-center gap-0.5' : 'items-center')}>
           <SideIconButton
-            icon={PencilEdit02Icon}
-            label={t.home.newApplication}
-            href="/applications?new=1"
-            onClick={onNavigate}
+            icon={InboxIcon}
+            label={t.menu.whatsNew}
+            onClick={() => {
+              onNavigate?.();
+              onOpenInbox();
+            }}
           />
+          {canCreate && (
+            <SideIconButton
+              icon={PencilEdit02Icon}
+              label={t.home.newApplication}
+              href="/applications?new=1"
+              onClick={onNavigate}
+            />
+          )}
+        </span>
+        {collapsed && (
+          <SideIconButton icon={Search01Icon} label={t.sidebar.search} onClick={onOpenSearch} shortcut="⌘K" />
         )}
       </div>
+
+      {!collapsed && (
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate?.();
+            onOpenSearch();
+          }}
+          className="mx-3 mt-2 flex h-8 shrink-0 items-center gap-2 rounded-lg bg-background px-2 text-left text-[13px] text-muted-foreground ring-1 ring-sidebar-border outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+        >
+          <HugeiconsIcon icon={Search01Icon} size={15} className="shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1 truncate">{t.sidebar.search}</span>
+          <kbd className="rounded-md bg-muted px-1.5 font-sans text-[11px] leading-[18px] font-medium">⌘K</kbd>
+        </button>
+      )}
 
       <nav aria-label={t.sidebar.navLabel} className="mt-4 flex min-h-0 flex-1 flex-col">
         <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-2">

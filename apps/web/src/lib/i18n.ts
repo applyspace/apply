@@ -53,6 +53,13 @@ export const translations = {
       getApps: 'Get apps & extensions',
       learnMore: 'Learn more',
       logOut: 'Log out',
+      search: 'Search or ask',
+      palette: {
+        title: 'Search',
+        placeholder: 'Search pages, searches, applications, interviews',
+        pages: 'Pages',
+        empty: 'No results',
+      },
     },
     auth: {
       title: 'Welcome to Apply',
@@ -404,6 +411,13 @@ export const translations = {
       getApps: 'Applications et extensions',
       learnMore: 'En savoir plus',
       logOut: 'Se déconnecter',
+      search: 'Rechercher ou demander',
+      palette: {
+        title: 'Recherche',
+        placeholder: 'Pages, recherches, candidatures, entretiens',
+        pages: 'Pages',
+        empty: 'Aucun résultat',
+      },
     },
     auth: {
       title: 'Bienvenue sur Apply',
