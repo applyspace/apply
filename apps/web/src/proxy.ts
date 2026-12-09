@@ -113,5 +113,6 @@ function siteResponse(
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif)$).*)'],
+  // `ingest` is the PostHog proxy (next.config.ts rewrites): no session, no site routing.
+  matcher: ['/((?!_next/static|_next/image|ingest/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif)$).*)'],
 };

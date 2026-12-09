@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '@/site/lib/cn';
+import { track } from '@/site/lib/track';
 
 export type Billing = 'monthly' | 'quarterly';
 
@@ -46,7 +47,10 @@ export function BillingToggle({ saving = 0 }: { saving?: number }) {
           type="button"
           role="radio"
           aria-checked={billing === o.key}
-          onClick={() => setBilling(o.key)}
+          onClick={() => {
+            if (billing !== o.key) track('pricing_period_changed', { period: o.key });
+            setBilling(o.key);
+          }}
           className={cn('relative inline-flex h-9 items-center rounded-full px-4 font-mono text-[13px] font-medium transition-colors', billing === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-700 hover:text-stone-950')}
         >
           {o.label}

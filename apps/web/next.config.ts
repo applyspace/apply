@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 import { withVercelToolbar } from '@vercel/toolbar/plugins/next';
+import { posthogRoute } from './src/lib/posthogHost';
 
 // The desktop app (.dmg) ships this Next app without the public website: `pnpm build:desktop`
 // sets APPLY_DESKTOP_BUILD=1, so the website's files (`*.site.tsx` / `*.site.ts` under
@@ -50,6 +51,8 @@ const nextConfig: NextConfig = {
   // Offers page there. The main domain and previews have no demo route.
   async rewrites() {
     return [
+      // PostHog through our own origin (see src/lib/posthogHost.ts).
+      ...posthogRoute(process.env.NEXT_PUBLIC_POSTHOG_HOST).rewrites,
       {
         source: '/demo',
         has: [{ type: 'host', value: 'demo\\..+' }],

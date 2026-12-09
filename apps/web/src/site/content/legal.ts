@@ -26,7 +26,7 @@ export const privacyPolicy: LegalDoc = {
         'Your account: your name and email address, and the Google or LinkedIn account you sign in with.',
         'What you add to Apply: your profile, resume, experiences and documents, your search criteria, the offers you save, your applications and your interview notes.',
         'Technical data: your IP address, browser and the pages requested, kept in our host’s logs for security.',
-        'Website audience, only if you accept: pages viewed and buttons clicked. No advertising, no session recording.',
+        'Website audience, only if you accept: pages viewed, time spent and how far you scroll, sections seen, and buttons clicked. No advertising, no session recording.',
       ],
     },
     {

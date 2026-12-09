@@ -1,4 +1,5 @@
 import posthog from 'posthog-js';
+import { posthogRoute } from '@/lib/posthogHost';
 
 /**
  * PostHog for the product (web and desktop), initialised once when the app's Providers module loads, before
@@ -19,8 +20,10 @@ function init() {
     }
     return;
   }
+  const route = posthogRoute(host);
   posthog.init(projectToken, {
-    api_host: host,
+    api_host: route.apiHost,
+    ui_host: route.uiHost,
     defaults: '2026-05-30',
     // Opt-in: nothing is captured (events, pageviews, exceptions, identify) until the user accepts.
     opt_out_capturing_by_default: true,
