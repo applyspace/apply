@@ -49,6 +49,11 @@ const nextConfig: NextConfig = {
 
   // The public demo lives on `demo.*` (demo.applyspace.app): `/demo` serves the
   // Offers page there. The main domain and previews have no demo route.
+  // PostHog calls end with a slash (`/ingest/e/`, `/ingest/s/`): no redirect to the slashless URL, or every event
+  // and replay chunk would take an extra round trip and page-leave beacons could be lost. Page URLs with a trailing
+  // slash are still redirected, by src/proxy.ts.
+  skipTrailingSlashRedirect: true,
+
   async rewrites() {
     return [
       // PostHog through our own origin (see src/lib/posthogHost.ts).

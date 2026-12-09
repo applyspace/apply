@@ -26,6 +26,11 @@ const SITE_ENABLED = process.env.APPLY_SITE_ENABLED !== '0';
  * gated. Previews and the main domain are the real app.
  */
 export async function proxy(request: NextRequest) {
+  // next.config.ts turns off Next's own trailing slash redirect (for the PostHog proxy), so pages get it here.
+  // `request.url`, not `nextUrl`: nextUrl drops the trailing slash from its pathname.
+  const raw = new URL(request.url);
+  const slashless = withoutTrailingSlash(raw.pathname);
+  if (slashless) return NextResponse.redirect(new URL(`${slashless}${raw.search}`, raw), 308);
   let response = NextResponse.next({ request });
   // The public demo is read-only and never reads a session (checked before anything else,
   // so it holds even when Supabase is not configured).
@@ -86,6 +91,12 @@ export async function proxy(request: NextRequest) {
   if (!target) return response;
 
   return redirectKeepingCookies(request, response, target);
+}
+
+/** `/pricing/` -> `/pricing`; null when the path has no trailing slash (or is `/`). */
+export function withoutTrailingSlash(pathname: string): string | null {
+  if (pathname.length <= 1 || !pathname.endsWith('/')) return null;
+  return pathname.replace(/\/+$/, '') || '/';
 }
 
 /** Redirect that keeps any refreshed session cookies. */
