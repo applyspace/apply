@@ -19,7 +19,7 @@ import { exposure, geistApp, geistMono } from '@/styles/fonts';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'ApplySpace',
+  title: 'Apply',
   description: 'Your personal job research dashboard',
 };
 

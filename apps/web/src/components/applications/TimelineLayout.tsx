@@ -1,14 +1,16 @@
 'use client';
 
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
+import { Calendar03Icon, Clock01Icon, Mail01Icon, SentIcon } from '@hugeicons/core-free-icons';
 import type { HubApplication } from '@/lib/applicationsHub';
 import { useHubT, type HubT } from '@/lib/applicationsI18n';
 import {
   eventsOf,
   flatEvents,
   monthKey,
-  monthTicks,
   percentIn,
   rangeOf,
+  weekTicks,
   type TimelineEvent,
   type TimelineEventType,
 } from '@/lib/applicationsTimeline';
@@ -17,12 +19,27 @@ import { CompanyLogo } from './CompanyLogo';
 import { STATUS_TONE } from './statusTone';
 import { formatDay } from './dates';
 
+/** Each event is an icon on a light tint of its colour. */
 const MARKER_TONE: Record<TimelineEventType, string> = {
-  applied: 'bg-stone-400 dark:bg-stone-500',
-  reply: 'bg-green-500',
-  interview: 'bg-blue-500',
-  deadline: 'bg-amber-500',
+  applied: 'bg-stone-100 text-stone-600',
+  reply: 'bg-brand-100 text-brand-600',
+  interview: 'bg-blue-100 text-blue-600',
+  deadline: 'bg-amber-100 text-amber-700',
 };
+const MARKER_ICON: Record<TimelineEventType, IconSvgElement> = {
+  applied: SentIcon,
+  reply: Mail01Icon,
+  interview: Calendar03Icon,
+  deadline: Clock01Icon,
+};
+
+function Marker({ type, className }: { type: TimelineEventType; className?: string }) {
+  return (
+    <span aria-hidden className={cn('flex size-6 items-center justify-center rounded-full [&>svg]:block', MARKER_TONE[type], className)}>
+      <HugeiconsIcon icon={MARKER_ICON[type]} size={14} strokeWidth={1.8} />
+    </span>
+  );
+}
 
 const label = (t: HubT, e: TimelineEvent) =>
   e.type === 'interview' && e.detail ? `${t.timeline.events.interview} - ${e.detail}` : t.timeline.events[e.type];
@@ -38,38 +55,31 @@ export function TimelineLayout({
   onOpen: (application: HubApplication) => void;
 }) {
   const { t, locale } = useHubT();
-  const rows = [...applications].sort((a, b) => b.appliedAt.localeCompare(a.appliedAt));
+  const rows = [...applications].sort((a, b) => a.appliedAt.localeCompare(b.appliedAt));
   const range = rangeOf(rows, now);
   const days = Math.ceil((range.end - range.start) / 86_400_000);
-  const ticks = monthTicks(range);
-  const monthName = (at: number) =>
-    new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(at);
+  const ticks = weekTicks(range);
+  const dayName = (at: number) =>
+    new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(at);
   const todayPercent = percentIn(range, now);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground" aria-label={t.timeline.legend}>
-        {(Object.keys(MARKER_TONE) as TimelineEventType[]).map((type) => (
-          <li key={type} className="flex items-center gap-1.5">
-            <span className={cn('size-2.5 rounded-full', MARKER_TONE[type])} />
-            {t.timeline.events[type]}
-          </li>
-        ))}
-      </ul>
-
       {/* Desktop: axis with one row per application. */}
-      <div className="hidden min-h-0 flex-1 overflow-auto rounded-2xl border md:block">
+      <div className="hidden min-h-0 flex-1 overflow-auto rounded-2xl border border-stone-200 md:block">
         <div className="w-full" style={{ minWidth: `${14 * 16 + days * 14}px` }}>
-          <div className="sticky top-0 z-20 flex border-b bg-background">
-            <div className="sticky left-0 z-10 w-56 shrink-0 bg-background" />
-            <div className="relative h-9 flex-1">
+          <div className="sticky top-0 z-20 flex border-b border-stone-200 bg-background">
+            <div className="sticky left-0 z-10 flex w-56 shrink-0 items-center bg-background px-4 text-xs text-muted-foreground">
+              {dayName(range.start)} - {dayName(range.end)}
+            </div>
+            <div className="relative h-8 flex-1">
               {ticks.map((tick) => (
                 <span
                   key={tick.at}
-                  className="absolute top-1/2 -translate-y-1/2 pl-2 text-xs text-muted-foreground"
+                  className="absolute top-1/2 -translate-y-1/2 pl-1.5 text-[11px] whitespace-nowrap text-muted-foreground"
                   style={{ left: `${tick.percent}%` }}
                 >
-                  {monthName(tick.at)}
+                  {dayName(tick.at)}
                 </span>
               ))}
             </div>
@@ -81,13 +91,13 @@ export function TimelineLayout({
               const first = events[0];
               const last = events[events.length - 1];
               return (
-                <div key={a.id} className="flex border-b last:border-b-0">
+                <div key={a.id} className="flex border-b border-stone-200 last:border-b-0">
                   <button
                     type="button"
                     onClick={() => onOpen(a)}
-                    className="sticky left-0 z-10 flex w-56 shrink-0 items-center gap-2.5 bg-background px-4 py-3 text-left outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30"
+                    className="sticky left-0 z-10 flex w-56 shrink-0 items-center gap-2.5 bg-background px-4 py-2 text-left outline-none hover:bg-stone-50 focus-visible:ring-3 focus-visible:ring-ring/30"
                   >
-                    <CompanyLogo name={a.companyName} domain={a.companyDomain} className="size-8" />
+                    <CompanyLogo name={a.companyName} domain={a.companyDomain} className="size-7 text-xs" />
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium text-foreground">{a.companyName}</span>
                       <span className="block truncate text-xs text-muted-foreground">{a.jobTitle}</span>
@@ -95,11 +105,11 @@ export function TimelineLayout({
                   </button>
                   <div className="relative flex-1">
                     {ticks.map((tick) => (
-                      <span key={tick.at} className="absolute inset-y-0 w-px bg-border/60" style={{ left: `${tick.percent}%` }} />
+                      <span key={tick.at} className="absolute inset-y-0 w-px bg-stone-100" style={{ left: `${tick.percent}%` }} />
                     ))}
                     {first && last && first !== last && (
                       <span
-                        className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-border"
+                        className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-stone-200"
                         style={{
                           left: `${percentIn(range, first.at)}%`,
                           width: `${percentIn(range, last.at) - percentIn(range, first.at)}%`,
@@ -113,23 +123,22 @@ export function TimelineLayout({
                         onClick={() => onOpen(a)}
                         title={`${label(t, e)}: ${formatDay(e.at, locale)}`}
                         aria-label={`${a.companyName}, ${label(t, e)}, ${formatDay(e.at, locale)}`}
-                        className={cn(
-                          'absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-background outline-none focus-visible:ring-ring',
-                          MARKER_TONE[e.type],
-                        )}
+                        className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring"
                         style={{ left: `${percentIn(range, e.at)}%` }}
-                      />
+                      >
+                        <Marker type={e.type} />
+                      </button>
                     ))}
                   </div>
                 </div>
               );
             })}
             <div className="pointer-events-none absolute inset-y-0 left-56 right-0">
-              <span className="absolute inset-y-0 w-px bg-primary/60" style={{ left: `${todayPercent}%` }}>
-                <span className="absolute -top-0 left-1 rounded bg-primary px-1 text-[10px] font-medium text-primary-foreground">
-                  {t.timeline.today}
-                </span>
-              </span>
+              <span
+                className="absolute inset-y-0 w-px bg-stone-950/60"
+                style={{ left: `${todayPercent}%` }}
+                title={t.timeline.today}
+              />
             </div>
           </div>
         </div>
@@ -171,9 +180,9 @@ function MobileList({
                 <button
                   type="button"
                   onClick={() => onOpen(e.application)}
-                  className="flex w-full items-center gap-3 rounded-xl border bg-card px-3 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+                  className="flex w-full items-center gap-3 rounded-xl border border-stone-200 bg-card px-3 py-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
                 >
-                  <span className={cn('size-2.5 shrink-0 rounded-full', MARKER_TONE[e.type])} />
+                  <Marker type={e.type} className="shrink-0" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium text-foreground">{e.application.companyName}</span>
                     <span className="block truncate text-xs text-muted-foreground">{label(t, e)}</span>

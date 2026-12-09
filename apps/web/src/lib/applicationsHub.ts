@@ -13,17 +13,27 @@ import { entrySlug } from './slug.ts';
  * list, so filters and the peek behave the same in all of them.
  */
 
+/**
+ * Statuses shown in the app. 'ghosted' stays valid in the database but is shown
+ * as waiting: no answer yet (see `hubStatus`).
+ */
 export const HUB_STATUSES: readonly ApplicationStatus[] = [
   'waiting',
   'interviewing',
   'accepted',
-  'rejected',
-  'ghosted',
   'withdrawn',
+  // Last two: on the Board they sit apart, in the bin under the columns.
+  'rejected',
 ];
 
 /** Statuses that count as finished: the application no longer needs action. */
 export const CLOSED_STATUSES: readonly ApplicationStatus[] = ['rejected', 'ghosted', 'withdrawn'];
+
+/** Status as the app shows it: an application without an answer is still waiting. */
+export const hubStatus = (status: ApplicationStatus): ApplicationStatus => (status === 'ghosted' ? 'waiting' : status);
+
+/** Statuses kept in the Board's bin, under the columns. */
+export const BIN_STATUSES: readonly ApplicationStatus[] = ['withdrawn', 'rejected'];
 
 export const isClosed = (status: ApplicationStatus) => CLOSED_STATUSES.includes(status);
 
@@ -60,6 +70,9 @@ export interface HubApplication {
   notes: string | null;
   /** Soonest interview that is scheduled and not completed yet. */
   nextInterviewAt: string | null;
+  /** Posted salary of the offer, yearly in euros, when known. */
+  salaryMinEur?: number | null;
+  salaryMaxEur?: number | null;
   interviews: HubInterview[];
 }
 
@@ -96,7 +109,7 @@ export function toHubApplications(
       companyName: a.company.name,
       companyDomain: blankToNull(a.company.domain),
       jobTitle: a.jobTitle,
-      status: a.status,
+      status: hubStatus(a.status),
       appliedAt: a.appliedAt,
       location: blankToNull(a.location) ?? blankToNull(a.offer?.location) ?? blankToNull(a.company.headquarters),
       url: blankToNull(a.url) ?? blankToNull(a.offer?.url),
@@ -104,6 +117,8 @@ export function toHubApplications(
       respondedAt: a.respondedAt ?? null,
       notes: blankToNull(a.notes),
       nextInterviewAt: upcoming?.scheduledAt ?? null,
+      salaryMinEur: a.offer?.salaryMinEur ?? null,
+      salaryMaxEur: a.offer?.salaryMaxEur ?? null,
       interviews: list,
     };
   });
@@ -169,4 +184,12 @@ export function countByStatus(apps: HubApplication[]): Record<ApplicationStatus,
   const counts = Object.fromEntries(HUB_STATUSES.map((s) => [s, 0])) as Record<ApplicationStatus, number>;
   for (const a of apps) counts[a.status] += 1;
   return counts;
+}
+
+/** "€45-55k", "€60k" or null: the offer's posted range, short. */
+export function formatSalary(min: number | null | undefined, max: number | null | undefined): string | null {
+  const k = (n: number) => `${Math.round(n / 1000)}k`;
+  if (min && max && Math.round(min / 1000) !== Math.round(max / 1000)) return `€${Math.round(min / 1000)}-${k(max)}`;
+  const one = min || max;
+  return one ? `€${k(one)}` : null;
 }

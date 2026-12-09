@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Add01Icon, ArrowLeft01Icon, MapPinpoint01Icon, MinusSignIcon } from '@hugeicons/core-free-icons';
+import { Add01Icon, ArrowLeft01Icon, Location06Icon, MapPinpoint01Icon, MinusSignIcon } from '@hugeicons/core-free-icons';
 import type { HubApplication } from '@/lib/applicationsHub';
 import { useHubT } from '@/lib/applicationsI18n';
 import {
@@ -103,10 +103,10 @@ export function MapLayout({
   const ready = size.w > 0 && size.h > 0;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3 lg:flex-row">
+    <div className="relative flex min-h-0 flex-1 flex-col gap-3">
       <div
         ref={boxRef}
-        className="relative h-[420px] min-h-[320px] touch-none overflow-hidden rounded-2xl border bg-muted lg:h-auto lg:flex-1"
+        className="relative h-[420px] min-h-[320px] touch-none overflow-hidden rounded-2xl border border-stone-200 bg-[#eef3f8] lg:h-auto lg:flex-1"
         onPointerDown={(e) => {
           drag.current = { x: e.clientX, y: e.clientY };
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -155,13 +155,33 @@ export function MapLayout({
                   onClick={() => setSelectedKey(active ? null : place.key)}
                   aria-label={`${place.label}, ${t.map.count(place.applications.length)}`}
                   aria-pressed={active}
-                  className={cn(
-                    'absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-background text-xs font-semibold tabular-nums shadow-md outline-none focus-visible:ring-3 focus-visible:ring-ring/40',
-                    active ? 'bg-primary text-primary-foreground' : 'bg-foreground text-background',
-                  )}
+                  className="absolute -translate-x-1/2 -translate-y-full outline-none focus-visible:[&>span]:ring-3 focus-visible:[&>span]:ring-ring/40"
                   style={{ left: p.x, top: p.y }}
                 >
-                  {place.applications.length}
+                  {/* A pin with the companies' logos: one logo, or up to three stacked with the count. */}
+                  <span
+                    className={cn(
+                      'flex items-center gap-1 rounded-full bg-background p-1 shadow-[0_4px_12px_rgb(28_25_23/0.15)] ring-1 transition-shadow',
+                      active ? 'ring-2 ring-stone-950' : 'ring-stone-900/[0.08]',
+                    )}
+                  >
+                    <span className="flex">
+                      {place.applications.slice(0, 3).map((a, i) => (
+                        <CompanyLogo
+                          key={a.id}
+                          name={a.companyName}
+                          domain={a.companyDomain}
+                          className={cn('size-7 rounded-full text-[11px]', i > 0 && '-ml-2')}
+                        />
+                      ))}
+                    </span>
+                    {place.applications.length > 1 && (
+                      <span className="pr-1.5 pl-0.5 text-xs font-semibold tabular-nums text-foreground">
+                        {place.applications.length}
+                      </span>
+                    )}
+                  </span>
+                  <span aria-hidden className="mx-auto -mt-1 block size-2 rotate-45 bg-background" />
                 </button>
               );
             })}
@@ -190,7 +210,11 @@ export function MapLayout({
         </p>
       </div>
 
-      <aside className="flex max-h-[60vh] shrink-0 flex-col gap-4 overflow-y-auto lg:max-h-none lg:w-80">
+      {/* The places, floating over the map's top-left corner on large screens, under it on small ones. */}
+      <aside
+        onPointerDown={(e) => e.stopPropagation()}
+        className="flex max-h-[60vh] shrink-0 flex-col gap-3 overflow-y-auto rounded-2xl bg-background p-3 ring-1 ring-stone-900/[0.07] lg:absolute lg:top-3 lg:left-3 lg:max-h-[calc(100%-1.5rem)] lg:w-64 lg:shadow-[0_8px_24px_rgb(28_25_23/0.1)]"
+      >
         {selected ? (
           <section className="flex flex-col gap-2">
             <button
@@ -201,26 +225,33 @@ export function MapLayout({
               <HugeiconsIcon icon={ArrowLeft01Icon} size={14} />
               {t.map.allPlaces}
             </button>
-            <h2 className="text-sm font-medium text-foreground">{selected.label}</h2>
+            <h2 className="flex items-center gap-1.5 text-[13px] font-medium text-foreground">
+              <HugeiconsIcon icon={Location06Icon} size={14} className="shrink-0" />
+              <span className="truncate">{selected.label}</span>
+              <span className="ml-auto text-xs tabular-nums text-muted-foreground">{selected.applications.length}</span>
+            </h2>
             <AppList applications={selected.applications} onOpen={onOpen} />
           </section>
         ) : (
           <>
             <section className="flex flex-col gap-2">
-              <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t.map.places}</h2>
+              <h2 className="px-1 text-xs font-medium text-muted-foreground">{t.map.places}</h2>
               {places.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{t.map.nothingToShow}</p>
               ) : (
-                <ul className="flex flex-col gap-1.5">
+                <ul className="flex flex-col gap-0.5">
                   {places.map((p) => (
                     <li key={p.key}>
                       <button
                         type="button"
                         disabled={!coordCache.get(p.key)}
                         onClick={() => setSelectedKey(p.key)}
-                        className="flex w-full items-center justify-between gap-3 rounded-xl border bg-card px-3 py-2.5 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/30 enabled:hover:bg-muted disabled:opacity-60"
+                        className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-[13px] outline-none focus-visible:ring-3 focus-visible:ring-ring/30 enabled:hover:bg-stone-50 disabled:opacity-60"
                       >
-                        <span className="truncate text-foreground">{p.label}</span>
+                        <span className="flex min-w-0 items-center gap-1.5 text-foreground">
+                          <HugeiconsIcon icon={Location06Icon} size={13} className="shrink-0 text-muted-foreground" />
+                          <span className="truncate">{p.label}</span>
+                        </span>
                         <span className="shrink-0 text-xs text-muted-foreground">
                           {coordCache.has(p.key) ? t.map.count(p.applications.length) : t.map.locating}
                         </span>
@@ -232,7 +263,7 @@ export function MapLayout({
             </section>
             {apart.length > 0 && (
               <section className="flex flex-col gap-2">
-                <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t.map.unlocated}</h2>
+                <h2 className="px-1 text-xs font-medium text-muted-foreground">{t.map.unlocated}</h2>
                 <AppList applications={apart} onOpen={onOpen} />
               </section>
             )}
@@ -250,7 +281,7 @@ function MapButton({ label, onClick, children }: { label: string; onClick: () =>
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="flex size-8 items-center justify-center rounded-lg border bg-background text-foreground shadow-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30"
+      className="flex size-8 items-center justify-center rounded-lg bg-background text-foreground shadow-sm ring-1 ring-stone-900/[0.08] outline-none hover:bg-stone-50 focus-visible:ring-3 focus-visible:ring-ring/30"
     >
       {children}
     </button>
@@ -271,11 +302,11 @@ function AppList({
           <button
             type="button"
             onClick={() => onOpen(a)}
-            className="flex w-full items-center gap-2.5 rounded-xl border bg-card px-3 py-2.5 text-left outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30"
+            className="flex w-full items-center gap-2.5 rounded-xl bg-stone-50 px-2.5 py-2 text-left outline-none ring-1 ring-stone-900/[0.04] hover:bg-stone-100 focus-visible:ring-3 focus-visible:ring-ring/30"
           >
-            <CompanyLogo name={a.companyName} domain={a.companyDomain} className="size-8" />
+            <CompanyLogo name={a.companyName} domain={a.companyDomain} className="size-7 text-xs" />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-foreground">{a.companyName}</span>
+              <span className="block truncate text-[13px] font-medium text-foreground">{a.companyName}</span>
               <span className="block truncate text-xs text-muted-foreground">{a.jobTitle}</span>
             </span>
             <span className={cn('size-2 shrink-0 rounded-full', STATUS_TONE[a.status].dot)} />

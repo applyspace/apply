@@ -6,15 +6,16 @@ import { useCallback, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   Add01Icon,
-  Briefcase08Icon,
-  Chatting01Icon,
+  FileCheckIcon,
   Home01Icon,
+  InboxIcon,
+  JobSearchIcon,
   Menu01Icon,
-  PanelLeftCloseIcon,
-  PanelLeftOpenIcon,
-  Sent02Icon,
-  Settings01Icon,
-  UserCircleIcon,
+  MessageMultiple02Icon,
+  PencilEdit02Icon,
+  Search01Icon,
+  SidebarLeftIcon,
+  UserIcon,
 } from '@hugeicons/core-free-icons';
 import { cn } from '@/lib/utils';
 import { useLocale } from '@/components/providers/Providers';
@@ -50,9 +51,50 @@ type Icon = typeof Home01Icon;
 /** Shared look of every row: hover, focus ring and active state. */
 const itemBase =
   'flex w-full items-center gap-2.5 rounded-lg text-sm outline-none transition-colors ' +
-  'text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ' +
+  'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground ' +
   'focus-visible:ring-2 focus-visible:ring-sidebar-ring ' +
   'aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground';
+
+/** A quiet icon button the size of a nav row (sidebar toggle, new application). */
+function SideIconButton({
+  icon,
+  label,
+  onClick,
+  href,
+  shortcut,
+  expanded,
+}: {
+  icon: Icon;
+  label: string;
+  onClick?: () => void;
+  href?: string;
+  shortcut?: string;
+  expanded?: boolean;
+}) {
+  const className =
+    'flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors ' +
+    'hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring';
+  const glyph = <HugeiconsIcon icon={icon} size={17} strokeWidth={1.8} />;
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          href ? (
+            <Link href={href} onClick={onClick} aria-label={label} className={className} />
+          ) : (
+            <button type="button" onClick={onClick} aria-label={label} aria-expanded={expanded} className={className} />
+          )
+        }
+      >
+        {glyph}
+      </TooltipTrigger>
+      <TooltipContent side="right">
+        {label}
+        {shortcut && <kbd className="ml-1 font-sans opacity-60">{shortcut}</kbd>}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
 
 /* ── Primitives ───────────────────────────────────────────────────── */
 
@@ -79,7 +121,7 @@ function CountBadge({ value, label }: { value: string | null; label?: string }) 
   if (!value) return null;
   return (
     <span
-      className="ml-auto rounded-md bg-sidebar-accent px-1.5 text-[11px] leading-5 font-medium text-muted-foreground tabular-nums group-aria-[current=page]/item:bg-background"
+      className="ml-auto rounded-md bg-sidebar-accent px-1.5 text-[11px] leading-5 font-medium text-muted-foreground tabular-nums group-aria-[current=page]/item:bg-background/70"
       aria-label={label}
     >
       {value}
@@ -114,7 +156,7 @@ function NavItem({
   );
   const content = (
     <>
-      <HugeiconsIcon icon={icon} size={18} strokeWidth={1.8} className="shrink-0" />
+      <HugeiconsIcon icon={icon} size={16} strokeWidth={1.8} className="shrink-0" />
       {collapsed ? (
         count && (
           <span
@@ -169,23 +211,32 @@ interface SidebarDataProps {
   lastName: string;
   /** Account plan, or null when nobody is signed in (demo, desktop). */
   plan: AccountPlan | null;
+  /** Opens the search (Cmd/Ctrl+K). */
+  onOpenSearch: () => void;
+  /** Opens the inbox (product updates for now). */
+  onOpenInbox: () => void;
 }
 
 function SidebarBody({
   collapsed,
   onNavigate,
   onNewSearch,
+  onToggle,
   searches,
   applications,
   interviews,
   firstName,
   lastName,
   plan,
+  onOpenSearch,
+  onOpenInbox,
 }: SidebarDataProps & {
   collapsed: boolean;
   /** Called after any navigation, so the mobile sheet can close. */
   onNavigate?: () => void;
   onNewSearch: () => void;
+  /** Collapses or expands the rail; absent in the mobile sheet. */
+  onToggle?: () => void;
 }) {
   const pathname = usePathname();
   const { t } = useLocale();
@@ -196,15 +247,81 @@ function SidebarBody({
   const activeAppsCount = formatNavCount(activeApps);
   const upcomingCount = formatNavCount(upcoming);
 
-  const open = (s: 'profile' | 'general') => {
+  const openProfile = () => {
     onNavigate?.();
-    openSettings(s);
+    openSettings('profile');
   };
+  // Creating an application needs an account: hidden on the read-only demo (no plan).
+  const canCreate = plan !== null;
+  const toggleLabel = collapsed ? t.sidebar.expand : t.sidebar.collapse;
 
   return (
     <>
-      <nav aria-label={t.sidebar.navLabel} className="flex min-h-0 flex-1 flex-col">
-        <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
+      {/* Top row: the sidebar toggle on the left, quick actions on the right. Stacked in the rail. */}
+      <div
+        className={cn(
+          'flex shrink-0',
+          collapsed ? 'flex-col items-center gap-0.5 px-2 pt-3' : 'items-center justify-between px-3 pt-3',
+        )}
+      >
+        {onToggle ? (
+          <SideIconButton
+            icon={SidebarLeftIcon}
+            label={toggleLabel}
+            onClick={onToggle}
+            shortcut="⌘B"
+            expanded={!collapsed}
+          />
+        ) : (
+          <Link
+            href="/"
+            onClick={onNavigate}
+            aria-label={t.sidebar.home}
+            className="flex h-8 items-center rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+          >
+            <ApplyLogo className="h-5 w-auto" />
+          </Link>
+        )}
+        <span className={cn('flex', collapsed ? 'flex-col items-center gap-0.5' : 'items-center')}>
+          <SideIconButton
+            icon={InboxIcon}
+            label={t.menu.whatsNew}
+            onClick={() => {
+              onNavigate?.();
+              onOpenInbox();
+            }}
+          />
+          {canCreate && (
+            <SideIconButton
+              icon={PencilEdit02Icon}
+              label={t.home.newApplication}
+              href="/applications?new=1"
+              onClick={onNavigate}
+            />
+          )}
+        </span>
+        {collapsed && (
+          <SideIconButton icon={Search01Icon} label={t.sidebar.search} onClick={onOpenSearch} shortcut="⌘K" />
+        )}
+      </div>
+
+      {!collapsed && (
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate?.();
+            onOpenSearch();
+          }}
+          className="mx-3 mt-2 flex h-8 shrink-0 items-center gap-2 rounded-lg bg-background px-2 text-left text-[13px] text-muted-foreground ring-1 ring-sidebar-border outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+        >
+          <HugeiconsIcon icon={Search01Icon} size={15} className="shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1 truncate">{t.sidebar.search}</span>
+          <kbd className="rounded-md bg-muted px-1.5 font-sans text-[11px] leading-[18px] font-medium">⌘K</kbd>
+        </button>
+      )}
+
+      <nav aria-label={t.sidebar.navLabel} className="mt-4 flex min-h-0 flex-1 flex-col">
+        <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-2">
           <NavItem
             icon={Home01Icon}
             label={t.nav.home}
@@ -214,7 +331,7 @@ function SidebarBody({
             onClick={onNavigate}
           />
           <NavItem
-            icon={Briefcase08Icon}
+            icon={JobSearchIcon}
             label={t.nav.offers}
             href="/offers"
             active={isNavActive(pathname, '/offers', true)}
@@ -278,7 +395,7 @@ function SidebarBody({
           )}
 
           <NavItem
-            icon={Sent02Icon}
+            icon={FileCheckIcon}
             label={t.nav.applications}
             href="/applications"
             active={isNavActive(pathname, '/applications')}
@@ -288,7 +405,7 @@ function SidebarBody({
             countLabel={t.sidebar.applicationsActive.replace('{n}', String(activeApps))}
           />
           <NavItem
-            icon={Chatting01Icon}
+            icon={MessageMultiple02Icon}
             label={t.nav.interviews}
             href="/interviews"
             active={isNavActive(pathname, '/interviews')}
@@ -297,28 +414,18 @@ function SidebarBody({
             count={upcomingCount}
             countLabel={t.sidebar.interviewsUpcoming.replace('{n}', String(upcoming))}
           />
-        </div>
-
-        <div className="flex flex-col gap-0.5 px-2 pb-2">
           <NavItem
-            icon={UserCircleIcon}
+            icon={UserIcon}
             label={t.sidebar.profile}
             collapsed={collapsed}
             active={section === 'profile'}
-            onClick={() => open('profile')}
-          />
-          <NavItem
-            icon={Settings01Icon}
-            label={t.nav.settings}
-            collapsed={collapsed}
-            active={section !== null && section !== 'profile'}
-            onClick={() => open('general')}
+            onClick={openProfile}
           />
         </div>
       </nav>
 
       <Separator className="bg-sidebar-border" />
-      <div className="p-2">
+      <div className={collapsed ? 'p-2' : 'p-3'}>
         <UserMenu
           collapsed={collapsed}
           firstName={firstName}
@@ -376,8 +483,6 @@ export function Sidebar({ collapsed, onToggle, width, onWidthChange, ...data }: 
     e.preventDefault();
   }
 
-  const toggleLabel = collapsed ? t.sidebar.expand : t.sidebar.collapse;
-
   return (
     <aside
       style={{ width: collapsed ? SIDEBAR_COLLAPSED_WIDTH : width }}
@@ -387,47 +492,10 @@ export function Sidebar({ collapsed, onToggle, width, onWidthChange, ...data }: 
         !isDragging && 'transition-[width] duration-200 ease-out motion-reduce:transition-none',
       )}
     >
-      {/* Header: logo + collapse toggle */}
-      <div
-        className={cn(
-          'flex h-14 shrink-0 items-center',
-          collapsed ? 'justify-center px-2' : 'justify-between pr-2 pl-4',
-        )}
-      >
-        {!collapsed && (
-          <Link
-            href="/"
-            aria-label={t.sidebar.home}
-            className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-          >
-            <ApplyLogo className="h-5 w-auto shrink-0" />
-          </Link>
-        )}
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={onToggle}
-                aria-label={toggleLabel}
-                aria-expanded={!collapsed}
-                className="rounded-lg text-muted-foreground"
-              />
-            }
-          >
-            <HugeiconsIcon icon={collapsed ? PanelLeftOpenIcon : PanelLeftCloseIcon} size={18} />
-          </TooltipTrigger>
-          <TooltipContent side="right">
-            {toggleLabel}
-            <kbd className="ml-1 font-sans opacity-60">⌘B</kbd>
-          </TooltipContent>
-        </Tooltip>
-      </div>
-
       <SidebarBody
         {...data}
         collapsed={collapsed}
+        onToggle={onToggle}
         onNewSearch={() => setNewSearchOpen(true)}
       />
 
@@ -496,9 +564,6 @@ export function MobileSidebar(data: SidebarDataProps) {
           className="w-[86vw] max-w-80 gap-0 bg-sidebar p-0 text-sidebar-foreground"
         >
           <SheetTitle className="sr-only">{t.sidebar.navLabel}</SheetTitle>
-          <div className="flex h-14 shrink-0 items-center pl-4">
-            <ApplyLogo className="h-5 w-auto" />
-          </div>
           <SidebarBody
             {...data}
             collapsed={false}

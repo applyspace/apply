@@ -2,6 +2,7 @@
 
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
+  ArrowDown01Icon,
   CircleArrowUp02Icon,
   Download04Icon,
   Globe02Icon,
@@ -9,7 +10,6 @@ import {
   InformationCircleIcon,
   Logout01Icon,
   Settings01Icon,
-  UnfoldMoreIcon,
 } from '@hugeicons/core-free-icons';
 import { useAuth, useLocale } from '@/components/providers/Providers';
 import { useSettingsModal } from '@/components/settings/SettingsModalProvider';
@@ -104,7 +104,7 @@ export function UserMenu({ collapsed, firstName, lastName, plan, onNavigate }: U
               </span>
               {email && <span className="truncate text-xs text-muted-foreground">{email}</span>}
             </span>
-            <HugeiconsIcon icon={UnfoldMoreIcon} size={14} className="shrink-0 text-muted-foreground" />
+            <HugeiconsIcon icon={ArrowDown01Icon} size={14} className="shrink-0 text-muted-foreground" />
           </>
         )}
       </DropdownMenuTrigger>

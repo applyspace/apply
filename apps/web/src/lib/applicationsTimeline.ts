@@ -86,6 +86,17 @@ export function monthTicks(range: TimelineRange): MonthTick[] {
   return ticks;
 }
 
+/** Every Monday inside the range (UTC), for the week columns of the axis. */
+export function weekTicks(range: TimelineRange): MonthTick[] {
+  const ticks: MonthTick[] = [];
+  const d = new Date(range.start);
+  const day = d.getUTCDay();
+  let at = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + ((8 - day) % 7 || 7));
+  if (day === 1) at = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  for (; at < range.end; at += 7 * DAY_MS) ticks.push({ at, percent: percentIn(range, at) });
+  return ticks;
+}
+
 /** "2026-10" style key used to group the mobile list by month. */
 export const monthKey = (iso: string) => iso.slice(0, 7);
 

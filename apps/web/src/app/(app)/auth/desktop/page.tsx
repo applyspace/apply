@@ -12,7 +12,7 @@ const CODE_PATTERN = /^[A-Za-z0-9._~-]{8,512}$/;
 /**
  * Landing page after a desktop sign-in. The desktop app signs in through the
  * system browser; like other desktop apps, we end on a web page with an "Open
- * ApplySpace" button (a click is what lets the browser launch the app) and also
+ * Apply" button (a click is what lets the browser launch the app) and also
  * try to open it right away. Only the one-time code is forwarded, never a session.
  */
 function Bridge() {
