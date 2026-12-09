@@ -13,11 +13,14 @@ import { entrySlug } from './slug.ts';
  * list, so filters and the peek behave the same in all of them.
  */
 
+/**
+ * Statuses shown in the app. 'ghosted' stays valid in the database but is shown
+ * as rejected: no answer counts as a no (see `hubStatus`).
+ */
 export const HUB_STATUSES: readonly ApplicationStatus[] = [
   'waiting',
   'interviewing',
   'accepted',
-  'ghosted',
   'withdrawn',
   // Last: on the Board, rejected applications sit apart, under the columns.
   'rejected',
@@ -25,6 +28,9 @@ export const HUB_STATUSES: readonly ApplicationStatus[] = [
 
 /** Statuses that count as finished: the application no longer needs action. */
 export const CLOSED_STATUSES: readonly ApplicationStatus[] = ['rejected', 'ghosted', 'withdrawn'];
+
+/** Status as the app shows it: an application without an answer is shown as rejected. */
+export const hubStatus = (status: ApplicationStatus): ApplicationStatus => (status === 'ghosted' ? 'rejected' : status);
 
 export const isClosed = (status: ApplicationStatus) => CLOSED_STATUSES.includes(status);
 
@@ -100,7 +106,7 @@ export function toHubApplications(
       companyName: a.company.name,
       companyDomain: blankToNull(a.company.domain),
       jobTitle: a.jobTitle,
-      status: a.status,
+      status: hubStatus(a.status),
       appliedAt: a.appliedAt,
       location: blankToNull(a.location) ?? blankToNull(a.offer?.location) ?? blankToNull(a.company.headquarters),
       url: blankToNull(a.url) ?? blankToNull(a.offer?.url),

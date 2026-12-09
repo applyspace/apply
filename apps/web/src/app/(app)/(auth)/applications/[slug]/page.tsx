@@ -5,9 +5,9 @@ import { matchIdInSlug } from '@/lib/slug';
 const STATUS_LABEL: Record<string, string> = {
   waiting: 'Waiting for answer',
   interviewing: 'Interviewing',
-  accepted: 'Accepted',
+  accepted: 'Offer received',
   rejected: 'Rejected',
-  ghosted: 'Ghosted',
+  ghosted: 'Rejected',
   withdrawn: 'Withdrawn',
 };
 

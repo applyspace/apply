@@ -112,13 +112,18 @@ export function ApplicationsHub({
   }
 
   const capReached = cap !== null && items.length >= cap;
-  const newButton = canCreate ? (
-    <Button onClick={() => setNewOpen(true)} disabled={capReached} title={capReached && cap !== null ? t.capReached(cap) : undefined}>
+  // Always shown, next to the view switch; disabled without an account to save to.
+  const newButton = (
+    <Button
+      onClick={() => setNewOpen(true)}
+      disabled={!canCreate || capReached}
+      title={capReached && cap !== null ? t.capReached(cap) : undefined}
+      className="h-8 gap-1.5 rounded-full px-3 text-[13px]"
+    >
       <HugeiconsIcon icon={Add01Icon} size={15} />
-      <span className="hidden sm:inline">{t.form.open}</span>
-      <span className="sr-only sm:hidden">{t.form.open}</span>
+      {t.form.newShort}
     </Button>
-  ) : null;
+  );
 
   const visible = applyFilters(items, filters, now);
   const selected = items.find((a) => a.id === selectedId) ?? null;

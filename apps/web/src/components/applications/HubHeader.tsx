@@ -81,7 +81,24 @@ export function HubHeader({
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="relative w-full sm:w-64">
+          <HugeiconsIcon
+            icon={Search01Icon}
+            size={15}
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            value={filters.query}
+            onChange={(e) => onFiltersChange({ ...filters, query: e.target.value })}
+            placeholder={t.search}
+            aria-label={t.search}
+            className="h-8 rounded-full border-transparent bg-stone-100/80 pl-9 text-[13px] shadow-none"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <div
             role="group"
             aria-label={t.layoutLabel}
@@ -123,23 +140,7 @@ export function HubHeader({
           </div>
           {actions}
         </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-full sm:w-72">
-          <HugeiconsIcon
-            icon={Search01Icon}
-            size={15}
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            value={filters.query}
-            onChange={(e) => onFiltersChange({ ...filters, query: e.target.value })}
-            placeholder={t.search}
-            aria-label={t.search}
-            className="h-8 rounded-full border-transparent bg-stone-100/80 pl-9 text-[13px] shadow-none"
-          />
-        </div>
+        <span aria-hidden className="mx-1 hidden h-5 w-px bg-stone-200 sm:block" />
         {HUB_STATUSES.map((s) => (
           <button
             key={s}
