@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation';
 import { AppShell } from '@/components/layout/AppShell';
-import { getAccount, needsOnboarding } from '@/lib/candidate-profile';
+import { getAccount } from '@/lib/candidate-profile';
 import { getSupabaseScope } from '@/lib/supabase/scope';
 import { readOffers } from '@/lib/offers';
 import { readApplications, readInterviews } from '@/lib/applications';
@@ -17,12 +16,9 @@ import type { SearchWithCount } from '@apply/core/searches';
 export const dynamic = 'force-dynamic';
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
-  // Onboarding guard: a signed-in user whose account has no `onboarded_at` yet
-  // goes through /onboarding first. That page lives outside this layout, so it
-  // cannot loop. Skipped when nobody is signed in (demo, desktop), and
-  // `needsOnboarding` answers false while the column does not exist yet.
+  // No onboarding guard: a new account lands on Home, which shows the setup
+  // steps (profile, search criteria, job boards) until they are done.
   const scope = await getSupabaseScope();
-  if (scope && (await needsOnboarding(scope))) redirect('/onboarding');
 
   // Plan for the sidebar's "New search" gating; unknown (null) when it cannot be read.
   const plan = scope ? await getAccount(scope).then((a) => a.plan, () => null) : null;
