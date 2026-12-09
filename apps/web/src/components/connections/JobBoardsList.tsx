@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { useLocale } from '@/components/providers/Providers';
 import { JOB_BOARDS } from '@/components/connections/boards';
-import { connectBoard, isDesktopShell } from '@/components/connections/connectBoard';
+import { connectBoard, isDesktopShell, useDeviceBoardStatuses } from '@/components/connections/connectBoard';
 import { brandIconUrl } from '@/lib/brandfetch';
 import { DESKTOP_DOWNLOAD_URL } from '@/site/lib/env';
 import { cn } from '@/lib/utils';
@@ -14,8 +14,10 @@ const noop = () => () => {};
  * Settings > Connections: every job board, its state, and how to connect it.
  * Boards connect in Apply for Mac with the user's own sessions; cookies never leave the device (ADR-004/ADR-006).
  */
-export function JobBoardsList({ statuses }: { statuses: Record<string, boolean> }) {
+export function JobBoardsList({ statuses: serverStatuses }: { statuses: Record<string, boolean> }) {
   const { t } = useLocale();
+  const device = useDeviceBoardStatuses();
+  const statuses = { ...serverStatuses, ...Object.fromEntries(Object.entries(device).filter(([, on]) => on)) };
   const c = t.connectBoards;
   const inDesktop = useSyncExternalStore(noop, isDesktopShell, () => false);
   const [pending, setPending] = useState<string | null>(null);

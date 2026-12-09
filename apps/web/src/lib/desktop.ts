@@ -31,6 +31,13 @@ export interface DesktopBridge {
   /** Absent in shells older than the auth log: callers use optional chaining. */
   resetAuth?: () => Promise<void>;
   reportAuth?: (report: DesktopAuthReport) => void;
+  /**
+   * Mac app (Tauri) only: opens the job board's sign-in in an app window and resolves when it closes,
+   * true when the user signed in. The session stays on the device (ADR-004/ADR-006).
+   */
+  connectBoard?: (boardId: string) => Promise<boolean>;
+  /** Mac app (Tauri) only: boards connected on this device, by board id. */
+  getBoardStatuses?: () => Promise<Record<string, boolean>>;
 }
 
 /** Deep link that hands the one-time code back to the desktop app. */
@@ -49,4 +56,14 @@ export function getDesktopBridge(): DesktopBridge | null {
   return bridge?.openExternal && bridge.getInfo && bridge.onAuthCallback && bridge.takeAuthCallback
     ? (bridge as DesktopBridge)
     : null;
+}
+
+/**
+ * Token the macOS app (apps/macos, Tauri) adds to its user agent. It loads the hosted app, so the
+ * proxy uses it to send a signed-out window to the sign-in screen instead of the public website.
+ */
+export const DESKTOP_USER_AGENT_TOKEN = 'ApplyDesktop/';
+
+export function isDesktopUserAgent(userAgent: string | null | undefined): boolean {
+  return typeof userAgent === 'string' && userAgent.includes(DESKTOP_USER_AGENT_TOKEN);
 }

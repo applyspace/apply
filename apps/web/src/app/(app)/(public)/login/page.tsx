@@ -3,10 +3,11 @@
 import { useSearchParams } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { LoaderIcon } from "@hugeicons/core-free-icons";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { DESKTOP_AUTH_BRIDGE, getDesktopBridge } from "@/lib/desktop";
 import { analytics } from '@/lib/analytics';
 import { OffersPreview } from "@/components/auth/OffersPreview";
+import { DesktopSignIn } from "@/components/auth/DesktopSignIn";
 import { ApplyLogo } from "@/components/brand/ApplyLogo";
 import { Button } from "@/components/ui/button";
 import { AppleIcon } from "@/components/icons/AppleIcon";
@@ -34,6 +35,17 @@ export default function LoginPage() {
     () => getDesktopBridge() !== null,
     () => false,
   );
+  // Installed Mac app: the minimal "Continue in browser" screen. In dev the applyspace:// link does not
+  // come back, so the shell keeps this page and its in-window flow.
+  const [packagedDesktop, setPackagedDesktop] = useState<boolean | null>(null);
+  useEffect(() => {
+    const desktop = getDesktopBridge();
+    if (!desktop) return;
+    desktop
+      .getInfo()
+      .then((info) => setPackagedDesktop(info.packaged))
+      .catch(() => setPackagedDesktop(false));
+  }, []);
   const [failed, setFailed] = useState(searchParams.get("error") !== null);
   // Desktop only: the browser was opened but nothing came back to the app in time.
   const [noReturn, setNoReturn] = useState(false);
@@ -84,6 +96,10 @@ export default function LoginPage() {
   }
 
   const disabled = pending !== null || !isSupabaseConfigured;
+
+  if (inDesktop && packagedDesktop === null) return null;
+  const desktop = getDesktopBridge();
+  if (packagedDesktop && desktop) return <DesktopSignIn desktop={desktop} />;
 
   return (
     <div className="grid min-h-screen bg-white text-stone-950 lg:grid-cols-2">

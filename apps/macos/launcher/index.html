@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apply</title>
+    <style>
+      /* Design system tokens (apps/web/src/styles/tokens.css): page #fdfcfd, ink #2b2229, flat stone-950 button. */
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex; align-items: center; justify-content: center;
+        background: #fdfcfd; color: #2b2229;
+        font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+        -webkit-user-select: none; user-select: none;
+      }
+      main { text-align: center; padding: 24px; }
+      .dot { width: 8px; height: 8px; margin: 0 auto; border-radius: 999px; background: #2b2229; opacity: .25; animation: pulse 1.2s ease-in-out infinite; }
+      @keyframes pulse { 50% { opacity: .6; } }
+      h1 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+      p { margin: 0 0 20px; color: rgba(43, 34, 41, .7); }
+      button {
+        height: 40px; padding: 0 20px; border: 0; border-radius: 999px;
+        background: #2b2229; color: #fff; font: 600 14px/1 inherit; cursor: pointer;
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="dot" id="loading" aria-label="Loading"></div>
+      <section id="offline" hidden>
+        <h1>You're offline.</h1>
+        <p>Apply needs an internet connection. Check yours, then try again.</p>
+        <button type="button" id="retry">Try again</button>
+      </section>
+    </main>
+    <script>
+      // The start URL is set by the shell (src-tauri/src/bridge.js) before this page runs.
+      var start = window.__APPLY_START_URL__;
+      var loading = document.getElementById('loading');
+      var offline = document.getElementById('offline');
+
+      function go() {
+        if (!start) return;
+        if (navigator.onLine === false) {
+          loading.hidden = true;
+          offline.hidden = false;
+          return;
+        }
+        loading.hidden = false;
+        offline.hidden = true;
+        location.replace(start);
+      }
+
+      document.getElementById('retry').addEventListener('click', go);
+      window.addEventListener('online', go);
+      go();
+    </script>
+  </body>
+</html>

@@ -138,3 +138,10 @@ test('works with a shell that has no auth log (reportAuth absent)', async () => 
   await controller.consume();
   assert.deepEqual(exchanged, [CODE]);
 });
+
+test('the macOS app is recognised by its user agent token', async () => {
+  const { isDesktopUserAgent } = await import('./desktop.ts');
+  assert.equal(isDesktopUserAgent('Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 (KHTML, like Gecko) ApplyDesktop/0.1.0'), true);
+  assert.equal(isDesktopUserAgent('Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 Safari/605.1.15'), false);
+  assert.equal(isDesktopUserAgent(null), false);
+});

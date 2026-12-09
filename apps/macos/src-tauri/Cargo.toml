@@ -1,0 +1,29 @@
+[package]
+name = "apply-macos"
+version = "0.1.0"
+description = "Apply for macOS"
+authors = ["Apply"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "apply_macos_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-deep-link = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

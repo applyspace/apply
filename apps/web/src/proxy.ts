@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { isDemoHost, isDemoWriteBlocked } from '@/lib/demo-host';
+import { isDesktopUserAgent } from '@/lib/desktop';
 import { siteRoute } from '@/lib/site-routing';
 import {
   SUPABASE_PUBLISHABLE_KEY,
@@ -68,6 +69,12 @@ export async function proxy(request: NextRequest) {
     return siteResponse(request, response, siteRoute(pathname, false, SITE_ENABLED)) ?? response;
   }
 
+  // The macOS app never shows the website: a signed-out window goes to the sign-in screen.
+  if (!signedIn && isDesktopUserAgent(request.headers.get('user-agent'))) {
+    const kind = siteRoute(pathname, false, SITE_ENABLED).kind;
+    if (kind === 'site' || kind === 'redirect') return redirectKeepingCookies(request, response, '/login');
+  }
+
   const site = siteResponse(request, response, siteRoute(pathname, signedIn, SITE_ENABLED));
   if (site) return site;
 
@@ -78,7 +85,11 @@ export async function proxy(request: NextRequest) {
   else if (pathname === '/login' && signedIn) target = '/';
   if (!target) return response;
 
-  // Keep any refreshed session cookies on the redirect.
+  return redirectKeepingCookies(request, response, target);
+}
+
+/** Redirect that keeps any refreshed session cookies. */
+function redirectKeepingCookies(request: NextRequest, response: NextResponse, target: string): NextResponse {
   const redirect = NextResponse.redirect(new URL(target, request.url));
   for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
   return redirect;
