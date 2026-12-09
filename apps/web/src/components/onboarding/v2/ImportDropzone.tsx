@@ -9,7 +9,8 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { SEGMENT_GROUP, SEGMENT_ITEM, SegmentPill } from '@/components/onboarding/v2/fields';
 import { cn } from '@/lib/utils';
 
-type Source = 'cv' | 'linkedin';
+export type ImportSource = 'cv' | 'linkedin';
+type Source = ImportSource;
 
 const COPY: Record<Source, { title: string; hint: string }> = {
   cv: { title: 'Upload your resume', hint: 'PDF or DOCX, up to 3 MB' },
@@ -23,11 +24,14 @@ const COPY: Record<Source, { title: string; hint: string }> = {
 export function ImportDropzone({
   file,
   onFile,
+  initialSource = 'cv',
 }: {
   file: File | null;
   onFile: (file: File | null) => void;
+  /** Tab selected first (Home opens it on LinkedIn from its LinkedIn button). */
+  initialSource?: ImportSource;
 }) {
-  const [source, setSource] = useState<Source>('cv');
+  const [source, setSource] = useState<Source>(initialSource);
   const [dragging, setDragging] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const copy = COPY[source];
