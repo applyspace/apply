@@ -71,4 +71,4 @@ Developer ID signing and notarization remove this step. They need the owner's Ap
 
 ## Installer window
 
-The .dmg opens on a 660 x 420 window, the pastel wash with a light grain, Apply.app on the left, a wavy plum (#3D012D) arrow that fades in, Applications on the right, and "Drag Apply to Applications" in Geist Mono below. The background is `src-tauri/dmg-background.jpg`, set under `bundle.macOS.dmg` in `tauri.conf.json`.
+The .dmg opens on a 660 x 420 window, the pastel wash with a light grain, Apply.app on the left, a wavy plum (#3D012D) arrow that fades in, Applications on the right, and "Drag Apply to Applications" in Geist Mono below. The background is `src-tauri/dmg-background.jpg`, set under `bundle.macOS.dmg` in `tauri.conf.json`. Icons and text are placed so that the content is centred when Finder shows its status bar and path bar; with Finder's default settings it sits slightly higher.
