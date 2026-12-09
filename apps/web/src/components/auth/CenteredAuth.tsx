@@ -1,7 +1,7 @@
 import { ApplyMark } from '@/components/brand/ApplyLogo';
 
 /**
- * Minimal centred sign-in layout (founder, 9 Dec 2026, Notion's desktop sign-in as the reference):
+ * Minimal centred sign-in layout:
  * on the website's pastel wash, the logo, the title in Exposure set like the homepage title, a one-line
  * lead in Geist Mono, then the actions. Used by the Mac app's sign-in screen and the browser page it opens.
  */
