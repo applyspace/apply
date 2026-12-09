@@ -51,10 +51,9 @@ type Icon = typeof Home01Icon;
 /** Shared look of every row: hover, focus ring and active state. */
 const itemBase =
   'flex w-full items-center gap-2.5 rounded-lg text-sm outline-none transition-colors ' +
-  'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ' +
+  'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground ' +
   'focus-visible:ring-2 focus-visible:ring-sidebar-ring ' +
-  'aria-[current=page]:bg-background aria-[current=page]:font-medium aria-[current=page]:text-foreground ' +
-  'aria-[current=page]:ring-1 aria-[current=page]:ring-sidebar-border aria-[current=page]:hover:bg-background';
+  'aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground';
 
 /** A quiet icon button the size of a nav row (sidebar toggle, new application). */
 function SideIconButton({
@@ -74,7 +73,7 @@ function SideIconButton({
 }) {
   const className =
     'flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors ' +
-    'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring';
+    'hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring';
   const glyph = <HugeiconsIcon icon={icon} size={17} strokeWidth={1.8} />;
   return (
     <Tooltip>
@@ -122,7 +121,7 @@ function CountBadge({ value, label }: { value: string | null; label?: string }) 
   if (!value) return null;
   return (
     <span
-      className="ml-auto rounded-md bg-sidebar-accent px-1.5 text-[11px] leading-5 font-medium text-muted-foreground tabular-nums group-aria-[current=page]/item:bg-sidebar-accent"
+      className="ml-auto rounded-md bg-sidebar-accent px-1.5 text-[11px] leading-5 font-medium text-muted-foreground tabular-nums group-aria-[current=page]/item:bg-background/70"
       aria-label={label}
     >
       {value}

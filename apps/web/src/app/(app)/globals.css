@@ -61,16 +61,16 @@
 }
 
 :root {
-  /* App surfaces on top of the shared tokens: near-white page (decision 4), plain white cards and popovers. */
-  --background: var(--color-page);
+  /* App surfaces on top of the shared tokens: a plain white page, cards and popovers; only the sidebar is tinted. */
+  --background: #ffffff;
   --radius: 0.625rem;
 
   /* Sidebar */
-  --sidebar: #faf9f9;
+  --sidebar: var(--color-stone-100);
   --sidebar-foreground: #2b2229;
   --sidebar-primary: var(--color-stone-950);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f3f4;
+  --sidebar-accent: var(--color-stone-200);
   --sidebar-accent-foreground: #2b2229;
   --sidebar-border: #ebe8ea;
   --sidebar-ring: #6e666b;
