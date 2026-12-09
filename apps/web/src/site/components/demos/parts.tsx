@@ -6,6 +6,7 @@ import {
   ArrowRight01Icon,
   ArrowUp01Icon,
   ArrowUpDownIcon,
+  FilterHorizontalIcon,
   Bookmark02Icon,
   Calendar03Icon,
   Clock01Icon,
@@ -33,6 +34,7 @@ import type { Company, DemoStatus, FileApp } from './data';
 import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
 import { brandAssetUrl, brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
+import { STATUS_ICON, STATUS_TONE as APP_STATUS_TONE } from '@/components/applications/statusTone';
 
 const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
 
@@ -49,6 +51,7 @@ const TimelineBarsIcon: IconSvgElement = [
 
 const ICONS = {
   add: Add01Icon,
+  filter: FilterHorizontalIcon,
   down: ArrowDown01Icon,
   left: ArrowLeft01Icon,
   right: ArrowRight01Icon,
@@ -131,10 +134,15 @@ export function CompanyMark({ company, className, eager }: { company: Company; c
   );
 }
 
+/** The status picto of the product (a bin for rejected), in its colour. */
+export function StatusIcon({ status, size = 14, className }: { status: DemoStatus; size?: number; className?: string }) {
+  return <HugeiconsIcon icon={STATUS_ICON[status]} size={size} strokeWidth={1.8} aria-hidden className={cn('shrink-0', APP_STATUS_TONE[status].icon, className)} />;
+}
+
 export function StatusBadge({ status, className }: { status: DemoStatus; className?: string }) {
   return (
     <span className={cn('inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap', STATUS_TONE[status].badge, className)}>
-      <span aria-hidden className={cn('size-1.5 rounded-full', STATUS_TONE[status].dot)} />
+      <StatusIcon status={status} size={12} className="text-current opacity-80" />
       <span className="sm:hidden">{STATUS_SHORT[status]}</span>
       <span className="hidden sm:inline">{STATUS_LABEL[status]}</span>
     </span>
