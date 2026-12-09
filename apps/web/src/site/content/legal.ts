@@ -7,7 +7,7 @@ export type LegalBlock = { title: string; paragraphs?: string[]; list?: string[]
 export type LegalDoc = { path: '/privacy' | '/terms'; title: string; description: string; updated: string; intro: string; blocks: LegalBlock[] };
 
 const ENTITY = '{{legal name, legal form, registered address and registration number of the company}}';
-const CONTACT = '{{contact email}}';
+const CONTACT = 'support@applyspace.app';
 
 export const privacyPolicy: LegalDoc = {
   path: '/privacy',
