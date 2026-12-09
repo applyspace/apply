@@ -36,7 +36,6 @@ export function ApplicationsHub({
   cap,
   nowIso,
   initialLayout,
-  canCreate,
   initialNew,
   today,
   companyNames,
@@ -48,8 +47,6 @@ export function ApplicationsHub({
   /** Server time, so server and client render the same relative dates. */
   nowIso: string;
   initialLayout: HubLayout;
-  /** False when there is no account to save to (demo host, signed out). */
-  canCreate: boolean;
   /** Open the "new application" peek on load (`?new=1`). */
   initialNew: boolean;
   /** `YYYY-MM-DD` of today, from the server. */
@@ -112,11 +109,11 @@ export function ApplicationsHub({
   }
 
   const capReached = cap !== null && items.length >= cap;
-  // Always shown, next to the view switch; disabled without an account to save to.
+  // Always clickable: without an account, the form opens and saving asks to sign in.
   const newButton = (
     <Button
       onClick={() => setNewOpen(true)}
-      disabled={!canCreate || capReached}
+      disabled={capReached}
       title={capReached && cap !== null ? t.capReached(cap) : undefined}
       className="h-8 gap-1.5 rounded-full px-3 text-[13px]"
     >
@@ -180,7 +177,7 @@ export function ApplicationsHub({
 
       <ApplicationPeek application={selected} onClose={() => setSelectedId(null)} onMove={move} />
       <NewApplicationPeek
-        open={newOpen && canCreate}
+        open={newOpen}
         onClose={closeNew}
         today={today}
         companyNames={companyNames}
