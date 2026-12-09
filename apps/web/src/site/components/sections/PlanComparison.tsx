@@ -5,12 +5,10 @@ import { shownPrices } from './PlanCards';
 import { RollingPrice } from './RollingPrice';
 import { h2, wrapPlans } from './styles';
 import { PLAN_STYLES, PlanTag } from '@/site/components/ui/PlanTag';
-import { buttonStyles } from '@/site/components/ui/buttonStyles';
 import type { PlanKey, PricingPlan } from '@/site/content/types';
 import { ui, type CompareGroup } from '@/site/content/ui';
 import { cn } from '@/site/lib/cn';
 import type { Locale } from '@/site/lib/i18n';
-import { appHref } from '@/site/lib/links';
 
 /** A cell: a limit as text, true for a check, false for a pale dash. */
 type Cell = string | boolean;
@@ -36,7 +34,7 @@ const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /**
  * "Plans & features" (founder, 8 Dec 2026, after Notion's pricing page): the full comparison, open under the plan
  * cards of /pricing and as wide as them, its title on the left. One column per plan, headed by its tag, then its price
- * (from sm, following the billing selector) and its button (from lg); then the rows by group, a hairline under each.
+ * (from sm, following the billing selector), no button (founder, 9 Dec 2026); then the rows by group, a hairline under each.
  * In a group the limit comes first, then the features in the order of the plans that bring them, each included in the
  * plans after it ("Everything in Free, plus…"): a check on the plan's flat colour, or a pale dash. Built from the plan
  * data, so it always matches the cards. A real table, so screen readers read it by row and column.
@@ -83,7 +81,7 @@ export function PlanComparison({ locale, plans }: { locale: Locale; plans: Prici
                 </th>
               ))}
             </tr>
-            {/* Each plan's price and button in a row of their own, so a column's header stays the plan's name. */}
+            {/* Each plan's price in a row of its own, so a column's header stays the plan's name. */}
             <tr>
               <td />
               {plans.map((p) => (
@@ -93,25 +91,22 @@ export function PlanComparison({ locale, plans }: { locale: Locale; plans: Prici
                       <RollingPrice {...shownPrices(p, t.perMonth)} />
                     </p>
                   )}
-                  {/* "Start with <plan>", as on the cards (founder, 8 Dec 2026). */}
-                  <a
-                    href={appHref('/login', `pricing-table-${p.key}`)}
-                    className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'md', 'mt-6 hidden w-full lg:inline-flex')}
-                  >
-                    {`Start with ${p.name}`}
-                  </a>
                 </td>
               ))}
             </tr>
           </thead>
-          {groups.map((g) => (
+          {groups.map((g, gi) => (
             <tbody key={g.key}>
               <tr className="border-b border-stone-200">
-                {/* The group's name in mono capitals, like the eyebrows of the home's sections. */}
+                {/* The group's name in mono capitals, like the eyebrows of the home's sections. No space above the first
+                    group, only between groups (founder, 9 Dec 2026). */}
                 <th
                   scope="rowgroup"
                   colSpan={plans.length + 1}
-                  className="pt-10 pb-3 text-left font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase sm:pt-12"
+                  className={cn(
+                    'pb-3 text-left font-mono text-xs font-medium tracking-[0.12em] text-stone-600 uppercase',
+                    gi > 0 && 'pt-10 sm:pt-12',
+                  )}
                 >
                   {t.compareGroups[g.key]}
                 </th>
