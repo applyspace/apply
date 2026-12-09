@@ -16,7 +16,7 @@ export function DownloadButton({ className, cta, children, align = 'center' }: {
 
   if (DESKTOP_DOWNLOAD_URL)
     return (
-      <a href={DESKTOP_DOWNLOAD_URL} data-cta={cta} className={className}>
+      <a href={DESKTOP_DOWNLOAD_URL} data-cta={cta} data-cta-kind="download" className={className}>
         {children}
       </a>
     );
@@ -29,7 +29,7 @@ export function DownloadButton({ className, cta, children, align = 'center' }: {
 
   return (
     <span className="relative inline-flex">
-      <button type="button" data-cta={cta} className={className} onClick={onClick} aria-describedby={`${cta}-soon`}>
+      <button type="button" data-cta={cta} data-cta-kind="download" className={className} onClick={onClick} aria-describedby={`${cta}-soon`}>
         {children}
       </button>
       <span className={cn('pointer-events-none absolute inset-x-0 top-[calc(100%+10px)] flex', align === 'center' ? 'justify-center' : 'justify-start')}>

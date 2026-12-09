@@ -17,7 +17,8 @@ Naming: `snake_case`, `object_action` in past tense (`cv_uploaded`), `*_failed` 
 - Signed-in users see a small non-blocking prompt (`ConsentBanner`, bottom corner, EN and FR) until they choose Accept or Decline. The choice is stored by posthog-js on the device and persists across sessions on web and desktop.
 - Settings > Privacy > "Usage analytics" switch defaults to off and reflects the stored choice. On = `opt_in_capturing`; off = `reset()` then `opt_out_capturing` (drops the identity).
 - Consent states: `pending` (no choice, prompt shown, nothing captured), `granted`, `denied`.
-- Website (signed-out pages, `src/site`): posthog-js is not in the first load. `SiteAnalytics` (fetched on idle) shows its own small prompt; its choice is stored apart (`localStorage['applyspace:site-analytics']`), because the app consent also covers identification by email. A "no" given in the app is respected on the website, a "yes" in the app counts as a yes there. After consent, posthog-js is imported and initialised with page views (`history_change`) only: no autocapture, replay, surveys, heatmaps or exceptions.
+- Website (signed-out pages, `src/site`): posthog-js is not in the first load. `SiteAnalytics` (fetched on idle) shows its own small prompt; its choice is stored apart (`localStorage['applyspace:site-analytics:v2']`; v2 because the consent now covers recordings, so earlier choices are asked again), because the app consent also covers identification by email. A "no" given in the app is respected on the website; a "yes" in the app does not count there. After consent, posthog-js and its recorder are imported and initialised with page views (`history_change`), page leaves (time on page, bounce rate, scroll depth), heatmaps and session replay (every input masked), plus the website events below: no autocapture, surveys or exceptions. Replay also needs "Record user sessions" switched on in the PostHog project settings.
+- Transport: when `NEXT_PUBLIC_POSTHOG_HOST` is PostHog Cloud (`https://eu.i.posthog.com` or `https://us.i.posthog.com`), web and app send events to `/ingest` on our own origin, rewritten to PostHog in `next.config.ts` (`src/lib/posthogHost.ts`), so privacy extensions that block posthog.com do not drop them. `src/proxy.ts` skips `/ingest/`. Any other host is used as is.
 
 ## Events
 
@@ -43,9 +44,24 @@ Naming: `snake_case`, `object_action` in past tense (`cv_uploaded`), `*_failed` 
 | `profile_section_saved` / `profile_section_removed` | `section` | Profile editor |
 | `linkedin_profile_sync_completed` | none | Settings profile sync |
 | `settings_saved` | `section` (`profile`/`search_criteria`) | Settings tab saved |
-| `website_cta_clicked` | `placement` (`home-hero-primary`, `header-start`, `footer-download`, ...), `target` (path or origin) | Website only, after consent: a click on a CTA (`data-cta`) or on any link into the app (`utm_source=website`). Captured directly in `SiteAnalytics`, outside the typed app helper |
-| `$pageview` | PostHog default | Website only, after consent |
+| `website_cta_clicked` | `placement` (`home-download`, `header-start`, `pricing-plus`, ...), `kind` (`download`/`app`/`page`/`external`), `target` (path or origin, empty for a button), `download_available` (download only) | Website only, after consent: a click on a CTA (`data-cta`, links and buttons) or on any link into the app (`utm_source=website`). A Download click while no build is published shows "Coming soon" and is counted with `download_available: false` (demand signal). Captured in `SiteAnalytics` |
+| `website_section_viewed` | `section` (`home`, `connect`, `apply`, `track`, `prepare`, `connections`, `apps`, `closing`, ...), `section_index`, `sections_count` | Website only, after consent: once per page view, when a `<section>` of `<main>` (with an `id` or `aria-labelledby`) reaches the upper 60% of the screen |
+| `pricing_period_changed` | `period` (`monthly`/`quarterly`) | Website only: Monthly / Quarterly selector on /pricing (`track()` in `src/site/lib/track.ts`) |
+| `faq_opened` | `question` (public FAQ text), `question_index` | Website only: a FAQ answer opened |
+| `$pageview`, `$pageleave` | PostHog default (UTM, referrer, `$prev_pageview_duration`, `$prev_pageview_max_scroll_percentage`) | Website only, after consent |
 | `$exception` | PostHog default | `global-error.tsx` (`captureException`, posthog-js imported on demand) and `capture_exceptions: true` (app only) |
+
+Website events other than CTA clicks and sections go through `track(name, props)` in `src/site/lib/track.ts` (typed `SiteEvents`): a DOM event that `SiteAnalytics` forwards to PostHog after consent, so components never load posthog-js.
+
+### Website funnel
+
+Build in PostHog (Product analytics > Funnels, conversion window 1 day, unique users):
+
+1. `$pageview` (any website page; filter `$pathname` not starting with `/login` if needed)
+2. `website_section_viewed` with `section` = `apps` (scrolled through the product story) — optional
+3. `website_cta_clicked` with `kind` = `app` or `download`
+
+Break down by `$initial_utm_source` / `$initial_referring_domain` for acquisition, `placement` for which button converts. A visitor who also accepts analytics in the app is merged with their website history on sign-in (same browser id), so `onboarding_completed` can be added as a last step for those visitors. Scroll depth and time on page: Web analytics (needs `$pageleave`, on since this change).
 
 ### Pending call sites
 
