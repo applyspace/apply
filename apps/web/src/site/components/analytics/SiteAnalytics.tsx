@@ -9,10 +9,11 @@ import { SITE_TRACK_EVENT, type SiteTrackDetail } from '@/site/lib/track';
 /**
  * Website cookie consent and analytics, out of the first load (SiteAnalyticsLoader fetches this island when the
  * browser is idle, or when "Cookie settings" is pressed). It shows a non-modal card at the bottom centre while no
- * choice is stored. posthog-js is fetched only after the visitor accepts (or already accepted analytics in the app), and
- * only page views (with time on page and scroll depth, sent on leave), sections seen, CTA clicks and a few named
- * interactions (`track()` in site/lib/track.ts) are sent: no autocapture, no session replay, no surveys. Events go
- * through our own origin (`/ingest`, see lib/posthogHost.ts). The website's choice is
+ * choice is stored. posthog-js is fetched only after the visitor accepts, and
+ * page views (with time on page and scroll depth, sent on leave), sections seen, CTA clicks, a few named interactions
+ * (`track()` in site/lib/track.ts), heatmaps and session replay (every input masked) are sent: no autocapture, no
+ * surveys. Events go through our own origin (`/ingest`, see lib/posthogHost.ts). The recorder is bundled and fetched
+ * with posthog-js, so no script is loaded from PostHog. The website's choice is
  * stored apart from the app's, because the app consent also covers identification by email: accepting here does
  * not opt in the app. A "no" given in the app is respected here. Dismissing the banner (Esc) is not a choice: it
  * opens again on the next page load.
@@ -20,7 +21,8 @@ import { SITE_TRACK_EVENT, type SiteTrackDetail } from '@/site/lib/track';
 
 const TOKEN = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN ?? '';
 const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? '';
-const SITE_KEY = 'applyspace:site-analytics';
+// v2: the consent now also covers heatmaps and session replay, so a choice made before is asked again.
+const SITE_KEY = 'applyspace:site-analytics:v2';
 const APP_KEY = `__ph_opt_in_out_${TOKEN}`;
 const YES = ['1', 'true', 'yes', 'granted'];
 const NO = ['0', 'false', 'no', 'denied'];
@@ -43,7 +45,7 @@ function storedStatus(): Status {
   const site = read(SITE_KEY);
   if (site && YES.includes(site)) return 'granted';
   if (site && NO.includes(site)) return 'denied';
-  if (app && YES.includes(app)) return 'granted';
+  // A "yes" in the app does not cover website recordings: the website asks on its own.
   return 'pending';
 }
 
@@ -54,7 +56,8 @@ let allowed = false;
 
 /** Loads and initialises posthog-js once. */
 function loadPostHog(): Promise<PostHog> {
-  client ??= import('posthog-js').then(({ default: posthog }) => {
+  // The recorder registers itself for posthog-js; loaded alongside it, only after consent.
+  client ??= Promise.all([import('posthog-js'), import('posthog-js/dist/lazy-recorder')]).then(([{ default: posthog }]) => {
     if (!posthog.__loaded) {
       const route = posthogRoute(HOST);
       posthog.init(TOKEN, {
@@ -68,8 +71,11 @@ function loadPostHog(): Promise<PostHog> {
         capture_dead_clicks: false,
         capture_exceptions: false,
         capture_performance: false,
-        enable_heatmaps: false,
-        disable_session_recording: true,
+        // Click and scroll maps (Toolbar > Heatmaps), and session replay. Replay also needs "Record user sessions" on
+        // in the PostHog project settings.
+        enable_heatmaps: true,
+        disable_session_recording: false,
+        session_recording: { maskAllInputs: true },
         disable_surveys: true,
         disable_external_dependency_loading: true,
         before_send: (event) => (allowed ? event : null),

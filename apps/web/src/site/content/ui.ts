@@ -141,7 +141,7 @@ const en: Ui = {
   terms: 'Terms',
   consent: {
     title: 'Cookie settings',
-    body: 'We use cookies to make the site work and, if you agree, to measure its audience. No advertising. Read our privacy policy',
+    body: 'We use cookies to make the site work and, if you agree, to measure its audience and record visits to improve it (anything you type stays hidden). No advertising. Read our privacy policy',
     accept: 'Accept all',
     decline: 'Reject optional',
     policy: 'here',

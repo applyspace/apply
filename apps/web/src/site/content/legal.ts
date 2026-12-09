@@ -26,7 +26,7 @@ export const privacyPolicy: LegalDoc = {
         'Your account: your name and email address, and the Google or LinkedIn account you sign in with.',
         'What you add to Apply: your profile, resume, experiences and documents, your search criteria, the offers you save, your applications and your interview notes.',
         'Technical data: your IP address, browser and the pages requested, kept in our host’s logs for security.',
-        'Website audience, only if you accept: pages viewed, time spent and how far you scroll, sections seen, and buttons clicked. No advertising, no session recording.',
+        'Website audience, only if you accept: pages viewed, time spent and how far you scroll, sections seen, where you click, and a recording of your visit to the website (mouse movements, clicks and scrolls; anything you type is hidden). No advertising.',
       ],
     },
     {
@@ -43,7 +43,7 @@ export const privacyPolicy: LegalDoc = {
       list: [
         'Supabase: database and sign-in, hosted in the European Union (Paris).',
         'Vercel: hosting of the website and the web app.',
-        'PostHog: audience measurement, hosted in the European Union, only after you accept.',
+        'PostHog: audience measurement and visit recordings, hosted in the European Union, only after you accept.',
         'Brandfetch: the company logos on this website load from its servers, which see your IP address.',
         'Geoapify: suggests places when you type a city.',
         'Your own AI account (Anthropic, OpenAI or Google), when you use an AI feature: the text you send goes to that provider, under its terms.',
