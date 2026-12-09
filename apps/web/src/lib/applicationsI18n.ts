@@ -22,7 +22,7 @@ const en = {
   statuses: {
     waiting: 'Waiting for answer',
     interviewing: 'Interviewing',
-    accepted: 'Accepted',
+    accepted: 'Offer received',
     rejected: 'Rejected',
     ghosted: 'Ghosted',
     withdrawn: 'Withdrawn',
@@ -30,7 +30,7 @@ const en = {
   statusesShort: {
     waiting: 'Waiting',
     interviewing: 'Interviewing',
-    accepted: 'Accepted',
+    accepted: 'Offer received',
     rejected: 'Rejected',
     ghosted: 'Ghosted',
     withdrawn: 'Withdrawn',
@@ -127,7 +127,7 @@ const fr: typeof en = {
   statuses: {
     waiting: 'En attente de réponse',
     interviewing: 'En entretien',
-    accepted: 'Acceptée',
+    accepted: 'Offre reçue',
     rejected: 'Refusée',
     ghosted: 'Sans réponse',
     withdrawn: 'Retirée',
@@ -135,7 +135,7 @@ const fr: typeof en = {
   statusesShort: {
     waiting: 'En attente',
     interviewing: 'Entretien',
-    accepted: 'Acceptée',
+    accepted: 'Offre reçue',
     rejected: 'Refusée',
     ghosted: 'Sans réponse',
     withdrawn: 'Retirée',

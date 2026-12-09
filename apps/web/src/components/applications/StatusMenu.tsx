@@ -14,6 +14,7 @@ import {
 import { HUB_STATUSES } from '@/lib/applicationsHub';
 import { useHubT } from '@/lib/applicationsI18n';
 import { cn } from '@/lib/utils';
+import { StatusIcon } from './StatusIcon';
 import { STATUS_TONE } from './statusTone';
 
 /** Menu that moves an application to another status. `icon` is the card's three dots, `badge` shows the current status. */
@@ -49,7 +50,7 @@ export function StatusMenu({
             className,
           )}
         >
-          <span aria-hidden className={cn('size-1.5 rounded-full', STATUS_TONE[status].dot)} />
+          <StatusIcon status={status} size={12} className="text-current opacity-80" />
           {t.statuses[status]}
           <HugeiconsIcon
             icon={ArrowDown01Icon}
@@ -63,7 +64,7 @@ export function StatusMenu({
           <DropdownMenuLabel>{t.moveTo}</DropdownMenuLabel>
           {HUB_STATUSES.map((s) => (
             <DropdownMenuItem key={s} onClick={() => s !== status && onSelect(s)}>
-              <span className={cn('size-2 rounded-full', STATUS_TONE[s].dot)} />
+              <StatusIcon status={s} />
               <span className="flex-1">{t.statuses[s]}</span>
               {s === status && <HugeiconsIcon icon={Tick02Icon} size={14} />}
             </DropdownMenuItem>

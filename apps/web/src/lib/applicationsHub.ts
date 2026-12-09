@@ -17,9 +17,10 @@ export const HUB_STATUSES: readonly ApplicationStatus[] = [
   'waiting',
   'interviewing',
   'accepted',
-  'rejected',
   'ghosted',
   'withdrawn',
+  // Last: on the Board, rejected applications sit apart, under the columns.
+  'rejected',
 ];
 
 /** Statuses that count as finished: the application no longer needs action. */

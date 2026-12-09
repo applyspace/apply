@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { HUB_LAYOUTS, HUB_STATUSES, type HubFilters, type HubLayout } from '@/lib/applicationsHub';
 import { useHubT } from '@/lib/applicationsI18n';
 import { cn } from '@/lib/utils';
-import { STATUS_TONE } from './statusTone';
+import { StatusIcon } from './StatusIcon';
 
 const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
 
@@ -151,7 +151,7 @@ export function HubHeader({
               filters.statuses.includes(s) ? CHIP_ON : 'bg-stone-100/80 text-stone-600 hover:text-foreground',
             )}
           >
-            <span className={cn('size-1.5 rounded-full', STATUS_TONE[s].dot)} />
+            <StatusIcon status={s} size={13} />
             {t.statusesShort[s]}
             <span className="tabular-nums opacity-70">{counts[s]}</span>
           </button>
