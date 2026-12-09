@@ -66,7 +66,7 @@
   --radius: 0.625rem;
 
   /* Sidebar */
-  --sidebar: var(--color-stone-100);
+  --sidebar: var(--color-stone-50);
   --sidebar-foreground: #2b2229;
   --sidebar-primary: var(--color-stone-950);
   --sidebar-primary-foreground: #ffffff;
