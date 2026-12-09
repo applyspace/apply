@@ -92,7 +92,7 @@ export function BoardLayout({
               aria-label={t.statuses[s]}
               {...props(s)}
               className={cn(
-                'min-w-0 flex-col rounded-xl bg-stone-50 p-1.5 ring-1 ring-stone-900/[0.04] transition-[box-shadow,background-color] duration-150 md:flex md:w-72 md:shrink-0',
+                'min-w-0 flex-col rounded-xl bg-stone-50 p-1.5 ring-1 ring-stone-900/[0.04] transition-[box-shadow,background-color] duration-150 md:flex md:min-w-64 md:flex-1 md:basis-0',
                 active === s ? 'flex w-full' : 'hidden',
                 over === s && 'bg-brand-50 ring-2 ring-brand-300',
               )}
@@ -149,7 +149,7 @@ export function BoardLayout({
           )}
         </button>
         {binOpen && binned.length > 0 && (
-          <div className="mt-1.5 grid grid-cols-1 gap-2 p-0.5 opacity-80 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-1.5 grid grid-cols-1 gap-2 p-0.5 opacity-80 sm:grid-cols-2 md:grid-cols-3">
             {binned.map((a) => (
               <ApplicationCard key={a.id} application={a} now={now} onOpen={onOpen} onMove={onMove} />
             ))}
