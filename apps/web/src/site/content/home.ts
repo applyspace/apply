@@ -4,8 +4,8 @@ import type { Cta } from './types';
  * Home sections under the hero: connect your job boards, apply, track, prepare, integrations,
  * your devices, closing. The boards list below feeds the Connect section.
  * Words taken from the v3 home (content/fallback/home.ts on main). Keep it truthful: `soon: true` on anything not
- * shipped shows a "Soon" badge. Brand names of the job boards appear only here. No lead under the section titles
- *: a small eyebrow and the title, then the visual.
+ * shipped shows a "Soon" badge. Brand names of the job boards appear only here. No lead under the section titles:
+ * a small eyebrow and the title, then the visual.
  */
 export type HomeApp = { key: 'desktop' | 'mobile' | 'extension'; title: string; text: string; soon?: boolean; cta: Cta };
 
@@ -55,8 +55,8 @@ export const homeStories = {
 } satisfies Record<string, HomeStory>;
 
 /**
- * Logos of the integrations section, by category. Checked in a browser on Brandfetch's CDN
- *: each tile shows that product's current logo, never recoloured. Gmail, Google Calendar and Gemini are
+ * Logos of the integrations section, by category. Checked in a browser on Brandfetch's CDN:
+ * each tile shows that product's current logo, never recoloured. Gmail, Google Calendar and Gemini are
  * Google's own assets; Claude is the Claude spark; ChatGPT is the OpenAI mark; Outlook is its `logo` mark, since its
  * `icon` is a social avatar (a blue square around a small tile). Outlook Calendar shows Outlook's mark (it has no logo
  * of its own). Notion is its symbol; Google Drive is Google's own asset. Brandfetch only returns

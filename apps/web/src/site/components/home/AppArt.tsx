@@ -31,7 +31,7 @@ function DesktopArt() {
       </div>
       <div className="flex min-h-0 flex-1">
         <div className="flex w-[3.4em] shrink-0 flex-col items-center gap-[0.3em] border-r border-stone-100 bg-stone-50 py-[0.8em]">
-          {/* The demo user's photo (John Doe, a clean and smiling LinkedIn-style portrait; Unsplash
+          {/* The demo user's photo (John Doe, a smiling head-and-shoulders portrait on a plain background; Unsplash
               photo 1633332755192-727a05c4013d, Unsplash License). */}
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny local photo of the demo user */}
           <img src="/demo-avatar.jpg" alt="" className="mb-[0.5em] size-[1.7em] rounded-full ring-1 ring-stone-900/10" />

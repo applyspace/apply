@@ -114,8 +114,8 @@ export type DemoApplication = {
   interview?: string;
   salary: string;
   /**
-   * The company's offer, once it has made one ("Offer received"): its amount, the day it came and the day to answer by
-   * (8 Dec 2026). A light emerald block on the board card, the next step in the table, an event on the timeline.
+   * The company's offer, once it has made one ("Offer received"): its amount, the day it came and the day to answer by.
+   * A light emerald block on the board card, the next step in the table, an event on the timeline.
    */
   offer?: { amount: string; received: string; replyBy: string };
 };

@@ -8,7 +8,7 @@ Titles below are the page part only: the template appends " | applyspace" (Home 
 
 - Product name is **applyspace** in running text; the logo reads "Apply" (never altered). Domain `applyspace.app`.
 - Never use "hunt"/"hunting". Tagline to keep: "Find the right offers, track your applications and prepare your interviews."
-- Calm, factual, short sentences. No claim the product does not do today. The site is written as if everything works: no "Soon", "coming soon" or "planned" labels (decision of 10 Oct, launch happens once everything is wired).
+- Calm, factual, short sentences. No claim the product does not do today. The site is written as if everything works: no "Soon", "coming soon" or "planned" labels (launch happens once everything is wired).
 - AI features run on the user's own AI accounts (Claude, OpenAI, Gemini). The site never promises "free AI".
 - All data lives in the cloud (hosted database, per-user access rules). Never say data or sessions stay on the device. Do not over-claim security.
 - One primary call to action everywhere: **Start for free** (app login/onboarding). Secondary: **Sign in**.

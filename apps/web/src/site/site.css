@@ -924,8 +924,8 @@ a.site-menu-all.site-menu-quiet {
   isolation: isolate;
   color: var(--ink);
 }
-/* Hover: the nav's soft pill (.site-nav-trigger::before), 36px tall and 14px around the label, instead of an underline
- *. Not on the phone menu's outlined version (.site-signin-block). */
+/* Hover: the nav's soft pill (.site-nav-trigger::before), 36px tall and 14px around the label, instead of an underline.
+ * Not on the phone menu's outlined version (.site-signin-block). */
 .site-signin:not(.site-signin-block)::before {
   content: '';
   position: absolute;

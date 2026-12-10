@@ -47,6 +47,6 @@ The old project stays untouched until step 8, so rollback is switching the two v
 
 Create `applyspace-staging` once a free-project slot is available (the limit is 2 per account), then repeat steps 2 and 3 and point Vercel preview variables to it.
 
-## 8. Clean up
+## 8. Clean up (after a few days of stable use)
 
 Remove the old project and the Vercel Supabase integration, then update this file and `README.md`.
