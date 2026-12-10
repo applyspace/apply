@@ -179,7 +179,7 @@ export function ViewPills({ views, active, className }: { views: { key: string; 
   );
 }
 
-const OPEN_APPLICATIONS = APPLICATIONS.filter((a) => a.status !== 'rejected').length;
+const OPEN_APPLICATIONS = APPLICATIONS.filter((a) => a.status !== 'accepted' && a.status !== 'rejected').length;
 const INTERVIEWS = APPLICATIONS.filter((a) => a.status === 'interviewing' && a.interview).length;
 
 /** The app's Applications toolbar, right side: filter and search icons, then New (still, not clickable). */
