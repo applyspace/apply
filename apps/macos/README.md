@@ -39,9 +39,33 @@ pnpm --filter @apply/macos test # Rust unit tests
 
 In dev the `applyspace://` scheme is not registered, so sign-in stays in the window (`packaged: false`). Point a build at another host with `APPLY_APP_URL=https://… pnpm --filter @apply/macos build`.
 
-## Release
+## Releases and updates
 
-Actions > **macOS release** > Run workflow builds `Apply_<version>_aarch64.dmg` (artifact), or push a tag `macos-vX.Y.Z` to publish it as a GitHub pre-release. Bump `version` in `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml` first.
+- **Test build:** Actions > **macOS release** > Run workflow builds `Apply_<version>_aarch64.dmg`, kept 30 days as the `apply-macos` artifact. No updater, no secrets.
+- **Release:** push a tag `macos-vX.Y.Z` from `main`. The version comes from the tag (no file to bump). The workflow publishes:
+  - the GitHub release `macos-vX.Y.Z`: the .dmg, `Apply.app.tar.gz` and its `.sig` (the signed update), `latest.json`, plus the source code archives GitHub adds to every release;
+  - the `macos-current` release: the newest `Apply.dmg` under a stable link (`https://github.com/applyspace/apply/releases/download/macos-current/Apply.dmg`) and `latest.json`, the feed installed apps read.
+
+### In-app updates
+
+Release builds carry an updater config (public key and feed URL, written by the workflow); other builds skip updates. The app checks the feed 20 s after launch and every 4 hours (`src-tauri/src/updater.rs`). A newer version is downloaded in the background and its signature checked against the public key. The sidebar then shows **Relaunch to update** with the version (`apps/web/src/components/layout/UpdateCard.tsx`, bridge `getUpdate`, `onUpdateReady`, `installUpdate`). The click installs it and restarts the app. Nothing installs without that click.
+
+Updates go from one release build to the next: builds made before the updater existed, and test builds, never update. Install the first release by hand.
+
+### Release secrets (Bitwarden Secrets Manager, owner only)
+
+The update signing key lives in Bitwarden Secrets Manager. GitHub holds only a machine account token and the ids of the secrets. Claude never creates, reads or handles these values.
+
+1. Generate the key pair on your Mac: `pnpm dlx @tauri-apps/cli@2.13.0 signer generate -w ~/.tauri/apply-updater.key`, with a password. Losing this key means installed apps can no longer update: keep it only in Bitwarden.
+2. In Bitwarden Secrets Manager, create a project `apply-release` with three secrets: the private key (content of `apply-updater.key`), its password, and the public key (content of `apply-updater.key.pub`).
+3. Create a machine account with read access to that project, and an access token for it.
+4. In GitHub (Settings > Secrets and variables > Actions):
+   - secret `BW_ACCESS_TOKEN`: the access token;
+   - variables `BWS_UPDATER_PRIVATE_KEY_ID`, `BWS_UPDATER_KEY_PASSWORD_ID`, `BWS_UPDATER_PUBLIC_KEY_ID`: the id of each secret;
+   - variable `BWS_BASE_URL` only for an EU account: `https://vault.bitwarden.eu`.
+5. Delete `~/.tauri/apply-updater.key` from the Mac.
+
+Apple signing credentials can go in the same project later and be read the same way.
 
 ### Signing and notarization (owner only)
 
@@ -65,7 +89,6 @@ Developer ID signing and notarization remove this step. They need the owner's Ap
 
 ## Not yet
 
-- Auto-update (needs signing first).
 - Intel Macs (add the `x86_64-apple-darwin` target when someone needs it).
 - Links with `target="_blank"` inside the app do nothing yet: use `window.apply.openExternal`.
 
