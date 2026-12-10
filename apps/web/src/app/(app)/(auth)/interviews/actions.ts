@@ -20,6 +20,10 @@ export type CreateInterviewResult = { ok: true } | { ok: false; message: string 
  * Row Level Security and by the (application_id, user_id) foreign key.
  */
 export async function createInterview(input: NewInterviewInput): Promise<CreateInterviewResult> {
+  // Before the id check: the demo's applications have no UUID, and its visitors need the sign-in message.
+  const scope = await getSupabaseScope();
+  if (!scope) return { ok: false, message: 'Sign in to add an interview.' };
+
   if (!UUID_RE.test(input.applicationId)) return { ok: false, message: 'Pick an application.' };
   if (!(INTERVIEW_STAGE_VALUES as readonly string[]).includes(input.stage)) return { ok: false, message: 'Pick a stage.' };
   let scheduledAt: string | null = null;
@@ -29,9 +33,6 @@ export async function createInterview(input: NewInterviewInput): Promise<CreateI
     scheduledAt = new Date(t).toISOString();
   }
   const notes = input.notes.trim().slice(0, 4000) || null;
-
-  const scope = await getSupabaseScope();
-  if (!scope) return { ok: false, message: 'Sign in to add an interview.' };
 
   const { error } = await scope.supabase.from('interviews').insert({
     user_id: scope.userId,

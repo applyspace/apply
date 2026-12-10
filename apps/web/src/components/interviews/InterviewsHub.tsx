@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Add01Icon } from '@hugeicons/core-free-icons';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
   NO_INTERVIEW_FILTERS,
@@ -54,7 +56,6 @@ export function InterviewsHub({
   const [newOpen, setNewOpen] = useState(initialNew);
   useOpenNewFromUrl(() => setNewOpen(true));
 
-
   function changeLayout(next: InterviewLayout) {
     if (next === layout) return;
     setLayout(next);
@@ -82,7 +83,13 @@ export function InterviewsHub({
         filters={filters}
         onFiltersChange={setFilters}
         counts={countByOutcome(interviews)}
-        actions={<Button onClick={() => setNewOpen(true)}>{t.form.open}</Button>}
+        actions={
+          // Same button as on the Applications page.
+          <Button onClick={() => setNewOpen(true)} className="h-8 gap-1.5 rounded-full px-3 text-[13px]">
+            <HugeiconsIcon icon={Add01Icon} size={15} />
+            {t.form.open}
+          </Button>
+        }
       />
 
       {interviews.length === 0 ? (

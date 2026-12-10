@@ -137,6 +137,18 @@ const ROW_HOVER = {
 } as const;
 
 /**
+ * The row while its "+" shows: it keeps its hover look when the pointer is on the "+" (a sibling, not a child)
+ * and leaves room for it, so a long label truncates instead of running under it.
+ */
+const ROW_HIGHLIGHT: Record<keyof typeof ROW_HOVER, string> = {
+  offers: 'group-hover/offers:bg-sidebar-accent/60 group-hover/offers:pr-7 group-hover/offers:text-sidebar-accent-foreground',
+  applications:
+    'group-hover/applications:bg-sidebar-accent/60 group-hover/applications:pr-7 group-hover/applications:text-sidebar-accent-foreground',
+  interviews:
+    'group-hover/interviews:bg-sidebar-accent/60 group-hover/interviews:pr-7 group-hover/interviews:text-sidebar-accent-foreground',
+};
+
+/**
  * The "+" on the right of a sidebar row (new search profile, application or interview): shown while the row is hovered or the
  * "+" has keyboard focus, always on touch screens. The row's wrapper carries `group/<group>`.
  */
@@ -184,6 +196,7 @@ function NavItem({
   onClick,
   count,
   countLabel,
+  group,
 }: {
   icon: Icon;
   label: string;
@@ -193,11 +206,14 @@ function NavItem({
   onClick?: () => void;
   count?: string | null;
   countLabel?: string;
+  /** Set when the row has a "+" (RowAction). */
+  group?: keyof typeof ROW_HOVER;
 }) {
   const className = cn(
     itemBase,
     'group/item relative h-8',
     collapsed ? 'justify-center px-0' : 'px-2',
+    group && !collapsed && ROW_HIGHLIGHT[group],
   );
   const content = (
     <>
@@ -378,6 +394,7 @@ function SidebarBody({
           {/* Offers, with "New search profile" on the right of the row (RowAction). */}
           <div className="group/offers relative">
             <NavItem
+              group="offers"
               icon={JobSearchIcon}
               label={t.nav.offers}
               href="/offers"
@@ -421,6 +438,7 @@ function SidebarBody({
 
           <div className="group/applications relative">
             <NavItem
+              group="applications"
               icon={FileCheckIcon}
               label={t.nav.applications}
               href="/applications"
@@ -436,6 +454,7 @@ function SidebarBody({
           </div>
           <div className="group/interviews relative">
             <NavItem
+              group="interviews"
               icon={MessageMultiple02Icon}
               label={t.nav.interviews}
               href="/interviews"
