@@ -11,7 +11,7 @@ export const organizationLd = (): Json => ({
   '@id': `${SITE_URL}/#organization`,
   name: 'Apply',
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.svg`,
+  logo: `${SITE_URL}/icon.png`,
 });
 
 export const websiteLd = (locale: Locale): Json => ({
