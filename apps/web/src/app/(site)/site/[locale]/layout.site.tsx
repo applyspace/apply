@@ -36,8 +36,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const settings = await getSiteSettings(locale);
   const t = ui[locale];
 
+  // `data-scroll-behavior`: Next turns the smooth scroll (site.css) off while it changes page, so a new page opens at
+  // its top at once; anchor links on the same page still scroll smoothly.
   return (
-    <html lang={locale} className={`${geist.variable} ${geistMono.variable} ${exposure.variable}`}>
+    <html lang={locale} className={`${geist.variable} ${geistMono.variable} ${exposure.variable}`} data-scroll-behavior="smooth">
       <body className="min-h-screen overflow-x-clip text-stone-950 antialiased">
         <div aria-hidden className="site-grain" />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-stone-950 focus:px-4 focus:py-2 focus:text-white">
