@@ -2,17 +2,17 @@ import { cn } from '@/site/lib/cn';
 import type { PlanKey } from '@/site/content/types';
 
 /**
- * Per plan: the tag, and the flat chip behind a check in the plan comparison of /pricing (founder, 8 Dec 2026: no
+ * Per plan: the tag, and the flat chip behind a check in the plan comparison of /pricing (no
  * gradient on the checks).
  */
 export const PLAN_STYLES: Record<PlanKey, { tag: string; check: string }> = {
   free: { tag: 'bg-plan-free text-stone-950', check: 'bg-plan-free-check text-stone-950' },
-  // Plus and Max tags: a flat soft violet and a flat soft pink-red, no gradient (founder, 8 Dec 2026) (.plan-tag-*).
+  // Plus and Max tags: a flat soft violet and a flat soft pink-red, no gradient (.plan-tag-*).
   plus: { tag: 'plan-tag-plus text-stone-950', check: 'bg-plan-plus-check text-stone-950' },
   max: { tag: 'plan-tag-max text-plan-max-ink', check: 'bg-plan-max-check text-plan-max-ink' },
 };
 
-/** Plan name as a tag: Free neutral, Plus a soft violet, Max a soft pink-red (founder, 8 Dec 2026). */
+/** Plan name as a tag: Free neutral, Plus a soft violet, Max a soft pink-red. */
 export function PlanTag({ plan, label, size = 'md', className }: { plan: PlanKey; label: string; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   return (
     <span

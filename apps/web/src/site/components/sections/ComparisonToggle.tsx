@@ -35,7 +35,7 @@ function scrollUnderHeader(el: HTMLElement, reduce: boolean) {
 }
 
 /**
- * "See full plan comparison" (founder, 8 Dec 2026, from the app's onboarding plan step): a ghost button that opens or
+ * "See full plan comparison": a ghost button that opens or
  * closes the comparison table under it, in height and opacity. On opening, the button rises to just under the fixed
  * header, so the table opens in view and the button that closes it stays on screen. The table is rendered on the server
  * and stays in the page while closed (inert, so out of the tab order); reduced motion: no animation, no smooth scroll.

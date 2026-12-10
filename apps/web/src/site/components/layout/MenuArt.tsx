@@ -1,6 +1,6 @@
 /**
- * Product menu illustrations (founder, 7 Dec 2026, modelled on a reference with small interface cards on soft
- * panels): one tiny piece of the interface per step, on the flat grey panel (founder, 8 Dec 2026). Decorative, plain
+ * Product menu illustrations (small interface cards on soft
+ * panels): one tiny piece of the interface per step, on the flat grey panel. Decorative, plain
  * HTML, in the ink of the parent.
  */
 const card = 'w-[78%] rounded-xl bg-white p-3 text-left shadow-[0_6px_18px_rgb(44_13_41/0.10)]';

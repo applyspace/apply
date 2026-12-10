@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Guides (founder, 8 Dec 2026: /guides, Resources is gone): a centred v4 header, then the articles as quiet rows, the
+ * Guides (/guides, Resources is gone): a centred v4 header, then the articles as quiet rows, the
  * date and reading time in Geist Mono on the left, title and excerpt on the right.
  */
 export default async function GuidesPage({ params }: Props) {

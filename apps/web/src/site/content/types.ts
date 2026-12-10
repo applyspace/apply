@@ -49,7 +49,7 @@ export type PricingPlan = {
   tagline: string;
   /** Price per month, billed monthly. Shown only when priceVisible. */
   priceMonthly: number;
-  /** Price for 3 months, billed quarterly (founder, 8 Dec 2026: monthly or quarterly selector). */
+  /** Price for 3 months, billed quarterly (monthly or quarterly selector). */
   priceQuarterly: number;
   currency: 'USD';
   priceVisible: boolean;
@@ -125,7 +125,7 @@ export type PageSlug = 'home' | 'product' | 'pricing' | 'resources';
 /** The three product areas, each with a page of its own (`/search`, `/apply`, `/process`) and a card in the Features menu. */
 export type AreaSlug = 'search' | 'apply' | 'process';
 
-/** A feature of an area. `description` is the founder's own line: absent until he writes it (nothing is invented). */
+/** A feature of an area. `description` is written by hand: absent until written (nothing is invented). */
 export type AreaFeature = { key: string; title: string; description?: string };
 
 export type ProductArea = { slug: AreaSlug; title: string; features: AreaFeature[] };

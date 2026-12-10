@@ -13,7 +13,7 @@ import { createClient } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 
 /**
- * The Mac app's sign-in screen: one "Continue in browser" button (founder, 9 Dec 2026).
+ * The Mac app's sign-in screen: one "Continue in browser" button.
  * It starts a PKCE flow here (the verifier stays in the app), then opens the browser page where the user
  * picks Google, LinkedIn or email (`/auth/desktop/sign-in`, see lib/desktop-signin.ts). The browser
  * asks to open Apply, `DesktopAuthBridge` exchanges the code and the app lands on Home.

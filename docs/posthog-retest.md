@@ -18,7 +18,7 @@ Tip: use a private window, open DevTools > Network and filter on `i/v0/e`, `/fla
 ## 2. Identity and person properties
 
 - [ ] After Accept and sign-in, one `$identify` with the Supabase user id as distinct id (not the email).
-- [ ] Person properties: `email` (founder decision 10 Oct), `app_platform` (`web` or `desktop`), `plan` once known, `locale`. No `name`, `first_name`, `full_name`.
+- [ ] Person properties: `email`, `app_platform` (`web` or `desktop`), `plan` once known, `locale`. No `name`, `first_name`, `full_name`.
 - [ ] Same account on web and desktop resolves to the same person.
 - [ ] Sign out: `sign_out_completed` arrives under the old id, then a new anonymous id. Switch directly to another account: two persons, not merged.
 - [ ] Super property `app_platform` is present on every event.

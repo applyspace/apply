@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Product overview (founder, 8 Dec 2026): the header, the four steps of the search as cards, each leading to its own
+ * Product overview: the header, the four steps of the search as cards, each leading to its own
  * page, then the integrations and the closing.
  */
 export default async function ProductPage({ params }: Props) {

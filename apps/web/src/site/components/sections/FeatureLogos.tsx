@@ -4,7 +4,7 @@ import { brandAssetUrl, brandLogoMarkUrl, brandSymbolUrl } from '@/lib/brandfetc
 const google = (asset: string) => brandAssetUrl('id6O2oGzv-', asset);
 
 /**
- * Logos next to the features that connect to an outside account (founder, 8 Dec 2026, as in the app's onboarding):
+ * Logos next to the features that connect to an outside account:
  * only the services Apply really integrates with. Matched on the feature text, so Sanity copy keeps working. Used by
  * the plan cards and the plan comparison of /pricing.
  */
@@ -41,7 +41,7 @@ export function FeatureName({ feature }: { feature: string }) {
       {/* The logos name the services, so the list in brackets goes (it stays for screen readers). */}
       {logos ? feature.replace(/\s*\(.*\)\s*$/, '') : feature}
       {logos && (
-        // The first logo on top, the next ones tucked behind it; a hairline, no white ring (founder, 8 Dec 2026).
+        // The first logo on top, the next ones tucked behind it; a hairline, no white ring.
         <span className="isolate flex -space-x-1.5" role="img" aria-label={logos.map((l) => l.name).join(', ')}>
           {logos.map((l, i) => (
             <span

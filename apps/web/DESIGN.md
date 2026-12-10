@@ -1,6 +1,6 @@
 # Apply design system
 
-One art direction for the website and the app, taken from the v4 website. Founder decisions of 8 Dec 2026 are **definitive**. Read this before any UI work. Tokens: `src/styles/tokens.css`. Fonts: `src/styles/fonts.ts`.
+One art direction for the website and the app, taken from the v4 website. These rules are **definitive**. Read this before any UI work. Tokens: `src/styles/tokens.css`. Fonts: `src/styles/fonts.ts`.
 
 ## Tokens (`src/styles/tokens.css`)
 
@@ -36,7 +36,7 @@ Imported by `src/site/site.css` and `src/app/(app)/globals.css`. Change a value 
 - The pastel wash appears on the website and the onboarding only. The app shell is plain `#fdfcfd`.
 - No drop shadows. Elevation comes from rings and fills.
 - No layout shift: content is anchored from the top and never moves when something appears.
-- One logo everywhere: the founder's plume + wordmark in `#3D012D`. Never recoloured, redrawn or boxed. Brand logos are Brandfetch assets, unaltered.
+- One logo everywhere: the plume + wordmark in `#3D012D`. Never recoloured, redrawn or boxed. Brand logos are Brandfetch assets, unaltered.
 - Icons: Hugeicons only.
 - Copy: the brand is always "Apply". Never write "Apply does X" (use "we" or the user). No "hunt".
 

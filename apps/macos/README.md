@@ -4,7 +4,7 @@ A native macOS window on the hosted Apply app. Rust shell (Tauri 2) in `src-taur
 
 ## First launch and sign-in
 
-Like Notion's desktop app (founder, 9 Dec 2026):
+How it works:
 
 1. A local launcher page (`launcher/index.html`) opens `https://applyspace.app/login`, or says the Mac is offline. Signed out, the web proxy always sends the window there, never to the website (user agent token `ApplyDesktop/`, see `apps/web/src/lib/desktop.ts`).
 2. The app shows a minimal centred screen: logo, title, one **Continue in browser** button (`apps/web/src/components/auth/DesktopSignIn.tsx`).

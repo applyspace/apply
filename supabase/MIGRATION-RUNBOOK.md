@@ -4,12 +4,12 @@ Used to move production to the project in the founder's own org, and later to cr
 
 Context: the old project (Vercel-managed org) only holds test accounts, so no data is migrated: the 9 migrations are replayed on an empty database. Do not delete the old project or the Vercel Supabase integration before step 8 (deleting the integration deletes its database and revokes its credentials).
 
-## 1. Prepare the new project (founder, dashboard)
+## 1. Prepare the new project
 
 - Project `applyspace-production` in org `applyspace` (done). Note the project reference and URL; the publishable key is public.
 - Free plan: no automatic backups. Make a manual dump before any risky change (`supabase db dump`).
 
-## 2. Apply the schema (founder)
+## 2. Apply the schema
 
 Option A, CLI (preferred, records migration history):
 
@@ -19,14 +19,14 @@ Option A, CLI (preferred, records migration history):
 
 Option B, SQL Editor: run each file of `migrations/` in filename order. Simple, no history table; do not mix with the CLI afterwards without `supabase migration repair`.
 
-## 3. Authentication settings (founder, dashboard)
+## 3. Authentication settings
 
 - Site URL: `https://applyspace.app`.
 - Redirect URLs: `https://applyspace.app/**`, `https://www.applyspace.app/**`, `https://applyspace.app/auth/desktop`, `applyspace://auth/callback`, `http://localhost:3000/**`.
 - Providers: Google and LinkedIn (OIDC). Client id and secret are typed in the dashboard only. Add `https://<ref>.supabase.co/auth/v1/callback` as an authorized redirect URI in the Google and LinkedIn consoles.
 - Check the identity-linking behavior (same email on two providers) while here.
 
-## 4. Switch the apps (founder, then agent verifies)
+## 4. Switch the apps
 
 - Vercel env vars (all environments): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Redeploy.
 - GitHub Actions variables (Settings > Secrets and variables > Actions > Variables): same two names, then run "Desktop release" for a new .dmg.
@@ -47,6 +47,6 @@ The old project stays untouched until step 8, so rollback is switching the two v
 
 Create `applyspace-staging` once a free-project slot is available (the limit is 2 per account), then repeat steps 2 and 3 and point Vercel preview variables to it.
 
-## 8. Clean up (founder, after a few days of stable use)
+## 8. Clean up (after a few days of stable use)
 
 Remove the old project and the Vercel Supabase integration, then update this file and `README.md`.

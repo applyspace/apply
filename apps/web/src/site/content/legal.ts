@@ -1,5 +1,5 @@
 /**
- * Privacy policy and terms (founder, 8 Dec 2026: draft both). Plain English, true to what ships today.
+ * Privacy policy and terms. Plain English, true to what ships today.
  * `{{...}}` marks a fact only the founder can give (legal entity, contact address...): LegalPage shows it as a
  * highlighted "To complete" mark, so a missing fact is visible on the preview. Fill every one before production.
  */

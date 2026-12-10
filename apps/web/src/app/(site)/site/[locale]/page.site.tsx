@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Homepage, art direction v4 (founder, 7 Dec 2026): the hero, then one idea per section: connect your job boards,
+ * Homepage, art direction v4: the hero, then one idea per section: connect your job boards,
  * apply, track, prepare, integrations, your devices, and a closing word. SEO still comes from the `home` page document.
  */
 export default async function HomePage({ params }: Props) {

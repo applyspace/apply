@@ -7,21 +7,21 @@ import { type Locale } from '@/site/lib/i18n';
 import { downloadHref, internalHref } from '@/site/lib/links';
 import { DownloadButton } from '@/site/components/ui/DownloadButton';
 
-/** On hover, the header's soft pill rather than an underline (.site-hover-pill, 8 Dec 2026). */
+/** On hover, the header's soft pill rather than an underline (.site-hover-pill). */
 const linkCls = 'site-hover-pill inline-flex min-h-7 items-center text-stone-950 focus-visible:rounded-sm';
-/** Footer grey: a mauve grey drawn from the plum of the logo (founder, 7 Dec 2026), one step darker for AA (4.5:1) on
- * the page background (8 Dec 2026). */
+/** Footer grey: a mauve grey drawn from the plum of the logo, one step darker for AA (4.5:1) on
+ * the page background. */
 const muted = 'text-[#7a6a75]';
 const mutedCls = `inline-flex min-h-7 items-center ${muted} transition-colors hover:text-stone-950 focus-visible:rounded-sm`;
 const headCls = `text-[13px] ${muted}`;
 
-/** No `href`: the page does not exist yet, so the entry shows as plain text (no Soon badges for now, founder 7 Dec 2026). */
+/** No `href`: the page does not exist yet, so the entry shows as plain text (no Soon badges for now). */
 type FooterLink = { label: string; href?: string; external?: boolean; cta?: string; download?: boolean };
 
 /**
- * Footer modelled on Notion's (founder, 7 Dec 2026): the Apply logo top left with the tagline in the display serif
+ * Footer: the Apply logo top left with the tagline in the display serif
  * under it, link columns on the right with quiet grey headings, then a bottom row with the copyright and the cookie
- * settings. The logo is the founder's file, never recoloured.
+ * settings. The logo is the brand file, never recoloured.
  */
 export function Footer({ locale, settings }: { locale: Locale; settings: SiteSettings }) {
   const t = ui[locale];
@@ -42,7 +42,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
       links: [
         { label: t.footerGuides, href: internalHref(locale, '/guides') },
         { label: t.footerHelp, href: internalHref(locale, '/help-center') },
-        // No support contact in the footer (founder, 8 Dec 2026).
+        // No support contact in the footer.
         ...settings.social.map((s) => ({ label: s.label, href: s.url, external: true })),
       ],
     },
@@ -116,7 +116,7 @@ export function Footer({ locale, settings }: { locale: Locale; settings: SiteSet
         <button type="button" data-cookie-settings className={mutedCls}>
           {t.cookieSettings}
         </button>
-        {/* Language picker (founder, 7 Dec 2026, Notion-style pill). English is the only locale for now, so French is
+        {/* Language picker. English is the only locale for now, so French is
             listed but disabled; wire the change to localePath() when a second locale ships. */}
         <label className="relative inline-flex h-10 items-center rounded-full border border-stone-200 bg-white text-stone-950 transition-colors hover:border-stone-300">
           <span className="sr-only">{t.language}</span>

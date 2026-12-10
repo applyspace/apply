@@ -17,7 +17,7 @@ export async function featuresMetadata(locale: Locale): Promise<Metadata> {
 }
 
 /**
- * /features (founder, 8 Dec 2026, v4): a centred header, then the four steps of the search, each name leading to its
+ * /features: a centred header, then the four steps of the search, each name leading to its
  * page (/product/<area>) and its features in short columns, the same as on that page.
  */
 export async function FeaturesPage({ locale }: { locale: Locale }) {

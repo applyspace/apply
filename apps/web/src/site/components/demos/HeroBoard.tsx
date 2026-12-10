@@ -5,7 +5,7 @@ import { HubTools, ViewPills } from './parts';
 /**
  * The hero screen: the Applications page as in the app, title and count, then the toolbar (view switch with Board
  * selected, filter and search icons, New), then the Board. All still. On phones the pills show icons only.
- * Phones: a fixed height. From sm on, it fills a 16:9 window (founder, 8 Dec 2026) and fades out at the bottom.
+ * Phones: a fixed height. From sm on, it fills a 16:9 window and fades out at the bottom.
  */
 export function HeroBoardScreen({ message = '', ...board }: BoardViewProps & { message?: string }) {
   return (

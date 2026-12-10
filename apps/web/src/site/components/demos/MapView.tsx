@@ -11,7 +11,7 @@ export function placesOf(apps: DemoApplication[]) {
 }
 
 /**
- * Map layout (founder, 8 Dec 2026): a real Bay Area base map (bayMap.ts, Natural Earth, drawn in SVG, no tiles) with
+ * Map layout: a real Bay Area base map (bayMap.ts, Natural Earth, drawn in SVG, no tiles) with
  * one pin per place carrying the companies' logos. Selecting a pin lists its applications in a floating panel over
  * the ocean; remote ones are listed apart.
  */

@@ -8,7 +8,7 @@ Titles below are the page part only: the template appends " | applyspace" (Home 
 
 - Product name is **applyspace** in running text; the logo reads "Apply" (never altered). Domain `applyspace.app`.
 - Never use "hunt"/"hunting". Tagline to keep: "Find the right offers, track your applications and prepare your interviews."
-- Calm, factual, short sentences. No claim the product does not do today. The site is written as if everything works: no "Soon", "coming soon" or "planned" labels (decision of 10 Oct, launch happens once everything is wired).
+- Calm, factual, short sentences. No claim the product does not do today. The site is written as if everything works: no "Soon", "coming soon" or "planned" labels (launch happens once everything is wired).
 - AI features run on the user's own AI accounts (Claude, OpenAI, Gemini). The site never promises "free AI".
 - All data lives in the cloud (hosted database, per-user access rules). Never say data or sessions stay on the device. Do not over-claim security.
 - One primary call to action everywhere: **Start for free** (app login/onboarding). Secondary: **Sign in**.
@@ -33,7 +33,7 @@ Footer: Product / Resources / Pricing links, Sign in, copyright, privacy and ter
 
 ## Home (`/`)
 
-Art direction v4 (founder capture of 14 Oct 2026): the hero and nothing else. The founder asked for every element of the previous home to be removed (job boards line, feature bento, the four views, the apps section, the closing call, their visuals and copy); git history has them.
+Art direction v4: the hero and nothing else. Every element of the previous home is removed (job boards line, feature bento, the four views, the apps section, the closing call, their visuals and copy); git history has them.
 
 - **Title tag**: applyspace - When finding a job is not a job itself | **Meta description**: Find offers, apply, and prepare your interviews in one space. Track every application on a board, table, timeline or map. Free to start. (`home.seo` in `content/fallback/pages.ts`)
 - **H1**: apply. (the wordmark, set in Exposure)
@@ -73,7 +73,7 @@ JSON-LD: SoftwareApplication with featureList, BreadcrumbList.
 
 ## Product pages (`/search`, `/apply`, `/process`, `/features`)
 
-Founder decision of 14 Oct 2026 (Notion spec "Website: Product pages (Search, Apply, Process)"). Names only for now: no description, no screenshot, no plan tag. The lists live in `apps/web/src/site/content/fallback/areas.ts` and feed the Features menu card, the three area pages and `/features`.
+Product pages (Search, Apply, Process). Names only for now: no description, no screenshot, no plan tag. The lists live in `apps/web/src/site/content/fallback/areas.ts` and feed the Features menu card, the three area pages and `/features`.
 
 - **Title**: the page name (Search, Apply, Process, Features) | **Meta**: the site description until the founder writes one per page.
 - **H1**: the area name, with a small "Features" label above it linking to `/features`. `/features` has the H1 "Features" and, per area, an H2 linking to the area page.
@@ -86,7 +86,7 @@ Founder decision of 14 Oct 2026 (Notion spec "Website: Product pages (Search, Ap
 | Apply (3) | Resume Enhancer, Cover Letter Assistant, Application Autofill |
 | Process (4) | Application Tracking, Reply Tracking, Interview Preparation, Calendar Sync |
 
-Reply Tracking is in Process (founder, 14 Oct 2026). The AI interview simulation is removed everywhere, backlog included. Illustrations (a magnifier for Search, a paper plane for Apply, a microphone for Process) come later; the menu cards show provisional line drawings.
+Reply Tracking is in Process. The AI interview simulation is removed everywhere, backlog included. Illustrations (a magnifier for Search, a paper plane for Apply, a microphone for Process) come later; the menu cards show provisional line drawings.
 
 ## Resources (`/resources`, `/resources/[slug]`)
 
@@ -115,7 +115,7 @@ Reply Tracking is in Process (founder, 14 Oct 2026). The AI interview simulation
 | Advanced search filters, company insights, network connections, reply tracking, interview calendar sync | no | yes | yes |
 | Shareable progress page, custom offer source | no | no | yes |
 
-Quarterly billing: -15% (not shown on the site). Mismatch to settle: the product decision says archived applications do not count toward the cap, but the database trigger counts every application row. Undecided: the founder is testing the Linear free-plan limit before ruling. The site says only that every saved application counts.
+Quarterly billing: -15% (not shown on the site). Mismatch to settle: the product decision says archived applications do not count toward the cap, but the database trigger counts every application row. Undecided. The site says only that every saved application counts.
 - FAQ (also FAQPage JSON-LD): Is applyspace free? · What counts as an application? · Can I change plan later? · What happens to my data if I go back to Free? (data is kept, possibilities reduced) · Does applyspace pay for AI? (no, use your own AI account) · Where is my data stored? (everything in the cloud, hosted database with per-user access rules).
 - CTAs: Start for free on every plan.
 

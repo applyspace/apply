@@ -10,7 +10,7 @@ const logoUrl = (l: BrandLogo) =>
 const SCALE: Record<string, string> = { 'size-12': '114%', 'size-14': '132%' };
 
 /**
- * Connections (founder, 8 Dec 2026): the brand icons alone, straight, on two rows of five, the second shifted by half a
+ * Connections: the brand icons alone, straight, on two rows of five, the second shifted by half a
  * step (`.integration-group` in site.css). No tiles, no shadows, no animation, no overlap, no tilt. Job boards and
  * tools mix in the rows. Every product appears once (Outlook stands for mail and calendar). The names are only for
  * screen readers.

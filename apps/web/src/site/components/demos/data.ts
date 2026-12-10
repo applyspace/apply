@@ -1,6 +1,6 @@
 /**
  * Demo data of the /product demos: the fictional job search of John Doe, product designer in
- * San Francisco (founder, 8 Dec 2026: the search happens where the companies are, the Bay Area). Real, well-known companies with their Brandfetch icons (founder, 8 Dec 2026: the same ones as the home's
+ * San Francisco (the search happens where the companies are, the Bay Area). Real, well-known companies with their Brandfetch icons (the same ones as the home's
  * Connect section, no Spotify, no office-software makers); the applications themselves are illustrative. Dates are fixed, so the server render and
  * the interactive version always match. No React here: the static views (server) and the live demos (client)
  * both read it.
@@ -9,10 +9,10 @@
 export type DemoStatus = 'waiting' | 'interviewing' | 'accepted' | 'rejected' | 'ghosted';
 
 /** Board columns, in the product order (Ghosted and Withdrawn are left out to keep the demo readable). */
-/** Rejected applications are not shown on the board (founder, 8 Dec 2026). */
+/** Rejected applications are not shown on the board. */
 export const BOARD_COLUMNS: DemoStatus[] = ['waiting', 'interviewing', 'accepted'];
 
-/** The site says "Offer received" for the accepted status: the company proposed a contract (founder, 8 Dec 2026). */
+/** The site says "Offer received" for the accepted status: the company proposed a contract. */
 export const STATUS_LABEL: Record<DemoStatus, string> = {
   waiting: 'Waiting for answer',
   interviewing: 'Interviewing',
@@ -114,8 +114,8 @@ export type DemoApplication = {
   interview?: string;
   salary: string;
   /**
-   * The company's offer, once it has made one ("Offer received"): its amount, the day it came and the day to answer by
-   * (8 Dec 2026). A light emerald block on the board card, the next step in the table, an event on the timeline.
+   * The company's offer, once it has made one ("Offer received"): its amount, the day it came and the day to answer by.
+   * A light emerald block on the board card, the next step in the table, an event on the timeline.
    */
   offer?: { amount: string; received: string; replyBy: string };
 };
@@ -221,7 +221,7 @@ export const OFFERS: DemoOffer[] = [
 export type StepState = 'done' | 'next' | 'later';
 
 /**
- * The app a prep file lives in (founder, 8 Dec 2026: notes in Notion or Google Docs, slides in Google Slides,
+ * The app a prep file lives in (notes in Notion or Google Docs, slides in Google Slides,
  * plain PDFs), shown as its icon on the file.
  */
 export type FileApp = 'notion' | 'docs' | 'slides' | 'pdf';
@@ -242,7 +242,7 @@ export type InterviewStep = {
   when?: string;
   format: string;
   /**
-   * The people met in the round, each with a portrait (founder, 9 Dec 2026: real photos, names that reflect the
+   * The people met in the round, each with a portrait (real photos, names that reflect the
    * diversity of a Bay Area team and fit each face). A team shows several faces stacked.
    */
   people: Person[];

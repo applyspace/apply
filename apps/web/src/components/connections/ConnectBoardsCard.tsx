@@ -18,7 +18,7 @@ const subscribe = (l: () => void) => {
 const readDismissed = () => window.localStorage.getItem(DISMISS_KEY) === '1';
 
 /**
- * Asks the user to connect their job boards, right after onboarding (the board step left onboarding on 8 Dec 2026).
+ * Asks the user to connect their job boards, right after onboarding (the board step left onboarding).
  * Home: can be put off with "Later" (remembered on this device). Offers: shown in place of the empty list, no "Later".
  * Hidden once one board is connected.
  */

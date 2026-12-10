@@ -33,9 +33,9 @@ export function useBilling() {
 }
 
 /**
- * Monthly or quarterly billing (founder, 8 Dec 2026), in place of the pricing subtitle. It sets the period of the
+ * Monthly or quarterly billing, in place of the pricing subtitle. It sets the period of the
  * enclosing BillingScope, and every plan price follows. `saving` is the quarterly saving in percent, shown as a badge
- * on Quarterly (founder, 8 Dec 2026: "-16%").
+ * on Quarterly ("-16%").
  */
 export function BillingToggle({ saving = 0 }: { saving?: number }) {
   const { billing, setBilling } = useContext(BillingContext);
@@ -54,7 +54,7 @@ export function BillingToggle({ saving = 0 }: { saving?: number }) {
           className={cn('relative inline-flex h-9 items-center rounded-full px-4 font-mono text-[13px] font-medium transition-colors', billing === o.key ? 'bg-white text-stone-950 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(28_25_23/0.06)]' : 'text-stone-700 hover:text-stone-950')}
         >
           {o.label}
-          {/* A label pinned on the top right corner (founder, 8 Dec 2026), soft tint with dark text like the plan tags. */}
+          {/* A label pinned on the top right corner, soft tint with dark text like the plan tags. */}
           {o.key === 'quarterly' && saving > 0 && (
             <span className="pointer-events-none absolute -top-3 -right-4 rotate-6 rounded-md bg-emerald-100 px-1.5 py-1 text-[11px] leading-none font-semibold text-emerald-800 shadow-[0_1px_2px_rgb(28_25_23/0.08),0_0_0_1px_rgb(6_95_70/0.12)]">
               -{saving}%

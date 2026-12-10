@@ -1,8 +1,8 @@
 /**
  * Apply plans: names, descriptions, prices and limits. One source for the website (/pricing) and the app (onboarding
- * plan step), so they can never disagree (design system, 8 Dec 2026).
+ * plan step), so they can never disagree (design system).
  *
- * Prices in US dollars (founder, 8 Dec 2026), not purchasable yet. Caps match the database:
+ * Prices in US dollars, not purchasable yet. Caps match the database:
  * supabase/migrations (enforce_application_cap, enforce_plan_limits). null means unlimited.
  */
 
@@ -52,7 +52,7 @@ export const PLANS: Plan[] = [
     name: 'Plus',
     tagline: 'More room, sharper search.',
     priceMonthly: 0.99,
-    // Quarterly about 16% under 3 monthly payments (founder confirmed, 8 Dec 2026).
+    // Quarterly about 16% under 3 monthly payments.
     priceQuarterly: 2.49,
     currency: 'USD',
     caps: { applications: 99, searchProfiles: 3, interviewTemplates: 3 },

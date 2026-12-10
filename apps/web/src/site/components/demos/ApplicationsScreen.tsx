@@ -22,7 +22,7 @@ export type ApplicationsScreenProps = {
   pick: TimelinePick;
   place: PlaceKey;
   message?: string;
-  /** Home (founder, 7 Dec 2026): no app sidebar and no caption, the view switch sits in the window's header. */
+  /** Home: no app sidebar and no caption, the view switch sits in the window's header. */
   bare?: boolean;
   /** With `bare`: the view switch sits above the window, centred and full size, in place of the section's lead. */
   tabsAbove?: boolean;
@@ -61,7 +61,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
               on ? 'text-stone-950' : 'text-stone-600 hover:text-stone-900',
             )}
           >
-            {/* Softer than a black pill (founder, 8 Dec 2026): a white chip on the grey track, sliding to the selected view (motion). */}
+            {/* Softer than a black pill: a white chip on the grey track, sliding to the selected view (motion). */}
             {on && (
               <motion.span
                 aria-hidden
@@ -96,9 +96,9 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
     return (
       <div className="min-w-0">
         <div className="-mx-4 flex justify-center-safe overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs(false)}</div>
-        {/* A true 16:9 window on wide screens, fading out at the bottom (founder, 8 Dec 2026). */}
+        {/* A true 16:9 window on wide screens, fading out at the bottom. */}
         <div className="mt-10 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-left shadow-[0_24px_60px_rgb(44_13_41/0.07)] sm:mt-12 lg:aspect-video lg:[mask-image:var(--window-fade)]">
-          {/* A still screen (founder, 8 Dec 2026): no scroll, drag or click inside; only the view switch above works. */}
+          {/* A still screen: no scroll, drag or click inside; only the view switch above works. */}
           <div inert className="pointer-events-none flex min-h-0 flex-1 flex-col select-none">
             <PageHeader title="Applications" count={String(p.board.apps.length)}>
               <HubTools />
@@ -124,7 +124,7 @@ export function ApplicationsScreen(p: ApplicationsScreenProps) {
       <div className="-mx-4 flex justify-center-safe overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs(false)}</div>
 
       <AppWindow active="applications" className="mt-8 sm:mt-10">
-        {/* A still screen (founder, 8 Dec 2026): only the view switch above works. */}
+        {/* A still screen: only the view switch above works. */}
         <div inert className="pointer-events-none contents select-none">
           <PageHeader title="Applications" count={String(p.board.apps.length)}>
             <HubTools />

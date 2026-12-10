@@ -2,7 +2,7 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 import { languageField, seoFields, seoGroups } from './shared';
 
 /**
- * Sanity holds only the guides (founder, 8 Dec 2026: store only what is useful). Navigation, pages, features and plans
+ * Sanity holds only the guides (store only what is useful). Navigation, pages, features and plans
  * live in the website's code (apps/web/src/site/content).
  */
 export const resource = defineType({

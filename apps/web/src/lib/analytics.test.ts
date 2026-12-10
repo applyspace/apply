@@ -59,7 +59,7 @@ test('identify sends the user id and email, never the name', () => {
   a.setConsent(true);
   a.setPlan('plus');
   calls.length = 0;
-  // The email is allowed (founder decision); the name must never reach PostHog, even if a caller passes the full user.
+  // The email is allowed; the name must never reach PostHog, even if a caller passes the full user.
   a.identify({ id: 'u1', email: 'a@b.c', name: 'Ada' } as { id: string; email: string }, { locale: 'fr' });
   assert.deepEqual(calls[0], ['register', { app_platform: 'desktop' }]);
   assert.deepEqual(calls[1], ['identify', 'u1', { app_platform: 'desktop', locale: 'fr', plan: 'plus', email: 'a@b.c' }]);

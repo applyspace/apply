@@ -30,7 +30,7 @@ const DRAWINGS: Record<AreaSlug, React.ReactNode> = {
 
 /**
  * Placeholder illustration of a product area: a magnifier for Search, a paper plane for Apply, a microphone for
- * Process. The founder will supply the final artwork; replace the drawings above and nothing else changes.
+ * Process. The final artwork will replace these; replace the drawings above and nothing else changes.
  */
 export function AreaArt({ slug, className }: { slug: AreaSlug; className?: string }) {
   return (

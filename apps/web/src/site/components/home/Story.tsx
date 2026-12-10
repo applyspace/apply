@@ -3,10 +3,10 @@ import type { HomePoint, HomeStory } from '@/site/content/home';
 import { cn } from '@/site/lib/cn';
 
 /**
- * One home section after the hero (founder, 7 Dec 2026): a small mono eyebrow and a centred Exposure title, then the
- * visual, laid out freely (left and right). No lead under the title (founder, 8 Dec 2026). No coloured frames, no
- * columns of text under the visual. `align="left"` or `"right"` puts the title on that side (founder, 7 Dec 2026:
- * after Connect, the sections alternate left and right). `width` matches the header box to the content below it.
+ * One home section after the hero: a small mono eyebrow and a centred Exposure title, then the
+ * visual, laid out freely (left and right). No lead under the title. No coloured frames, no
+ * columns of text under the visual. `align="left"` or `"right"` puts the title on that side
+ * (after Connect, the sections alternate left and right). `width` matches the header box to the content below it.
  */
 export function Story({
   id,
@@ -64,7 +64,7 @@ export function Point({ point, className }: { point: HomePoint; className?: stri
   );
 }
 
-/** The three points of a section stacked beside its screen (Track, Prepare), with no numbers (founder, 7 Dec 2026). */
+/** The three points of a section stacked beside its screen (Track, Prepare), with no numbers. */
 export function PointList({ points }: { points: HomePoint[] }) {
   return (
     <ol className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0">

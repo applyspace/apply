@@ -5,7 +5,7 @@ import { DESKTOP_DOWNLOAD_URL } from '@/site/lib/env';
 import { cn } from '@/site/lib/cn';
 
 /**
- * "Download for macOS" (founder, 8 Dec 2026). While no build is published (NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL empty), a
+ * "Download for macOS". While no build is published (NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL empty), a
  * click shows a small "Coming soon" pill under the button that fades out after a few seconds. The pill is absolutely
  * placed, so nothing around it moves. Once the URL is set, the button is a plain download link.
  */

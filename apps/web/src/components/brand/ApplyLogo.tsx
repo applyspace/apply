@@ -1,8 +1,8 @@
 /**
- * The Apply logo, plume and wordmark, from the founder's logo file (7 Dec 2026, 80 x 24), in a single colour, #3D012D.
- * Same file as the website's (src/site/components/ui/ApplyLogo.tsx): one logo everywhere (design system, 8 Dec 2026).
+ * The Apply logo, plume and wordmark, from the brand logo file (80 x 24), in a single colour, #3D012D.
+ * Same file as the website's (src/site/components/ui/ApplyLogo.tsx): one logo everywhere (design system).
  * The app keeps its own copy because app code never imports from src/site.
- * Never recolour, redraw or put it in a container (founder's brand rule). The four paths are copied from the file as
+ * Never recolour, redraw or put it in a container (brand rule). The four paths are copied from the file as
  * they are; the two "p" paths use the even-odd rule, as in the file, so the counters of the letters stay open.
  */
 const PLUME =

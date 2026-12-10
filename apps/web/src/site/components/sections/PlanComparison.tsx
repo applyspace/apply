@@ -16,7 +16,7 @@ type Row = { label: string; feature: boolean; cells: Cell[] };
 type Group = { key: CompareGroup; cap?: keyof PricingPlan['caps']; match?: RegExp };
 
 /**
- * The groups of the table, by concept rather than by plan (founder, 8 Dec 2026), named like the home's sections. A
+ * The groups of the table, by concept rather than by plan, named like the home's sections. A
  * feature joins the first group whose pattern matches its name, so the CMS copy keeps working; one that matches none
  * goes to the last group, "More", shown only when it has rows. A limit opens the group it belongs to.
  */
@@ -32,9 +32,9 @@ const GROUPS: Group[] = [
 const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
- * "Plans & features" (founder, 8 Dec 2026, after Notion's pricing page): the full comparison, open under the plan
+ * "Plans & features": the full comparison, open under the plan
  * cards of /pricing and as wide as them, its title on the left. One column per plan, headed by its tag, then its price
- * (from sm, following the billing selector), no button (founder, 9 Dec 2026); then the rows by group, a hairline under each.
+ * (from sm, following the billing selector), no button; then the rows by group, a hairline under each.
  * In a group the limit comes first, then the features in the order of the plans that bring them, each included in the
  * plans after it ("Everything in Free, plus…"): a check on the plan's flat colour, or a pale dash. Built from the plan
  * data, so it always matches the cards. A real table, so screen readers read it by row and column.
@@ -57,7 +57,7 @@ export function PlanComparison({ locale, plans }: { locale: Locale; plans: Prici
 
   return (
     <section id="plans-and-features" aria-labelledby="plans-and-features-title" className={cn(wrapPlans, 'pt-20 sm:pt-32')}>
-      {/* The title sits in the table's empty first column, level with the plan tags (founder, 8 Dec 2026): its capitals
+      {/* The title sits in the table's empty first column, level with the plan tags: its capitals
           span the tags' height (4px up). On phones, where that column is narrow, it stays above the table. */}
       <div className="relative">
         <h2 id="plans-and-features-title" className={cn(h2, 'sm:absolute sm:-top-1 sm:left-0 sm:w-[34%] sm:pr-4')}>
@@ -99,7 +99,7 @@ export function PlanComparison({ locale, plans }: { locale: Locale; plans: Prici
             <tbody key={g.key}>
               <tr className="border-b border-stone-200">
                 {/* The group's name in mono capitals, like the eyebrows of the home's sections. No space above the first
-                    group, only between groups (founder, 9 Dec 2026). */}
+                    group, only between groups. */}
                 <th
                   scope="rowgroup"
                   colSpan={plans.length + 1}

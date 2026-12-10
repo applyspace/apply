@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Releases (founder, 8 Dec 2026): the centred header of the other utility pages, then public releases newest first
+ * Releases: the centred header of the other utility pages, then public releases newest first
  * from `content/changelog.ts`, or a quiet empty state while there are none.
  */
 export default async function ReleasesPage({ params }: Props) {

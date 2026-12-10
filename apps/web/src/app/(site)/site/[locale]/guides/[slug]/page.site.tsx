@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** One guide (founder, 8 Dec 2026: guides live at /guides). */
+/** One guide (guides live at /guides). */
 export default async function GuidePage({ params }: Props) {
   const { locale, slug } = await params;
   const [r, all] = await Promise.all([getResource(slug, locale), getResources(locale)]);

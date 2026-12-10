@@ -10,7 +10,7 @@ type Item = { question: string; answer: string };
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * FAQ accordion (founder, 8 Dec 2026): questions in Geist Mono, answers open with a height and fade animation
+ * FAQ accordion: questions in Geist Mono, answers open with a height and fade animation
  * (motion), the plus turns into a cross. One question open at a time. Reduced motion: no animation.
  */
 export function FaqList({ items }: { items: Item[] }) {

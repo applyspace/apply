@@ -9,7 +9,7 @@ export interface JobBoard {
   source?: Source;
 }
 
-/** Ordered by reach (site decision, 7 Dec 2026). Indeed and Glassdoor have no connector yet. */
+/** Ordered by reach (site decision). Indeed and Glassdoor have no connector yet. */
 export const JOB_BOARDS: JobBoard[] = [
   { id: 'linkedin', label: 'LinkedIn', domain: 'linkedin.com', source: 'linkedin' },
   { id: 'indeed', label: 'Indeed', domain: 'indeed.com' },
