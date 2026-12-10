@@ -10,6 +10,7 @@ import {
   Bookmark02Icon,
   Calendar03Icon,
   Clock01Icon,
+  FileCheckIcon,
   FileUploadIcon,
   Home01Icon,
   InboxIcon,
@@ -26,12 +27,13 @@ import {
   Tick02Icon,
   Delete02Icon,
   Mail01Icon,
+  MessageMultiple02Icon,
   SentIcon,
   SidebarLeftIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus, FileApp } from './data';
-import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
+import { APPLICATIONS, OFFERS, STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
 import { brandAssetUrl, brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
 import { STATUS_ICON, STATUS_TONE as APP_STATUS_TONE } from '@/components/applications/statusTone';
@@ -62,6 +64,8 @@ const ICONS = {
   timeline: TimelineBarsIcon,
   clock: Clock01Icon,
   upload: FileUploadIcon,
+  applications: FileCheckIcon,
+  chat: MessageMultiple02Icon,
   home: Home01Icon,
   inbox: InboxIcon,
   offers: JobSearchIcon,
@@ -175,6 +179,27 @@ export function ViewPills({ views, active, className }: { views: { key: string; 
   );
 }
 
+const OPEN_APPLICATIONS = APPLICATIONS.filter((a) => a.status !== 'rejected').length;
+const INTERVIEWS = APPLICATIONS.filter((a) => a.status === 'interviewing' && a.interview).length;
+
+/** The app's Applications toolbar, right side: filter and search icons, then New (still, not clickable). */
+export function HubTools({ className }: { className?: string }) {
+  return (
+    <div aria-hidden className={cn('ml-auto flex items-center gap-1 text-stone-500', className)}>
+      <span className="flex size-8 items-center justify-center">
+        <Icon name="filter" size={16} />
+      </span>
+      <span className="flex size-8 items-center justify-center">
+        <Icon name="search" size={16} />
+      </span>
+      <span className="ml-2 inline-flex h-8 items-center gap-1.5 rounded-full bg-stone-950 px-3 text-[13px] font-medium text-white">
+        <Icon name="add" size={14} />
+        New
+      </span>
+    </div>
+  );
+}
+
 /** A quiet square for one sidebar icon (toggle, inbox, compose), the size of a nav row. */
 function SideIcon({ name }: { name: DemoIconName }) {
   return (
@@ -203,11 +228,12 @@ export function AppWindow({
   children: React.ReactNode;
   className?: string;
 }) {
-  const items: { key: typeof active | 'home'; label: string; icon: DemoIconName }[] = [
+  // Same pages, icons and counts as the app's sidebar (components/layout/Sidebar.tsx).
+  const items: { key: typeof active | 'home'; label: string; icon: DemoIconName; count?: number }[] = [
     { key: 'home', label: 'Home', icon: 'home' },
-    { key: 'offers', label: 'Job offers', icon: 'offers' },
-    { key: 'applications', label: 'Applications', icon: 'board' },
-    { key: 'interviews', label: 'Interviews', icon: 'interview' },
+    { key: 'offers', label: 'Offers', icon: 'offers' },
+    { key: 'applications', label: 'Applications', icon: 'applications', count: OPEN_APPLICATIONS },
+    { key: 'interviews', label: 'Interviews', icon: 'chat', count: INTERVIEWS },
     { key: 'profile', label: 'Profile', icon: 'profile' },
   ];
   return (
@@ -230,12 +256,30 @@ export function AppWindow({
         )}
         <ul className="mt-4 flex list-none flex-col gap-0.5">
           {items.map((it) => (
-            <li
-              key={it.key}
-              className={cn('flex h-8 items-center gap-2.5 rounded-lg px-2 text-sm', it.key === active ? 'bg-white font-medium text-stone-950 ring-1 ring-stone-200' : 'text-stone-600')}
-            >
-              <Icon name={it.icon} size={16} />
-              {!rail && it.label}
+            <li key={it.key}>
+              <span
+                className={cn(
+                  'flex h-8 items-center gap-2.5 rounded-lg px-2 text-sm',
+                  it.key === active ? 'bg-stone-200 font-medium text-stone-950' : 'text-stone-600',
+                )}
+              >
+                <Icon name={it.icon} size={16} />
+                {!rail && <span className="min-w-0 flex-1 truncate">{it.label}</span>}
+                {!rail && it.count !== undefined && <span className="text-xs tabular-nums text-stone-500">{it.count}</span>}
+              </span>
+              {/* Search profiles sit under Offers, as in the app. */}
+              {!rail && it.key === 'offers' && (
+                <div className="mt-0.5 ml-4 border-l border-stone-200 pl-2.5">
+                  <p className="flex h-7 items-center text-xs font-medium text-stone-500">
+                    <span className="flex-1">Search profiles</span>
+                    <Icon name="add" size={13} />
+                  </p>
+                  <p className="flex h-7 items-center gap-2 text-[13px] text-stone-600">
+                    <span className="min-w-0 flex-1 truncate">Product Designer, SF</span>
+                    <span className="text-xs tabular-nums text-stone-500">{OFFERS.length}</span>
+                  </p>
+                </div>
+              )}
             </li>
           ))}
         </ul>
