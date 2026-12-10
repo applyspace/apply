@@ -9,7 +9,7 @@
  * Components use these by name and hard-code none of them, so to restyle by hand change a value in this part of the
  * file. EDITING.md says which token drives what, and where the copy, menus, layouts and visuals live.
  *
- * Shared colours, families and the primary button come from src/styles/tokens.css (design system, 8 Dec 2026; rules in
+ * Shared colours, families and the primary button come from src/styles/tokens.css (design system; rules in
  * apps/web/DESIGN.md). This file keeps the website's own tokens: sizes, spacing, radii, header, washes, motion.
  *
  * A name declared in `@theme` is also a Tailwind class: --text-display-md is text-display-md, --radius-card is
@@ -32,10 +32,10 @@
   /* Shared shadcn/ui tokens and the primary button are in src/styles/tokens.css; the site only sets its own here. */
   --background: #ffffff;
 
-  /* Soft accent (was the v4 pink #FFB8EC, toned down on 6 Dec 2026): the Features menu cards, feature tiles and the hover of the header buttons. */
+  /* Soft accent (was the v4 pink #FFB8EC, toned down): the Features menu cards, feature tiles and the hover of the header buttons. */
   --pink: #ebe5e9;
 
-  /* Page background (founder, 7 Dec 2026): a CSS pastel wash behind the first screen (body::before, end of file);
+  /* Page background: a CSS pastel wash behind the first screen (body::before, end of file);
    * plain near white below. */
   --bg-base: var(--color-page);
 
@@ -125,7 +125,7 @@
   --section-md: 3.5rem;
   --section-lg: 4rem;
   --section-xl: 5rem;
-  /* Space between the home sections (founder, 7 Dec 2026: more air). */
+  /* Space between the home sections (more air). */
   --section-home: 7rem;
 }
 @media (min-width: 40rem) {
@@ -235,7 +235,7 @@
   inset: 0 0 auto;
   height: min(1400px, 100%);
   pointer-events: none;
-  /* No mix-blend-mode: with body's isolation it stopped the navbar's backdrop blur from applying (7 Dec 2026). */
+  /* No mix-blend-mode: with body's isolation it stopped the navbar's backdrop blur from applying. */
   opacity: 0.06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.4 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
@@ -250,19 +250,19 @@
   padding-bottom: var(--section-xl);
   text-align: center;
 }
-/* A short two-line title in Exposure (founder, 6 Dec 2026). */
+/* A short two-line title in Exposure. */
 .home-title {
   margin: 0 auto;
   font-size: clamp(2.5rem, 5.4vw, 4.75rem);
   line-height: 1.02;
   text-wrap: balance;
 }
-/* The description under the title, in Geist Mono like the nav: part of the design system (founder, 7 Dec 2026). */
+/* The description under the title, in Geist Mono like the nav: part of the design system. */
 .home-lead {
   margin: clamp(1.25rem, 2.2vw, 2rem) auto 0;
   font-size: min(15px, 3.7vw);
   line-height: 24px;
-  /* A see-through ink rather than a grey (founder, 8 Dec 2026), so the lead takes the tint of the page. AA on the page. */
+  /* A see-through ink rather than a grey, so the lead takes the tint of the page. AA on the page. */
   color: rgb(43 34 41 / 0.7);
 }
 .home-actions {
@@ -277,7 +277,7 @@
   height: 48px;
   padding: 0 22px 0 18px;
   border-radius: 12px;
-  /* A deep, almost flat ink (founder, 8 Dec 2026: darker than the primary buttons, much less gradient): only a faint
+  /* A deep, almost flat ink (darker than the primary buttons, much less gradient): only a faint
    * light at the top. No drop shadow: a wide, faint outer stroke instead. */
   background-color: #110d10;
   background-image: linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0));
@@ -295,7 +295,7 @@
 .home-download svg {
   margin-top: -2px;
 }
-/* "Coming soon" pill under a Download button while no build is published (DownloadButton, founder 8 Dec 2026). */
+/* "Coming soon" pill under a Download button while no build is published (DownloadButton). */
 .download-soon {
   z-index: 5;
   padding: 5px 11px;
@@ -316,7 +316,7 @@
 @media (prefers-reduced-motion: reduce) {
   .download-soon { transition: none; translate: 0 0; }
 }
-/* The bottom fade of the home's 16:9 windows (founder, 8 Dec 2026): the hero card, Track and Prepare fade out the
+/* The bottom fade of the home's 16:9 windows: the hero card, Track and Prepare fade out the
  * same way. Track and Prepare take it from lg, where they turn 16:9. */
 :root {
   --window-fade: linear-gradient(to bottom, #000 82%, transparent);
@@ -363,8 +363,7 @@
     animation: site-dialog-in 200ms var(--ease-site);
   }
 
-  /* Interview rounds (home Prepare): blocks rise in one after the other. The autoplay shows no timer (founder,
-     8 Dec 2026). */
+  /* Interview rounds (home Prepare): blocks rise in one after the other. The autoplay shows no timer. */
   .interview-rise {
     animation: interview-rise 420ms var(--ease-site) both;
   }
@@ -393,7 +392,7 @@
   scrollbar-color: var(--color-stone-300) transparent;
 }
 
-/* Still screens (inert, founder 8 Dec 2026: no scroll, no drag) never show a scrollbar. */
+/* Still screens (inert: no scroll, no drag) never show a scrollbar. */
 [inert] .site-scroll-quiet,
 [inert] .site-scroll-none {
   overflow: hidden;
@@ -466,12 +465,12 @@
   --plume-ratio: 0.6495;
   /* Width of the Features card under the nav (the Resources list is 340px wide). */
   --menu-width: min(768px, calc(100vw - 48px));
-  /* Glass of the menus (founder, 14 Oct 2026): a blur instead of white, a contour instead of a shadow. */
+  /* Glass of the menus: a blur instead of white, a contour instead of a shadow. */
   --glass-fill: rgb(255 255 255 / 0.94);
   --glass-line: color-mix(in srgb, var(--ink) 15%, transparent);
   --glass-edge: rgb(255 255 255 / 0.65);
   --glass-filter: blur(28px) saturate(1.7) brightness(1.04);
-  /* One geometry at rest and on scroll (founder, 7 Dec 2026): a bar as wide as the page content plus its padding,
+  /* One geometry at rest and on scroll: a bar as wide as the page content plus its padding,
    * floating 12px from the top. Only its background appears on scroll, nothing moves or resizes. */
   --axis: 30px;
   --pad-l: 26px;
@@ -482,7 +481,7 @@
   right: max(12px, calc((100% - var(--container-page)) / 2 - 24px));
   z-index: 40;
   height: 60px;
-  /* A pill (founder, 7 Dec 2026). */
+  /* A pill. */
   border-radius: 9999px;
   color: var(--ink);
   isolation: isolate;
@@ -495,7 +494,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  /* Nothing behind may read through (founder, 7 Dec 2026): a dense frosted fill, no hairline contour. */
+  /* Nothing behind may read through: a dense frosted fill, no hairline contour. */
   background: rgb(253 252 252 / 0.82);
   -webkit-backdrop-filter: blur(40px) saturate(1.6);
   backdrop-filter: blur(40px) saturate(1.6);
@@ -515,7 +514,7 @@ html[data-scrolled] .site-header::before {
 }
 
 /* The plume is stretched to the capture's proportions (preserveAspectRatio="none" in Header.tsx). */
-/* Brand: the founder's logo file (plume + "Apply", components/ui/ApplyLogo.tsx, 6 Dec 2026), in its own colours. */
+/* Brand: the logo file (plume + "Apply", components/ui/ApplyLogo.tsx), in its own colours. */
 .site-brand {
   position: absolute;
   top: var(--axis);
@@ -556,7 +555,7 @@ html[data-scrolled] .site-header::before {
   position: relative;
   isolation: isolate;
 }
-/* Hover and open state: a soft pill behind the label instead of an underline (founder, 7 Dec 2026). The trigger keeps
+/* Hover and open state: a soft pill behind the label instead of an underline. The trigger keeps
  * its wide padding (the pointer path to the menu), so the pill is drawn inside it, 14px around the label. */
 .site-nav-trigger::before {
   content: '';
@@ -609,7 +608,7 @@ html[data-scrolled] .site-header::before {
 }
 
 /*
- * The glass of a menu (founder, 14 Oct 2026: no drop shadow, a blur instead of the white, a contour, a small blend).
+ * The glass of a menu (no drop shadow, a blur instead of the white, a contour, a small blend).
  * The blur lives on .site-menu and so does the fade: an ancestor with opacity below 1 would cut the blur off from the
  * page until the fade ends (a backdrop root). A mix-blend-mode cannot reach the page from here, the header and the
  * panel are stacking contexts, so the "blend" is the saturation and the brightness of the backdrop filter.
@@ -663,7 +662,7 @@ html[data-scrolled] .site-header::before {
   color: var(--ink);
 }
 
-/* Product menu (steps, founder 7 Dec 2026): four illustrated cards (a tiny interface on the grey panel, .site-menu-art),
+/* Product menu (steps): four illustrated cards (a tiny interface on the grey panel, .site-menu-art),
  * a small title with an arrow and two lines of text; under them "All features →" and What's new. */
 .site-menu-cards.site-menu-cards-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -679,7 +678,7 @@ html[data-scrolled] .site-header::before {
   font-size: 13px;
   text-wrap: pretty;
 }
-/* Steps menu (founder, 7 Dec 2026): a quiet row above the cards, "All features →" left, "What's new" right. */
+/* Steps menu: a quiet row above the cards, "All features →" left, "What's new" right. */
 .site-menu-head-row {
   margin-bottom: 6px;
   padding: 0 12px 6px;
@@ -694,7 +693,7 @@ html[data-scrolled] .site-header::before {
   color: color-mix(in srgb, var(--ink) 60%, transparent);
 }
 /* The links in full ink so they read at a glance; on hover a soft pill shows behind the label, the same as the header
- * nav's (.site-nav-trigger::before), drawn 10px around the text so the text does not move (founder, 8 Dec 2026). */
+ * nav's (.site-nav-trigger::before), drawn 10px around the text so the text does not move. */
 a.site-menu-all {
   position: relative;
   isolation: isolate;
@@ -714,7 +713,7 @@ a.site-menu-all:hover::before,
 a.site-menu-all:focus-visible::before {
   opacity: 1;
 }
-/* "What's new" a step quieter than "All features" (founder, 8 Dec 2026): a see-through ink, AA on the menu's glass,
+/* "What's new" a step quieter than "All features": a see-through ink, AA on the menu's glass,
  * with the same pill on hover. */
 a.site-menu-all.site-menu-quiet {
   color: color-mix(in srgb, var(--ink) 70%, transparent);
@@ -926,7 +925,7 @@ a.site-menu-all.site-menu-quiet {
   color: var(--ink);
 }
 /* Hover: the nav's soft pill (.site-nav-trigger::before), 36px tall and 14px around the label, instead of an underline
- * (8 Dec 2026). Not on the phone menu's outlined version (.site-signin-block). */
+ *. Not on the phone menu's outlined version (.site-signin-block). */
 .site-signin:not(.site-signin-block)::before {
   content: '';
   position: absolute;
@@ -942,7 +941,7 @@ a.site-menu-all.site-menu-quiet {
   opacity: 1;
 }
 /* The same soft pill for links outside the header (the footer's, the sections' "… →" links), 10px around the text,
- * never an underline (8 Dec 2026). --pill-y trims it inside a tall touch target. The ink is --foreground here: --ink
+ * never an underline. --pill-y trims it inside a tall touch target. The ink is --foreground here: --ink
  * only exists inside the header. */
 .site-hover-pill {
   position: relative;
@@ -963,7 +962,7 @@ a.site-menu-all.site-menu-quiet {
   opacity: 1;
 }
 /* The header pill, like the primary buttons (components/ui/buttonStyles.ts): a flat --color-stone-950, no gradient,
- * --color-stone-900 on hover (founder, 8 Dec 2026). */
+ * --color-stone-900 on hover. */
 .site-pill {
   padding: 0 20px;
   border-radius: 9999px;
@@ -1166,8 +1165,8 @@ a.site-menu-all.site-menu-quiet {
   font-size: calc(100cqw / 36);
 }
 
-/* The founder's pastel wash behind the top of every page, drawn in CSS from their reference image (7 Dec 2026), at the
- * same strength on every page as on the home (8 Dec 2026): pink-lilac at the top, warm pink in the middle, a
+/* The pastel wash behind the top of every page, drawn in CSS, at the
+ * same strength on every page as on the home: pink-lilac at the top, warm pink in the middle, a
  * cream-mint near white at the bottom. Soft blotches are radial gradients with short falloffs, blurred so their edges
  * stay organic; the whole layer fades into the page. Muted text that can sit on it uses a see-through ink
  * (text-stone-950/70, like .home-lead) rather than a grey, so it stays AA on the pink. */
@@ -1199,7 +1198,7 @@ body::before {
 }
 
 /*
- * The panel behind every illustration (founder, 8 Dec 2026, after a try with pale gradients): one flat, translucent
+ * The panel behind every illustration: one flat, translucent
  * grey, a tint of the ink, so it reads the same on white, on the page's wash and on the menu's glass. No gradient, no
  * colour. The Product menu cards and the /product area cards (.site-menu-art), the home Apps cards (.home-app-art)
  * and the Apply panels (.home-apply-panel).
@@ -1208,7 +1207,7 @@ body::before {
   --art-panel: color-mix(in srgb, var(--foreground) 5%, transparent);
 }
 
-/* Home, Connect (founder, 7 Dec 2026): the funnel's lines, from each job board into the list of results. */
+/* Home, Connect: the funnel's lines, from each job board into the list of results. */
 .home-funnel path {
   fill: none;
   stroke: color-mix(in srgb, var(--foreground) 22%, transparent);
@@ -1225,7 +1224,7 @@ body::before {
     stroke-dashoffset: -16;
   }
 }
-/* Offers sliding along the funnel into the list (FunnelLines.tsx, founder 8 Dec 2026). */
+/* Offers sliding along the funnel into the list (FunnelLines.tsx). */
 .home-funnel-offer rect:first-child {
   fill: #fff;
   stroke: color-mix(in srgb, var(--foreground) 12%, transparent);
@@ -1235,13 +1234,13 @@ body::before {
   fill: color-mix(in srgb, var(--foreground) 18%, transparent);
 }
 
-/* Titles of the home sections after the hero: smaller than the page titles (founder, 7 Dec 2026). */
+/* Titles of the home sections after the hero: smaller than the page titles. */
 .home-story-title {
   font-size: clamp(30px, 3.4vw, 46px);
   line-height: 1.05;
 }
 
-/* Home, Apply (founder, 7 Dec 2026): three blocks, each a piece of interface on the grey panel (--art-panel). */
+/* Home, Apply: three blocks, each a piece of interface on the grey panel (--art-panel). */
 .home-apply-panel {
   position: relative;
   height: 400px;
@@ -1256,8 +1255,8 @@ body::before {
   margin-inline: auto;
 }
 
-/* Plan tags (founder, 8 Dec 2026): Plus a soft violet (from the Tailwind violet scale, closer to violet than blue),
- * Max its pink-red; flat, no gradient (founder, 8 Dec 2026), with a faint inner contour. */
+/* Plan tags: Plus a soft violet (from the Tailwind violet scale, closer to violet than blue),
+ * Max its pink-red; flat, no gradient, with a faint inner contour. */
 .plan-tag-plus {
   background: var(--color-plan-plus);
   box-shadow: inset 0 0 0 1px rgb(76 29 149 / 0.08);
@@ -1268,7 +1267,7 @@ body::before {
 }
 
 /*
- * Connections (founder, 8 Dec 2026): the brand icons alone and straight, no tiles, no shadows, no tilt and no
+ * Connections: the brand icons alone and straight, no tiles, no shadows, no tilt and no
  * animation, on two rows of five, centred, the second row shifted by half a step like bricks, with the same gap across
  * and down, on every screen. Eleven columns of half a step: each icon spans two, the second row starts on the second.
  * The sizes follow the screen so the two rows fit from 320px.
@@ -1289,7 +1288,7 @@ body::before {
   grid-column: 2 / span 2;
 }
 
-/* Pricing (RollingPrice, founder 8 Dec 2026): each character of a price rolls in a window of its own, faded at the top
+/* Pricing (RollingPrice): each character of a price rolls in a window of its own, faded at the top
  * and bottom. The window reaches past the glyphs, and the negative margins give that room back so the line keeps its height. */
 .price-roll {
   display: inline-grid;

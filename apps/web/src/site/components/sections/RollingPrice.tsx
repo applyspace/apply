@@ -20,7 +20,7 @@ const ROLL = {
 const leadOf = (amount: string) => amount.match(/^\D*/)?.[0] ?? '';
 
 /**
- * A plan price that follows the billing selector (founder, 8 Dec 2026): when the period changes, the characters that
+ * A plan price that follows the billing selector: when the period changes, the characters that
  * differ roll one after the other, up when the new price is higher and down when it is lower, and the others stay
  * put. The currency sign does not move and the rest is laid out from the right, so the cents keep their place.
  * Server-rendered on the monthly price; reduced motion: an instant swap.

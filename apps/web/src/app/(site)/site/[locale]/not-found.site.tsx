@@ -5,7 +5,7 @@ import { ui } from '@/site/content/ui';
 export const metadata = { title: 'Page not found', robots: { index: false, follow: false } };
 
 /**
- * The website's 404 (founder, 8 Dec 2026): the hero's type and lead, a light joke on the job search, and two ways
+ * The website's 404: the hero's type and lead, a light joke on the job search, and two ways
  * back. Signed-out visitors reach it on any unknown path (lib/site-routing.ts and the catch-all route next to it).
  */
 export default function NotFound() {

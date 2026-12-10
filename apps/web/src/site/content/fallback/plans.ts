@@ -3,7 +3,7 @@ import type { PricingPlan } from '../types';
 
 /**
  * The plans of /pricing: names, prices, limits and features come from @apply/core/plans, the one source shared with
- * the app's onboarding (design system, 8 Dec 2026). Only the website's own fields are added here.
+ * the app's onboarding (design system). Only the website's own fields are added here.
  */
 export const plans: PricingPlan[] = PLANS.map((p, i) => ({
   ...p,

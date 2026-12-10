@@ -10,14 +10,14 @@ const boards = homeSections.boards.items;
 /** The board icons: 52px squares. The funnel's lines start at the right of each one (FunnelLines). */
 const ROW = 52;
 
-/** A loose stack, not a straight column (founder, 7 Dec 2026): each icon shifted and tilted a little. */
+/** A loose stack, not a straight column: each icon shifted and tilted a little. */
 const OFFSET = [0, 52, 18, 70, 30, 84, 6, 44];
 const TILT = [-6, 5, -3, 8, -5, 4, -8, 3];
 const SPREAD = Math.max(...OFFSET);
 
 const domain = (name: string) => boards.find((b) => b.name === name)?.domain ?? '';
 
-/** Sample results: well-known companies with their Brandfetch icons (founder, 7 Dec 2026). Illustrative offers, not real
+/** Sample results: well-known companies with their Brandfetch icons. Illustrative offers, not real
  * listings. The same offer found on two boards shows up once, with both sources. */
 const RESULTS = [
   { company: 'Airbnb', domain: 'airbnb.com', title: 'Senior Product Designer', meta: 'San Francisco · Hybrid', sources: ['LinkedIn', 'Glassdoor'], fresh: true },
@@ -28,8 +28,8 @@ const RESULTS = [
 ];
 
 /**
- * Connect your job boards (founder, 7 Dec 2026): a funnel. The job boards one under the other on the left, lines
- * that run from each of them into a single list of results on the right. No text around them (founder, 7 Dec 2026):
+ * Connect your job boards: a funnel. The job boards one under the other on the left, lines
+ * that run from each of them into a single list of results on the right. No text around them:
  * the title and lead carry the meaning. The boards are their icons alone, in tilted rounded squares; names for
  * screen readers. The results are a shadcn/ui card, drawn as a still picture.
  */
@@ -59,7 +59,7 @@ export function Connect({ bare = false }: { bare?: boolean }) {
 
         <div aria-hidden inert data-funnel-target className="relative z-[1] min-w-0">
           <Card size="sm" className="gap-0 rounded-2xl py-0 text-left data-[size=sm]:gap-0 data-[size=sm]:py-0 shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
-            {/* Simple and visual (founder, 8 Dec 2026): a title and the count of new offers, no filters. */}
+            {/* Simple and visual: a title and the count of new offers, no filters. */}
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <p className="text-sm font-semibold tracking-tight text-foreground">Job offers</p>
               <Badge variant="secondary" className="h-6 px-2.5 text-[11.5px] font-medium">
@@ -81,7 +81,7 @@ export function Connect({ bare = false }: { bare?: boolean }) {
                       {r.company} · {r.meta}
                     </p>
                   </div>
-                  {/* Sources overlap, the first on top; a hairline drawn over the icon's edge, no white ring (founder, 8 Dec 2026). */}
+                  {/* Sources overlap, the first on top; a hairline drawn over the icon's edge, no white ring. */}
                   <span className="isolate hidden shrink-0 -space-x-1.5 sm:flex">
                     {r.sources.map((src, i) => (
                       <BrandMark

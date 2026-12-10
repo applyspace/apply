@@ -1,6 +1,6 @@
 -- Onboarding v2, profile fields, plan limits, job platforms and multi-source offers.
 --
--- Decisions (founder, 6 October 2026):
+-- Decisions:
 --   * Plans: free, plus, max. A search profile holds several job titles.
 --       Free: 1 search profile, 3 job titles, 3 locations, 3 contract types.
 --       Plus: 3 search profiles, 6 job titles each (locations and contract types unlimited).

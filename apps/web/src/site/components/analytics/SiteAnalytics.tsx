@@ -205,7 +205,6 @@ export function SiteAnalytics({ labels, reopen }: { labels: ConsentLabels; reope
 
   if (!open) return null;
 
-  // Layout and sizes from the founder's banner on playboardgamesonline.app (6 Dec 2026), in the site's light palette.
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-4 sm:px-6 sm:pb-6">
       <section

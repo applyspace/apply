@@ -5,7 +5,7 @@ import { cn } from '@/site/lib/cn';
 import type { Locale } from '@/site/lib/i18n';
 
 /**
- * A product screen in a figure, "Fig. N - caption" below. Still on purpose (founder, 8 Dec 2026: designed screens
+ * A product screen in a figure, "Fig. N - caption" below. Still on purpose (designed screens
  * are never interactive, no scroll, no drag), so it is the server-rendered first state with no client island.
  */
 export function LiveDemo({ locale, demo, figure, className }: { locale: Locale; demo: Demo; figure?: number; eager?: boolean; className?: string }) {

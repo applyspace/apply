@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Marks the page as scrolled (`html[data-scrolled]`) once it leaves the top, so the header turns into a bar
- * (founder, 7 Dec 2026). CSS does the rest (`.site-header` in site.css).
+ *. CSS does the rest (`.site-header` in site.css).
  */
 export function ScrollFlag() {
   useEffect(() => {

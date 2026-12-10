@@ -46,7 +46,7 @@ export function BoardView(props: BoardViewProps) {
       <p id={`${idPrefix}-hint`} className="sr-only">
         Use the menu of a card to change its status. Left and right arrows on the menu button move the card to the next column.
       </p>
-      {/* Phones: one column at a time, picked from a status strip. Compact chips (8 Dec 2026), so the three, "Offer
+      {/* Phones: one column at a time, picked from a status strip. Compact chips, so the three, "Offer
           received" included, fit from 360px; narrower, the strip scrolls, with room at its end. The outline is an inset
           ring, which takes no width, and the unselected labels are stone-600 for AA on the grey. */}
       <div className="site-scroll-none -mx-3 flex gap-1 overflow-x-auto px-3 md:hidden" role="group" aria-label="Columns">
@@ -177,7 +177,7 @@ function Card({
 
 function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?: boolean; lifted?: boolean; eager?: boolean }) {
   const place = { label: PLACE_SHORT[a.place] };
-  // An offer (founder, 8 Dec 2026): its amount takes the place of the posted range, and the day to answer by is the
+  // An offer: its amount takes the place of the posted range, and the day to answer by is the
   // card's chip, in the emerald of its column, as the interview day is on the cards of the column before.
   const offer = a.status === 'accepted' ? a.offer : undefined;
   return (

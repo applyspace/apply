@@ -108,7 +108,7 @@ const en: Ui = {
   included: 'Included',
   notIncluded: 'Not included',
   noArticles: 'No guides yet.',
-  // A light joke, not a wall of text (founder, 8 Dec 2026).
+  // A light joke, not a wall of text.
   notFoundTitle: 'This page didn’t get the job.',
   notFoundText: 'It moved on, or never existed. Your next job is still out there, and we can help you find it.',
   backHome: 'Back to home',

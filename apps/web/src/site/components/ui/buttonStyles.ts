@@ -8,7 +8,7 @@ const SHADCN_VARIANT = { primary: 'default', secondary: 'outline', ghost: 'ghost
 
 /**
  * Website buttons on top of the shadcn/ui Button (components/ui/button, tokens in site.css): a flat pill in
- * var(--color-stone-950), no gradient, a slightly lighter stone-900 on hover (primary, founder 8 Dec 2026), an outlined
+ * var(--color-stone-950), no gradient, a slightly lighter stone-900 on hover (primary), an outlined
  * pill (secondary), Geist SemiBold. Returns classes for links and buttons.
  */
 export function buttonStyles(variant: Variant = 'primary', size: Size = 'md', className?: string) {

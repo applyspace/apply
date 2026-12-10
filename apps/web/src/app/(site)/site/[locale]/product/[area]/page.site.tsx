@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ locale, path: `/product/${a.slug}`, title: `${a.name}: ${a.title.replace(/\.$/, '')}`, description: a.lead });
 }
 
-/** /product/find, /product/apply, /product/track, /product/prepare (founder, 8 Dec 2026). */
+/** /product/find, /product/apply, /product/track, /product/prepare. */
 export default async function ProductAreaRoute({ params }: Props) {
   const { locale, area } = await params;
   const a = productAreas.find((x) => x.slug === area);

@@ -11,7 +11,7 @@ import { brandIconUrl } from '@/lib/brandfetch';
 import { BrandMark } from './Story';
 
 /**
- * The three Apply mockups (founder, 8 Dec 2026), each a short scene that loops while it is on screen: the offer is
+ * The three Apply mockups, each a short scene that loops while it is on screen: the offer is
  * read and its insights found, you write the letter with suggestions beside it, the form fills itself. Nothing mounts
  * or unmounts during a scene (only opacity and colour change), so nothing moves. The server and reduced motion show
  * the last frame.
@@ -47,7 +47,7 @@ const shown = (v: boolean) => (v ? 'opacity-100 translate-y-0' : 'opacity-0 tran
 
 const Ico = ({ icon, className }: { icon: IconSvgElement; className?: string }) => <HugeiconsIcon icon={icon} size={14} strokeWidth={1.8} className={className} />;
 
-/** Airbnb's logo from Brandfetch, like every company in the demos (founder, 8 Dec 2026). */
+/** Airbnb's logo from Brandfetch, like every company in the demos. */
 function AirbnbLogo({ className }: { className?: string }) {
   return <BrandMark src={brandIconUrl('airbnb.com')} className={cn('size-9 rounded-xl object-cover', className)} />;
 }
@@ -122,7 +122,7 @@ export function OfferArt() {
 }
 
 /**
- * The letter as you write it (founder, 8 Dec 2026): the cover letter is a writing assistant, not a generator. The words
+ * The letter as you write it: the cover letter is a writing assistant, not a generator. The words
  * are yours; one suggestion goes in where the caret is, then you go on. `at` is the frame a piece shows from.
  */
 const LETTER: { text: string; at: number; inserted?: boolean }[] = [
@@ -210,7 +210,7 @@ export function LetterArt() {
 }
 
 /**
- * Block 3: the application form fills itself from the profile, the cover letter included (founder, 8 Dec 2026), then
+ * Block 3: the application form fills itself from the profile, the cover letter included, then
  * the documents attach. 14 frames of 550ms.
  */
 export function AutofillArt() {

@@ -4,9 +4,8 @@ import { Icon, PageHeader, ViewPills } from './parts';
 
 /**
  * The hero screen: the Applications page header above the Board. The header holds the title and count, the view
- * switch with Board selected (the same pills as the Track section) and a "New" button on the right (founder, 8 Dec
- * 2026), all still. On phones the pills show icons only, on a row of their own under the title.
- * Phones: a fixed height. From sm on, it fills a 16:9 window (founder, 8 Dec 2026) and fades out at the bottom.
+ * switch with Board selected (the same pills as the Track section) and a "New" button on the right, all still. On phones the pills show icons only, on a row of their own under the title.
+ * Phones: a fixed height. From sm on, it fills a 16:9 window and fades out at the bottom.
  */
 export function HeroBoardScreen({ message = '', ...board }: BoardViewProps & { message?: string }) {
   return (

@@ -69,7 +69,7 @@ export function ProductHero({ eyebrow, title, lead, id }: { eyebrow?: string; ti
 }
 
 /**
- * One step of the search (founder, 8 Dec 2026: a page per part of the product, /product/<area>): the header, the
+ * One step of the search (a page per part of the product, /product/<area>): the header, the
  * same still visual as on the home, the features in short columns, the other three steps, then the closing.
  */
 export function ProductAreaPage({ locale, area }: { locale: Locale; area: ProductArea }) {
@@ -79,7 +79,7 @@ export function ProductAreaPage({ locale, area }: { locale: Locale; area: Produc
       <div className="pt-16 sm:pt-20">
         <Visual slug={area.slug} locale={locale} />
       </div>
-      {/* Apply's visual already carries its three captioned scenes, like on the home: no second list (founder, 8 Dec 2026). */}
+      {/* Apply's visual already carries its three captioned scenes, like on the home: no second list. */}
       {area.slug !== 'apply' && (
       <section aria-labelledby="product-area-features" className="px-(--gutter) pt-(--section-home)">
         <div className="mx-auto max-w-[1120px]">

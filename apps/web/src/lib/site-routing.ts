@@ -17,7 +17,7 @@ export const SITE_INTERNAL_PREFIX = '/site';
 /** Website pages (without locale prefix). `/search`, `/apply` and `/process` are the three product areas. */
 const PAGE_PREFIXES = ['/product', '/features', '/pricing', '/releases', '/help-center', '/guides', '/privacy', '/terms'];
 /**
- * The app's own paths. A signed-out visitor on any other unknown path gets the website's 404 (founder, 8 Dec 2026)
+ * The app's own paths. A signed-out visitor on any other unknown path gets the website's 404
  * instead of the sign-in page: add a new app route here, or signed-out visitors will see a 404 on it.
  */
 const APP_PREFIXES = ['/login', '/auth', '/api', '/onboarding', '/profile-import', '/offers', '/applications', '/interviews', '/profiles', '/settings', '/integrations', '/demo'];

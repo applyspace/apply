@@ -1,5 +1,5 @@
 /**
- * Centered step title and one-line subtitle, with a generous gap between them. Design system (founder, 8 Dec 2026):
+ * Centered step title and one-line subtitle, with a generous gap between them. Design system:
  * the title in Exposure (.font-display, single weight, never bold), the subtitle in Geist Mono in the soft ink.
  */
 export function StepHeader({ title, subtitle }: { title: string; subtitle: string }) {

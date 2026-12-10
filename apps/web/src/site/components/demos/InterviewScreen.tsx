@@ -16,19 +16,19 @@ type Handlers = {
   onStep?: (i: number) => void;
   onStepKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
   onCheck?: (key: string) => void;
-  /** Home: a true 16:9 window that fades out at the bottom (founder, 8 Dec 2026). */
+  /** Home: a true 16:9 window that fades out at the bottom. */
   wide?: boolean;
 };
 
 const STATE_LABEL: Record<InterviewStep['state'], string> = { done: 'Done', next: 'Up next', later: 'Later' };
-// The brand tint carries ink, never purple text (founder, 10 Oct 2026).
+// The brand tint carries ink, never purple text.
 const STATE_TONE: Record<InterviewStep['state'], string> = {
   done: 'bg-green-50 text-green-700 ring-green-600/15',
   next: 'bg-brand-100 text-stone-950 ring-brand-600/15',
   later: 'bg-stone-50 text-stone-600 ring-stone-900/10',
 };
 /**
- * Round markers on a light tint with a coloured mark (founder, 8 Dec 2026: no solid fills): a green tick for past
+ * Round markers on a light tint with a coloured mark (no solid fills): a green tick for past
  * rounds, the number on the brand tint for the next one, a quiet number for later ones.
  */
 const MARKER_TONE: Record<InterviewStep['state'], string> = {
@@ -40,7 +40,7 @@ const MARKER_TONE: Record<InterviewStep['state'], string> = {
 const rise = (i: number): React.CSSProperties => ({ animationDelay: `${i * 70}ms` });
 
 /**
- * One interview process, as a real app screen (founder, 8 Dec 2026: a true 16:9 window, a real design, an animation
+ * One interview process, as a real app screen (a true 16:9 window, a real design, an animation
  * between rounds). Left: the rounds as a vertical stepper (ARIA tabs). Right: the selected round, with the people,
  * the prep checklist, the questions and, for past rounds, the debrief.
  */
@@ -140,7 +140,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, wide = 
                   <ul className="mt-3 flex list-none flex-col gap-2.5">
                     {step.people.map((p) => (
                       <li key={p.name} className="flex items-center gap-3">
-                        {/* Portraits (founder, 9 Dec 2026): one face per person, a few stacked faces for a team. */}
+                        {/* Portraits: one face per person, a few stacked faces for a team. */}
                         <span aria-hidden className="flex shrink-0 -space-x-2.5">
                           {p.photos.map((src) => (
                             // eslint-disable-next-line @next/next/no-img-element -- tiny static demo portraits
@@ -161,7 +161,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, wide = 
                     <p className="mt-2 text-[13px] leading-[1.55] text-stone-700">{step.debrief}</p>
                   </div>
                 )}
-                {/* Files, each shown with the app it lives in (founder, 8 Dec 2026). */}
+                {/* Files, each shown with the app it lives in. */}
                 <div className="interview-rise hidden rounded-xl border border-stone-200 bg-white p-4 md:block" style={rise(3)}>
                   <p className="text-xs font-medium text-stone-500">Files</p>
                   {step.files.length ? (
@@ -194,7 +194,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, wide = 
                       return (
                         <li key={key}>
                           <button type="button" role="checkbox" aria-checked={on} onClick={onCheck ? () => onCheck(key) : undefined} className="-mx-1.5 flex min-h-8 w-[calc(100%+12px)] items-center gap-2.5 rounded-lg px-1.5 text-left text-[13px] hover:bg-stone-50">
-                            {/* A light tint with a coloured tick, no solid fill (founder, 8 Dec 2026). */}
+                            {/* A light tint with a coloured tick, no solid fill. */}
                             <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors', on ? 'border-green-600/20 bg-green-100 text-green-600' : 'border-stone-300 bg-white')}>
                               {on && <Icon name="tick" size={11} strokeWidth={2.4} />}
                             </span>

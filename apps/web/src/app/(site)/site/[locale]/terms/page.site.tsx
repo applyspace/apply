@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ locale, path: terms.path, title: terms.title, description: terms.description });
 }
 
-/** Terms of use (founder, 8 Dec 2026). Copy in content/legal.ts. */
+/** Terms of use. Copy in content/legal.ts. */
 export default async function TermsPage({ params }: Props) {
   await params;
   return <LegalPage doc={terms} />;

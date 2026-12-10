@@ -38,13 +38,13 @@ import { STATUS_ICON, STATUS_TONE as APP_STATUS_TONE } from '@/components/applic
 
 const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
 
-/** A table: a frame, a header row and a first column (founder, 7 Dec 2026: Hugeicons' "table" is a piece of furniture). */
+/** A table: a frame, a header row and a first column (Hugeicons' "table" is a piece of furniture). */
 const TableGridIcon: IconSvgElement = [
   ['rect', { x: '3', y: '4', width: '18', height: '16', rx: '3', ...stroke, key: '0' }],
   ['path', { d: 'M3 9.5H21M3 14.75H21M9 9.5V20', ...stroke, key: '1' }],
 ];
 
-/** A timeline: three staggered bars, one under the other (founder, 7 Dec 2026). */
+/** A timeline: three staggered bars, one under the other. */
 const TimelineBarsIcon: IconSvgElement = [
   ['path', { d: 'M4 6.5H13M8 12H18M11 17.5H20', ...stroke, strokeWidth: '2.5', key: '0' }],
 ];
@@ -91,8 +91,8 @@ export function Icon({ name, size = 14, strokeWidth = 1.8, className }: { name: 
 }
 
 /**
- * The app a prep file lives in (founder, 8 Dec 2026), with its logo from Brandfetch: Notion's symbol, and Google Docs
- * and Google Slides from Google's own assets (checked in a browser, 8 Dec 2026). A PDF is a format, not an app: it
+ * The app a prep file lives in, with its logo from Brandfetch: Notion's symbol, and Google Docs
+ * and Google Slides from Google's own assets (checked in a browser). A PDF is a format, not an app: it
  * keeps a plain file icon.
  */
 const FILE_APPS: Record<FileApp, { label: string; logo?: string; icon?: IconSvgElement }> = {
@@ -156,7 +156,7 @@ export const VIEW_SWITCH = {
 };
 
 /**
- * The view switch as a still picture (the hero, founder, 8 Dec 2026): the same pills as the live switch, small, one
+ * The view switch as a still picture (the hero): the same pills as the live switch, small, one
  * selected, nothing to click. Icons only on phones.
  */
 export function ViewPills({ views, active, className }: { views: { key: string; label: string; icon: DemoIconName }[]; active: string; className?: string }) {
@@ -186,10 +186,10 @@ function SideIcon({ name }: { name: DemoIconName }) {
 
 /**
  * The product window: a quiet sidebar (large screens) and the page area. Server-rendered around the live demos.
- * Sidebar (founder, 8 Dec 2026, on their reference): the sidebar toggle on the left of the top row, the inbox and a
+ * Sidebar: the sidebar toggle on the left of the top row, the inbox and a
  * compose icon on its right, the "Search or ask" field under them, then the pages. The icons-only rail stacks the same:
  * toggle, inbox, compose and search at the top, then the pages. Nothing at the bottom: the windows' bottom fade always
- * covers it, so the account and help were taken out (founder, 8 Dec 2026).
+ * covers it, so the account and help were taken out.
  */
 export function AppWindow({
   active,

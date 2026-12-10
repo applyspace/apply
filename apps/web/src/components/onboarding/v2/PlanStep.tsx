@@ -99,7 +99,7 @@ function PlanTag({ plan, size = 'md' }: { plan: PlanKey; size?: 'sm' | 'md' }) {
 }
 
 /**
- * One plan, like the cards of /pricing (design system, 8 Dec 2026): a bright translucent card, the tag, the description
+ * One plan, like the cards of /pricing (design system): a bright translucent card, the tag, the description
  * in Geist Mono, the price per month in Exposure, the three limits on faint rows, the features, then the button
  * (primary for Free, outlined for the paid plans). Plans are not purchasable yet: every button moves forward.
  */

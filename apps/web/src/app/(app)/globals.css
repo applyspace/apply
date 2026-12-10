@@ -8,7 +8,7 @@
 
 /* Design system rule: no drop-shadows. Removing the theme tokens makes every shadow-* and drop-shadow-* utility
    (including the ones inside shadcn components) a no-op; elevation comes from rings and fills instead.
-   Colours (stone, ink, plum, brand, plans) come from tokens.css. No dark theme for the alpha (founder, 8 Dec 2026). */
+   Colours (stone, ink, plum, brand, plans) come from tokens.css. No dark theme for the alpha. */
 @theme {
   /* Medium is a semibold (600) across the whole app. */
   --font-weight-medium: 600;
@@ -75,7 +75,7 @@
   --sidebar-border: #ebe8ea;
   --sidebar-ring: #6e666b;
 
-  /* Charts and stats: purple (founder), from the brand lilac scale. */
+  /* Charts and stats: purple, from the brand lilac scale. */
   --chart-1: var(--color-brand-200);
   --chart-2: var(--color-brand-300);
   --chart-3: var(--color-brand-400);
