@@ -22,6 +22,7 @@ import { useLocale } from '@/components/providers/Providers';
 import { useSettingsModal } from '@/components/settings/SettingsModalProvider';
 import { ApplyLogo } from '@/components/brand/ApplyLogo';
 import { UserMenu } from '@/components/layout/UserMenu';
+import { UpdateCard } from '@/components/layout/UpdateCard';
 import { NewSearchDialog } from '@/components/layout/NewSearchDialog';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -424,6 +425,9 @@ function SidebarBody({
         </div>
       </nav>
 
+      <div className={cn('empty:hidden', collapsed ? 'flex justify-center px-2 pb-2' : 'px-3 pb-3')}>
+        <UpdateCard collapsed={collapsed} />
+      </div>
       <Separator className="bg-sidebar-border" />
       <div className={collapsed ? 'p-2' : 'p-3'}>
         <UserMenu
