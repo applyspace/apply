@@ -3,7 +3,7 @@ import type { HubViewKey } from './copy';
 import type { PlaceKey } from './data';
 import dynamic from 'next/dynamic';
 import { TableView, TimelineView, type Sort, type SortKey, type TimelinePick } from './HubViews';
-import { AppWindow, Icon, PageHeader, VIEW_SWITCH, type DemoIconName } from './parts';
+import { AppWindow, HubTools, Icon, PageHeader, VIEW_SWITCH, type DemoIconName } from './parts';
 import * as motion from 'motion/react-client';
 import { cn } from '@/site/lib/cn';
 
@@ -37,24 +37,6 @@ export type ApplicationsScreenProps = {
  * Applications hub demo: a segmented control (ARIA tabs) above one product window; the four layouts render the
  * same applications, so a card moved on the Board shows its new status in the Table, Timeline and Map.
  */
-/** The product's toolbar, at the right of the page title: filter and search icons, then New (still, not clickable). */
-function HubTools() {
-  return (
-    <div aria-hidden className="ml-auto flex items-center gap-1 text-stone-500">
-      <span className="flex size-8 items-center justify-center">
-        <Icon name="filter" size={16} />
-      </span>
-      <span className="flex size-8 items-center justify-center">
-        <Icon name="search" size={16} />
-      </span>
-      <span className="ml-2 inline-flex h-8 items-center gap-1.5 rounded-full bg-stone-950 px-3 text-[13px] font-medium text-white">
-        <Icon name="add" size={14} />
-        New
-      </span>
-    </div>
-  );
-}
-
 export function ApplicationsScreen(p: ApplicationsScreenProps) {
   const current = p.views.find((v) => v.key === p.active) ?? p.views[0];
   const id = p.board.idPrefix;

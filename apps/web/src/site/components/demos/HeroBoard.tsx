@@ -1,22 +1,26 @@
 import { BoardView, type BoardViewProps } from './BoardView';
 import { HUB_VIEWS } from './copy';
-import { Icon, PageHeader, ViewPills } from './parts';
+import { HubTools, ViewPills } from './parts';
 
 /**
- * The hero screen: the Applications page header above the Board. The header holds the title and count, the view
- * switch with Board selected (the same pills as the Track section) and a "New" button on the right, all still. On phones the pills show icons only, on a row of their own under the title.
+ * The hero screen: the Applications page as in the app, title and count, then the toolbar (view switch with Board
+ * selected, filter and search icons, New), then the Board. All still. On phones the pills show icons only.
  * Phones: a fixed height. From sm on, it fills a 16:9 window and fades out at the bottom.
  */
 export function HeroBoardScreen({ message = '', ...board }: BoardViewProps & { message?: string }) {
   return (
     <div className="flex h-[430px] flex-col sm:h-full">
-      <PageHeader title="Applications" count={String(board.apps.length)}>
-        <ViewPills views={HUB_VIEWS} active="board" className="max-sm:order-last" />
-        <span className="ml-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-stone-950 px-3 text-[13px] font-medium text-white">
-          <Icon name="add" size={14} strokeWidth={2} />
-          New
-        </span>
-      </PageHeader>
+      {/* As in the app: the title, then the toolbar (views on the left; filter, search and New on the right). */}
+      <div className="flex flex-col gap-3 px-4 pt-4 pb-1 sm:px-5">
+        <p className="text-[17px] font-semibold tracking-tight text-stone-950">
+          Applications
+          <span className="ml-2 rounded-full bg-stone-100 px-2 py-0.5 align-middle text-xs font-medium tabular-nums text-stone-500">{board.apps.length}</span>
+        </p>
+        <div className="flex items-center gap-3">
+          <ViewPills views={HUB_VIEWS} active="board" />
+          <HubTools className="max-sm:hidden" />
+        </div>
+      </div>
       <div className="min-h-0 flex-1 p-3">
         <BoardView eager {...board} />
       </div>
