@@ -16,12 +16,14 @@ import {
   type InterviewLayout,
 } from '@/lib/interviewsHub';
 import { useInterviewsT } from '@/lib/interviewsI18n';
+import { useOpenNewFromUrl } from '@/lib/useOpenNewFromUrl';
 import { cn } from '@/lib/utils';
 import { InterviewCalendarLayout } from './InterviewCalendarLayout';
 import { InterviewKanbanLayout } from './InterviewKanbanLayout';
 import { InterviewListLayout } from './InterviewListLayout';
 import { InterviewPeek } from './InterviewPeek';
 import { InterviewsHeader } from './InterviewsHeader';
+import { NewInterviewModal, type InterviewApplicationOption } from './NewInterviewModal';
 import { useTimeZone } from './time';
 
 /** The Interviews page: one list, three layouts (`?layout=list|kanban|calendar`), shared filters and peek. */
@@ -30,12 +32,18 @@ export function InterviewsHub({
   nowIso,
   initialLayout,
   initialCalendarView,
+  applications,
+  initialNew,
 }: {
   interviews: InterviewItem[];
   /** Server time, so server and client agree on what is upcoming. */
   nowIso: string;
   initialLayout: InterviewLayout;
   initialCalendarView: CalendarView;
+  /** The user's applications, for the "New interview" form. */
+  applications: InterviewApplicationOption[];
+  /** Open the "New interview" modal on load (`?new=1`). */
+  initialNew: boolean;
 }) {
   const { t } = useInterviewsT();
   const now = Date.parse(nowIso);
@@ -43,6 +51,9 @@ export function InterviewsHub({
   const [layout, setLayout] = useState<InterviewLayout>(initialLayout);
   const [filters, setFilters] = useState<InterviewFilters>(NO_INTERVIEW_FILTERS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [newOpen, setNewOpen] = useState(initialNew);
+  useOpenNewFromUrl(() => setNewOpen(true));
+
 
   function changeLayout(next: InterviewLayout) {
     if (next === layout) return;
@@ -71,6 +82,7 @@ export function InterviewsHub({
         filters={filters}
         onFiltersChange={setFilters}
         counts={countByOutcome(interviews)}
+        actions={<Button onClick={() => setNewOpen(true)}>{t.form.open}</Button>}
       />
 
       {interviews.length === 0 ? (
@@ -105,6 +117,7 @@ export function InterviewsHub({
       )}
 
       <InterviewPeek interview={selected} timeZone={timeZone} onClose={() => setSelectedId(null)} />
+      <NewInterviewModal open={newOpen} onClose={() => setNewOpen(false)} applications={applications} />
     </div>
   );
 }

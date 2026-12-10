@@ -179,6 +179,9 @@ export function ViewPills({ views, active, className }: { views: { key: string; 
   );
 }
 
+/** The app's count badge (CountBadge in components/layout/Sidebar.tsx). */
+const COUNT = 'shrink-0 rounded-md bg-stone-200 px-1.5 text-[11px] leading-5 font-medium tabular-nums text-stone-500';
+
 const OPEN_APPLICATIONS = APPLICATIONS.filter((a) => a.status !== 'accepted' && a.status !== 'rejected').length;
 const INTERVIEWS = APPLICATIONS.filter((a) => a.status === 'interviewing' && a.interview).length;
 
@@ -264,19 +267,16 @@ export function AppWindow({
                 )}
               >
                 <Icon name={it.icon} size={16} />
-                {!rail && <span className="min-w-0 flex-1 truncate">{it.label}</span>}
-                {!rail && it.count !== undefined && <span className="text-xs tabular-nums text-stone-500">{it.count}</span>}
+                {!rail && <span className="min-w-0 truncate">{it.label}</span>}
+                {/* The count sits right after the title, as in the app. */}
+                {!rail && it.count !== undefined && <span className={cn(COUNT, it.key === active && 'bg-white/70')}>{it.count}</span>}
               </span>
               {/* Search profiles sit under Offers, as in the app. */}
               {!rail && it.key === 'offers' && (
                 <div className="mt-0.5 ml-4 border-l border-stone-200 pl-2.5">
-                  <p className="flex h-7 items-center text-xs font-medium text-stone-500">
-                    <span className="flex-1">Search profiles</span>
-                    <Icon name="add" size={13} />
-                  </p>
                   <p className="flex h-7 items-center gap-2 text-[13px] text-stone-600">
-                    <span className="min-w-0 flex-1 truncate">Product Designer, SF</span>
-                    <span className="text-xs tabular-nums text-stone-500">{OFFERS.length}</span>
+                    <span className="min-w-0 truncate">Product Designer</span>
+                    <span className={COUNT}>{OFFERS.length}</span>
                   </p>
                 </div>
               )}

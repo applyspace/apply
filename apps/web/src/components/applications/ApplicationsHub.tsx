@@ -16,6 +16,7 @@ import {
   type HubLayout,
 } from '@/lib/applicationsHub';
 import { useHubT } from '@/lib/applicationsI18n';
+import { useOpenNewFromUrl } from '@/lib/useOpenNewFromUrl';
 import { cn } from '@/lib/utils';
 import { updateApplicationStatus } from '@/app/(app)/(auth)/applications/actions';
 import { analytics } from '@/lib/analytics';
@@ -63,6 +64,7 @@ export function ApplicationsHub({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [newOpen, setNewOpen] = useState(initialNew);
+  useOpenNewFromUrl(() => setNewOpen(true));
   const [, startTransition] = useTransition();
 
   const [items, applyMove] = useOptimistic(

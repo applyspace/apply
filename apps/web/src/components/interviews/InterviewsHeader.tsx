@@ -24,6 +24,7 @@ export function InterviewsHeader({
   filters,
   onFiltersChange,
   counts,
+  actions,
 }: {
   total: number;
   upcoming: number;
@@ -32,6 +33,8 @@ export function InterviewsHeader({
   filters: InterviewFilters;
   onFiltersChange: (filters: InterviewFilters) => void;
   counts: Record<InterviewOutcome, number>;
+  /** Buttons at the right end of the title row (New). */
+  actions?: React.ReactNode;
 }) {
   const { t } = useInterviewsT();
 
@@ -57,6 +60,7 @@ export function InterviewsHeader({
           )}
         </div>
 
+        <div className="flex items-center gap-2">
         <div role="group" aria-label={t.layoutLabel} className="flex items-center gap-0.5 rounded-full border bg-background p-0.5">
           {INTERVIEW_LAYOUTS.map((l) => (
             <button
@@ -75,6 +79,8 @@ export function InterviewsHeader({
               <span className="sr-only sm:hidden">{t.layouts[l]}</span>
             </button>
           ))}
+        </div>
+        {actions}
         </div>
       </div>
 
