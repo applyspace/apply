@@ -266,6 +266,8 @@ function NavItem({
 
 interface SidebarDataProps {
   searches: SearchWithCount[];
+  /** Every offer of the Offers page. */
+  offersCount: number;
   applications: ApplicationWithRelations[];
   interviews: InterviewWithRelations[];
   firstName: string;
@@ -284,6 +286,7 @@ function SidebarBody({
   onNewSearch,
   onToggle,
   searches,
+  offersCount,
   applications,
   interviews,
   firstName,
@@ -401,6 +404,8 @@ function SidebarBody({
               active={isNavActive(pathname, '/offers', true)}
               collapsed={collapsed}
               onClick={onNavigate}
+              count={formatNavCount(offersCount)}
+              countLabel={t.sidebar.offersTotal.replace('{n}', String(offersCount))}
             />
             {!collapsed && <RowAction group="offers" label={t.sidebar.newSearch} onClick={onNewSearch} />}
           </div>

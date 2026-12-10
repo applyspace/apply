@@ -234,7 +234,7 @@ export function AppWindow({
   // Same pages, icons and counts as the app's sidebar (components/layout/Sidebar.tsx).
   const items: { key: typeof active | 'home'; label: string; icon: DemoIconName; count?: number }[] = [
     { key: 'home', label: 'Home', icon: 'home' },
-    { key: 'offers', label: 'Offers', icon: 'offers' },
+    { key: 'offers', label: 'Offers', icon: 'offers', count: OFFERS.length },
     { key: 'applications', label: 'Applications', icon: 'applications', count: OPEN_APPLICATIONS },
     { key: 'interviews', label: 'Interviews', icon: 'chat', count: INTERVIEWS },
     { key: 'profile', label: 'Profile', icon: 'profile' },
