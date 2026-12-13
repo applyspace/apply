@@ -118,7 +118,7 @@ export function TableLayout({
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <div className="flex justify-end">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+          <DropdownMenuTrigger render={<Button variant="ghost" size="sm" className="text-muted-foreground" />}>
             <HugeiconsIcon icon={ColumnInsertIcon} size={15} />
             {t.columns}
           </DropdownMenuTrigger>
@@ -139,10 +139,10 @@ export function TableLayout({
         </DropdownMenu>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto rounded-2xl border">
+      <div className="min-h-0 flex-1 overflow-auto rounded-2xl border border-stone-200">
         <table className="w-full min-w-max border-collapse text-sm">
           <thead className="sticky top-0 z-10 bg-background">
-            <tr className="border-b text-left text-xs text-muted-foreground">
+            <tr className="border-b border-stone-200 text-left text-xs text-muted-foreground">
               {columns.map((c) => (
                 <th
                   key={c}
@@ -158,7 +158,7 @@ export function TableLayout({
                     <button
                       type="button"
                       onClick={() => setSort((cur) => nextSort(cur, c as SortKey))}
-                      className="inline-flex items-center gap-1 rounded-md outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30"
+                      className="inline-flex min-h-7 items-center gap-1 rounded-md outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30"
                     >
                       {t.columnNames[c]}
                       <HugeiconsIcon
@@ -174,13 +174,13 @@ export function TableLayout({
           </thead>
           <tbody>
             {rows.map((a) => (
-              <tr key={a.id} className="group border-b last:border-b-0 hover:bg-muted/40">
+              <tr key={a.id} className="group border-b border-stone-200 last:border-b-0 hover:bg-stone-50">
                 {columns.map((c) => (
                   <td
                     key={c}
                     className={cn(
-                      'max-w-64 px-4 py-2.5 whitespace-nowrap text-muted-foreground',
-                      c === 'company' && 'sticky left-0 z-[1] bg-background text-foreground group-hover:bg-muted',
+                      'max-w-64 px-4 py-2 whitespace-nowrap text-stone-600',
+                      c === 'company' && 'sticky left-0 z-[1] bg-background text-foreground group-hover:bg-stone-50',
                       c === 'title' && 'text-foreground',
                     )}
                   >

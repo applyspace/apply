@@ -10,7 +10,7 @@ import { motionTheme } from '@/lib/motion-theme';
 import { cn } from '@/lib/utils';
 
 /**
- * Selectable surfaces of the onboarding (design system, 8 Dec 2026): translucent white cards on the page wash with a
+ * Selectable surfaces of the onboarding (design system): translucent white cards on the page wash with a
  * faint ink contour; the selected one turns white with a 2px plum ring (the primary colour).
  */
 export const CARD = 'bg-white/60 ring-1 ring-stone-950/[0.07] backdrop-blur-sm hover:bg-white/90';

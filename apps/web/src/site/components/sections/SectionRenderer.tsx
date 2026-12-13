@@ -132,7 +132,7 @@ export function SectionRenderer({
                   {s.note && <p className={cn(wrap, 'mb-6 text-sm text-stone-600')}>{s.note}</p>}
                   <PlanCards locale={locale} plans={plans} variant={s.variant} />
                 </section>
-                {/* The full comparison, open, as a section of its own under the cards and above the FAQ (founder, 8 Dec 2026). */}
+                {/* The full comparison, open, as a section of its own under the cards and above the FAQ. */}
                 {s.variant === 'full' && <PlanComparison locale={locale} plans={plans} />}
               </Fragment>
             );

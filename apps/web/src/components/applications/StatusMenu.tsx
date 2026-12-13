@@ -14,6 +14,7 @@ import {
 import { HUB_STATUSES } from '@/lib/applicationsHub';
 import { useHubT } from '@/lib/applicationsI18n';
 import { cn } from '@/lib/utils';
+import { StatusIcon } from './StatusIcon';
 import { STATUS_TONE } from './statusTone';
 
 /** Menu that moves an application to another status. `icon` is the card's three dots, `badge` shows the current status. */
@@ -44,13 +45,18 @@ export function StatusMenu({
       ) : (
         <DropdownMenuTrigger
           className={cn(
-            'inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
+            'group/badge inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/30',
             STATUS_TONE[status].badge,
             className,
           )}
         >
+          <StatusIcon status={status} size={12} className="text-current opacity-80" />
           {t.statuses[status]}
-          <HugeiconsIcon icon={ArrowDown01Icon} size={12} />
+          <HugeiconsIcon
+            icon={ArrowDown01Icon}
+            size={12}
+            className="-ml-0.5 opacity-0 transition-opacity group-hover/badge:opacity-70 group-focus-visible/badge:opacity-70 group-data-popup-open/badge:opacity-70"
+          />
         </DropdownMenuTrigger>
       )}
       <DropdownMenuContent align="end" className="min-w-52">
@@ -58,7 +64,7 @@ export function StatusMenu({
           <DropdownMenuLabel>{t.moveTo}</DropdownMenuLabel>
           {HUB_STATUSES.map((s) => (
             <DropdownMenuItem key={s} onClick={() => s !== status && onSelect(s)}>
-              <span className={cn('size-2 rounded-full', STATUS_TONE[s].dot)} />
+              <StatusIcon status={s} />
               <span className="flex-1">{t.statuses[s]}</span>
               {s === status && <HugeiconsIcon icon={Tick02Icon} size={14} />}
             </DropdownMenuItem>

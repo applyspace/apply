@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 type Line = { d: string };
 
 /**
- * Connect's funnel (founder, 8 Dec 2026): one SVG in real pixels over the section, a line from each board icon into
+ * Connect's funnel: one SVG in real pixels over the section, a line from each board icon into
  * the results card, so every line starts exactly at its icon (no joint, no jump). Small offer cards slide along the
  * lines into the list, one after the other. Measured after mount and on resize; decorative, wide screens only.
  */

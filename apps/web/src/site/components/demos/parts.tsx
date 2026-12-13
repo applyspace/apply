@@ -6,9 +6,11 @@ import {
   ArrowRight01Icon,
   ArrowUp01Icon,
   ArrowUpDownIcon,
+  FilterHorizontalIcon,
   Bookmark02Icon,
   Calendar03Icon,
   Clock01Icon,
+  FileCheckIcon,
   FileUploadIcon,
   Home01Icon,
   InboxIcon,
@@ -25,30 +27,33 @@ import {
   Tick02Icon,
   Delete02Icon,
   Mail01Icon,
+  MessageMultiple02Icon,
   SentIcon,
   SidebarLeftIcon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
 import type { Company, DemoStatus, FileApp } from './data';
-import { STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
+import { APPLICATIONS, OFFERS, STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
 import { brandAssetUrl, brandIconUrl, brandSymbolUrl } from '@/lib/brandfetch';
 import { cn } from '@/site/lib/cn';
+import { STATUS_ICON, STATUS_TONE as APP_STATUS_TONE } from '@/components/applications/statusTone';
 
 const stroke = { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: '1.5' } as const;
 
-/** A table: a frame, a header row and a first column (founder, 7 Dec 2026: Hugeicons' "table" is a piece of furniture). */
+/** A table: a frame, a header row and a first column (Hugeicons' "table" is a piece of furniture). */
 const TableGridIcon: IconSvgElement = [
   ['rect', { x: '3', y: '4', width: '18', height: '16', rx: '3', ...stroke, key: '0' }],
   ['path', { d: 'M3 9.5H21M3 14.75H21M9 9.5V20', ...stroke, key: '1' }],
 ];
 
-/** A timeline: three staggered bars, one under the other (founder, 7 Dec 2026). */
+/** A timeline: three staggered bars, one under the other. */
 const TimelineBarsIcon: IconSvgElement = [
   ['path', { d: 'M4 6.5H13M8 12H18M11 17.5H20', ...stroke, strokeWidth: '2.5', key: '0' }],
 ];
 
 const ICONS = {
   add: Add01Icon,
+  filter: FilterHorizontalIcon,
   down: ArrowDown01Icon,
   left: ArrowLeft01Icon,
   right: ArrowRight01Icon,
@@ -59,6 +64,8 @@ const ICONS = {
   timeline: TimelineBarsIcon,
   clock: Clock01Icon,
   upload: FileUploadIcon,
+  applications: FileCheckIcon,
+  chat: MessageMultiple02Icon,
   home: Home01Icon,
   inbox: InboxIcon,
   offers: JobSearchIcon,
@@ -88,8 +95,8 @@ export function Icon({ name, size = 14, strokeWidth = 1.8, className }: { name: 
 }
 
 /**
- * The app a prep file lives in (founder, 8 Dec 2026), with its logo from Brandfetch: Notion's symbol, and Google Docs
- * and Google Slides from Google's own assets (checked in a browser, 8 Dec 2026). A PDF is a format, not an app: it
+ * The app a prep file lives in, with its logo from Brandfetch: Notion's symbol, and Google Docs
+ * and Google Slides from Google's own assets (checked in a browser). A PDF is a format, not an app: it
  * keeps a plain file icon.
  */
 const FILE_APPS: Record<FileApp, { label: string; logo?: string; icon?: IconSvgElement }> = {
@@ -131,10 +138,15 @@ export function CompanyMark({ company, className, eager }: { company: Company; c
   );
 }
 
+/** The status picto of the product (a bin for rejected), in its colour. */
+export function StatusIcon({ status, size = 14, className }: { status: DemoStatus; size?: number; className?: string }) {
+  return <HugeiconsIcon icon={STATUS_ICON[status]} size={size} strokeWidth={1.8} aria-hidden className={cn('shrink-0', APP_STATUS_TONE[status].icon, className)} />;
+}
+
 export function StatusBadge({ status, className }: { status: DemoStatus; className?: string }) {
   return (
     <span className={cn('inline-flex h-6 items-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap', STATUS_TONE[status].badge, className)}>
-      <span aria-hidden className={cn('size-1.5 rounded-full', STATUS_TONE[status].dot)} />
+      <StatusIcon status={status} size={12} className="text-current opacity-80" />
       <span className="sm:hidden">{STATUS_SHORT[status]}</span>
       <span className="hidden sm:inline">{STATUS_LABEL[status]}</span>
     </span>
@@ -148,7 +160,7 @@ export const VIEW_SWITCH = {
 };
 
 /**
- * The view switch as a still picture (the hero, founder, 8 Dec 2026): the same pills as the live switch, small, one
+ * The view switch as a still picture (the hero): the same pills as the live switch, small, one
  * selected, nothing to click. Icons only on phones.
  */
 export function ViewPills({ views, active, className }: { views: { key: string; label: string; icon: DemoIconName }[]; active: string; className?: string }) {
@@ -167,6 +179,27 @@ export function ViewPills({ views, active, className }: { views: { key: string; 
   );
 }
 
+const OPEN_APPLICATIONS = APPLICATIONS.filter((a) => a.status !== 'accepted' && a.status !== 'rejected').length;
+const INTERVIEWS = APPLICATIONS.filter((a) => a.status === 'interviewing' && a.interview).length;
+
+/** The app's Applications toolbar, right side: filter and search icons, then New (still, not clickable). */
+export function HubTools({ className }: { className?: string }) {
+  return (
+    <div aria-hidden className={cn('ml-auto flex items-center gap-1 text-stone-500', className)}>
+      <span className="flex size-8 items-center justify-center">
+        <Icon name="filter" size={16} />
+      </span>
+      <span className="flex size-8 items-center justify-center">
+        <Icon name="search" size={16} />
+      </span>
+      <span className="ml-2 inline-flex h-8 items-center gap-1.5 rounded-full bg-stone-950 px-3 text-[13px] font-medium text-white">
+        <Icon name="add" size={14} />
+        New
+      </span>
+    </div>
+  );
+}
+
 /** A quiet square for one sidebar icon (toggle, inbox, compose), the size of a nav row. */
 function SideIcon({ name }: { name: DemoIconName }) {
   return (
@@ -178,10 +211,10 @@ function SideIcon({ name }: { name: DemoIconName }) {
 
 /**
  * The product window: a quiet sidebar (large screens) and the page area. Server-rendered around the live demos.
- * Sidebar (founder, 8 Dec 2026, on their reference): the sidebar toggle on the left of the top row, the inbox and a
+ * Sidebar: the sidebar toggle on the left of the top row, the inbox and a
  * compose icon on its right, the "Search or ask" field under them, then the pages. The icons-only rail stacks the same:
  * toggle, inbox, compose and search at the top, then the pages. Nothing at the bottom: the windows' bottom fade always
- * covers it, so the account and help were taken out (founder, 8 Dec 2026).
+ * covers it, so the account and help were taken out.
  */
 export function AppWindow({
   active,
@@ -195,11 +228,12 @@ export function AppWindow({
   children: React.ReactNode;
   className?: string;
 }) {
-  const items: { key: typeof active | 'home'; label: string; icon: DemoIconName }[] = [
+  // Same pages, icons and counts as the app's sidebar (components/layout/Sidebar.tsx).
+  const items: { key: typeof active | 'home'; label: string; icon: DemoIconName; count?: number }[] = [
     { key: 'home', label: 'Home', icon: 'home' },
-    { key: 'offers', label: 'Job offers', icon: 'offers' },
-    { key: 'applications', label: 'Applications', icon: 'board' },
-    { key: 'interviews', label: 'Interviews', icon: 'interview' },
+    { key: 'offers', label: 'Offers', icon: 'offers' },
+    { key: 'applications', label: 'Applications', icon: 'applications', count: OPEN_APPLICATIONS },
+    { key: 'interviews', label: 'Interviews', icon: 'chat', count: INTERVIEWS },
     { key: 'profile', label: 'Profile', icon: 'profile' },
   ];
   return (
@@ -222,12 +256,30 @@ export function AppWindow({
         )}
         <ul className="mt-4 flex list-none flex-col gap-0.5">
           {items.map((it) => (
-            <li
-              key={it.key}
-              className={cn('flex h-8 items-center gap-2.5 rounded-lg px-2 text-sm', it.key === active ? 'bg-white font-medium text-stone-950 ring-1 ring-stone-200' : 'text-stone-600')}
-            >
-              <Icon name={it.icon} size={16} />
-              {!rail && it.label}
+            <li key={it.key}>
+              <span
+                className={cn(
+                  'flex h-8 items-center gap-2.5 rounded-lg px-2 text-sm',
+                  it.key === active ? 'bg-stone-200 font-medium text-stone-950' : 'text-stone-600',
+                )}
+              >
+                <Icon name={it.icon} size={16} />
+                {!rail && <span className="min-w-0 flex-1 truncate">{it.label}</span>}
+                {!rail && it.count !== undefined && <span className="text-xs tabular-nums text-stone-500">{it.count}</span>}
+              </span>
+              {/* Search profiles sit under Offers, as in the app. */}
+              {!rail && it.key === 'offers' && (
+                <div className="mt-0.5 ml-4 border-l border-stone-200 pl-2.5">
+                  <p className="flex h-7 items-center text-xs font-medium text-stone-500">
+                    <span className="flex-1">Search profiles</span>
+                    <Icon name="add" size={13} />
+                  </p>
+                  <p className="flex h-7 items-center gap-2 text-[13px] text-stone-600">
+                    <span className="min-w-0 flex-1 truncate">Product Designer, SF</span>
+                    <span className="text-xs tabular-nums text-stone-500">{OFFERS.length}</span>
+                  </p>
+                </div>
+              )}
             </li>
           ))}
         </ul>

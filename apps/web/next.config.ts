@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 import { withVercelToolbar } from '@vercel/toolbar/plugins/next';
+import { posthogRoute } from './src/lib/posthogHost';
 
 // The desktop app (.dmg) ships this Next app without the public website: `pnpm build:desktop`
 // sets APPLY_DESKTOP_BUILD=1, so the website's files (`*.site.tsx` / `*.site.ts` under
@@ -46,10 +47,17 @@ const nextConfig: NextConfig = {
     cpus: 2,
   },
 
-  // The public demo lives on `demo.*` (demo.applyspace.app): `/demo` serves the
-  // Offers page there. The main domain and previews have no demo route.
+  // PostHog calls end with a slash (`/ingest/e/`, `/ingest/s/`): no redirect to the slashless URL, or every event
+  // and replay chunk would take an extra round trip and page-leave beacons could be lost. Page URLs with a trailing
+  // slash are still redirected, by src/proxy.ts.
+  skipTrailingSlashRedirect: true,
+
   async rewrites() {
     return [
+      // PostHog through our own origin (see src/lib/posthogHost.ts).
+      ...posthogRoute(process.env.NEXT_PUBLIC_POSTHOG_HOST).rewrites,
+      // The public demo lives on `demo.*` (demo.applyspace.app): `/demo` serves the
+      // Offers page there. The main domain and previews have no demo route.
       {
         source: '/demo',
         has: [{ type: 'host', value: 'demo\\..+' }],

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({ locale, path: privacyPolicy.path, title: privacyPolicy.title, description: privacyPolicy.description });
 }
 
-/** Privacy policy (founder, 8 Dec 2026). Copy in content/legal.ts. */
+/** Privacy policy. Copy in content/legal.ts. */
 export default async function PrivacyPage({ params }: Props) {
   await params;
   return <LegalPage doc={privacyPolicy} />;

@@ -137,21 +137,6 @@ export async function markOnboarded(s: SupabaseScope): Promise<void> {
   );
 }
 
-/**
- * True when the user still has to go through onboarding. Never throws: if the
- * account cannot be read, or the `onboarded_at` column does not exist yet
- * (migration not applied), the user is treated as onboarded so the app keeps
- * working.
- */
-export async function needsOnboarding(s: SupabaseScope): Promise<boolean> {
-  try {
-    const account = await getAccount(s);
-    return account.hasOnboardingState && account.onboardedAt === null;
-  } catch {
-    return false;
-  }
-}
-
 // --- default profile and first search ---------------------------------------
 
 interface ProfileRef {

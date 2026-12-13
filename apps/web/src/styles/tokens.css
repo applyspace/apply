@@ -1,7 +1,7 @@
 /*
  * APPLY DESIGN TOKENS: the one source of colours and font families for the website (src/site/site.css) and the app
  * (src/app/(app)/globals.css). Both files import this one right after Tailwind; change a value here and both follow.
- * The rules that go with these tokens are in apps/web/DESIGN.md (founder decisions, 8 Dec 2026).
+ * The rules that go with these tokens are in apps/web/DESIGN.md.
  *
  * Light theme only: no dark mode for the alpha (decision 7).
  */
@@ -25,7 +25,7 @@
   --color-ink-2: #564f54;
   --color-ink-3: #6e666b;
 
-  /* Logo plum: the logo and the plume only, never recoloured (founder, 8 Dec 2026). Nothing else. */
+  /* Logo plum: the logo and the plume only, never recoloured. Nothing else. */
   --color-plum: #3d012d;
 
   /* Brand lilac: backgrounds only (charts, soft tiles), never text. */
@@ -62,7 +62,7 @@
 
   /* Families. The variables come from next/font in src/site/lib/fonts.ts, loaded by both root layouts.
    * Geist for text and titles, Geist Mono for leads and descriptions, Exposure for the logo and the onboarding step
-   * titles (decision 3, founder 8 Dec 2026). */
+   * titles. */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-wordmark: var(--font-exposure), ui-serif, Georgia, serif;
@@ -77,7 +77,7 @@
   --card-foreground: #2b2229;
   --popover: #ffffff;
   --popover-foreground: #2b2229;
-  /* Primary = ink stone-950, flat (founder, 8 Dec 2026, 19:19 Paris): primary buttons, checked boxes, the selected chip. */
+  /* Primary = ink stone-950, flat: primary buttons, checked boxes, the selected chip. */
   --primary: var(--color-stone-950);
   --primary-foreground: #ffffff;
   --secondary: #f5f3f4;

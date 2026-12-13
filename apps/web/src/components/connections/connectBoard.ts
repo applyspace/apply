@@ -11,18 +11,30 @@ export function isDesktopShell(): boolean {
 // Boards connected on this device, as the Mac app reports them. Shared by every component on the page.
 const EMPTY: Record<string, boolean> = {};
 let deviceStatuses: Record<string, boolean> = EMPTY;
+// False until the Mac app has answered once (or there is no Mac app), so a page can wait instead of flashing.
+let deviceStatusesRead = false;
 const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
 
 async function refreshDeviceStatuses(): Promise<void> {
   const bridge = getDesktopBridge();
-  if (!bridge?.getBoardStatuses) return;
-  try {
-    deviceStatuses = await bridge.getBoardStatuses();
-    listeners.forEach((l) => l());
-  } catch {
-    // Older shell or bridge error: keep what we had.
+  if (bridge?.getBoardStatuses) {
+    try {
+      deviceStatuses = await bridge.getBoardStatuses();
+    } catch {
+      // Older shell or bridge error: keep what we had.
+    }
+  }
+  if (!deviceStatusesRead || bridge?.getBoardStatuses) {
+    deviceStatusesRead = true;
+    notify();
   }
 }
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
 
 /**
  * Starts the connection of a job board in the Mac app: it opens the board's sign-in in the user's own session
@@ -42,12 +54,13 @@ export function useDeviceBoardStatuses(): Record<string, boolean> {
   useEffect(() => {
     void refreshDeviceStatuses();
   }, []);
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-    () => deviceStatuses,
-    () => EMPTY,
-  );
+  return useSyncExternalStore(subscribe, () => deviceStatuses, () => EMPTY);
+}
+
+/** Whether the device statuses above have been read at least once (true right away outside the Mac app). */
+export function useDeviceBoardStatusesRead(): boolean {
+  useEffect(() => {
+    void refreshDeviceStatuses();
+  }, []);
+  return useSyncExternalStore(subscribe, () => deviceStatusesRead, () => false);
 }

@@ -5,7 +5,7 @@ import { isDemoEmail } from '@apply/core/demo-identity';
  * Private way into the demo account on previews and local runs. Every
  * condition below must hold, otherwise the route answers 404 as if it did not
  * exist. Nothing is stored in the repo: all values come from environment
- * variables the founder sets himself (names in docs/demo-account.md).
+ * variables set by the project owner (names in docs/demo-account.md).
  */
 export interface DemoLoginEnv {
   DEMO_LOGIN_ENABLED?: string;

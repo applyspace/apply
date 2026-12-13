@@ -28,25 +28,25 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
   return (
     <ul className={cn(wrapPlans, 'grid list-none gap-6 md:grid-cols-3')}>
       {plans.map((p) => (
-        // Bright, nearly white cards, still a little translucent so the page's wash shows through (founder, 8 Dec 2026),
+        // Bright, nearly white cards, still a little translucent so the page's wash shows through,
         // with one contour for all three; the colour lives in the plan tag.
         <li key={p.key} className="relative isolate flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white/85 p-7 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <PlanTag plan={p.key} label={t.planTag[p.key]} size="md" />
           </div>
-          {/* The plan's description in Geist Mono (founder, 8 Dec 2026). */}
+          {/* The plan's description in Geist Mono. */}
           <p className="mt-3 font-mono text-[13px] text-pretty text-stone-600">{p.tagline}</p>
 
           {p.priceVisible && (
-            // The billing selector of /pricing picks the price, always shown per month (8 Dec 2026): quarterly is the
+            // The billing selector of /pricing picks the price, always shown per month: quarterly is the
             // quarter's price divided by three, so its digits roll down to it (RollingPrice). Nothing under it: the
-            // price per month is enough (founder, 8 Dec 2026).
+            // price per month is enough.
             <p className="font-display mt-6 text-[44px] leading-none tabular-nums">
               <RollingPrice {...shownPrices(p, t.perMonth)} />
             </p>
           )}
 
-          {/* Each limit with its icon, on a small row of its own rather than between rules (founder, 8 Dec 2026). */}
+          {/* Each limit with its icon, on a small row of its own rather than between rules. */}
           <ul className="mt-6 space-y-1.5 text-[15px]">
             <CapRow icon={Briefcase01Icon} value={cap(p.caps.applications)} label={p.caps.applications === 1 ? t.application : t.applications} />
             {variant === 'full' && (
@@ -75,7 +75,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
 
           {variant === 'full' && (
             <a href={appHref('/login', `pricing-${p.key}`)} className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'lg', 'mt-8 w-full')}>
-              {/* "Start with <plan>" on every card (founder, 8 Dec 2026), whatever the CMS says. */}
+              {/* "Start with <plan>" on every card, whatever the CMS says. */}
               {`Start with ${p.name}`}
             </a>
           )}
@@ -86,7 +86,7 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
 }
 
 /**
- * One plan limit on a very light row, just visible on the card (founder, 8 Dec 2026: lighter than stone-100). A faint
+ * One plan limit on a very light row, just visible on the card (lighter than stone-100). A faint
  * ink tint rather than a grey, so it stays light over the translucent card and the wash behind it.
  */
 function CapRow({ icon, value, label }: { icon: typeof Tick02Icon; value: string; label: string }) {

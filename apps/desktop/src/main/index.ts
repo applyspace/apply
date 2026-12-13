@@ -158,7 +158,7 @@ async function createMainWindow(): Promise<void> {
     minWidth: 960,
     minHeight: 600,
     show: false,
-    title: 'ApplySpace',
+    title: 'Apply',
     backgroundColor: '#0b0b0f',
     webPreferences: {
       preload: PRELOAD_PATH,

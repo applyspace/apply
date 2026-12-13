@@ -9,7 +9,7 @@ const AUTOPLAY_MS = 4200;
 
 /**
  * Live interview process: click through the rounds (or use the arrow keys) and tick prep notes. With `autoplay`
- * (home, founder 7 Dec 2026) it walks through the rounds by itself while it is on screen; it pauses while the pointer
+ * (home) it walks through the rounds by itself while it is on screen; it pauses while the pointer
  * or focus is inside, stops for good on the first click or key, and never runs with reduced motion.
  */
 export function InterviewDemo({ autoplay = false, wide = false }: { autoplay?: boolean; wide?: boolean }) {

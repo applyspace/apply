@@ -1,5 +1,5 @@
 /**
- * Bay Area base map for the Applications Map view (founder, 8 Dec 2026: a real map with logo pins, not a sketch).
+ * Bay Area base map for the Applications Map view (a real map with logo pins, not a sketch).
  * Generated once from Natural Earth 1:10m land and roads (public domain, naturalearthdata.com), clipped to the Bay
  * Area and projected (equirectangular, scaled for latitude) into a 2000 x 1000 box. No tiles, no requests.
  */

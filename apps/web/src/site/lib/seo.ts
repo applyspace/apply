@@ -31,7 +31,7 @@ export function buildMetadata(m: PageMeta): Metadata {
   for (const l of locales) languages[hreflang[l]] = siteUrl(l, m.path);
   languages['x-default'] = siteUrl('en', m.path);
   const index = isIndexable && !m.noindex;
-  // Shared cards carry the same "<page> | Apply" title as the browser tab (founder, 8 Dec 2026).
+  // Shared cards carry the same "<page> | Apply" title as the browser tab.
   const full = m.absoluteTitle ? m.title : `${m.title} | Apply`;
 
   return {

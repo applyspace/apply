@@ -108,7 +108,7 @@ const en: Ui = {
   included: 'Included',
   notIncluded: 'Not included',
   noArticles: 'No guides yet.',
-  // A light joke, not a wall of text (founder, 8 Dec 2026).
+  // A light joke, not a wall of text.
   notFoundTitle: 'This page didn’t get the job.',
   notFoundText: 'It moved on, or never existed. Your next job is still out there, and we can help you find it.',
   backHome: 'Back to home',
@@ -141,7 +141,7 @@ const en: Ui = {
   terms: 'Terms',
   consent: {
     title: 'Cookie settings',
-    body: 'We use cookies to make the site work and, if you agree, to measure its audience. No advertising. Read our privacy policy',
+    body: 'We use cookies to make the site work and, if you agree, to measure its audience and record visits to improve it (anything you type stays hidden). No advertising. Read our privacy policy',
     accept: 'Accept all',
     decline: 'Reject optional',
     policy: 'here',

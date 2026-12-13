@@ -1,6 +1,6 @@
 # Applications hub: design
 
-Linear: APP-114 (design), APP-100 (Board), APP-115 (Table), APP-116 (Timeline), APP-117 (Map), APP-118 (create an application). Extends APP-25. Status: proposal, validated by the founder on review of this PR.
+Linear: APP-114 (design), APP-100 (Board), APP-115 (Table), APP-116 (Timeline), APP-117 (Map), APP-118 (create an application). Extends APP-25. Status: proposal, validated on review of this PR.
 
 Figma was not used: the issue links no file and no account may be created. This document is the design source for the build: information architecture, states, wireframes, data needs. Visual language is the app's own (shadcn base, luma, stone; near-black primary; Fraunces titles, Geist body; Hugeicons; light and dark through the existing tokens).
 

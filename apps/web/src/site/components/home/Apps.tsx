@@ -5,8 +5,8 @@ import { homeSections } from '@/site/content/home';
 import type { Locale } from '@/site/lib/i18n';
 
 /**
- * The apps (founder, 7 Dec 2026, from the v3 home): desktop app, mobile app and Chrome extension, each with a small
- * piece of the product (AppArt, founder 8 Dec 2026) on the flat grey panel of every illustration (`.home-app-art`).
+ * The apps: desktop app, mobile app and Chrome extension, each with a small
+ * piece of the product (AppArt) on the flat grey panel of every illustration (`.home-app-art`).
  */
 export function Apps({ locale, soon }: { locale: Locale; soon: string }) {
   const apps = homeSections.apps;

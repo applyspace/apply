@@ -38,7 +38,7 @@ function Entry({ entry, locale, soon, tile }: { entry: NavListEntry; locale: Loc
 /**
  * Content of a header menu, rendered on the server and passed to DesktopNav. `cards` (Product): the label "Features"
  * top left, "All features" top right, then one card per product area: its drawing on the grey panel, its name and its first features. `list`
- * (Resources): one list of entries. `steps` (Product, founder 7 Dec 2026): four big blocks, Find, Apply, Track and
+ * (Resources): one list of entries. `steps` (Product): four big blocks, Find, Apply, Track and
  * Prepare, each a title and one line, no featured card. `columns`: the v3 mega menu, four columns, a featured card and a footer link.
  */
 export function NavPanel({

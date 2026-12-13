@@ -19,7 +19,7 @@ function Text({ text }: { text: string }) {
 }
 
 /**
- * Privacy policy and terms (founder, 8 Dec 2026): the centred header of the other utility pages (Help center, Guides),
+ * Privacy policy and terms: the centred header of the other utility pages (Help center, Guides),
  * then one readable column of short sections.
  */
 export function LegalPage({ doc }: { doc: LegalDoc }) {

@@ -30,7 +30,7 @@ export default async function PricingPage({ params }: Props) {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: t.breadcrumbHome, url: siteUrl(locale, '/') }, { name: page.heading, url: siteUrl(locale, '/pricing') }])} />
-      {/* v4 (founder, 8 Dec 2026): the utility page header with the billing selector in place of a subtitle, the plans
+      {/* v4: the utility page header with the billing selector in place of a subtitle, the plans
           and the FAQ, then the same closing as every page. */}
       <BillingScope>
         <PageHeader title={page.heading}>

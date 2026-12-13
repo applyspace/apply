@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 
 export type OptionTone = 'amber' | 'sky' | 'stone';
 
-// Design system (8 Dec 2026): one translucent card for every tone; the tone only colours the icon tile, with a pale
+// Design system: one translucent card for every tone; the tone only colours the icon tile, with a pale
 // pastel fill (tokens.css --color-wash-*). The selected row turns white with the plum ring and a plum check.
 const TONES: Record<OptionTone, string> = {
   amber: 'bg-wash-butter',

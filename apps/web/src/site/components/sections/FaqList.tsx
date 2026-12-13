@@ -3,13 +3,14 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/site/lib/cn';
+import { track } from '@/site/lib/track';
 
 type Item = { question: string; answer: string };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * FAQ accordion (founder, 8 Dec 2026): questions in Geist Mono, answers open with a height and fade animation
+ * FAQ accordion: questions in Geist Mono, answers open with a height and fade animation
  * (motion), the plus turns into a cross. One question open at a time. Reduced motion: no animation.
  */
 export function FaqList({ items }: { items: Item[] }) {
@@ -28,7 +29,10 @@ export function FaqList({ items }: { items: Item[] }) {
                 type="button"
                 aria-expanded={on}
                 aria-controls={id}
-                onClick={() => setOpen(on ? null : i)}
+                onClick={() => {
+                  if (!on) track('faq_opened', { question: it.question, question_index: i + 1 });
+                  setOpen(on ? null : i);
+                }}
                 className="group flex w-full cursor-pointer items-center justify-between gap-6 py-[18px] text-left font-mono text-[15px] leading-[1.45] [font-weight:500] text-stone-800 transition-colors hover:text-stone-950"
               >
                 {it.question}

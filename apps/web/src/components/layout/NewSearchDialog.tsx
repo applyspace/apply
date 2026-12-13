@@ -39,13 +39,15 @@ interface NewSearchDialogProps {
   plan: AccountPlan | null;
   /** How many search profiles the user already has. */
   searchCount: number;
+  /** Stay on the current page after creating (Home setup) instead of opening the new search. */
+  stayOnPage?: boolean;
 }
 
 /**
  * "New search" dialog opened from the sidebar's Offers header. A Free account
  * that already has its one search sees an upgrade message instead of the form.
  */
-export function NewSearchDialog({ open, onOpenChange, plan, searchCount }: NewSearchDialogProps) {
+export function NewSearchDialog({ open, onOpenChange, plan, searchCount, stayOnPage = false }: NewSearchDialogProps) {
   const atLimit = plan === 'free' && searchCount >= 1;
   const [limitHit, setLimitHit] = useState(false);
   const showUpgrade = atLimit || limitHit;
@@ -83,6 +85,7 @@ export function NewSearchDialog({ open, onOpenChange, plan, searchCount }: NewSe
             <UpgradeMessage onDone={() => onOpenChange(false)} />
           ) : (
             <NewSearchForm
+              stayOnPage={stayOnPage}
               onPlanLimit={() => setLimitHit(true)}
               onCreated={() => onOpenChange(false)}
             />
@@ -120,9 +123,11 @@ function UpgradeMessage({ onDone }: { onDone: () => void }) {
 }
 
 function NewSearchForm({
+  stayOnPage,
   onPlanLimit,
   onCreated,
 }: {
+  stayOnPage: boolean;
   onPlanLimit: () => void;
   onCreated: () => void;
 }) {
@@ -155,7 +160,7 @@ function NewSearchForm({
           experience_levels_count: levels.length,
         });
         onCreated();
-        router.push(`/offers/${result.data.slug}`);
+        if (!stayOnPage) router.push(`/offers/${result.data.slug}`);
         router.refresh();
       } else if (result.reason === 'plan-limit') {
         onPlanLimit();

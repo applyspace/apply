@@ -11,9 +11,9 @@ const BLOCKS = [
 ];
 
 /**
- * Apply (founder, 7 Dec 2026): three blocks, the job post with its insights, the cover letter being written, and the
+ * Apply: three blocks, the job post with its insights, the cover letter being written, and the
  * application filled in with the documents attached. Each block is a shadcn/ui card on the grey panel, with its
- * point written underneath. Each card plays a short scene on loop (ApplyArt.tsx, founder 8 Dec 2026).
+ * point written underneath. Each card plays a short scene on loop (ApplyArt.tsx).
  */
 export function ApplyStory({ bare = false }: { bare?: boolean }) {
   return (

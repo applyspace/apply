@@ -1,7 +1,7 @@
 import type { MenuArtKey } from '@/site/components/layout/MenuArt';
 
 /**
- * Product pages (founder, 8 Dec 2026): /product gives the overview, then one page per step of the search, Find,
+ * Product pages: /product gives the overview, then one page per step of the search, Find,
  * Apply, Track and Prepare, at /product/<slug>. Same names and one-liners as the Product menu (content/nav.ts). Keep
  * every feature true to what the app does.
  */
@@ -44,7 +44,7 @@ export const productAreas: ProductArea[] = [
     lead: 'Read the job post better, write the cover letter, then fill the form in one go.',
     features: [
       { title: 'Job offer insights', text: 'What the role asks for, what matches your profile and what is missing.' },
-      // A writing assistant: you write, it writes no first draft (founder, 8 Dec 2026).
+      // A writing assistant: you write, it writes no first draft.
       { title: 'Cover letter assistant', text: 'Written in your own words, helped by the offer analysis and your experience.' },
       { title: 'Application autofill', text: 'Forms filled from your resume and profile.' },
       { title: 'Your documents, ready', text: 'Resume, portfolio and profile attached to each application.' },

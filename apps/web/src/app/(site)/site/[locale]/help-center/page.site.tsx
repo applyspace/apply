@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Help center (founder, 8 Dec 2026, in place of /resources): a centred v4 header, then one block per topic, the topic
+ * Help center: a centred v4 header, then one block per topic, the topic
  * on the left (sticky on wide screens) and its questions on the right, in the same animated accordion as the FAQ.
  */
 export default async function HelpCenterPage({ params }: Props) {

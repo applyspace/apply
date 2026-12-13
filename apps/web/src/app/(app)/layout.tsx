@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { exposure, geistApp, geistMono } from '@/styles/fonts';
 
 // Fonts and colours are shared with the website (src/styles): Geist for text, Geist Mono for leads, Exposure for big
-// titles (.font-display). Fraunces is gone (design system, 8 Dec 2026).
+// titles (.font-display). Fraunces is gone (design system).
 
 // Force dynamic rendering for the whole tree — this Electron app has zero
 // static content: every page reads the Supabase session at request time.
@@ -19,7 +19,7 @@ import { exposure, geistApp, geistMono } from '@/styles/fonts';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'ApplySpace',
+  title: 'Apply',
   description: 'Your personal job research dashboard',
 };
 

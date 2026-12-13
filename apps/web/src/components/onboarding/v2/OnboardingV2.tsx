@@ -122,7 +122,7 @@ export function OnboardingV2() {
     <div className={cn('relative flex flex-col bg-background text-foreground', last ? 'min-h-dvh' : 'h-dvh overflow-clip')}>
       {/* The plan page scrolls normally, without a visible scrollbar. */}
       <style>{'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'}</style>
-      {/* The website's pastel wash behind the top of every step (design system, 8 Dec 2026). */}
+      {/* The website's pastel wash behind the top of every step (design system). */}
       <div aria-hidden className="onboarding-wash" />
       <OnboardingTopBar />
       {/* Keeps the content where it was before the logo moved into the top bar. */}

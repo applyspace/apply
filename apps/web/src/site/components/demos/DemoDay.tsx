@@ -6,7 +6,7 @@ import { TODAY, day, shiftDay, weekday } from './data';
 const toDays = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86_400_000;
 const noop = () => () => {};
 
-/** Days between the demo's fixed TODAY and the visitor's own today (founder, 8 Dec 2026: dates follow the real day). */
+/** Days between the demo's fixed TODAY and the visitor's own today (dates follow the real day). */
 function clientShift() {
   const now = new Date();
   return Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000 - toDays(TODAY));

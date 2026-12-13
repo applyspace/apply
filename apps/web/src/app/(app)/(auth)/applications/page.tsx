@@ -21,7 +21,6 @@ export default async function ApplicationsPage({
       cap={context.cap}
       nowIso={new Date().toISOString()}
       initialLayout={parseLayout(layout)}
-      canCreate={context.signedIn}
       initialNew={context.signedIn && openNew === '1'}
       today={context.today}
       companyNames={context.companyNames}

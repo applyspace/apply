@@ -7,7 +7,7 @@ import { homeStories } from '@/site/content/home';
 const views = HUB_VIEWS.map((v) => ({ ...v }));
 
 /**
- * Track (founder, 7 Dec 2026): a centred section about choosing the right view. The Board, Table, Timeline and Map
+ * Track: a centred section about choosing the right view. The Board, Table, Timeline and Map
  * switch sits right under the title (`tight`), above the live Applications view (no app sidebar, no points). It opens
  * on the Table, since the hero shows the Board.
  */

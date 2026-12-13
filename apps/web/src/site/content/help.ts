@@ -1,12 +1,12 @@
 /**
- * Help center (founder, 8 Dec 2026: replaces /resources). Questions grouped by topic. Keep every answer true to what
+ * Help center (replaces /resources). Questions grouped by topic. Keep every answer true to what
  * ships today; the pricing answers match content/fallback/pages.ts.
  */
 export type HelpTopic = { id: string; title: string; text: string; items: { question: string; answer: string }[] };
 
 export const helpIntro = { title: 'Help center', lead: 'Answers about Apply, your plan and your data.' };
 
-/** Support contact (founder, 8 Dec 2026), under the topics. */
+/** Support contact, under the topics. */
 export const helpContact = { title: 'Still stuck?', text: 'Write to us, a person from the team answers.', email: 'support@applyspace.app' };
 
 export const helpTopics: HelpTopic[] = [

@@ -1,7 +1,7 @@
 import type { ProductArea } from '../types';
 
 /**
- * The three product areas, in display order, with the features the founder named for each (14 Oct 2026). Names only:
+ * The three product areas, in display order, with the features of each. Names only:
  * no description is written until he gives the words. `key` is the anchor of a feature on /features and on its area
  * page. The Features menu cards, the area pages and /features all read this list.
  */

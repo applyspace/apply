@@ -36,7 +36,7 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
       <table className="w-full border-collapse text-sm">
         <thead className="sticky top-0 z-10 bg-white">
           <tr className="border-b border-stone-200 text-left text-xs text-stone-500">
-            {/* Room for the company name (founder, 8 Dec 2026): the column keeps about a quarter of the table. */}
+            {/* Room for the company name: the column keeps about a quarter of the table. */}
             {head('company', 'Company', 'w-[40%] sm:w-[26%] lg:w-[18%]')}
             <th scope="col" className="hidden px-4 py-2.5 font-medium lg:table-cell">
               Role
@@ -95,14 +95,14 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
 // ── Timeline ───────────────────────────────────────────────────────────────
 
 type EventType = 'applied' | 'reply' | 'interview' | 'offer';
-// Soft pairs, a light tint behind a 600 icon (founder, 8 Dec 2026: softer, no white); the offer in the emerald of its card.
+// Soft pairs, a light tint behind a 600 icon (softer, no white); the offer in the emerald of its card.
 const MARKER: Record<EventType, string> = {
   applied: 'bg-stone-100 text-stone-600',
   reply: 'bg-brand-100 text-brand-600',
   interview: 'bg-blue-100 text-blue-600',
   offer: 'bg-emerald-100 text-emerald-600',
 };
-/** Each event is an icon in its colour (founder, 8 Dec 2026: icons instead of dots, no legend). */
+/** Each event is an icon in its colour (icons instead of dots, no legend). */
 const MARKER_ICON: Record<EventType, DemoIconName> = { applied: 'sent', reply: 'mail', interview: 'calendar', offer: 'tick' };
 const EVENT_LABEL: Record<EventType, string> = { applied: 'Applied', reply: 'Reply', interview: 'Interview', offer: 'Offer received' };
 

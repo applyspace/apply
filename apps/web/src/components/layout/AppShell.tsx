@@ -1,7 +1,9 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MobileSidebar, Sidebar } from './Sidebar';
+import { SearchPalette } from './SearchPalette';
+import { WhatsNew } from '@/components/changelog/WhatsNew';
 import { SettingsModal } from '@/components/settings/SettingsModal';
 import { SettingsModalProvider } from '@/components/settings/SettingsModalProvider';
 import { analytics } from '@/lib/analytics';
@@ -57,6 +59,20 @@ export function AppShell({
 
   const toggle = useCallback(() => saveCollapsed(String(!collapsed)), [collapsed, saveCollapsed]);
 
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [inboxOpen, setInboxOpen] = useState(false);
+
+  // Cmd/Ctrl+K opens the search, even while typing elsewhere.
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      setSearchOpen((open) => !open);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       const shortcut = isSidebarShortcut({
@@ -75,7 +91,16 @@ export function AppShell({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [toggle]);
 
-  const data = { searches, applications, interviews, firstName, lastName, plan };
+  const data = {
+    searches,
+    applications,
+    interviews,
+    firstName,
+    lastName,
+    plan,
+    onOpenSearch: () => setSearchOpen(true),
+    onOpenInbox: () => setInboxOpen(true),
+  };
 
   return (
     <SettingsModalProvider>
@@ -91,6 +116,14 @@ export function AppShell({
         <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">{children}</main>
       </div>
       <SettingsModal firstName={firstName} lastName={lastName} statuses={platformStatuses} />
+      <SearchPalette
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        searches={searches}
+        applications={applications}
+        interviews={interviews}
+      />
+      <WhatsNew open={inboxOpen} onOpenChange={setInboxOpen} />
     </SettingsModalProvider>
   );
 }

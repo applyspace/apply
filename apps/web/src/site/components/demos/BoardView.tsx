@@ -1,7 +1,7 @@
 import { DemoDay } from './DemoDay';
 import type { DemoApplication, DemoStatus } from './data';
-import { BOARD_COLUMNS, PLACE_SHORT, STATUS_LABEL, STATUS_SHORT, STATUS_TONE } from './data';
-import { CompanyMark, Icon } from './parts';
+import { BOARD_COLUMNS, PLACE_SHORT, STATUS_LABEL, STATUS_SHORT } from './data';
+import { CompanyMark, Icon, StatusIcon } from './parts';
 import { cn } from '@/site/lib/cn';
 
 /** Board lanes; Rejected is drawn apart, under them. */
@@ -46,7 +46,7 @@ export function BoardView(props: BoardViewProps) {
       <p id={`${idPrefix}-hint`} className="sr-only">
         Use the menu of a card to change its status. Left and right arrows on the menu button move the card to the next column.
       </p>
-      {/* Phones: one column at a time, picked from a status strip. Compact chips (8 Dec 2026), so the three, "Offer
+      {/* Phones: one column at a time, picked from a status strip. Compact chips, so the three, "Offer
           received" included, fit from 360px; narrower, the strip scrolls, with room at its end. The outline is an inset
           ring, which takes no width, and the unselected labels are stone-600 for AA on the grey. */}
       <div className="site-scroll-none -mx-3 flex gap-1 overflow-x-auto px-3 md:hidden" role="group" aria-label="Columns">
@@ -62,6 +62,7 @@ export function BoardView(props: BoardViewProps) {
               mobileColumn === s ? 'bg-white text-stone-900 shadow-sm ring-stone-300' : 'bg-stone-100 text-stone-600 ring-transparent',
             )}
           >
+            <StatusIcon status={s} size={12} />
             {STATUS_SHORT[s]}
             <span className="tabular-nums opacity-70">{count(s)}</span>
           </button>
@@ -83,7 +84,7 @@ export function BoardView(props: BoardViewProps) {
               )}
             >
               <header className="flex items-center gap-2 px-2 pt-1 pb-2">
-                <span aria-hidden className={cn('size-2 rounded-full', STATUS_TONE[s].dot)} />
+                <StatusIcon status={s} />
                 <h3 className="truncate text-[13px] font-medium text-stone-900">{STATUS_LABEL[s]}</h3>
                 <span className="ml-auto rounded-md bg-white px-1.5 text-[11px] tabular-nums text-stone-500 ring-1 ring-stone-900/[0.06]">{items.length}</span>
               </header>
@@ -164,7 +165,7 @@ function Card({
                 a.status === s ? 'border-transparent bg-stone-100 text-stone-500' : 'border-stone-200 bg-white text-stone-800 hover:border-stone-400',
               )}
             >
-              <span aria-hidden className={cn('size-1.5 rounded-full', STATUS_TONE[s].dot)} />
+              <StatusIcon status={s} size={12} />
               {STATUS_SHORT[s]}
             </button>
           ))}
@@ -176,7 +177,7 @@ function Card({
 
 function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?: boolean; lifted?: boolean; eager?: boolean }) {
   const place = { label: PLACE_SHORT[a.place] };
-  // An offer (founder, 8 Dec 2026): its amount takes the place of the posted range, and the day to answer by is the
+  // An offer: its amount takes the place of the posted range, and the day to answer by is the
   // card's chip, in the emerald of its column, as the interview day is on the cards of the column before.
   const offer = a.status === 'accepted' ? a.offer : undefined;
   return (

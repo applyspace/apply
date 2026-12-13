@@ -1,6 +1,6 @@
 /**
- * The Apply logo, plume and wordmark, from the founder's logo file (7 Dec 2026, 80 x 24), in a single colour, #3D012D.
- * Never recolour, redraw or put it in a container (founder's brand rule). The four paths are copied from the file as
+ * The Apply logo, plume and wordmark, from the brand logo file (80 x 24), in a single colour, #3D012D.
+ * Never recolour, redraw or put it in a container (brand rule). The four paths are copied from the file as
  * they are; the two "p" paths use the even-odd rule, as in the file, so the counters of the letters stay open.
  */
 const PLUME =

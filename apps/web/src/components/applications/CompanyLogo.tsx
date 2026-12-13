@@ -19,7 +19,7 @@ export function CompanyLogo({
     <span
       aria-hidden="true"
       className={cn(
-        'flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-background text-sm font-medium text-muted-foreground',
+        'flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-background text-sm font-medium text-muted-foreground ring-1 ring-stone-900/[0.07]',
         className,
       )}
     >

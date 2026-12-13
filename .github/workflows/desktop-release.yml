@@ -67,4 +67,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" apps/desktop/release/*.dmg \
             --prerelease --generate-notes \
-            --title "ApplySpace desktop ${GITHUB_REF_NAME#desktop-v}"
+            --title "Apply desktop ${GITHUB_REF_NAME#desktop-v}"

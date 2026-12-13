@@ -5,8 +5,7 @@ import type { Feature, ImageRef, PageContent, PageSlug, PricingPlan, ProductArea
 import type { PortableTextBlock } from '@portabletext/react';
 
 /**
- * Content access layer. Sanity holds only what is worth editing outside the code: the guides (founder, 8 Dec 2026:
- * "store only what is useful"). Navigation, pages, features and plans live in `content/` and are read from there.
+ * Content access layer. Sanity holds only what is worth editing outside the code: the guides. Navigation, pages, features and plans live in `content/` and are read from there.
  * `locale` is passed through for the day content carries a language; only `en` exists today.
  */
 

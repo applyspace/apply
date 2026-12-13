@@ -4,14 +4,14 @@ import { AppWindow } from '@/site/components/demos/parts';
 import { DownloadButton } from '@/site/components/ui/DownloadButton';
 import { AppleLogo } from '@/site/components/ui/AppleLogo';
 
-/** The page title, two short lines (founder, 6 Dec 2026). */
+/** The page title, two short lines. */
 const TITLE = ['The calm way', 'to find your next job.'] as const;
 
 /** The description under the title: the former v4 tagline, two lines. */
 const LEAD = ['Offers from all your sources, faster applications,', 'clear tracking and interview prep.'] as const;
 
 /**
- * Homepage hero, art direction v4 (founder, 6 Dec 2026): a short two-line title in Exposure (the "Apply" wordmark
+ * Homepage hero, art direction v4: a short two-line title in Exposure (the "Apply" wordmark
  * now sits in the header), then a wide card holding the product interface (the Applications board with demo data).
  * It is also the `#download` anchor. Sizes and positions: `.home-*` in site.css.
  */
@@ -42,7 +42,7 @@ export function HomeHero() {
         </DownloadButton>
       </div>
       <div id="download" className="home-card">
-        {/* A still picture of the product (founder, 8 Dec 2026: not interactive), a true 16:9 window from sm on. */}
+        {/* A still picture of the product (not interactive), a true 16:9 window from sm on. */}
         <div role="img" aria-label="The Applications board in Apply, with demo applications in Waiting, Interviewing and Offer received">
           <div inert className="pointer-events-none select-none">
             <AppWindow active="applications" className="sm:aspect-video">

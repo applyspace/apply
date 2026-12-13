@@ -6,7 +6,7 @@ export type NavListEntry = { title: string; text: string; icon: string; href?: s
 /**
  * A header menu. `cards`: the Features card, with a label at the top left, a link to every feature at the top right
  * and one card per product area below (the areas come from content/fallback/areas.ts, not from here). `columns`: the
- * Product mega menu (founder, 7 Dec 2026: back to the v3 layout), entries in columns with a featured card on the
+ * Product mega menu (back to the v3 layout), entries in columns with a featured card on the
  * right. `list`: a plain list of entries.
  */
 export type NavMenu =
@@ -23,16 +23,16 @@ export type NavMenu =
   | { kind: 'list'; entries: NavListEntry[] }
   | {
       kind: 'steps';
-      /** Product menu (founder, 7 Dec 2026): four big blocks, one per step of the search, each a title and one line. */
+      /** Product menu: four big blocks, one per step of the search, each a title and one line. */
       steps: { title: string; text: string; art: 'find' | 'apply' | 'track' | 'prepare'; href: string }[];
       footer?: { label: string; href: string };
-      /** Right of the footer link (founder, 7 Dec 2026: in place of the download button). No page yet: plain text. */
+      /** Right of the footer link (in place of the download button). No page yet: plain text. */
       whatsNew?: { title: string; href?: string };
     };
 
 /**
  * Header menus, keyed by the href of the CMS nav item they open from (`/product`). No "Soon" badges for
- * now (founder, 7 Dec 2026): only the mobile app and the Chrome extension carry one, on the home.
+ * now: only the mobile app and the Chrome extension carry one, on the home.
  */
 const en: Record<string, NavMenu> = {
   '/product': {
@@ -46,7 +46,7 @@ const en: Record<string, NavMenu> = {
     footer: { label: 'All features', href: '/features' },
     whatsNew: { title: "What's new", href: '/releases' },
   },
-  // "Resources" in the header (founder, 8 Dec 2026), Guides then Help center, no Features or Releases.
+  // "Resources" in the header, Guides then Help center, no Features or Releases.
   '/help-center': {
     kind: 'list',
     entries: [

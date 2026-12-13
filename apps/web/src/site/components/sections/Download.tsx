@@ -45,7 +45,7 @@ export function Download({ locale, section }: { locale: Locale; section: Extract
           )}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {DESKTOP_DOWNLOAD_URL ? (
-              <a href={DESKTOP_DOWNLOAD_URL} data-cta="download-section" className={buttonStyles('primary', 'lg', 'w-full sm:w-auto')}>
+              <a href={DESKTOP_DOWNLOAD_URL} data-cta="download-section" data-cta-kind="download" className={buttonStyles('primary', 'lg', 'w-full sm:w-auto')}>
                 <AppleLogo />
                 {t.download}
               </a>

@@ -1,7 +1,7 @@
 import { brandIconUrl } from '@/lib/brandfetch';
 import { JOB_BOARDS } from '@/components/connections/boards';
 
-/** Overlapping board icons: hairline grey border, the first logo on top (site rule, 8 Dec 2026). */
+/** Overlapping board icons: hairline grey border, the first logo on top (site rule). */
 export function BoardLogos({ size = 28 }: { size?: number }) {
   return (
     <div className="flex items-center" aria-hidden="true">

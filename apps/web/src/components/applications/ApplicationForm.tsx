@@ -83,50 +83,54 @@ export function ApplicationForm({
         </p>
       )}
 
-      <Field label={t.form.company} required>
-        {(id) => (
-          <>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field label={t.form.company} required>
+          {(id) => (
+            <>
+              <Input
+                id={id}
+                required
+                maxLength={120}
+                list={listId}
+                value={values.companyName}
+                onChange={(e) => set('companyName', e.target.value)}
+                placeholder={t.form.companyPlaceholder}
+                autoComplete="organization"
+              />
+              <datalist id={listId}>
+                {companyNames.map((name) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
+            </>
+          )}
+        </Field>
+
+        <Field label={t.form.title} required>
+          {(id) => (
+            <Input id={id} required maxLength={160} value={values.jobTitle} onChange={(e) => set('jobTitle', e.target.value)} />
+          )}
+        </Field>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field label={t.form.link}>
+          {(id) => (
             <Input
               id={id}
-              required
-              maxLength={120}
-              list={listId}
-              value={values.companyName}
-              onChange={(e) => set('companyName', e.target.value)}
-              placeholder={t.form.companyPlaceholder}
-              autoComplete="organization"
+              type="text"
+              inputMode="url"
+              value={values.url}
+              onChange={(e) => set('url', e.target.value)}
+              placeholder="https://"
             />
-            <datalist id={listId}>
-              {companyNames.map((name) => (
-                <option key={name} value={name} />
-              ))}
-            </datalist>
-          </>
-        )}
-      </Field>
+          )}
+        </Field>
 
-      <Field label={t.form.title} required>
-        {(id) => (
-          <Input id={id} required maxLength={160} value={values.jobTitle} onChange={(e) => set('jobTitle', e.target.value)} />
-        )}
-      </Field>
-
-      <Field label={t.form.link}>
-        {(id) => (
-          <Input
-            id={id}
-            type="text"
-            inputMode="url"
-            value={values.url}
-            onChange={(e) => set('url', e.target.value)}
-            placeholder="https://"
-          />
-        )}
-      </Field>
-
-      <Field label={t.form.location}>
-        {(id) => <Input id={id} maxLength={160} value={values.location} onChange={(e) => set('location', e.target.value)} />}
-      </Field>
+        <Field label={t.form.location}>
+          {(id) => <Input id={id} maxLength={160} value={values.location} onChange={(e) => set('location', e.target.value)} />}
+        </Field>
+      </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label={t.form.status}>
