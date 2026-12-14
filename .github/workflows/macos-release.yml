@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   dmg:
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -30,8 +30,12 @@ jobs:
 
       # Ad-hoc signed for now (signingIdentity "-" in tauri.conf.json). Developer ID signing and
       # notarization need the owner's Apple Developer account: see apps/macos/README.md.
+      # GitHub sets CI=true, and Tauri then skips the Finder step that lays out the .dmg window
+      # (background, icon positions: bundle.macOS.dmg). TAURI_BUNDLER_DMG_IGNORE_CI keeps it.
       - name: Build Apply.app and the .dmg
         working-directory: apps/macos
+        env:
+          TAURI_BUNDLER_DMG_IGNORE_CI: 'true'
         run: npx --yes @tauri-apps/cli@2.13.0 build --bundles app,dmg
 
       - uses: actions/upload-artifact@v7

@@ -11,16 +11,19 @@
 
 mod auth;
 mod boards;
+mod url_scheme;
 
 use auth::{AuthCallback, AuthInbox, AuthReport};
 use boards::BoardStore;
+use serde::Serialize;
 use std::collections::BTreeMap;
+use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use serde::Serialize;
-use std::io::Write;
 use std::time::Duration;
-use tauri::{AppHandle, Manager, Runtime, State, Url, WebviewUrl, WebviewWindowBuilder, WindowEvent};
+use tauri::{
+    AppHandle, Manager, Runtime, State, Url, WebviewUrl, WebviewWindowBuilder, WindowEvent,
+};
 use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_opener::OpenerExt;
 
@@ -32,7 +35,11 @@ const WAKE_JS: &str = "window.dispatchEvent(new Event('apply:auth-callback'))";
 
 /// Base URL of the hosted app: `APPLY_APP_URL` at build time, else localhost in dev and applyspace.app in release.
 fn app_base_url() -> Url {
-    let raw = option_env!("APPLY_APP_URL").unwrap_or(if cfg!(debug_assertions) { DEV_URL } else { PROD_URL });
+    let raw = option_env!("APPLY_APP_URL").unwrap_or(if cfg!(debug_assertions) {
+        DEV_URL
+    } else {
+        PROD_URL
+    });
     Url::parse(raw).expect("APPLY_APP_URL must be a valid URL")
 }
 
@@ -66,7 +73,11 @@ struct DesktopInfo {
 fn get_info() -> DesktopInfo {
     DesktopInfo {
         packaged: !cfg!(debug_assertions),
-        platform: if cfg!(target_os = "macos") { "darwin" } else { std::env::consts::OS },
+        platform: if cfg!(target_os = "macos") {
+            "darwin"
+        } else {
+            std::env::consts::OS
+        },
     }
 }
 
@@ -75,7 +86,9 @@ fn open_external<R: Runtime>(app: AppHandle<R>, url: String) -> Result<(), Strin
     if !auth::is_openable_external(&url) {
         return Err("This link cannot be opened.".into());
     }
-    app.opener().open_url(url, None::<&str>).map_err(|_| "Could not open the browser.".to_string())
+    app.opener()
+        .open_url(url, None::<&str>)
+        .map_err(|_| "Could not open the browser.".to_string())
 }
 
 #[tauri::command]
@@ -142,7 +155,8 @@ async fn connect_board<R: Runtime>(app: AppHandle<R>, board_id: String) -> Resul
     let _ = tauri::async_runtime::spawn_blocking(move || rx.recv()).await;
     let connected = signed_in.load(Ordering::SeqCst);
     if connected {
-        app.state::<BoardStore>().mark_connected(board.id, now_secs());
+        app.state::<BoardStore>()
+            .mark_connected(board.id, now_secs());
     }
     if let Some(main) = app.get_webview_window(MAIN) {
         let _ = main.set_focus();
@@ -163,7 +177,11 @@ fn auth_log<R: Runtime>(app: &AppHandle<R>, line: &str) {
     print!("[auth] {entry}");
     if let Ok(dir) = app.path().app_log_dir() {
         let _ = std::fs::create_dir_all(&dir);
-        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("auth.log")) {
+        if let Ok(mut file) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(dir.join("auth.log"))
+        {
             let _ = file.write_all(entry.as_bytes());
         }
     }
@@ -177,7 +195,14 @@ fn handle_deep_link<R: Runtime>(app: &AppHandle<R>, raw: &str) {
         auth_log(app, "deep-link=ignored");
         return;
     };
-    auth_log(app, if matches!(callback, AuthCallback::Code { .. }) { "deep-link=code" } else { "deep-link=no-code" });
+    auth_log(
+        app,
+        if matches!(callback, AuthCallback::Code { .. }) {
+            "deep-link=code"
+        } else {
+            "deep-link=no-code"
+        },
+    );
     app.state::<AuthInbox>().put(callback);
 
     if let Some(window) = app.get_webview_window(MAIN) {
@@ -212,7 +237,8 @@ fn allow_navigation<R: Runtime>(app: &AppHandle<R>, base: &Url, url: &Url) -> bo
     if cfg!(debug_assertions) {
         return true;
     }
-    let local = matches!(url.scheme(), "tauri" | "about" | "data") || url.host_str() == Some("tauri.localhost");
+    let local = matches!(url.scheme(), "tauri" | "about" | "data")
+        || url.host_str() == Some("tauri.localhost");
     if local || url.origin() == base.origin() {
         return true;
     }
@@ -238,6 +264,20 @@ pub fn run() {
             get_board_statuses
         ])
         .setup(|app| {
+            // A packaged build takes the sign-in link back from any other app that claimed it
+            // (a dev run of the old Electron app does). Dev builds leave the system setting alone.
+            if !cfg!(debug_assertions) {
+                let status = url_scheme::claim("applyspace", &app.config().identifier);
+                auth_log(
+                    app.handle(),
+                    if status == 0 {
+                        "url-scheme claimed"
+                    } else {
+                        "url-scheme claim failed"
+                    },
+                );
+            }
+
             let boards_file = app.path().app_config_dir()?.join("boards.json");
             app.manage(BoardStore::load(boards_file));
 
