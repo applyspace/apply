@@ -23,7 +23,7 @@ import { useSettingsModal } from '@/components/settings/SettingsModalProvider';
 import { ApplyLogo } from '@/components/brand/ApplyLogo';
 import { UserMenu } from '@/components/layout/UserMenu';
 import { NewSearchDialog } from '@/components/layout/NewSearchDialog';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -121,11 +121,68 @@ function CountBadge({ value, label }: { value: string | null; label?: string }) 
   if (!value) return null;
   return (
     <span
-      className="ml-auto rounded-md bg-sidebar-accent px-1.5 text-[11px] leading-5 font-medium text-muted-foreground tabular-nums group-aria-[current=page]/item:bg-background/70"
+      className="shrink-0 rounded-md bg-sidebar-accent px-1.5 text-[11px] leading-5 font-medium text-muted-foreground tabular-nums group-aria-[current=page]/item:bg-background/70"
       aria-label={label}
     >
       {value}
     </span>
+  );
+}
+
+// Full class names, so Tailwind sees them.
+const ROW_HOVER = {
+  offers: 'group-hover/offers:opacity-100',
+  applications: 'group-hover/applications:opacity-100',
+  interviews: 'group-hover/interviews:opacity-100',
+} as const;
+
+/**
+ * The row while its "+" shows: it keeps its hover look when the pointer is on the "+" (a sibling, not a child)
+ * and leaves room for it, so a long label truncates instead of running under it.
+ */
+const ROW_HIGHLIGHT: Record<keyof typeof ROW_HOVER, string> = {
+  offers: 'group-hover/offers:bg-sidebar-accent/60 group-hover/offers:pr-7 group-hover/offers:text-sidebar-accent-foreground',
+  applications:
+    'group-hover/applications:bg-sidebar-accent/60 group-hover/applications:pr-7 group-hover/applications:text-sidebar-accent-foreground',
+  interviews:
+    'group-hover/interviews:bg-sidebar-accent/60 group-hover/interviews:pr-7 group-hover/interviews:text-sidebar-accent-foreground',
+};
+
+/**
+ * The "+" on the right of a sidebar row (new search profile, application or interview): shown while the row is hovered or the
+ * "+" has keyboard focus, always on touch screens. The row's wrapper carries `group/<group>`.
+ */
+function RowAction({
+  group,
+  label,
+  onClick,
+  href,
+}: {
+  group: keyof typeof ROW_HOVER;
+  label: string;
+  onClick?: () => void;
+  href?: string;
+}) {
+  const className = cn(
+    // top-1, not a -50% translate: the button's pressed state sets its own translate.
+    'absolute top-1 right-1 rounded-md text-muted-foreground opacity-0 transition-opacity focus-visible:opacity-100 pointer-coarse:opacity-100',
+    ROW_HOVER[group],
+  );
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          href ? (
+            <Link href={href} onClick={onClick} aria-label={label} className={cn(buttonVariants({ variant: 'ghost', size: 'icon-xs' }), className)} />
+          ) : (
+            <Button variant="ghost" size="icon-xs" onClick={onClick} aria-label={label} className={className} />
+          )
+        }
+      >
+        <HugeiconsIcon icon={Add01Icon} size={14} />
+      </TooltipTrigger>
+      <TooltipContent side="right">{label}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -139,6 +196,7 @@ function NavItem({
   onClick,
   count,
   countLabel,
+  group,
 }: {
   icon: Icon;
   label: string;
@@ -148,11 +206,14 @@ function NavItem({
   onClick?: () => void;
   count?: string | null;
   countLabel?: string;
+  /** Set when the row has a "+" (RowAction). */
+  group?: keyof typeof ROW_HOVER;
 }) {
   const className = cn(
     itemBase,
     'group/item relative h-8',
     collapsed ? 'justify-center px-0' : 'px-2',
+    group && !collapsed && ROW_HIGHLIGHT[group],
   );
   const content = (
     <>
@@ -205,6 +266,8 @@ function NavItem({
 
 interface SidebarDataProps {
   searches: SearchWithCount[];
+  /** Every offer of the Offers page. */
+  offersCount: number;
   applications: ApplicationWithRelations[];
   interviews: InterviewWithRelations[];
   firstName: string;
@@ -223,6 +286,7 @@ function SidebarBody({
   onNewSearch,
   onToggle,
   searches,
+  offersCount,
   applications,
   interviews,
   firstName,
@@ -330,42 +394,25 @@ function SidebarBody({
             collapsed={collapsed}
             onClick={onNavigate}
           />
-          <NavItem
-            icon={JobSearchIcon}
-            label={t.nav.offers}
-            href="/offers"
-            active={isNavActive(pathname, '/offers', true)}
-            collapsed={collapsed}
-            onClick={onNavigate}
-          />
+          {/* Offers, with "New search profile" on the right of the row (RowAction). */}
+          <div className="group/offers relative">
+            <NavItem
+              group="offers"
+              icon={JobSearchIcon}
+              label={t.nav.offers}
+              href="/offers"
+              active={isNavActive(pathname, '/offers', true)}
+              collapsed={collapsed}
+              onClick={onNavigate}
+              count={formatNavCount(offersCount)}
+              countLabel={t.sidebar.offersTotal.replace('{n}', String(offersCount))}
+            />
+            {!collapsed && <RowAction group="offers" label={t.sidebar.newSearch} onClick={onNewSearch} />}
+          </div>
 
           {/* Search profiles, nested under Offers */}
           {!collapsed && (
-            <div role="group" aria-labelledby="sidebar-search-profiles" className="mb-1">
-              <div className="flex h-7 items-center justify-between pr-1 pl-[34px]">
-                <span
-                  id="sidebar-search-profiles"
-                  className="truncate text-xs font-medium text-muted-foreground"
-                >
-                  {t.sidebar.searchProfiles}
-                </span>
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        onClick={onNewSearch}
-                        aria-label={t.sidebar.newSearch}
-                        className="rounded-md text-muted-foreground"
-                      />
-                    }
-                  >
-                    <HugeiconsIcon icon={Add01Icon} size={14} />
-                  </TooltipTrigger>
-                  <TooltipContent side="right">{t.sidebar.newSearch}</TooltipContent>
-                </Tooltip>
-              </div>
+            <div role="group" aria-label={t.sidebar.searchProfiles} className="mt-0.5 mb-1">
               <ul className="ml-[17px] flex flex-col gap-0.5 border-l border-sidebar-border pl-2">
                 {searches.length === 0 ? (
                   <li className="px-2 py-1 text-xs text-muted-foreground/70">
@@ -394,26 +441,38 @@ function SidebarBody({
             </div>
           )}
 
-          <NavItem
-            icon={FileCheckIcon}
-            label={t.nav.applications}
-            href="/applications"
-            active={isNavActive(pathname, '/applications')}
-            collapsed={collapsed}
-            onClick={onNavigate}
-            count={activeAppsCount}
-            countLabel={t.sidebar.applicationsActive.replace('{n}', String(activeApps))}
-          />
-          <NavItem
-            icon={MessageMultiple02Icon}
-            label={t.nav.interviews}
-            href="/interviews"
-            active={isNavActive(pathname, '/interviews')}
-            collapsed={collapsed}
-            onClick={onNavigate}
-            count={upcomingCount}
-            countLabel={t.sidebar.interviewsUpcoming.replace('{n}', String(upcoming))}
-          />
+          <div className="group/applications relative">
+            <NavItem
+              group="applications"
+              icon={FileCheckIcon}
+              label={t.nav.applications}
+              href="/applications"
+              active={isNavActive(pathname, '/applications')}
+              collapsed={collapsed}
+              onClick={onNavigate}
+              count={activeAppsCount}
+              countLabel={t.sidebar.applicationsActive.replace('{n}', String(activeApps))}
+            />
+            {!collapsed && (
+              <RowAction group="applications" label={t.home.newApplication} href="/applications?new=1" onClick={onNavigate} />
+            )}
+          </div>
+          <div className="group/interviews relative">
+            <NavItem
+              group="interviews"
+              icon={MessageMultiple02Icon}
+              label={t.nav.interviews}
+              href="/interviews"
+              active={isNavActive(pathname, '/interviews')}
+              collapsed={collapsed}
+              onClick={onNavigate}
+              count={upcomingCount}
+              countLabel={t.sidebar.interviewsUpcoming.replace('{n}', String(upcoming))}
+            />
+            {!collapsed && (
+              <RowAction group="interviews" label={t.sidebar.newInterview} href="/interviews?new=1" onClick={onNavigate} />
+            )}
+          </div>
           <NavItem
             icon={UserIcon}
             label={t.sidebar.profile}

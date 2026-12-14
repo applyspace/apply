@@ -39,7 +39,7 @@ export function SearchScreen({ state, ...h }: { state: SearchState } & Handlers)
   const results = filterOffers(state);
   return (
     <AppWindow active="offers" rail>
-      <PageHeader title="Job offers" count={`${results.length} ${results.length === 1 ? 'offer' : 'offers'}`}>
+      <PageHeader title="Offers" count={`${results.length} ${results.length === 1 ? 'offer' : 'offers'}`}>
         <span className="ml-auto inline-flex h-7 items-center gap-1.5 rounded-full bg-brand-50 px-2.5 text-xs font-medium text-stone-950">
           <Icon name="search" size={12} />
           Product Designer, San Francisco
