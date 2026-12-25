@@ -23,9 +23,18 @@ Auth log: `~/Library/Logs/app.applyspace.macos/auth.log`, stage names only, neve
 
 Settings > Connections (web) calls `window.apply.connectBoard(boardId)` in the app. The app opens the board's own sign-in page in a separate window (`src-tauri/src/boards.rs`: LinkedIn, Welcome to the Jungle, HelloWork, Jobs that Make Sense). The user signs in there; the session stays in the app's web data on this Mac (ADR-004, ADR-006). The app never reads, copies or sends the cookies.
 
-When the window closes, the board counts as connected if the window ended on a page of the board that is not a sign-in page. It is a guess, and a user who closes the window from the board's home page without signing in will show as connected. Statuses are kept in `~/Library/Application Support/app.applyspace.macos/boards.json` and read by the web through `getBoardStatuses()`.
+While the window is open, `src-tauri/src/board_page.js` looks at the page every 0.8 s: visible links, buttons and password fields, nothing else. When a page of the board (not a sign-in or security page) offers no way to sign in twice in a row, the board counts as connected and the window closes by itself. A window closed before that marks the board disconnected if its last clear answer was "signed out", and otherwise leaves its state as it was. Statuses are kept in `~/Library/Application Support/app.applyspace.macos/boards.json` and read by the web through `getBoardStatuses()`.
 
-Not yet: disconnecting a board, and the connectors actually fetching offers with these sessions.
+A connected board has two actions in Settings > Connections:
+
+- **Check connection** opens the board again. The window closes right away if the session is still valid, otherwise the user signs in again.
+- **Disconnect** (`disconnectBoard`, `src-tauri/src/site_data.rs`) asks WebKit to erase the board's cookies, storage and cache by domain name, without reading them.
+
+The app opens a board only when the user asks. Nothing visits a board in the background, so a session that expires shows as connected until the next check.
+
+Limits: the detection relies on the wording and links of each board's pages, so check it on the real boards after a redesign. Popups open inside the app, but Google may refuse its sign-in there; email and password always work.
+
+Not yet: the connectors fetching offers with these sessions.
 
 ## Develop
 

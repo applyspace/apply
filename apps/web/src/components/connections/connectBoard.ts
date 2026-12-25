@@ -49,6 +49,17 @@ export async function connectBoard(boardId: string): Promise<boolean> {
   return true;
 }
 
+/** True when the Mac app can erase a board's session. */
+export function canDisconnectBoards(): boolean {
+  return Boolean(getDesktopBridge()?.disconnectBoard);
+}
+
+/** Signs the user out of a board on this device. Rejects when the Mac app could not erase the session. */
+export async function disconnectBoard(boardId: string): Promise<void> {
+  await getDesktopBridge()?.disconnectBoard?.(boardId);
+  await refreshDeviceStatuses();
+}
+
 /** Boards connected on this device (Mac app only; empty elsewhere). Merge it with the server's statuses. */
 export function useDeviceBoardStatuses(): Record<string, boolean> {
   useEffect(() => {

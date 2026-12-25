@@ -11,16 +11,18 @@
 
 mod auth;
 mod boards;
+mod site_data;
 mod url_scheme;
 
 use auth::{AuthCallback, AuthInbox, AuthReport};
-use boards::BoardStore;
+use boards::{BoardStore, SignInWatch};
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::io::Write;
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
+use std::sync::mpsc::RecvTimeoutError;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
+use tauri::webview::NewWindowResponse;
 use tauri::{
     AppHandle, Manager, Runtime, State, Url, WebviewUrl, WebviewWindowBuilder, WindowEvent,
 };
@@ -46,6 +48,9 @@ fn app_base_url() -> Url {
 /// Board windows present as Safari (same engine), without the app's token: the boards only see a browser.
 const SAFARI_UA: &str =
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+
+/// How often an open board window is asked whether the user is signed in.
+const BOARD_POLL: Duration = Duration::from_millis(800);
 
 fn now_secs() -> u64 {
     std::time::SystemTime::now()
@@ -106,62 +111,99 @@ fn get_board_statuses(store: State<'_, BoardStore>) -> BTreeMap<String, bool> {
     store.statuses()
 }
 
-/// Opens the board's sign-in page in its own window and resolves when the user closes it,
-/// with true when the window ended on a signed-in page of the board. Cookies are never read.
+fn board_window_label(board: &boards::Board) -> String {
+    format!("board-{}", board.id)
+}
+
+/// Opens the board's sign-in page in its own window, which closes by itself once the user is signed in
+/// (right away when the session is still valid). Resolves when the window is gone, with the board's state.
+/// Cookies are never read.
 #[tauri::command]
 async fn connect_board<R: Runtime>(app: AppHandle<R>, board_id: String) -> Result<bool, String> {
     let board = boards::find(&board_id).ok_or_else(|| "Unknown job board.".to_string())?;
-    let label = format!("board-{}", board.id);
+    let label = board_window_label(board);
     if let Some(window) = app.get_webview_window(&label) {
         let _ = window.set_focus();
         return Ok(false);
     }
     let start = Url::parse(board.sign_in_url).map_err(|_| "Invalid sign-in page.".to_string())?;
-    let signed_in = Arc::new(AtomicBool::new(false));
-    let seen = signed_in.clone();
 
     let window = WebviewWindowBuilder::new(&app, &label, WebviewUrl::External(start))
         .title(format!("Connect {}", board.label))
         .inner_size(1040.0, 780.0)
         .center()
         .user_agent(SAFARI_UA)
-        .on_navigation(move |url| {
-            if boards::looks_signed_in(board, url) {
-                seen.store(true, Ordering::SeqCst);
+        // Boards open some sign-in options (Apple, Google...) in a popup.
+        .on_new_window(|url, _| {
+            if matches!(url.scheme(), "https" | "about") {
+                NewWindowResponse::Allow
+            } else {
+                NewWindowResponse::Deny
             }
-            true
         })
         .build()
         .map_err(|_| "Could not open the sign-in window.".to_string())?;
 
     let (tx, rx) = std::sync::mpsc::channel::<()>();
-    let at_close = signed_in.clone();
-    let watched = window.clone();
-    window.on_window_event(move |event| match event {
-        // Single-page sites change the URL without a navigation: look at where the window is when it closes.
-        WindowEvent::CloseRequested { .. } => {
-            if let Ok(url) = watched.url() {
-                if boards::looks_signed_in(board, &url) {
-                    at_close.store(true, Ordering::SeqCst);
-                }
-            }
-        }
-        WindowEvent::Destroyed => {
+    window.on_window_event(move |event| {
+        if let WindowEvent::Destroyed = event {
             let _ = tx.send(());
         }
-        _ => {}
     });
 
-    let _ = tauri::async_runtime::spawn_blocking(move || rx.recv()).await;
-    let connected = signed_in.load(Ordering::SeqCst);
-    if connected {
-        app.state::<BoardStore>()
-            .mark_connected(board.id, now_secs());
+    let watch = Arc::new(Mutex::new(SignInWatch::default()));
+    let seen = watch.clone();
+    let _ = tauri::async_runtime::spawn_blocking(move || {
+        while let Err(RecvTimeoutError::Timeout) = rx.recv_timeout(BOARD_POLL) {
+            if lock(&seen).is_signed_in() {
+                let _ = window.destroy();
+                continue;
+            }
+            let seen = seen.clone();
+            let _ = window.eval_with_callback(boards::PAGE_JS, move |report| {
+                lock(&seen).observe(board, &report);
+            });
+        }
+    })
+    .await;
+
+    let store = app.state::<BoardStore>();
+    match lock(&watch).outcome() {
+        Some(true) => store.set_connected(board.id, Some(now_secs())),
+        Some(false) => store.set_connected(board.id, None),
+        None => {}
     }
     if let Some(main) = app.get_webview_window(MAIN) {
         let _ = main.set_focus();
     }
-    Ok(connected)
+    Ok(store.statuses().get(board.id).copied().unwrap_or(false))
+}
+
+/// Signs the user out of the board on this Mac: erases the board's cookies and storage, unread.
+#[tauri::command]
+async fn disconnect_board<R: Runtime>(app: AppHandle<R>, board_id: String) -> Result<(), String> {
+    let board = boards::find(&board_id).ok_or_else(|| "Unknown job board.".to_string())?;
+    if let Some(window) = app.get_webview_window(&board_window_label(board)) {
+        let _ = window.destroy();
+    }
+    let failed = || "Could not erase the session.".to_string();
+    let (tx, rx) = std::sync::mpsc::channel::<bool>();
+    app.run_on_main_thread(move || site_data::erase(board.domain, tx))
+        .map_err(|_| failed())?;
+    let erased = tauri::async_runtime::spawn_blocking(move || {
+        rx.recv_timeout(Duration::from_secs(10)).unwrap_or(false)
+    })
+    .await
+    .unwrap_or(false);
+    if !erased {
+        return Err(failed());
+    }
+    app.state::<BoardStore>().set_connected(board.id, None);
+    Ok(())
+}
+
+fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 #[tauri::command]
@@ -261,6 +303,7 @@ pub fn run() {
             reset_auth,
             report_auth,
             connect_board,
+            disconnect_board,
             get_board_statuses
         ])
         .setup(|app| {

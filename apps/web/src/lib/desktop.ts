@@ -33,9 +33,12 @@ export interface DesktopBridge {
   reportAuth?: (report: DesktopAuthReport) => void;
   /**
    * Mac app (Tauri) only: opens the job board's sign-in in an app window and resolves when it closes,
-   * true when the user signed in. The session stays on the device (ADR-004/ADR-006).
+   * true when the board is connected. The window closes by itself once the user is signed in, right away
+   * when the session is still valid. The session stays on the device (ADR-004/ADR-006).
    */
   connectBoard?: (boardId: string) => Promise<boolean>;
+  /** Mac app (Tauri) only, absent in its first versions: erases the board's session on this device. */
+  disconnectBoard?: (boardId: string) => Promise<void>;
   /** Mac app (Tauri) only: boards connected on this device, by board id. */
   getBoardStatuses?: () => Promise<Record<string, boolean>>;
 }

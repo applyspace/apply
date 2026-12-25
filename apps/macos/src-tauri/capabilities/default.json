@@ -13,6 +13,7 @@
     "allow-reset-auth",
     "allow-report-auth",
     "allow-connect-board",
+    "allow-disconnect-board",
     "allow-get-board-statuses"
   ]
 }

@@ -9,6 +9,7 @@ fn main() {
             "reset_auth",
             "report_auth",
             "connect_board",
+            "disconnect_board",
             "get_board_statuses",
         ]),
     ))
