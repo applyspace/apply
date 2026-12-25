@@ -260,23 +260,46 @@ export const translations = {
     home: {
       greeting: 'Hi, {name}',
       greetingAnonymous: 'Hi there',
-      subtitle: 'Here is where your job search stands today.',
       newApplication: 'New application',
-      browseOffers: 'Browse offers',
       seeAll: 'See all',
-      stats: {
-        applications: 'Applications',
-        applicationsHint: '{n} still active',
-        answers: 'Answers received',
-        answersHint: 'Replies or interviews',
-        interviews: 'Upcoming interviews',
-        interviewsHint: 'Scheduled from today',
-        offers: 'New offers',
-        offersHint: 'Not opened, last 7 days',
-      },
-      byStatus: {
-        title: 'Applications by status',
-        empty: 'Your applications will be grouped by status here.',
+      chat: {
+        placeholder: 'Ask about your job search',
+        send: 'Send',
+        log: 'Conversation',
+        newChat: 'New chat',
+        // Shown when a typed question is not one of the four below.
+        unknown: 'I can’t answer that yet. For now I can show your interviews, who to follow up with, new offers and where you stand.',
+        // Line under the greeting: only the parts that are not zero, joined with commas.
+        lead: {
+          interviews: { one: '{n} interview ahead', many: '{n} interviews ahead' },
+          followUps: { one: '{n} follow-up to send', many: '{n} follow-ups to send' },
+          offers: { one: '{n} new offer', many: '{n} new offers' },
+          none: 'Nothing urgent today',
+        },
+        ask: {
+          interviews: 'My next interviews',
+          followUps: 'Who to follow up with',
+          offers: 'New offers this week',
+          status: 'Where I stand',
+        },
+        answer: {
+          interviews: {
+            one: 'You have {n} interview coming up.',
+            many: 'You have {n} interviews coming up, the closest one first.',
+          },
+          followUps: {
+            one: '{n} application needs you.',
+            many: '{n} applications need you. Close deadlines come first, then the longest waits.',
+          },
+          offers: {
+            one: '{n} offer from the last 7 days that you have not opened yet.',
+            many: '{n} offers from the last 7 days that you have not opened yet.',
+          },
+          status: {
+            one: '{active} of your {n} application is still active.',
+            many: '{active} of your {n} applications are still active.',
+          },
+        },
       },
       followUps: {
         title: 'Needs a follow-up',
@@ -285,7 +308,6 @@ export const translations = {
         deadlineToday: 'Deadline today',
         deadlineTomorrow: 'Deadline tomorrow',
         empty: 'Nothing to chase. Applications waiting for 14 days or with a deadline this week show up here.',
-        more: '{n} more',
       },
       interviews: {
         title: 'Upcoming interviews',
@@ -620,23 +642,44 @@ export const translations = {
     home: {
       greeting: 'Bonjour, {name}',
       greetingAnonymous: 'Bonjour',
-      subtitle: 'Voici où en est votre recherche aujourd’hui.',
       newApplication: 'Nouvelle candidature',
-      browseOffers: 'Voir les offres',
       seeAll: 'Tout voir',
-      stats: {
-        applications: 'Candidatures',
-        applicationsHint: '{n} encore actives',
-        answers: 'Réponses reçues',
-        answersHint: 'Réponses ou entretiens',
-        interviews: 'Entretiens à venir',
-        interviewsHint: 'Planifiés à partir d’aujourd’hui',
-        offers: 'Nouvelles offres',
-        offersHint: 'Non ouvertes, 7 derniers jours',
-      },
-      byStatus: {
-        title: 'Candidatures par statut',
-        empty: 'Vos candidatures seront regroupées par statut ici.',
+      chat: {
+        placeholder: 'Posez une question sur votre recherche',
+        send: 'Envoyer',
+        log: 'Conversation',
+        newChat: 'Nouvelle conversation',
+        unknown: 'Je ne sais pas encore répondre à ça. Pour l’instant, je peux montrer vos entretiens, qui relancer, les nouvelles offres et où vous en êtes.',
+        lead: {
+          interviews: { one: '{n} entretien à venir', many: '{n} entretiens à venir' },
+          followUps: { one: '{n} relance à faire', many: '{n} relances à faire' },
+          offers: { one: '{n} nouvelle offre', many: '{n} nouvelles offres' },
+          none: 'Rien d’urgent aujourd’hui',
+        },
+        ask: {
+          interviews: 'Mes prochains entretiens',
+          followUps: 'Qui relancer',
+          offers: 'Les offres de la semaine',
+          status: 'Où j’en suis',
+        },
+        answer: {
+          interviews: {
+            one: 'Vous avez {n} entretien à venir.',
+            many: 'Vous avez {n} entretiens à venir, le plus proche en premier.',
+          },
+          followUps: {
+            one: '{n} candidature vous attend.',
+            many: '{n} candidatures vous attendent : les dates limites proches, puis les plus longues attentes.',
+          },
+          offers: {
+            one: '{n} offre des 7 derniers jours que vous n’avez pas encore ouverte.',
+            many: '{n} offres des 7 derniers jours que vous n’avez pas encore ouvertes.',
+          },
+          status: {
+            one: 'Candidatures encore actives : {active} sur {n}.',
+            many: 'Candidatures encore actives : {active} sur {n}.',
+          },
+        },
       },
       followUps: {
         title: 'À relancer',
@@ -645,7 +688,6 @@ export const translations = {
         deadlineToday: 'Échéance aujourd’hui',
         deadlineTomorrow: 'Échéance demain',
         empty: 'Rien à relancer. Les candidatures en attente depuis 14 jours ou avec une échéance cette semaine apparaissent ici.',
-        more: '{n} de plus',
       },
       interviews: {
         title: 'Entretiens à venir',

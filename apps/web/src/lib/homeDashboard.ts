@@ -16,8 +16,8 @@ import {
 import { entrySlug } from './slug.ts';
 
 /**
- * Pure view model of the signed-in Home dashboard (APP-126): no React, no I/O.
- * Built on the server from the shared readers, rendered by `HomeDashboard`.
+ * Pure view model of the signed-in Home (APP-126): no React, no I/O.
+ * Built on the server from the shared readers, rendered by `HomeChat`.
  */
 
 /** An offer counts as new when the user has not opened it and it was first seen this recently. */
@@ -57,6 +57,7 @@ export interface HomeOffer {
   id: string;
   title: string;
   companyName: string;
+  companyDomain: string | null;
   location: string;
   platformLabel: string;
   url: string;
@@ -183,6 +184,7 @@ export function newOffersOf(offers: OfferWithRelations[], now: number): HomeOffe
       id: o.id,
       title: o.title,
       companyName: o.company.name,
+      companyDomain: o.company.domain?.trim() || null,
       location: o.location,
       platformLabel: o.platform.label,
       url: o.url,

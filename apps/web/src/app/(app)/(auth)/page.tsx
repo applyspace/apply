@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { HomeDashboard } from '@/components/home/HomeDashboard';
+import { HomeChat } from '@/components/home/HomeChat';
 import { HomeGate } from '@/components/home/HomeSetup';
 import { HomeSkeleton } from '@/components/home/HomeSkeleton';
 import { readHomeDashboard, readHomeSetup } from '@/lib/home';
@@ -21,7 +21,7 @@ async function HomeContent() {
   return (
     <HomeGate setup={setup} connectedBoards={connectedBoards} firstName={data.firstName}>
       {/* Creating an application needs an account: hidden on the read-only demo. */}
-      <HomeDashboard data={data} canCreate={scope !== null} />
+      <HomeChat data={data} canCreate={scope !== null} />
     </HomeGate>
   );
 }
