@@ -48,7 +48,7 @@ jobs:
 
       - name: Read the release secrets from Bitwarden
         if: startsWith(github.ref, 'refs/tags/macos-v')
-        uses: bitwarden/sm-action@v2
+        uses: bitwarden/sm-action@v2.2.0
         with:
           access_token: ${{ secrets.BW_ACCESS_TOKEN }}
           base_url: ${{ vars.BWS_BASE_URL || 'https://vault.bitwarden.com' }}
@@ -63,7 +63,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/macos-v')
         working-directory: apps/macos/src-tauri
         run: |
-          VERSION="${GITHUB_REF_NAME#macos-v}"
+          export VERSION="${GITHUB_REF_NAME#macos-v}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           node -e '
             const fs = require("fs");
