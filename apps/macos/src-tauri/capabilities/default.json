@@ -13,6 +13,8 @@
     "allow-reset-auth",
     "allow-report-auth",
     "allow-connect-board",
-    "allow-get-board-statuses"
+    "allow-get-board-statuses",
+    "allow-get-update",
+    "allow-install-update"
   ]
 }

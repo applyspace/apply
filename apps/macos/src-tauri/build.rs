@@ -10,6 +10,8 @@ fn main() {
             "report_auth",
             "connect_board",
             "get_board_statuses",
+            "get_update",
+            "install_update",
         ]),
     ))
     .expect("failed to run tauri-build");
