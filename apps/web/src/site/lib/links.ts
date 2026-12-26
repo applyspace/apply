@@ -1,3 +1,4 @@
+import { ALPHA_ANCHOR } from './alpha';
 import { DESKTOP_DOWNLOAD_URL, SITE_URL } from './env';
 import { defaultLocale, localePath, type Locale } from './i18n';
 import type { Cta } from '@/site/content/types';
@@ -19,11 +20,11 @@ export function appHref(path = '/login', placement?: string): string {
 }
 
 /**
- * Where every "start" button leads while accounts are by invitation: the alpha sign-up form (/alpha). To reopen
+ * Where every "start" button leads while accounts are by invitation: the email field of the home hero. To reopen
  * sign-up, point it back to `appHref('/login', placement)` and restore the labels in content/ui.ts.
  */
 export function startHref(locale: Locale): string {
-  return localePath(locale, '/alpha');
+  return `${localePath(locale, '/')}#${ALPHA_ANCHOR}`;
 }
 
 /**
@@ -39,7 +40,7 @@ export function downloadHref(locale: Locale = defaultLocale): string {
 export function ctaHref(cta: Cta, locale: Locale, placement?: string): string {
   if (cta.kind === 'app') return appHref(cta.href, placement);
   if (cta.kind === 'download') return downloadHref(locale);
-  return localePath(locale, cta.href);
+  return internalHref(locale, cta.href);
 }
 
 /** Internal href that may carry a #anchor. */

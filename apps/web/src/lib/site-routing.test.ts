@@ -10,7 +10,7 @@ test('signed-out visitors get the website on / and the marketing pages, no login
 });
 
 test('the three product areas and the feature list are website pages', () => {
-  for (const p of ['/product/find', '/product/track', '/features', '/releases', '/alpha']) {
+  for (const p of ['/product/find', '/product/track', '/features', '/releases']) {
     assert.deepEqual(siteRoute(p, false), { kind: 'site', rewrite: `/site/en${p}` }, p);
     assert.deepEqual(siteRoute(p, true), { kind: 'redirect', to: '/' }, p);
   }

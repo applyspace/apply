@@ -292,11 +292,47 @@
   background-color: #1f191e;
   box-shadow: 0 0 0 4px rgb(43 34 41 / 0.12);
 }
-.home-join {
-  padding: 0 22px;
-}
 .home-download svg {
   margin-top: -2px;
+}
+/* The alpha email field (AlphaForm): a white pill with its button inside, a note under it. The large scroll margin
+ * brings the hero's title into view when a link leads to the field. */
+.alpha-form {
+  width: 100%;
+  max-width: min(420px, 100% - 2 * var(--gutter));
+  scroll-margin-top: 100vh;
+}
+.alpha-pill,
+.alpha-joined {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(44 13 41 / 0.12), 0 0 0 4px rgb(43 34 41 / 0.05);
+  transition: box-shadow 150ms var(--ease-site);
+}
+.alpha-pill:focus-within {
+  box-shadow: inset 0 0 0 1px rgb(44 13 41 / 0.3), 0 0 0 4px rgb(43 34 41 / 0.1);
+}
+.alpha-joined {
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-stone-950);
+  outline: none;
+}
+.alpha-note {
+  min-height: 20px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: rgb(43 34 41 / 0.7);
+}
+.alpha-error {
+  color: #b91c1c;
 }
 /* "Coming soon" pill under a Download button while no build is published (DownloadButton). */
 .download-soon {

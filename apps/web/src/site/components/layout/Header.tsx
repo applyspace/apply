@@ -9,7 +9,7 @@ import type { ProductArea, SiteSettings } from '@/site/content/types';
 import { ui } from '@/site/content/ui';
 import { getAreas } from '@/site/lib/content';
 import { localePath, type Locale } from '@/site/lib/i18n';
-import { appHref, internalHref, startHref } from '@/site/lib/links';
+import { internalHref, startHref } from '@/site/lib/links';
 
 /** The same menu as plain data for the phone accordion (a client component: no JSX, no icons). */
 function mobileMenu(menu: NavMenu, areas: ProductArea[], locale: Locale) {
@@ -49,7 +49,7 @@ function mobileMenu(menu: NavMenu, areas: ProductArea[], locale: Locale) {
 /**
  * Art direction v4 header: a floating bar as wide as the page content. Once the page scrolls
  * its frosted background fades in, nothing moves. Plume and "Apply" far left, navigation
- * in the centre (Product opens the Features card, Resources a list), "Sign in" and the pill far right, all on one
+ * in the centre (Product opens the Features card, Resources a list), the alpha pill far right, all on one
  * horizontal axis (`.site-header` in site.css). Phones get the plume and a burger menu with the same groups as an
  * accordion.
  */
@@ -57,7 +57,6 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
   const t = ui[locale];
   const menus = navMenus[locale];
   const areas = await getAreas(locale);
-  const signIn = appHref('/login', 'header-sign-in');
   const start = startHref(locale);
 
   const items = settings.nav.map((n) => ({
@@ -88,9 +87,6 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
         />
 
         <div className="site-header-right">
-          <a href={signIn} className="site-signin">
-            {t.signIn}
-          </a>
           <Link href={start} className="site-pill" data-cta="header-start">
             {t.joinAlpha}
           </Link>
@@ -98,9 +94,8 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
 
         <MobileMenu
           nav={items.map(({ key, label, href, menu }) => ({ key, label, href, ...(menu && mobileMenu(menu, areas, locale)) }))}
-          signInHref={signIn}
           startHref={start}
-          labels={{ menu: t.menu, close: t.closeMenu, signIn: t.signIn, start: t.joinAlpha, nav: t.mainNav, soon: t.soon }}
+          labels={{ menu: t.menu, close: t.closeMenu, start: t.joinAlpha, nav: t.mainNav, soon: t.soon }}
         />
       </header>
     </>

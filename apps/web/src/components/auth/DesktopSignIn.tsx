@@ -84,7 +84,7 @@ export function DesktopSignIn({ desktop }: { desktop: DesktopBridge }) {
         {t.auth.continueInBrowser}
       </Button>
 
-      <JoinAlphaNote onOpen={openInBrowser('/alpha')} />
+      <JoinAlphaNote onOpen={openInBrowser('/#alpha')} />
 
       {state === 'waiting' && (
         <p role="status" className="text-sm text-(--ink-soft)">

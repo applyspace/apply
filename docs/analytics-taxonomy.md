@@ -44,11 +44,11 @@ Naming: `snake_case`, `object_action` in past tense (`cv_uploaded`), `*_failed` 
 | `profile_section_saved` / `profile_section_removed` | `section` | Profile editor |
 | `linkedin_profile_sync_completed` | none | Settings profile sync |
 | `settings_saved` | `section` (`profile`/`search_criteria`) | Settings tab saved |
-| `website_cta_clicked` | `placement` (`home-start`, `header-start`, `pricing-plus`, ...), `kind` (`download`/`app`/`page`/`external`), `target` (path or origin, empty for a button), `download_available` (download only) | Website only, after consent: a click on a CTA (`data-cta`, links and buttons) or on any link into the app (`utm_source=website`). A Download click while no build is published shows "Coming soon" and is counted with `download_available: false` (demand signal). Captured in `SiteAnalytics` |
+| `website_cta_clicked` | `placement` (`alpha-hero`, `header-start`, `pricing-plus`, ...), `kind` (`download`/`app`/`page`/`external`), `target` (path or origin, empty for a button), `download_available` (download only) | Website only, after consent: a click on a CTA (`data-cta`, links and buttons) or on any link into the app (`utm_source=website`). A Download click while no build is published shows "Coming soon" and is counted with `download_available: false` (demand signal). Captured in `SiteAnalytics` |
 | `website_section_viewed` | `section` (`home`, `connect`, `apply`, `track`, `prepare`, `connections`, `apps`, `closing`, ...), `section_index`, `sections_count` | Website only, after consent: once per page view, when a `<section>` of `<main>` (with an `id` or `aria-labelledby`) reaches the upper 60% of the screen |
 | `pricing_period_changed` | `period` (`monthly`/`quarterly`) | Website only: Monthly / Quarterly selector on /pricing (`track()` in `src/site/lib/track.ts`) |
 | `faq_opened` | `question` (public FAQ text), `question_index` | Website only: a FAQ answer opened |
-| `alpha_joined` | `source` (`website`) | Website only: the alpha form on /alpha was accepted by Loops. The email is never sent to PostHog |
+| `alpha_joined` | `placement` (`hero`/`closing`) | Website only: an email left in the alpha field was accepted by Loops. The email is never sent to PostHog |
 | `$pageview`, `$pageleave` | PostHog default (UTM, referrer, `$prev_pageview_duration`, `$prev_pageview_max_scroll_percentage`) | Website only, after consent |
 | `$exception` | PostHog default | `global-error.tsx` (`captureException`, posthog-js imported on demand) and `capture_exceptions: true` (app only) |
 
@@ -60,7 +60,7 @@ Build in PostHog (Product analytics > Funnels, conversion window 1 day, unique u
 
 1. `$pageview` (any website page; filter `$pathname` not starting with `/login` if needed)
 2. `website_section_viewed` with `section` = `apps` (scrolled through the product story) — optional
-3. `website_cta_clicked` with `target` = `/alpha`
+3. `website_cta_clicked` with `placement` = `alpha-hero` or `alpha-closing`
 4. `alpha_joined`
 
 Break down by `$initial_utm_source` / `$initial_referring_domain` for acquisition, `placement` for which button converts. A visitor who also accepts analytics in the app is merged with their website history on sign-in (same browser id), so `onboarding_completed` can be added as a last step for those visitors. Scroll depth and time on page: Web analytics (needs `$pageleave`, on since this change).

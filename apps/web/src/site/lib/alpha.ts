@@ -2,6 +2,9 @@
  * Alpha sign-up through a Loops form (https://loops.so/docs/forms/custom-form). The browser posts straight to Loops:
  * the form id is public, no API key is involved, and Loops applies its own rate limit and double opt-in.
  */
+/** Id of the hero's field: `/#alpha` opens the home page with the cursor in it. */
+export const ALPHA_ANCHOR = 'alpha';
+
 export type JoinResult = 'joined' | 'invalid' | 'too-many' | 'failed';
 
 /** Saved on the Loops contact, to filter the alpha list. */

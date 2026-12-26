@@ -1,7 +1,7 @@
 import { APPLICATIONS } from '@/site/components/demos/data';
 import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
 import { AppWindow } from '@/site/components/demos/parts';
-import { JoinAlphaButton } from '@/site/components/ui/JoinAlphaButton';
+import { AlphaField } from '@/site/components/alpha/AlphaField';
 import type { Locale } from '@/site/lib/i18n';
 
 /** The page title, two short lines. */
@@ -35,7 +35,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
         ))}
       </p>
       <div className="home-actions">
-        <JoinAlphaButton locale={locale} cta="home-start" />
+        <AlphaField locale={locale} placement="hero" anchor />
       </div>
       <div id="download" className="home-card">
         {/* A still picture of the product (not interactive), a true 16:9 window from sm on. */}

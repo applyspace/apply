@@ -1,9 +1,9 @@
 import { homeClosing } from '@/site/content/home';
-import { JoinAlphaButton } from '@/site/components/ui/JoinAlphaButton';
+import { AlphaField } from '@/site/components/alpha/AlphaField';
 import type { Locale } from '@/site/lib/i18n';
 
 /**
- * The last word before the footer, with the same alpha button as the hero. It brings its own
+ * The last word before the footer, with the same alpha email field as the hero. It brings its own
  * large top space, so it never sits tight under a FAQ or a list, whatever comes before it.
  */
 export function Closing({ locale }: { locale: Locale }) {
@@ -18,7 +18,7 @@ export function Closing({ locale }: { locale: Locale }) {
       </h2>
       <p className="home-lead font-mono">{homeClosing.lead}</p>
       <div className="home-actions">
-        <JoinAlphaButton locale={locale} cta="closing-start" />
+        <AlphaField locale={locale} placement="closing" />
       </div>
     </section>
   );

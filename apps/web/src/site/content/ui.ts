@@ -5,7 +5,6 @@ export type CompareGroup = 'find' | 'apply' | 'track' | 'prepare' | 'connections
 
 /** Interface strings that are not CMS content. One object per locale. */
 export type Ui = {
-  signIn: string;
   joinAlpha: string;
   menu: string;
   closeMenu: string;
@@ -69,9 +68,6 @@ export type Ui = {
   terms: string;
   consent: { title: string; body: string; accept: string; decline: string; policy: string; label: string };
   alpha: {
-    title: string;
-    description: string;
-    lead: string;
     emailLabel: string;
     emailPlaceholder: string;
     submit: string;
@@ -83,14 +79,12 @@ export type Ui = {
     failed: string;
     noteBefore: string;
     noteLink: string;
-    haveAccount: string;
   };
   learnMore: string;
   homeLabel: string;
 };
 
 const en: Ui = {
-  signIn: 'Sign in',
   joinAlpha: 'Join the alpha',
   menu: 'Menu',
   closeMenu: 'Close menu',
@@ -161,11 +155,8 @@ const en: Ui = {
     label: 'Cookies',
   },
   alpha: {
-    title: 'Join the alpha',
-    description: 'Leave your email to join the Apply alpha. We write to you when your spot is ready.',
-    lead: 'Leave your email. We’ll write to you when your spot is ready.',
     emailLabel: 'Email address',
-    emailPlaceholder: 'you@example.com',
+    emailPlaceholder: 'Enter your email',
     submit: 'Join the alpha',
     sending: 'Joining…',
     joinedTitle: 'You’re on the list.',
@@ -173,9 +164,8 @@ const en: Ui = {
     invalid: 'Enter a valid email address.',
     tooMany: 'Too many tries. Wait a minute, then try again.',
     failed: 'Your email could not be saved. Try again in a moment.',
-    noteBefore: 'We only use your email for the alpha, and you can unsubscribe at any time.',
+    noteBefore: 'We only write to you about the alpha.',
     noteLink: 'Privacy policy',
-    haveAccount: 'Already have an account?',
   },
   learnMore: 'Learn more',
   homeLabel: 'Apply home',

@@ -104,7 +104,7 @@ export const homeIntegrations: HomeIntegrationGroup[] = [
   },
 ];
 
-/** The last word before the footer, with the alpha button. */
+/** The last word before the footer, with the alpha email field. */
 export const homeClosing = { title: ['Your next job is out there.', 'Go find it.'], lead: 'Join the alpha and be one of the first to try it.' };
 
 export const homeSections = {
@@ -136,14 +136,14 @@ export const homeSections = {
         title: 'Mobile app',
         soon: true,
         text: 'Brings your applications and prep notes along to every interview.',
-        cta: { label: 'Get notified', href: '/alpha', kind: 'internal' },
+        cta: { label: 'Get notified', href: '/#alpha', kind: 'internal' },
       },
       {
         key: 'extension',
         title: 'Chrome extension',
         soon: true,
         text: 'Saves offers from any page and fills forms from your profile.',
-        cta: { label: 'Get notified', href: '/alpha', kind: 'internal' },
+        cta: { label: 'Get notified', href: '/#alpha', kind: 'internal' },
       },
     ] satisfies HomeApp[],
   },

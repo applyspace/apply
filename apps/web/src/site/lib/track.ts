@@ -9,7 +9,7 @@ export interface SiteEvents {
   /** A FAQ answer opened. `question_index` counts from 1 in the list shown. */
   faq_opened: { question: string; question_index: number };
   /** The alpha form was accepted by Loops. The email itself is never sent to PostHog. */
-  alpha_joined: { source: 'website' };
+  alpha_joined: { placement: 'hero' | 'closing' };
 }
 
 export const SITE_TRACK_EVENT = 'apply:site-track';
