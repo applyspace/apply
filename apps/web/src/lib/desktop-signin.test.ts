@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { authorizeUrl, browserSignInUrl, challengeFromAuthorizeUrl, isValidChallenge, requestEmailLink } from './desktop-signin.ts';
+import { authorizeUrl, browserSignInUrl, challengeFromAuthorizeUrl, isNoAccountError, isValidChallenge, requestEmailLink } from './desktop-signin.ts';
 
 const CHALLENGE = 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM';
 
@@ -46,5 +46,22 @@ test('the email link request is bound to the challenge', async () => {
   assert.ok(seen);
   const { url, body } = seen as { url: string; body: Record<string, unknown> };
   assert.equal(url, 'https://x.supabase.co/auth/v1/otp?redirect_to=https%3A%2F%2Fget-apply.app%2Fauth%2Fdesktop');
-  assert.deepEqual(body, { email: 'a@b.co', create_user: true, code_challenge: CHALLENGE, code_challenge_method: 's256' });
+  assert.deepEqual(body, { email: 'a@b.co', create_user: false, code_challenge: CHALLENGE, code_challenge_method: 's256' });
+});
+
+test('an email without an account is told apart from other failures', async () => {
+  const ask = (body: string, status: number) =>
+    requestEmailLink({
+      fetch: (async () => new Response(body, { status })) as unknown as typeof fetch,
+      supabaseUrl: 'https://x.supabase.co',
+      publishableKey: 'pk',
+      email: 'a@b.co',
+      challenge: CHALLENGE,
+      redirectTo: 'https://get-apply.app/auth/desktop',
+    });
+  assert.deepEqual(await ask('{"error_code":"otp_disabled"}', 422), { ok: false, status: 422, noAccount: true });
+  assert.deepEqual(await ask('{"error_code":"over_email_send_rate_limit"}', 429), { ok: false, status: 429, noAccount: false });
+  assert.deepEqual(await ask('oops', 500), { ok: false, status: 500, noAccount: false });
+  assert.equal(isNoAccountError('signup_disabled'), true);
+  assert.equal(isNoAccountError(null), false);
 });

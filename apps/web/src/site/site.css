@@ -295,6 +295,49 @@
 .home-download svg {
   margin-top: -2px;
 }
+/* The alpha email field (AlphaForm): a white pill with its button inside, one solid hairline and no outer ring. The
+ * large scroll margin brings the hero's title into view when a link leads to the field. */
+.alpha-form {
+  position: relative;
+  width: 100%;
+  max-width: min(400px, 100% - 2 * var(--gutter));
+  scroll-margin-top: 100vh;
+}
+.alpha-pill,
+.alpha-joined {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  border: 1px solid var(--color-stone-200);
+  border-radius: 9999px;
+  background: #fff;
+  transition: border-color 150ms var(--ease-site);
+}
+.alpha-pill:focus-within {
+  border-color: var(--color-stone-500);
+}
+/* Browsers tint a field they filled in: keep it white. */
+.alpha-pill input:autofill {
+  box-shadow: inset 0 0 0 60px #fff;
+  -webkit-text-fill-color: var(--color-stone-950);
+}
+.alpha-joined {
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--color-stone-950);
+  outline: none;
+}
+.alpha-error {
+  position: absolute;
+  inset: calc(100% + 10px) 0 auto;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #b91c1c;
+}
 /* "Coming soon" pill under a Download button while no build is published (DownloadButton). */
 .download-soon {
   z-index: 5;

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { LoaderIcon } from '@hugeicons/core-free-icons';
 import { CenteredAuth } from '@/components/auth/CenteredAuth';
+import { JoinAlphaNote } from '@/components/auth/JoinAlphaNote';
 import { useLocale } from '@/components/providers/Providers';
 import { Button } from '@/components/ui/button';
 import { analytics } from '@/lib/analytics';
@@ -50,7 +51,7 @@ export function DesktopSignIn({ desktop }: { desktop: DesktopBridge }) {
     setState('waiting');
   }
 
-  const openLegal = (path: string) => (e: React.MouseEvent) => {
+  const openInBrowser = (path: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     void desktop.openExternal(`${window.location.origin}${path}`);
   };
@@ -62,11 +63,11 @@ export function DesktopSignIn({ desktop }: { desktop: DesktopBridge }) {
       footer={
         <>
           {t.auth.legalAgree}{' '}
-          <a href="/terms" onClick={openLegal('/terms')} className="underline underline-offset-2 hover:text-foreground">
+          <a href="/terms" onClick={openInBrowser('/terms')} className="underline underline-offset-2 hover:text-foreground">
             {t.auth.terms}
           </a>{' '}
           {t.auth.and}{' '}
-          <a href="/privacy" onClick={openLegal('/privacy')} className="underline underline-offset-2 hover:text-foreground">
+          <a href="/privacy" onClick={openInBrowser('/privacy')} className="underline underline-offset-2 hover:text-foreground">
             {t.auth.privacyPolicy}
           </a>
           .
@@ -82,6 +83,8 @@ export function DesktopSignIn({ desktop }: { desktop: DesktopBridge }) {
         {state === 'opening' && <HugeiconsIcon icon={LoaderIcon} size={16} className="animate-spin" />}
         {t.auth.continueInBrowser}
       </Button>
+
+      <JoinAlphaNote onOpen={openInBrowser('/#alpha')} />
 
       {state === 'waiting' && (
         <p role="status" className="text-sm text-(--ink-soft)">

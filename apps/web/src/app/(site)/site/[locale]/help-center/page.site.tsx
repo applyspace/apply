@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * on the left (sticky on wide screens) and its questions on the right, in the same animated accordion as the FAQ.
  */
 export default async function HelpCenterPage({ params }: Props) {
-  await params;
+  const { locale } = await params;
   const faq = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -61,7 +61,7 @@ export default async function HelpCenterPage({ params }: Props) {
         </section>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

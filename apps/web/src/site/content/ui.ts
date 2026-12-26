@@ -5,8 +5,7 @@ export type CompareGroup = 'find' | 'apply' | 'track' | 'prepare' | 'connections
 
 /** Interface strings that are not CMS content. One object per locale. */
 export type Ui = {
-  signIn: string;
-  startFree: string;
+  joinAlpha: string;
   menu: string;
   closeMenu: string;
   skipToContent: string;
@@ -51,8 +50,6 @@ export type Ui = {
   cookieSettings: string;
   figure: string;
   getStarted: string;
-  startPlan: string;
-  choosePlan: (name: string) => string;
   footerProduct: string;
   footerResources: string;
   footerFeatures: string;
@@ -70,13 +67,22 @@ export type Ui = {
   privacy: string;
   terms: string;
   consent: { title: string; body: string; accept: string; decline: string; policy: string; label: string };
+  alpha: {
+    emailLabel: string;
+    emailPlaceholder: string;
+    submit: string;
+    sending: string;
+    joined: string;
+    invalid: string;
+    tooMany: string;
+    failed: string;
+  };
   learnMore: string;
   homeLabel: string;
 };
 
 const en: Ui = {
-  signIn: 'Sign in',
-  startFree: 'Get started for free',
+  joinAlpha: 'Join the alpha',
   menu: 'Menu',
   closeMenu: 'Close menu',
   skipToContent: 'Skip to content',
@@ -121,8 +127,6 @@ const en: Ui = {
   cookieSettings: 'Cookie settings',
   figure: 'Fig.',
   getStarted: 'Get started',
-  startPlan: 'Start free',
-  choosePlan: (name) => `Choose ${name}`,
   footerProduct: 'Product',
   footerResources: 'Resources',
   footerFeatures: 'Features',
@@ -146,6 +150,16 @@ const en: Ui = {
     decline: 'Reject optional',
     policy: 'here',
     label: 'Cookies',
+  },
+  alpha: {
+    emailLabel: 'Email address',
+    emailPlaceholder: 'Enter your email',
+    submit: 'Join the alpha',
+    sending: 'Joining…',
+    joined: 'You’re on the list.',
+    invalid: 'Enter a valid email address.',
+    tooMany: 'Too many tries. Wait a minute, then try again.',
+    failed: 'Your email could not be saved. Try again in a moment.',
   },
   learnMore: 'Learn more',
   homeLabel: 'Apply home',

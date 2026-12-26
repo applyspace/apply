@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isNoAccountError } from '@/lib/desktop-signin';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
 
@@ -20,5 +21,7 @@ export async function GET(request: Request) {
     if (!error) return NextResponse.redirect(`${origin}${safeNext}`);
   }
 
-  return NextResponse.redirect(`${origin}/login?error=auth`);
+  // No account for this Google or LinkedIn profile, and new accounts are closed: the login page points to the alpha.
+  const reason = isNoAccountError(searchParams.get('error_code')) ? 'no-account' : 'auth';
+  return NextResponse.redirect(`${origin}/login?error=${reason}`);
 }

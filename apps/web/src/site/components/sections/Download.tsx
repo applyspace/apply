@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { body, eyebrow, h2, sectionTop, wrap } from './styles';
 import { Icon } from '@/site/components/demos/parts';
 import { buttonStyles } from '@/site/components/ui/buttonStyles';
@@ -7,7 +8,7 @@ import { ui } from '@/site/content/ui';
 import { cn } from '@/site/lib/cn';
 import { DESKTOP_DOWNLOAD_URL } from '@/site/lib/env';
 import type { Locale } from '@/site/lib/i18n';
-import { appHref } from '@/site/lib/links';
+import { startHref } from '@/site/lib/links';
 import { AppleLogo } from '@/site/components/ui/AppleLogo';
 
 const PROFILES = [
@@ -18,7 +19,7 @@ const PROFILES = [
 /**
  * The desktop app section, anchor `#download`: every "Download for macOS" button points here until
  * NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set. With the URL, the section offers the download; without it, the way in
- * is the web app.
+ * is the alpha form.
  */
 export function Download({ locale, section }: { locale: Locale; section: Extract<Section, { type: 'download' }> }) {
   const t = ui[locale];
@@ -50,9 +51,9 @@ export function Download({ locale, section }: { locale: Locale; section: Extract
                 {t.download}
               </a>
             ) : (
-              <a href={appHref('/login', 'download-section')} className={buttonStyles('primary', 'lg', 'w-full sm:w-auto')}>
-                {t.startFree}
-              </a>
+              <Link href={startHref(locale)} data-cta="download-section" className={buttonStyles('primary', 'lg', 'w-full sm:w-auto')}>
+                {t.joinAlpha}
+              </Link>
             )}
           </div>
         </div>

@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
       <Integrations />
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

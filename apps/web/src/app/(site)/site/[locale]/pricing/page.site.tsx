@@ -38,7 +38,7 @@ export default async function PricingPage({ params }: Props) {
         </PageHeader>
         <SectionRenderer locale={locale} sections={page.sections.filter((s) => s.type !== 'cta')} features={features} plans={plans} />
       </BillingScope>
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

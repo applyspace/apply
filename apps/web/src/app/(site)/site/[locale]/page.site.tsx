@@ -33,14 +33,14 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <JsonLd data={softwareApplicationLd(locale, features, plans)} />
-      <HomeHero />
+      <HomeHero locale={locale} />
       <Connect />
       <ApplyStory />
       <Track figureLabel={ui[locale].figure} />
       <Prepare />
       <Integrations />
       <Apps locale={locale} soon={ui[locale].soon} />
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

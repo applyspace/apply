@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CenteredAuth } from '@/components/auth/CenteredAuth';
+import { JoinAlphaNote } from '@/components/auth/JoinAlphaNote';
 import { GoogleIcon } from '@/components/icons/GoogleIcon';
 import { LinkedInIcon } from '@/components/icons/LinkedInIcon';
 import { useLocale } from '@/components/providers/Providers';
@@ -22,7 +23,7 @@ export function BrowserSignIn() {
   const { t } = useLocale();
   const challenge = useSearchParams().get('challenge');
   const [email, setEmail] = useState('');
-  const [emailState, setEmailState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [emailState, setEmailState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no-account'>('idle');
 
   if (!isValidChallenge(challenge) || !isSupabaseConfigured) {
     return (
@@ -49,7 +50,7 @@ export function BrowserSignIn() {
         challenge,
         redirectTo: desktopAuthBridge(window.location.origin),
       });
-      setEmailState(res.ok ? 'sent' : 'error');
+      setEmailState(res.ok ? 'sent' : res.noAccount ? 'no-account' : 'error');
     } catch {
       setEmailState('error');
     }
@@ -101,6 +102,7 @@ export function BrowserSignIn() {
           )}
         </form>
       )}
+      <JoinAlphaNote refused={emailState === 'no-account'} />
     </CenteredAuth>
   );
 }

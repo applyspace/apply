@@ -13,7 +13,7 @@ export const privacyPolicy: LegalDoc = {
   path: '/privacy',
   title: 'Privacy policy',
   description: 'What Apply collects, why, where it is kept and how to control it.',
-  updated: '8 December 2026',
+  updated: '26 December 2026',
   intro: 'Your job search is personal. This page says what we collect, why we need it and what you can do about it.',
   blocks: [
     {
@@ -23,6 +23,7 @@ export const privacyPolicy: LegalDoc = {
     {
       title: 'What we collect',
       list: [
+        'The alpha: the email address you leave to join it.',
         'Your account: your name and email address, and the Google or LinkedIn account you sign in with.',
         'What you add to Apply: your profile, resume, experiences and documents, your search criteria, the offers you save, your applications and your interview notes.',
         'Technical data: your IP address, browser and the pages requested, kept in our host’s logs for security.',
@@ -32,6 +33,7 @@ export const privacyPolicy: LegalDoc = {
     {
       title: 'Why we use it',
       list: [
+        'To write to you about the alpha (your consent, which you can withdraw with the unsubscribe link in every email).',
         'To run your account and show you your job search on every device (our contract with you).',
         'To keep the service secure and fix problems (our legitimate interest).',
         'To measure the website’s audience (your consent, which you can withdraw at any time).',
@@ -43,6 +45,7 @@ export const privacyPolicy: LegalDoc = {
       list: [
         'Supabase: database and sign-in, hosted in the European Union (Paris).',
         'Vercel: hosting of the website and the web app.',
+        'Loops, a US company: keeps the alpha list and sends its emails. It sees your IP address when you join.',
         'PostHog: audience measurement and visit recordings, hosted in the European Union, only after you accept.',
         'Brandfetch: the company logos on this website load from its servers, which see your IP address.',
         'Geoapify: suggests places when you type a city.',
@@ -55,6 +58,7 @@ export const privacyPolicy: LegalDoc = {
     {
       title: 'How long we keep it',
       paragraphs: [
+        'We keep the email you left for the alpha until you ask us to delete it.',
         'We keep your data while your account exists. When you delete your account, or ask us to, we delete your data, except what the law requires us to keep.',
       ],
     },
