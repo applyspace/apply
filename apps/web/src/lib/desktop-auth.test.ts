@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { DesktopAuthCallback, DesktopAuthReport } from './desktop.ts';
 import { createDesktopAuthController, type DesktopAuthStatus, type ExchangeResult } from './desktop-auth.ts';
+import { DESKTOP_AUTH_BRIDGE, desktopAuthBridge } from './desktop.ts';
 
 const CODE = '3f2a9c1e-7b4d-4e8a-9d52-0c6f1a8b7e34';
 
@@ -144,4 +145,15 @@ test('the macOS app is recognised by its user agent token', async () => {
   assert.equal(isDesktopUserAgent('Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 (KHTML, like Gecko) ApplyDesktop/0.1.0'), true);
   assert.equal(isDesktopUserAgent('Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 Safari/605.1.15'), false);
   assert.equal(isDesktopUserAgent(null), false);
+});
+
+test('sign-in comes back to the production domain it started on', () => {
+  assert.equal(desktopAuthBridge('https://get-apply.app'), 'https://get-apply.app/auth/desktop');
+  assert.equal(desktopAuthBridge('https://applyspace.app'), 'https://applyspace.app/auth/desktop');
+});
+
+test('any other origin uses the main domain', () => {
+  for (const origin of ['http://localhost:3000', 'https://apply-git-x.vercel.app', 'https://get-apply.app.evil.com']) {
+    assert.equal(desktopAuthBridge(origin), DESKTOP_AUTH_BRIDGE);
+  }
 });
