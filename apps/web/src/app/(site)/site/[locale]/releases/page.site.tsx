@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * from `content/changelog.ts`, or a quiet empty state while there are none.
  */
 export default async function ReleasesPage({ params }: Props) {
-  await params;
+  const { locale } = await params;
   return (
     <>
       <section className="px-(--gutter) pt-16 text-center sm:pt-24">
@@ -53,7 +53,7 @@ export default async function ReleasesPage({ params }: Props) {
           </ol>
         )}
       </section>
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

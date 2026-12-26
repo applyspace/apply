@@ -10,7 +10,7 @@ import { ui } from '@/site/content/ui';
 import { getResource, getResources } from '@/site/lib/content';
 import { locales, localePath, type Locale } from '@/site/lib/i18n';
 import { articleLd, breadcrumbLd } from '@/site/lib/jsonld';
-import { appHref, siteUrl } from '@/site/lib/links';
+import { siteUrl, startHref } from '@/site/lib/links';
 import { buildMetadata, ogImage } from '@/site/lib/seo';
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
@@ -82,7 +82,7 @@ export default async function GuidePage({ params }: Props) {
         <aside className="mt-16 rounded-4xl bg-[#f2f0ec] px-7 py-10 text-center">
           <h2 className="font-display text-2xl text-stone-950">Track your applications in Apply</h2>
           <p className="mx-auto mt-2 max-w-md text-stone-600">Free to start. Board, table, timeline and map on the same data.</p>
-          <a href={appHref('/login', `article-${r.slug}`)} className={buttonStyles('primary', 'lg', 'mt-6')}>{t.startFree}</a>
+          <Link href={startHref(locale)} data-cta={`article-${r.slug}`} className={buttonStyles('primary', 'lg', 'mt-6')}>{t.joinAlpha}</Link>
         </aside>
 
         {related.length > 0 && (

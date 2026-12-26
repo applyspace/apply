@@ -105,7 +105,7 @@ export function ProductAreaPage({ locale, area }: { locale: Locale; area: Produc
           <AreaCards locale={locale} except={area.slug} className="mt-10" />
         </div>
       </section>
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

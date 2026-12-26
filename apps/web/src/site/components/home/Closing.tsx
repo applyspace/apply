@@ -1,12 +1,12 @@
-import { AppleLogo } from '@/site/components/ui/AppleLogo';
 import { homeClosing } from '@/site/content/home';
-import { DownloadButton } from '@/site/components/ui/DownloadButton';
+import { JoinAlphaButton } from '@/site/components/ui/JoinAlphaButton';
+import type { Locale } from '@/site/lib/i18n';
 
 /**
- * The last word before the footer, with the same Download button as the hero. It brings its own
+ * The last word before the footer, with the same alpha button as the hero. It brings its own
  * large top space, so it never sits tight under a FAQ or a list, whatever comes before it.
  */
-export function Closing() {
+export function Closing({ locale }: { locale: Locale }) {
   return (
     <section aria-labelledby="closing-title" className="px-(--gutter) pt-(--section-home) pb-(--section-xl) text-center">
       <h2 id="closing-title" className="home-title font-wordmark">
@@ -18,10 +18,7 @@ export function Closing() {
       </h2>
       <p className="home-lead font-mono">{homeClosing.lead}</p>
       <div className="home-actions">
-        <DownloadButton cta="home-closing-download" className="home-download">
-          <AppleLogo />
-          Download for macOS
-        </DownloadButton>
+        <JoinAlphaButton locale={locale} cta="closing-start" />
       </div>
     </section>
   );

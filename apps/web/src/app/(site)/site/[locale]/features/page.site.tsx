@@ -15,7 +15,7 @@ export default async function FeaturesRoute({ params }: Props) {
   return (
     <>
       <FeaturesPage locale={locale} />
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

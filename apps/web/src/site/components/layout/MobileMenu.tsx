@@ -128,9 +128,9 @@ export function MobileMenu({
             </ul>
           </nav>
           <div className="mt-4 flex flex-col gap-2">
-            <a href={startHref} className="site-pill site-pill-block">
+            <Link href={startHref} className="site-pill site-pill-block" data-cta="menu-start">
               {labels.start}
-            </a>
+            </Link>
             <a href={signInHref} className="site-signin site-signin-block">
               {labels.signIn}
             </a>

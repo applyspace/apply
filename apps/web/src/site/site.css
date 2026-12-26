@@ -292,6 +292,9 @@
   background-color: #1f191e;
   box-shadow: 0 0 0 4px rgb(43 34 41 / 0.12);
 }
+.home-join {
+  padding: 0 22px;
+}
 .home-download svg {
   margin-top: -2px;
 }

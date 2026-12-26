@@ -8,6 +8,7 @@ import { DESKTOP_AUTH_BRIDGE, getDesktopBridge } from "@/lib/desktop";
 import { analytics } from '@/lib/analytics';
 import { OffersPreview } from "@/components/auth/OffersPreview";
 import { DesktopSignIn } from "@/components/auth/DesktopSignIn";
+import { JoinAlphaNote } from "@/components/auth/JoinAlphaNote";
 import { ApplyLogo } from "@/components/brand/ApplyLogo";
 import { Button } from "@/components/ui/button";
 import { AppleIcon } from "@/components/icons/AppleIcon";
@@ -46,13 +47,15 @@ export default function LoginPage() {
       .then((info) => setPackagedDesktop(info.packaged))
       .catch(() => setPackagedDesktop(false));
   }, []);
-  const [failed, setFailed] = useState(searchParams.get("error") !== null);
+  const [noAccount, setNoAccount] = useState(searchParams.get("error") === "no-account");
+  const [failed, setFailed] = useState(searchParams.get("error") !== null && !noAccount);
   // Desktop only: the browser was opened but nothing came back to the app in time.
   const [noReturn, setNoReturn] = useState(false);
 
   async function handleSignIn(provider: Provider) {
     setPending(provider);
     setFailed(false);
+    setNoAccount(false);
     setNoReturn(false);
     analytics.capture('sign_in_started', { provider });
     const desktop = getDesktopBridge();
@@ -185,6 +188,9 @@ export default function LoginPage() {
                 {t.auth.signInError}
               </p>
             )}
+
+            {/* The desktop build has no website: no link to the alpha there. */}
+            {!inDesktop && <JoinAlphaNote refused={noAccount} />}
 
             {noReturn && (
               <p role="alert" className="text-xs text-destructive">

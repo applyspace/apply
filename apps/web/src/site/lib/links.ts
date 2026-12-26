@@ -19,6 +19,14 @@ export function appHref(path = '/login', placement?: string): string {
 }
 
 /**
+ * Where every "start" button leads while accounts are by invitation: the alpha sign-up form (/alpha). To reopen
+ * sign-up, point it back to `appHref('/login', placement)` and restore the labels in content/ui.ts.
+ */
+export function startHref(locale: Locale): string {
+  return localePath(locale, '/alpha');
+}
+
+/**
  * Desktop download. Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, it opens the card of the homepage hero
  * (`/#download`).
  */

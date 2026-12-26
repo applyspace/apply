@@ -62,7 +62,7 @@ export default async function GuidesPage({ params }: Props) {
           </ul>
         )}
       </section>
-      <Closing />
+      <Closing locale={locale} />
     </>
   );
 }

@@ -9,7 +9,7 @@ import type { ProductArea, SiteSettings } from '@/site/content/types';
 import { ui } from '@/site/content/ui';
 import { getAreas } from '@/site/lib/content';
 import { localePath, type Locale } from '@/site/lib/i18n';
-import { appHref, internalHref } from '@/site/lib/links';
+import { appHref, internalHref, startHref } from '@/site/lib/links';
 
 /** The same menu as plain data for the phone accordion (a client component: no JSX, no icons). */
 function mobileMenu(menu: NavMenu, areas: ProductArea[], locale: Locale) {
@@ -58,7 +58,7 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
   const menus = navMenus[locale];
   const areas = await getAreas(locale);
   const signIn = appHref('/login', 'header-sign-in');
-  const start = appHref('/login', 'header-start');
+  const start = startHref(locale);
 
   const items = settings.nav.map((n) => ({
     key: n.href.replace(/[^a-z]/g, '') || 'home',
@@ -91,16 +91,16 @@ export async function Header({ locale, settings }: { locale: Locale; settings: S
           <a href={signIn} className="site-signin">
             {t.signIn}
           </a>
-          <a href={start} className="site-pill">
-            {t.startFree}
-          </a>
+          <Link href={start} className="site-pill" data-cta="header-start">
+            {t.joinAlpha}
+          </Link>
         </div>
 
         <MobileMenu
           nav={items.map(({ key, label, href, menu }) => ({ key, label, href, ...(menu && mobileMenu(menu, areas, locale)) }))}
           signInHref={signIn}
           startHref={start}
-          labels={{ menu: t.menu, close: t.closeMenu, signIn: t.signIn, start: t.startFree, nav: t.mainNav, soon: t.soon }}
+          labels={{ menu: t.menu, close: t.closeMenu, signIn: t.signIn, start: t.joinAlpha, nav: t.mainNav, soon: t.soon }}
         />
       </header>
     </>

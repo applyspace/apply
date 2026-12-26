@@ -47,6 +47,14 @@ export function authorizeUrl(supabaseUrl: string, provider: BrowserProvider, cha
   return `${supabaseUrl}/auth/v1/authorize?${params.toString()}`;
 }
 
+/**
+ * True when Supabase refused a sign-in because the person has no account and new ones are closed: `signup_disabled`
+ * comes back from Google and LinkedIn (in the return URL), `otp_disabled` from the email link.
+ */
+export function isNoAccountError(code: string | null | undefined): boolean {
+  return code === 'signup_disabled' || code === 'otp_disabled';
+}
+
 /** Sends the email link, bound to the app's challenge (same request supabase-js makes for signInWithOtp). */
 export async function requestEmailLink(opts: {
   fetch: typeof fetch;
@@ -55,7 +63,7 @@ export async function requestEmailLink(opts: {
   email: string;
   challenge: string;
   redirectTo: string;
-}): Promise<{ ok: boolean; status: number }> {
+}): Promise<{ ok: boolean; status: number; noAccount: boolean }> {
   const res = await opts.fetch(`${opts.supabaseUrl}/auth/v1/otp?redirect_to=${encodeURIComponent(opts.redirectTo)}`, {
     method: 'POST',
     headers: {
@@ -65,10 +73,13 @@ export async function requestEmailLink(opts: {
     },
     body: JSON.stringify({
       email: opts.email,
-      create_user: true,
+      // Accounts are by invitation: the link is for existing accounts only.
+      create_user: false,
       code_challenge: opts.challenge,
       code_challenge_method: 's256',
     }),
   });
-  return { ok: res.ok, status: res.status };
+  if (res.ok) return { ok: true, status: res.status, noAccount: false };
+  const body = (await res.json().catch(() => null)) as { error_code?: string } | null;
+  return { ok: false, status: res.status, noAccount: isNoAccountError(body?.error_code) };
 }

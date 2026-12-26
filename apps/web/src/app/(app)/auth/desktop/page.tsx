@@ -2,9 +2,11 @@
 
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { JoinAlphaNote } from "@/components/auth/JoinAlphaNote";
 import { ApplyLogo } from "@/components/brand/ApplyLogo";
 import { useLocale } from "@/components/providers/Providers";
 import { DESKTOP_AUTH_REDIRECT } from "@/lib/desktop";
+import { isNoAccountError } from "@/lib/desktop-signin";
 
 /** Supabase PKCE codes are short URL-safe strings; anything else is dropped. */
 const CODE_PATTERN = /^[A-Za-z0-9._~-]{8,512}$/;
@@ -17,15 +19,27 @@ const CODE_PATTERN = /^[A-Za-z0-9._~-]{8,512}$/;
  */
 function Bridge() {
   const { t } = useLocale();
-  const code = useSearchParams().get("code");
+  const params = useSearchParams();
+  const code = params.get("code");
+  // Refused in the browser (no account yet): there is nothing to hand to the app.
+  const refused = isNoAccountError(params.get("error_code"));
   const link =
     code && CODE_PATTERN.test(code)
       ? `${DESKTOP_AUTH_REDIRECT}?code=${encodeURIComponent(code)}`
       : DESKTOP_AUTH_REDIRECT;
 
   useEffect(() => {
-    window.location.assign(link);
-  }, [link]);
+    if (!refused) window.location.assign(link);
+  }, [link, refused]);
+
+  if (refused) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-6 text-center text-stone-950">
+        <ApplyLogo className="h-7 w-auto" />
+        <JoinAlphaNote refused />
+      </main>
+    );
+  }
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-6 text-center text-stone-950">
