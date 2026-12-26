@@ -34,7 +34,15 @@ The app opens a board only when the user asks. Nothing visits a board in the bac
 
 Limits: the detection relies on the wording and links of each board's pages, so check it on the real boards after a redesign. Popups open inside the app, but Google may refuse its sign-in there; email and password always work.
 
-Not yet: the connectors fetching offers with these sessions.
+### Search and keep offers
+
+"Search now" on the Offers pages lists the connected boards. Picking one calls `searchBoard(boardId, url)`: the web app builds the board's results URL from the search profile (`apps/web/src/lib/boardSearch.ts`) and the app opens it in a window with the user's session. The URL must be `https` on the board's own domain. The user browses; Apply reads no list of results and opens no page by itself.
+
+On a job page, `src-tauri/src/board_keep.js` adds a bar with **Keep in Apply**. Only a click on it hands over the offer on screen (title, company, place, contract, salary, description, address), read from the page's own job data (schema.org `JobPosting`) or else its visible text. When the title or the company can't be read, the bar shows two fields to complete.
+
+The offer waits in the app (`board_offers.rs`) until the page takes it (`onBoardOffer`, `takeBoardOffers`), checks it (`apps/web/src/lib/boardOffer.ts`) and saves it to the user's offers. The bar then says whether it was saved (`reportBoardOffer`). Keeping the same offer again refreshes it. An offer nobody takes within 16 s is dropped and the bar offers to try again.
+
+Limits: job page addresses and the visible-text fallback depend on each board, so check them on the real boards after a redesign. Welcome to the Jungle and Jobs that Make Sense get the search words only; other filters are set on the board.
 
 ## Develop
 

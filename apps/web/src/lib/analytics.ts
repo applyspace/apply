@@ -48,6 +48,10 @@ export interface AnalyticsEvents {
     experience_levels_count: number;
   };
   search_run_completed: { offers_found: number; offers_inserted: number; offers_updated: number };
+  /** A search opened on a job board from the Mac app. */
+  board_search_opened: { platform: string };
+  /** An offer kept from a job board page in the Mac app. */
+  board_offer_saved: { platform: string; is_new: boolean };
   offer_declined: undefined;
   offer_application_started: undefined;
   // Profile and documents

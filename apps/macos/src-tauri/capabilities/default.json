@@ -15,6 +15,9 @@
     "allow-connect-board",
     "allow-disconnect-board",
     "allow-get-board-statuses",
+    "allow-search-board",
+    "allow-take-board-offers",
+    "allow-report-board-offer",
     "allow-get-update",
     "allow-install-update"
   ]

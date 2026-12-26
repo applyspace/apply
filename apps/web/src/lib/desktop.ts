@@ -1,3 +1,5 @@
+import type { BoardOffer } from './boardOffer';
+
 /**
  * Bridge to the Electron shell (`window.apply`, exposed by apps/desktop preload).
  * Mirrors the subset of apps/desktop/src/shared/ipc.ts used by the web app;
@@ -41,6 +43,17 @@ export interface DesktopBridge {
   disconnectBoard?: (boardId: string) => Promise<void>;
   /** Mac app (Tauri) only: boards connected on this device, by board id. */
   getBoardStatuses?: () => Promise<Record<string, boolean>>;
+  /**
+   * Mac app (Tauri) only, absent in its first versions: opens a results page of the board in an app window,
+   * in the user's session. On a job page a bar lets the user keep the offer in Apply.
+   */
+  searchBoard?: (boardId: string, url: string) => Promise<void>;
+  /** Called when an offer was kept and waits in `takeBoardOffers`. Returns an unsubscribe function. */
+  onBoardOffer?: (listener: () => void) => () => void;
+  /** Offers kept since the last call; each is handed over once. */
+  takeBoardOffers?: () => Promise<BoardOffer[]>;
+  /** Tells the board's window whether the offer was saved. */
+  reportBoardOffer?: (boardId: string, id: number, saved: boolean) => Promise<void>;
   /** Mac app (Tauri) release builds only: a newer version already downloaded, or null. */
   getUpdate?: () => Promise<DesktopUpdate | null>;
   /** Called when a newer version finishes downloading. Returns an unsubscribe function. */

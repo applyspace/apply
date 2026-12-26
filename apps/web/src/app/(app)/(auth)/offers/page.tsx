@@ -177,7 +177,7 @@ export default async function OffersPage() {
 
             {/* Edit button */}
             <div className="flex shrink-0 items-start gap-3">
-              {searches[0] && <SearchNowButton searchId={searches[0].id} />}
+              {searches[0] && <SearchNowButton search={searches[0]} />}
               <EditSearchButton settings={settings} />
             </div>
           </div>

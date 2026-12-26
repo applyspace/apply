@@ -38,6 +38,8 @@ Naming: `snake_case`, `object_action` in past tense (`cv_uploaded`), `*_failed` 
 | `application_created` | `source` (`manual`/`offer`) | An application is created. **Call site pending**: APP-118 (`ApplicationForm` after `createApplication` succeeds) |
 | `search_created` | `has_location`, `contract_types_count`, `experience_levels_count` | New search profile created |
 | `search_run_completed` | `offers_found`, `offers_inserted`, `offers_updated` | "Search now" finished |
+| `board_search_opened` | `platform` | A search opened on a job board from the Mac app |
+| `board_offer_saved` | `platform`, `is_new` | An offer kept from a job board page in the Mac app was saved |
 | `offer_declined` / `offer_application_started` | none | Offer actions in the offers table |
 | `cv_uploaded` | `file_format`, `size_bucket` | Resume uploaded in Profile |
 | `primary_cv_selected`, `fit_message_saved` | none | Documents panel |

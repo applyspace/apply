@@ -8,16 +8,20 @@
 //! - Pages outside the app's origin open in the system browser, never in the window.
 //! - Job boards connect in their own window (boards.rs): the user signs in on the board's page and the
 //!   session stays on this Mac.
+//! - Searches open on the job board, in their own window with that session (board_offers.rs): a click
+//!   keeps the offer on screen, which the hosted app saves to the user's list.
 //! - Release builds update themselves from GitHub Releases (updater.rs): the page offers
 //!   "Relaunch to update" once a newer version is downloaded.
 
 mod auth;
+mod board_offers;
 mod boards;
 mod site_data;
 mod updater;
 mod url_scheme;
 
 use auth::{AuthCallback, AuthInbox, AuthReport};
+use board_offers::{BoardOffer, OfferInbox};
 use boards::{BoardStore, SignInWatch};
 use serde::Serialize;
 use std::collections::BTreeMap;
@@ -37,6 +41,9 @@ const PROD_URL: &str = "https://applyspace.app";
 const DEV_URL: &str = "http://localhost:3000";
 /// Event the page listens to (bridge.js). The page then takes the callback itself.
 const WAKE_JS: &str = "window.dispatchEvent(new Event('apply:auth-callback'))";
+
+/// Same, when an offer kept on a job board is waiting.
+const OFFER_WAKE_JS: &str = "window.dispatchEvent(new Event('apply:board-offer'))";
 
 /// Base URL of the hosted app: `APPLY_APP_URL` at build time, else localhost in dev and applyspace.app in release.
 fn app_base_url() -> Url {
@@ -185,12 +192,130 @@ async fn connect_board<R: Runtime>(app: AppHandle<R>, board_id: String) -> Resul
     Ok(store.statuses().get(board.id).copied().unwrap_or(false))
 }
 
+fn search_window_label(board: &boards::Board) -> String {
+    format!("search-{}", board.id)
+}
+
+/// Opens the board's search page (built by the hosted app from the user's search) in its own window, with
+/// the session kept on this Mac. A job page shows a bar that keeps the offer in Apply (board_keep.js).
+#[tauri::command]
+async fn search_board<R: Runtime>(
+    app: AppHandle<R>,
+    board_id: String,
+    url: String,
+) -> Result<(), String> {
+    let board = boards::find(&board_id).ok_or_else(|| "Unknown job board.".to_string())?;
+    let start = board_offers::search_url(board, &url)
+        .ok_or_else(|| "This page is not on the job board.".to_string())?;
+    let failed = |_| "Could not open the job board.".to_string();
+    let label = search_window_label(board);
+    if let Some(window) = app.get_webview_window(&label) {
+        window.navigate(start).map_err(failed)?;
+        let _ = window.unminimize();
+        let _ = window.set_focus();
+        return Ok(());
+    }
+
+    let links = app.clone();
+    let links_label = label.clone();
+    let window = WebviewWindowBuilder::new(&app, &label, WebviewUrl::External(start))
+        .title(board.label)
+        .inner_size(1200.0, 820.0)
+        .center()
+        .user_agent(SAFARI_UA)
+        // Offers often open in a new tab: they stay in this window, where the bar is. Links to other
+        // sites (an employer's own form) open in the browser.
+        .on_new_window(move |url, _| {
+            if url.scheme() == "about" {
+                return NewWindowResponse::Allow;
+            }
+            if board_offers::is_board_page(board, &url) {
+                let (app, label) = (links.clone(), links_label.clone());
+                std::thread::spawn(move || {
+                    if let Some(window) = app.get_webview_window(&label) {
+                        let _ = window.navigate(url);
+                    }
+                });
+            } else if auth::is_openable_external(url.as_str()) {
+                let _ = links.opener().open_url(url.as_str(), None::<&str>);
+            }
+            NewWindowResponse::Deny
+        })
+        .build()
+        .map_err(failed)?;
+
+    let (tx, rx) = std::sync::mpsc::channel::<()>();
+    window.on_window_event(move |event| {
+        if let WindowEvent::Destroyed = event {
+            let _ = tx.send(());
+        }
+    });
+    let script = board_offers::keep_js(board);
+    std::thread::spawn(move || {
+        while let Err(RecvTimeoutError::Timeout) = rx.recv_timeout(BOARD_POLL) {
+            if !window.url().is_ok_and(|url| board_offers::is_board_page(board, &url)) {
+                continue;
+            }
+            let app = app.clone();
+            let _ = window.eval_with_callback(script.as_str(), move |report| {
+                if let Some(offer) = board_offers::parse(board, &report) {
+                    deliver_offer(&app, board, offer);
+                }
+            });
+        }
+    });
+    Ok(())
+}
+
+/// Hands an offer to the hosted app. The wake-up is repeated while the offer waits, because a page that is
+/// reloading can miss one; an offer nobody took (signed out, offline) is dropped and the bar says so.
+fn deliver_offer<R: Runtime>(app: &AppHandle<R>, board: &'static boards::Board, offer: BoardOffer) {
+    let id = offer.id;
+    app.state::<OfferInbox>().put(offer);
+    let app = app.clone();
+    std::thread::spawn(move || {
+        for _ in 0..8 {
+            if !app.state::<OfferInbox>().is_waiting(id) {
+                return;
+            }
+            if let Some(window) = app.get_webview_window(MAIN) {
+                let _ = window.eval(OFFER_WAKE_JS);
+            }
+            std::thread::sleep(Duration::from_secs(2));
+        }
+        if app.state::<OfferInbox>().drop_offer(id) {
+            tell_board(&app, board, id, false);
+        }
+    });
+}
+
+fn tell_board<R: Runtime>(app: &AppHandle<R>, board: &boards::Board, id: u64, saved: bool) {
+    if let Some(window) = app.get_webview_window(&search_window_label(board)) {
+        let _ = window.eval(board_offers::done_js(id, saved));
+    }
+}
+
+#[tauri::command]
+fn take_board_offers(inbox: State<'_, OfferInbox>) -> Vec<BoardOffer> {
+    inbox.take()
+}
+
+/// The hosted app saved an offer it took, or could not.
+#[tauri::command]
+fn report_board_offer<R: Runtime>(app: AppHandle<R>, board_id: String, id: u64, saved: bool) {
+    if let Some(board) = boards::find(&board_id) {
+        tell_board(&app, board, id, saved);
+    }
+}
+
 /// Signs the user out of the board on this Mac: erases the board's cookies and storage, unread.
 #[tauri::command]
 async fn disconnect_board<R: Runtime>(app: AppHandle<R>, board_id: String) -> Result<(), String> {
     let board = boards::find(&board_id).ok_or_else(|| "Unknown job board.".to_string())?;
-    if let Some(window) = app.get_webview_window(&board_window_label(board)) {
-        let _ = window.destroy();
+    for label in [board_window_label(board), search_window_label(board)] {
+        if let Some(window) = app.get_webview_window(&label) {
+            let _ = window.destroy();
+        }
     }
     let failed = || "Could not erase the session.".to_string();
     let (tx, rx) = std::sync::mpsc::channel::<bool>();
@@ -312,6 +437,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_deep_link::init())
         .manage(AuthInbox::default())
+        .manage(OfferInbox::default())
         .invoke_handler(tauri::generate_handler![
             get_info,
             open_external,
@@ -321,6 +447,9 @@ pub fn run() {
             connect_board,
             disconnect_board,
             get_board_statuses,
+            search_board,
+            take_board_offers,
+            report_board_offer,
             get_update,
             install_update
         ])

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-take-board-offers"
+description = "Enables the take_board_offers command without any pre-configured scope."
+commands.allow = ["take_board_offers"]
+
+[[permission]]
+identifier = "deny-take-board-offers"
+description = "Denies the take_board_offers command without any pre-configured scope."
+commands.deny = ["take_board_offers"]

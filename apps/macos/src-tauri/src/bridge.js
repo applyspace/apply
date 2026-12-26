@@ -53,6 +53,26 @@
     getBoardStatuses: function () {
       return invoke('get_board_statuses');
     },
+    // Opens the board's search page in an app window, where the user keeps the offers they like.
+    searchBoard: function (boardId, url) {
+      return invoke('search_board', { boardId: String(boardId), url: String(url) });
+    },
+    // The shell only wakes the page up; the page then calls takeBoardOffers.
+    onBoardOffer: function (listener) {
+      var handler = function () {
+        listener();
+      };
+      window.addEventListener('apply:board-offer', handler);
+      return function () {
+        window.removeEventListener('apply:board-offer', handler);
+      };
+    },
+    takeBoardOffers: function () {
+      return invoke('take_board_offers');
+    },
+    reportBoardOffer: function (boardId, id, saved) {
+      return invoke('report_board_offer', { boardId: String(boardId), id: Number(id), saved: Boolean(saved) });
+    },
     // A newer version downloaded in the background, or null.
     getUpdate: function () {
       return invoke('get_update');

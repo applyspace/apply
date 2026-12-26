@@ -1,10 +1,13 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useSyncExternalStore, useTransition } from 'react';
 import { analytics } from '@/lib/analytics';
 import { useRouter } from 'next/navigation';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Alert02Icon, Loading03Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import type { Search } from '@apply/core/records';
+import { BoardSearchMenu } from '@/components/jobs/BoardSearchMenu';
+import { getDesktopBridge } from '@/lib/desktop';
 import { runSearch } from '@/app/(app)/(auth)/offers/actions';
 
 type Status =
@@ -13,8 +16,17 @@ type Status =
 
 const plural = (n: number) => (n === 1 ? 'offer' : 'offers');
 
-/** "Search now": runs the search through its connector and reports the outcome. */
-export function SearchNowButton({ searchId }: { searchId: string }) {
+const noop = () => () => {};
+const canSearchBoards = () => Boolean(getDesktopBridge()?.searchBoard);
+
+/** "Search now": in Apply for Mac it opens the user's job boards, elsewhere it runs the search's connector. */
+export function SearchNowButton({ search }: { search: Search }) {
+  const onBoards = useSyncExternalStore(noop, canSearchBoards, () => false);
+  return onBoards ? <BoardSearchMenu search={search} /> : <ConnectorSearchButton searchId={search.id} />;
+}
+
+/** Runs the search through its connector and reports the outcome. */
+function ConnectorSearchButton({ searchId }: { searchId: string }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [pending, startTransition] = useTransition();
   const router = useRouter();

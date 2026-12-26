@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MobileSidebar, Sidebar } from './Sidebar';
 import { SearchPalette } from './SearchPalette';
+import { BoardOfferInbox } from '@/components/connections/BoardOfferInbox';
 import { WhatsNew } from '@/components/changelog/WhatsNew';
 import { SettingsModal } from '@/components/settings/SettingsModal';
 import { SettingsModalProvider } from '@/components/settings/SettingsModalProvider';
@@ -123,6 +124,7 @@ export function AppShell({
         applications={applications}
         interviews={interviews}
       />
+      <BoardOfferInbox />
       <WhatsNew open={inboxOpen} onOpenChange={setInboxOpen} />
     </SettingsModalProvider>
   );
