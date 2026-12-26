@@ -7,7 +7,7 @@ export type LegalBlock = { title: string; paragraphs?: string[]; list?: string[]
 export type LegalDoc = { path: '/privacy' | '/terms'; title: string; description: string; updated: string; intro: string; blocks: LegalBlock[] };
 
 const ENTITY = '{{legal name, legal form, registered address and registration number of the company}}';
-const CONTACT = 'support@applyspace.app';
+const CONTACT = 'support@get-apply.app';
 
 export const privacyPolicy: LegalDoc = {
   path: '/privacy',
@@ -18,7 +18,7 @@ export const privacyPolicy: LegalDoc = {
   blocks: [
     {
       title: 'Who we are',
-      paragraphs: [`Apply (applyspace.app) is run by ${ENTITY}. For any question about your data, write to ${CONTACT}.`],
+      paragraphs: [`Apply (get-apply.app) is run by ${ENTITY}. For any question about your data, write to ${CONTACT}.`],
     },
     {
       title: 'What we collect',

@@ -7,7 +7,7 @@ import { GoogleIcon } from '@/components/icons/GoogleIcon';
 import { LinkedInIcon } from '@/components/icons/LinkedInIcon';
 import { useLocale } from '@/components/providers/Providers';
 import { Button } from '@/components/ui/button';
-import { DESKTOP_AUTH_BRIDGE } from '@/lib/desktop';
+import { desktopAuthBridge } from '@/lib/desktop';
 import { authorizeUrl, isValidChallenge, requestEmailLink, type BrowserProvider } from '@/lib/desktop-signin';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, isSupabaseConfigured } from '@/lib/supabase/env';
 
@@ -33,7 +33,7 @@ export function BrowserSignIn() {
   }
 
   const go = (provider: BrowserProvider) => {
-    window.location.assign(authorizeUrl(SUPABASE_URL, provider, challenge, DESKTOP_AUTH_BRIDGE));
+    window.location.assign(authorizeUrl(SUPABASE_URL, provider, challenge, desktopAuthBridge(window.location.origin)));
   };
 
   async function sendEmail(e: React.FormEvent) {
@@ -47,7 +47,7 @@ export function BrowserSignIn() {
         publishableKey: SUPABASE_PUBLISHABLE_KEY,
         email: email.trim(),
         challenge,
-        redirectTo: DESKTOP_AUTH_BRIDGE,
+        redirectTo: desktopAuthBridge(window.location.origin),
       });
       setEmailState(res.ok ? 'sent' : 'error');
     } catch {

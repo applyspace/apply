@@ -79,7 +79,7 @@ test('sign in, sign out, sign in again: the second code exchange reaches /token 
   const start = async (provider: 'linkedin_oidc' | 'google') => {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider,
-      options: { redirectTo: 'https://applyspace.app/auth/desktop', skipBrowserRedirect: true },
+      options: { redirectTo: 'https://get-apply.app/auth/desktop', skipBrowserRedirect: true },
     });
     assert.equal(error, null);
     issuedChallenge = decodeURIComponent(new URL(data.url!).searchParams.get('code_challenge')!);

@@ -11,7 +11,7 @@ const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
 
 function init() {
-  // The public demo (demo.applyspace.app) never loads PostHog: nothing to opt out of, nothing sent.
+  // The public demo (demo.get-apply.app) never loads PostHog: nothing to opt out of, nothing sent.
   if (window.location.hostname.toLowerCase().startsWith('demo.')) return;
   if (!projectToken || !host) {
     if (process.env.NODE_ENV === 'development') {

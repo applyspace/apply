@@ -13,7 +13,7 @@ export function GET(request: Request) {
           Apply
         </div>
         <div style={{ fontSize: 68, lineHeight: 1.1, color: '#0c0a09', fontWeight: 700, letterSpacing: -2 }}>{title}</div>
-        <div style={{ fontSize: 28, color: '#57534e' }}>applyspace.app</div>
+        <div style={{ fontSize: 28, color: '#57534e' }}>get-apply.app</div>
       </div>
     ),
     { width: 1200, height: 630, headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=31536000, immutable' } },

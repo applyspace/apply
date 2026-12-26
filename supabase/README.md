@@ -6,7 +6,7 @@ SQL migrations for the Supabase projects. They are the source of truth for the s
 
 | Environment | Supabase project | Used by |
 |---|---|---|
-| Production | `applyspace-production` (org `applyspace`, eu-west-3, free plan) | applyspace.app, desktop .dmg |
+| Production | `applyspace-production` (org `applyspace`, eu-west-3, free plan) | get-apply.app, desktop .dmg |
 | Staging | not created yet (free plan allows 2 projects per account) | previews, once it exists |
 
 Project references, URLs and publishable keys are not secrets but are not listed here: they live in Vercel and GitHub Actions variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, see `apps/web/.env.example`). Never commit a key, a database password or a service-role key.

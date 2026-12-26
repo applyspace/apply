@@ -21,7 +21,7 @@ const SITE_ENABLED = process.env.APPLY_SITE_ENABLED !== '0';
  * signed-out visitors see the public website on `/` and the marketing pages
  * (see `lib/site-routing.ts`), every other page except `/login`, `/auth/*` and
  * `/api/*` needs a session (signed-out visitors land on the sign-in page), and
- * signed-in users land on the Home page (`/`) and never see the website. The public demo (`demo.applyspace.app`, see `lib/demo-host.ts`)
+ * signed-in users land on the Home page (`/`) and never see the website. The public demo (`demo.get-apply.app`, see `lib/demo-host.ts`)
  * is the one exception: it serves fixtures, never reads a session and is never
  * gated. Previews and the main domain are the real app.
  */

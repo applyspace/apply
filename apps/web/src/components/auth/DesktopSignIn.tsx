@@ -7,7 +7,7 @@ import { CenteredAuth } from '@/components/auth/CenteredAuth';
 import { useLocale } from '@/components/providers/Providers';
 import { Button } from '@/components/ui/button';
 import { analytics } from '@/lib/analytics';
-import { DESKTOP_AUTH_BRIDGE, type DesktopBridge } from '@/lib/desktop';
+import { desktopAuthBridge, type DesktopBridge } from '@/lib/desktop';
 import { browserSignInUrl, challengeFromAuthorizeUrl } from '@/lib/desktop-signin';
 import { createClient } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
@@ -31,7 +31,7 @@ export function DesktopSignIn({ desktop }: { desktop: DesktopBridge }) {
     // The provider here only serves to mint the flow: the browser page picks the real one.
     const { data, error } = await createClient().auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: DESKTOP_AUTH_BRIDGE, skipBrowserRedirect: true },
+      options: { redirectTo: desktopAuthBridge(window.location.origin), skipBrowserRedirect: true },
     });
     const challenge = !error && data?.url ? challengeFromAuthorizeUrl(data.url) : null;
     if (!challenge) {
