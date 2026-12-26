@@ -133,7 +133,7 @@ async fn connect_board<R: Runtime>(app: AppHandle<R>, board_id: String) -> Resul
 
     let window = WebviewWindowBuilder::new(&app, &label, WebviewUrl::External(start))
         .title(format!("Connect {}", board.label))
-        .inner_size(1040.0, 780.0)
+        .inner_size(1200.0, 820.0)
         .center()
         .user_agent(SAFARI_UA)
         // Boards open some sign-in options (Apple, Google...) in a popup.
@@ -161,6 +161,9 @@ async fn connect_board<R: Runtime>(app: AppHandle<R>, board_id: String) -> Resul
             if lock(&seen).is_signed_in() {
                 let _ = window.destroy();
                 continue;
+            }
+            if lock(&seen).should_ask() {
+                let _ = window.eval(boards::CONFIRM_JS);
             }
             let seen = seen.clone();
             let _ = window.eval_with_callback(boards::PAGE_JS, move |report| {

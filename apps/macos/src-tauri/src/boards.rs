@@ -3,6 +3,7 @@
 //! web data on this Mac and is never read, copied or sent anywhere (ADR-004, ADR-006).
 //! While the window is open, `board_page.js` says whether the page still offers to sign in. Once a page
 //! of the board no longer does, twice in a row, the board counts as connected and the window closes.
+//! When the page is not clear, `board_confirm.js` lets the user say they are signed in.
 //! The app opens a board only when the user asks: nothing visits it in the background. Ids match `JOB_BOARDS` in apps/web/src/components/connections/boards.ts.
 
 use serde::{Deserialize, Serialize};
@@ -16,7 +17,6 @@ use crate::site_data::belongs_to;
 pub struct Board {
     pub id: &'static str,
     pub label: &'static str,
-    /// Same pages as packages/scraper/src/platforms/*/auth.ts.
     pub sign_in_url: &'static str,
     /// The board's domain: the host or one of its subdomains.
     pub domain: &'static str,
@@ -24,7 +24,7 @@ pub struct Board {
 
 pub const BOARDS: &[Board] = &[
     Board { id: "linkedin", label: "LinkedIn", sign_in_url: "https://www.linkedin.com/login", domain: "linkedin.com" },
-    Board { id: "wttj", label: "Welcome to the Jungle", sign_in_url: "https://www.welcometothejungle.com/fr/signin", domain: "welcometothejungle.com" },
+    Board { id: "wttj", label: "Welcome to the Jungle", sign_in_url: "https://www.welcometothejungle.com/fr/authenticate/signin?redirect=%2F", domain: "welcometothejungle.com" },
     Board { id: "hellowork", label: "HelloWork", sign_in_url: "https://www.hellowork.com/fr-fr/compte/connexion.html", domain: "hellowork.com" },
     Board { id: "jobsthatmakesense", label: "Jobs that Make Sense", sign_in_url: "https://jobs.makesense.org/login", domain: "makesense.org" },
 ];
@@ -51,20 +51,28 @@ fn past_sign_in(board: &Board, url: &Url) -> bool {
 
 /// Script evaluated in the board window; its value is a `PageReport`.
 pub const PAGE_JS: &str = include_str!("board_page.js");
+/// Script that asks the user whether they are signed in; the answer comes back in `PageReport`.
+pub const CONFIRM_JS: &str = include_str!("board_confirm.js");
 
 #[derive(Deserialize)]
 struct PageReport {
     url: String,
     state: String,
+    #[serde(default)]
+    confirmed: bool,
 }
 
 /// Same answer needed this many times in a row, so a page caught between two states does not count.
 const SETTLED: u8 = 2;
+/// Answers in a row past the sign-in page without a clear "signed in" before the user is asked.
+const UNSURE: u8 = 3;
 
 /// What the board window showed so far.
 #[derive(Default)]
 pub struct SignInWatch {
     signed_in_streak: u8,
+    unsure_streak: u8,
+    confirmed: bool,
     /// Last clear answer; `None` while no page gave one.
     last: Option<bool>,
 }
@@ -72,26 +80,39 @@ pub struct SignInWatch {
 impl SignInWatch {
     /// Takes the JSON value of `PAGE_JS`.
     pub fn observe(&mut self, board: &Board, report: &str) {
+        let mut past = false;
+        let mut confirmed = false;
         let answer = serde_json::from_str::<PageReport>(report).ok().and_then(|page| {
             let url = Url::parse(&page.url).ok()?;
             if !belongs_to(url.host_str()?, board.domain) {
                 return None; // Google, Apple... during the sign-in.
             }
+            past = past_sign_in(board, &url);
+            confirmed = past && page.confirmed;
             match page.state.as_str() {
-                _ if !past_sign_in(board, &url) => Some(false),
+                _ if !past => Some(false),
                 "signed-in" => Some(true),
                 "signed-out" => Some(false),
                 _ => None,
             }
         });
+        self.confirmed |= confirmed;
+        self.unsure_streak = if past && answer != Some(true) { (self.unsure_streak + 1).min(UNSURE) } else { 0 };
         self.signed_in_streak = if answer == Some(true) { (self.signed_in_streak + 1).min(SETTLED) } else { 0 };
-        if answer == Some(false) || self.is_signed_in() {
+        if self.is_signed_in() {
+            self.last = Some(true);
+        } else if answer == Some(false) {
             self.last = answer;
         }
     }
 
     pub fn is_signed_in(&self) -> bool {
-        self.signed_in_streak >= SETTLED
+        self.confirmed || self.signed_in_streak >= SETTLED
+    }
+
+    /// The user left the sign-in page and the board gives no clear answer: ask them.
+    pub fn should_ask(&self) -> bool {
+        self.unsure_streak >= UNSURE && !self.is_signed_in()
     }
 
     /// The board's state when its window closes; `None` keeps the one we had.
@@ -222,6 +243,23 @@ mod tests {
         // A security page never counts, whatever it shows.
         let check = ("https://www.linkedin.com/checkpoint/challenge/x", "signed-in");
         assert_eq!(watch(&[LOGIN, check, check]).outcome(), Some(false));
+    }
+
+    #[test]
+    fn an_unclear_board_page_asks_the_user() {
+        let home = ("https://www.linkedin.com/", "signed-out");
+        assert!(!watch(&[LOGIN, LOGIN, LOGIN, LOGIN]).should_ask());
+        assert!(!watch(&[LOGIN, home, home]).should_ask());
+        let mut asked = watch(&[LOGIN, home, home, home]);
+        assert!(asked.should_ask());
+        let board = find("linkedin").unwrap();
+        // Another site, or the sign-in page itself, can't answer for the user.
+        asked.observe(board, r#"{"url":"https://evil.example/","state":"unknown","confirmed":true}"#);
+        asked.observe(board, r#"{"url":"https://www.linkedin.com/login","state":"signed-out","confirmed":true}"#);
+        assert!(!asked.is_signed_in());
+        asked.observe(board, r#"{"url":"https://www.linkedin.com/","state":"signed-out","confirmed":true}"#);
+        assert!(asked.is_signed_in() && !asked.should_ask());
+        assert_eq!(asked.outcome(), Some(true));
     }
 
     #[test]
