@@ -22,7 +22,7 @@ function WindowDots() {
   );
 }
 
-/** Desktop app: the Job offers page of the Mac app, with the searches running and the newest offers on top. */
+/** Desktop app: the Offers page of the Mac app, with the searches running and the newest offers on top. */
 function DesktopArt() {
   return (
     <div className={cn('absolute top-[3.2em] left-[3em] flex h-[22em] w-[30em] flex-col overflow-hidden rounded-[1em] bg-white', SHADOW)}>
@@ -35,8 +35,9 @@ function DesktopArt() {
               photo 1633332755192-727a05c4013d, Unsplash License). */}
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny local photo of the demo user */}
           <img src="/demo-avatar.jpg" alt="" className="mb-[0.5em] size-[1.7em] rounded-full ring-1 ring-stone-900/10" />
-          {(['home', 'offers', 'board', 'interview'] as const).map((n) => (
-            <span key={n} className={cn('flex size-[2.1em] items-center justify-center rounded-[0.55em]', n === 'offers' ? 'bg-white text-stone-950 ring-1 ring-stone-200' : 'text-stone-500')}>
+          {/* Same pages and icons as the app's sidebar, the active one on a flat grey. */}
+          {(['home', 'offers', 'applications', 'chat', 'profile'] as const).map((n) => (
+            <span key={n} className={cn('flex size-[2.1em] items-center justify-center rounded-[0.55em]', n === 'offers' ? 'bg-stone-200 text-stone-950' : 'text-stone-500')}>
               <Icon name={n} className="size-[1.2em]" />
             </span>
           ))}
@@ -44,7 +45,7 @@ function DesktopArt() {
         <div className="min-w-0 flex-1">
           <div className="flex h-[3.3em] items-center justify-between gap-[0.8em] border-b border-stone-100 px-[1.2em]">
             <p className="text-[1.15em] font-semibold tracking-tight text-stone-950">
-              Job offers <span className="text-stone-400 tabular-nums">24</span>
+              Offers <span className="text-stone-400 tabular-nums">24</span>
             </p>
             <span className="inline-flex items-center gap-[0.45em] rounded-full bg-emerald-50 px-[0.7em] py-[0.25em] text-[0.82em] text-emerald-800">
               <span className="size-[0.5em] rounded-full bg-emerald-500" />

@@ -61,7 +61,7 @@ export function Connect({ bare = false }: { bare?: boolean }) {
           <Card size="sm" className="gap-0 rounded-2xl py-0 text-left data-[size=sm]:gap-0 data-[size=sm]:py-0 shadow-[0_16px_40px_rgb(44_13_41/0.08)] ring-foreground/[0.06]">
             {/* Simple and visual: a title and the count of new offers, no filters. */}
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
-              <p className="text-sm font-semibold tracking-tight text-foreground">Job offers</p>
+              <p className="text-sm font-semibold tracking-tight text-foreground">Offers</p>
               <Badge variant="secondary" className="h-6 px-2.5 text-[11.5px] font-medium">
                 {RESULTS.filter((r) => r.fresh).length} new today
               </Badge>
