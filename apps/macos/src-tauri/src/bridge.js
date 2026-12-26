@@ -42,12 +42,36 @@
     reportAuth: function (report) {
       invoke('report_auth', { report: report }).catch(function () {});
     },
-    // Opens the board's sign-in in an app window; resolves when it closes (true when signed in).
+    // Opens the board's sign-in in an app window; resolves when it closes (true when connected).
     connectBoard: function (boardId) {
       return invoke('connect_board', { boardId: String(boardId) });
     },
+    // Erases the board's session on this Mac.
+    disconnectBoard: function (boardId) {
+      return invoke('disconnect_board', { boardId: String(boardId) });
+    },
     getBoardStatuses: function () {
       return invoke('get_board_statuses');
+    },
+    // Opens the board's search page in an app window, where the user keeps the offers they like.
+    searchBoard: function (boardId, url) {
+      return invoke('search_board', { boardId: String(boardId), url: String(url) });
+    },
+    // The shell only wakes the page up; the page then calls takeBoardOffers.
+    onBoardOffer: function (listener) {
+      var handler = function () {
+        listener();
+      };
+      window.addEventListener('apply:board-offer', handler);
+      return function () {
+        window.removeEventListener('apply:board-offer', handler);
+      };
+    },
+    takeBoardOffers: function () {
+      return invoke('take_board_offers');
+    },
+    reportBoardOffer: function (boardId, id, saved) {
+      return invoke('report_board_offer', { boardId: String(boardId), id: Number(id), saved: Boolean(saved) });
     },
     // A newer version downloaded in the background, or null.
     getUpdate: function () {

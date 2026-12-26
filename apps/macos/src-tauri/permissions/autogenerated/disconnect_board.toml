@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-disconnect-board"
+description = "Enables the disconnect_board command without any pre-configured scope."
+commands.allow = ["disconnect_board"]
+
+[[permission]]
+identifier = "deny-disconnect-board"
+description = "Denies the disconnect_board command without any pre-configured scope."
+commands.deny = ["disconnect_board"]

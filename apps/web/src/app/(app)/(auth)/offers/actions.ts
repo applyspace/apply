@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { EXPERIENCE_LEVEL_VALUES, type Search } from '@apply/core/records';
 import * as candidate from '@/lib/candidate-profile';
+import { toConnectorOffer, type BoardOffer } from '@/lib/boardOffer';
 import { getConnector } from '@/lib/connectors';
 import { getSupabaseScope } from '@/lib/supabase/scope';
 import { selectById } from '@/lib/supabase/rows';
@@ -69,6 +70,24 @@ export async function runSearch(searchId: string): Promise<RunSearchResult> {
       message: 'The search failed. Please try again.',
 
     };
+  }
+}
+
+/**
+ * Saves an offer the user kept on a job board from Apply for Mac. Keeping it again refreshes the saved one.
+ * Never throws to the client.
+ */
+export async function saveBoardOffer(input: BoardOffer): Promise<{ ok: true; isNew: boolean } | { ok: false }> {
+  const scope = await getSupabaseScope();
+  const kept = toConnectorOffer(input);
+  if (!scope || !kept) return { ok: false };
+  try {
+    const saved = await saveOffers(scope, kept.platform, [kept.offer]);
+    revalidatePath('/offers', 'layout');
+    return { ok: true, isNew: saved.inserted > 0 };
+  } catch (error) {
+    console.error('[offers] saveBoardOffer failed:', error);
+    return { ok: false };
   }
 }
 

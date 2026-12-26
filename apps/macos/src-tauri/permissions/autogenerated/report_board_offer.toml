@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-report-board-offer"
+description = "Enables the report_board_offer command without any pre-configured scope."
+commands.allow = ["report_board_offer"]
+
+[[permission]]
+identifier = "deny-report-board-offer"
+description = "Denies the report_board_offer command without any pre-configured scope."
+commands.deny = ["report_board_offer"]

@@ -163,7 +163,7 @@ export default async function SearchPage({
             </div>
 
             <div className="flex shrink-0 items-start gap-3">
-              <SearchNowButton searchId={search.id} />
+              <SearchNowButton search={search} />
               <EditSearchButton settings={settings} />
             </div>
           </div>
