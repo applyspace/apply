@@ -27,14 +27,12 @@ const chevron = (
  */
 export function MobileMenu({
   nav,
-  signInHref,
   startHref,
   labels,
 }: {
   nav: MobileNavItem[];
-  signInHref: string;
   startHref: string;
-  labels: { menu: string; close: string; signIn: string; start: string; nav: string; soon: string };
+  labels: { menu: string; close: string; start: string; nav: string; soon: string };
 }) {
   // The menu is open for the path it was opened on, so navigating closes it without an effect.
   const pathname = usePathname();
@@ -128,12 +126,9 @@ export function MobileMenu({
             </ul>
           </nav>
           <div className="mt-4 flex flex-col gap-2">
-            <a href={startHref} className="site-pill site-pill-block">
+            <Link href={startHref} onClick={() => setOpenOn(null)} className="site-pill site-pill-block" data-cta="menu-start">
               {labels.start}
-            </a>
-            <a href={signInHref} className="site-signin site-signin-block">
-              {labels.signIn}
-            </a>
+            </Link>
           </div>
         </div>
       )}

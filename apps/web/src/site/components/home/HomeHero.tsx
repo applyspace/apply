@@ -1,8 +1,9 @@
 import { APPLICATIONS } from '@/site/components/demos/data';
 import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
 import { AppWindow } from '@/site/components/demos/parts';
-import { DownloadButton } from '@/site/components/ui/DownloadButton';
-import { AppleLogo } from '@/site/components/ui/AppleLogo';
+import { AlphaForm } from '@/site/components/alpha/AlphaForm';
+import { ui } from '@/site/content/ui';
+import type { Locale } from '@/site/lib/i18n';
 
 /** The page title, two short lines. */
 const TITLE = ['The calm way', 'to find your next job.'] as const;
@@ -15,7 +16,7 @@ const LEAD = ['Offers from all your sources, faster applications,', 'clear track
  * now sits in the header), then a wide card holding the product interface (the Applications board with demo data).
  * It is also the `#download` anchor. Sizes and positions: `.home-*` in site.css.
  */
-export function HomeHero() {
+export function HomeHero({ locale }: { locale: Locale }) {
   return (
     <section aria-labelledby="home-title" className="home-hero">
       <h1 id="home-title" className="home-title font-wordmark">
@@ -35,11 +36,7 @@ export function HomeHero() {
         ))}
       </p>
       <div className="home-actions">
-        {/* Until NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL is set, a click shows a "Coming soon" pill under the button. */}
-        <DownloadButton cta="home-download" className="home-download">
-          <AppleLogo />
-          Download for macOS
-        </DownloadButton>
+        <AlphaForm labels={ui[locale].alpha} placement="hero" anchor />
       </div>
       <div id="download" className="home-card">
         {/* A still picture of the product (not interactive), a true 16:9 window from sm on. */}

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Briefcase01Icon, Note01Icon, Search01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { FeatureName } from '@/site/components/sections/FeatureLogos';
@@ -9,7 +10,7 @@ import type { PricingPlan } from '@/site/content/types';
 import { ui } from '@/site/content/ui';
 import { cn } from '@/site/lib/cn';
 import type { Locale } from '@/site/lib/i18n';
-import { appHref } from '@/site/lib/links';
+import { startHref } from '@/site/lib/links';
 
 const money = (n: number) => (n === 0 ? '$0' : `$${n.toFixed(2)}`);
 /** A quarter's price per month, to the cent: the big price always stays per month, so quarterly shows the saving. */
@@ -74,10 +75,9 @@ export function PlanCards({ locale, plans, variant }: { locale: Locale; plans: P
           )}
 
           {variant === 'full' && (
-            <a href={appHref('/login', `pricing-${p.key}`)} className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'lg', 'mt-8 w-full')}>
-              {/* "Start with <plan>" on every card, whatever the CMS says. */}
-              {`Start with ${p.name}`}
-            </a>
+            <Link href={startHref(locale)} data-cta={`pricing-${p.key}`} className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'lg', 'mt-8 w-full')}>
+              {t.joinAlpha}
+            </Link>
           )}
         </li>
       ))}
@@ -119,12 +119,13 @@ function PlanTeaser({ locale, plans }: { locale: Locale; plans: PricingPlan[] })
         >
           <PlanTag plan={p.key} label={t.planTag[p.key]} size="md" className="self-start" />
           <p className="mt-5 flex-1 text-pretty text-[17px] leading-[1.5] text-stone-800">{p.tagline}</p>
-          <a
-            href={appHref('/login', `home-plan-${p.key}`)}
+          <Link
+            href={startHref(locale)}
+            data-cta={`home-plan-${p.key}`}
             className={buttonStyles(p.key === 'free' ? 'primary' : 'secondary', 'lg', 'mt-8 w-full')}
           >
-            {p.key === 'free' ? t.startPlan : t.choosePlan(p.name)}
-          </a>
+            {t.joinAlpha}
+          </Link>
         </li>
       ))}
     </ul>
