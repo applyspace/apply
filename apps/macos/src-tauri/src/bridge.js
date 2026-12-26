@@ -53,6 +53,23 @@
     getBoardStatuses: function () {
       return invoke('get_board_statuses');
     },
+    // A newer version downloaded in the background, or null.
+    getUpdate: function () {
+      return invoke('get_update');
+    },
+    onUpdateReady: function (listener) {
+      var handler = function () {
+        listener();
+      };
+      window.addEventListener('apply:update-ready', handler);
+      return function () {
+        window.removeEventListener('apply:update-ready', handler);
+      };
+    },
+    // Installs the downloaded version and restarts the app.
+    installUpdate: function () {
+      return invoke('install_update');
+    },
   };
 
   Object.defineProperty(window, 'apply', { value: Object.freeze(api), writable: false, configurable: false });

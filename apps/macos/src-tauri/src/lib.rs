@@ -8,10 +8,13 @@
 //! - Pages outside the app's origin open in the system browser, never in the window.
 //! - Job boards connect in their own window (boards.rs): the user signs in on the board's page and the
 //!   session stays on this Mac.
+//! - Release builds update themselves from GitHub Releases (updater.rs): the page offers
+//!   "Relaunch to update" once a newer version is downloaded.
 
 mod auth;
 mod boards;
 mod site_data;
+mod updater;
 mod url_scheme;
 
 use auth::{AuthCallback, AuthInbox, AuthReport};
@@ -207,6 +210,16 @@ fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 }
 
 #[tauri::command]
+fn get_update(store: State<'_, updater::UpdateStore>) -> Option<updater::UpdateInfo> {
+    store.info()
+}
+
+#[tauri::command]
+fn install_update<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
+    updater::install_and_restart(&app)
+}
+
+#[tauri::command]
 fn report_auth<R: Runtime>(app: AppHandle<R>, report: AuthReport) {
     if let Some(line) = auth::report_line(&report) {
         auth_log(&app, &line);
@@ -304,7 +317,9 @@ pub fn run() {
             report_auth,
             connect_board,
             disconnect_board,
-            get_board_statuses
+            get_board_statuses,
+            get_update,
+            install_update
         ])
         .setup(|app| {
             // A packaged build takes the sign-in link back from any other app that claimed it
@@ -320,6 +335,8 @@ pub fn run() {
                     },
                 );
             }
+
+            updater::start(app.handle())?;
 
             let boards_file = app.path().app_config_dir()?.join("boards.json");
             app.manage(BoardStore::load(boards_file));

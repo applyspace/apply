@@ -11,6 +11,8 @@ fn main() {
             "connect_board",
             "disconnect_board",
             "get_board_statuses",
+            "get_update",
+            "install_update",
         ]),
     ))
     .expect("failed to run tauri-build");

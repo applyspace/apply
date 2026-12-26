@@ -1,9 +1,20 @@
 name: macOS release
 
 # Builds the Tauri macOS app (apps/macos) on a GitHub runner: Apply.app and a .dmg for Apple Silicon.
-# Run it by hand (Actions > macOS release > Run workflow) or push a tag `macos-vX.Y.Z`:
-# the tag also publishes the .dmg as a GitHub pre-release.
-# No web build and no build variables: the app loads the hosted app (applyspace.app).
+#
+# - Run by hand (Actions > macOS release > Run workflow): a test build, kept 30 days as the
+#   `apply-macos` artifact. No updater files, no secrets needed.
+# - Push a tag `macos-vX.Y.Z`: a release build. The app gets version X.Y.Z and the updater config,
+#   the update bundle is signed, and the workflow publishes:
+#     1. the GitHub release `macos-vX.Y.Z` (the .dmg, the signed update bundle; GitHub adds the
+#        source code archives),
+#     2. the `macos-current` release, which always holds the newest `Apply.dmg` (stable download
+#        link) and `latest.json`, the feed the installed apps check for updates.
+#
+# Release secrets live in Bitwarden Secrets Manager. GitHub only holds the machine account token
+# (secret BW_ACCESS_TOKEN) and the ids of the Bitwarden secrets (variables BWS_*_ID): see
+# apps/macos/README.md, "Releases and updates".
+# No web build: the app loads the hosted app (applyspace.app).
 on:
   workflow_dispatch:
   push:
@@ -11,6 +22,13 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: macos-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FEED_TAG: macos-current
 
 jobs:
   dmg:
@@ -28,6 +46,36 @@ jobs:
 
       - run: cargo test --manifest-path apps/macos/src-tauri/Cargo.toml
 
+      - name: Read the release secrets from Bitwarden
+        if: startsWith(github.ref, 'refs/tags/macos-v')
+        uses: bitwarden/sm-action@v2.2.0
+        with:
+          access_token: ${{ secrets.BW_ACCESS_TOKEN }}
+          base_url: ${{ vars.BWS_BASE_URL || 'https://vault.bitwarden.com' }}
+          secrets: |
+            ${{ vars.BWS_UPDATER_PRIVATE_KEY_ID }} > TAURI_SIGNING_PRIVATE_KEY
+            ${{ vars.BWS_UPDATER_KEY_PASSWORD_ID }} > TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+            ${{ vars.BWS_UPDATER_PUBLIC_KEY_ID }} > UPDATER_PUBLIC_KEY
+
+      # Version from the tag, updater on, signed update bundle. Only release builds carry the
+      # updater config: without it the app skips update checks (src-tauri/src/updater.rs).
+      - name: Release config
+        if: startsWith(github.ref, 'refs/tags/macos-v')
+        working-directory: apps/macos/src-tauri
+        run: |
+          export VERSION="${GITHUB_REF_NAME#macos-v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          node -e '
+            const fs = require("fs");
+            const feed = `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/${process.env.FEED_TAG}/latest.json`;
+            fs.writeFileSync("tauri.release.conf.json", JSON.stringify({
+              version: process.env.VERSION,
+              bundle: { createUpdaterArtifacts: true },
+              plugins: { updater: { pubkey: process.env.UPDATER_PUBLIC_KEY, endpoints: [feed] } },
+            }, null, 2));
+          '
+          echo "TAURI_EXTRA_CONFIG=--config src-tauri/tauri.release.conf.json" >> "$GITHUB_ENV"
+
       # Ad-hoc signed for now (signingIdentity "-" in tauri.conf.json). Developer ID signing and
       # notarization need the owner's Apple Developer account: see apps/macos/README.md.
       # GitHub sets CI=true, and Tauri then skips the Finder step that lays out the .dmg window
@@ -36,7 +84,7 @@ jobs:
         working-directory: apps/macos
         env:
           TAURI_BUNDLER_DMG_IGNORE_CI: 'true'
-        run: npx --yes @tauri-apps/cli@2.13.0 build --bundles app,dmg
+        run: npx --yes @tauri-apps/cli@2.13.0 build --bundles app,dmg $TAURI_EXTRA_CONFIG
 
       - uses: actions/upload-artifact@v7
         with:
@@ -45,11 +93,41 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish a pre-release
+      - name: Publish the release and the update feed
         if: startsWith(github.ref, 'refs/tags/macos-v')
+        working-directory: apps/macos/src-tauri/target/release/bundle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" apps/macos/src-tauri/target/release/bundle/dmg/*.dmg \
+          set -euo pipefail
+          DMG=$(ls dmg/*.dmg)
+          UPDATE=macos/Apply.app.tar.gz
+          test -f "$UPDATE" && test -f "$UPDATE.sig"
+          BASE="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
+
+          node -e '
+            const fs = require("fs");
+            fs.writeFileSync("latest.json", JSON.stringify({
+              version: process.env.VERSION,
+              pub_date: new Date().toISOString(),
+              platforms: {
+                "darwin-aarch64": {
+                  url: process.argv[1],
+                  signature: fs.readFileSync(process.argv[2], "utf8").trim(),
+                },
+              },
+            }, null, 2));
+          ' "$BASE/Apply.app.tar.gz" "$UPDATE.sig"
+
+          gh release create "$GITHUB_REF_NAME" "$DMG" "$UPDATE" "$UPDATE.sig" latest.json \
             --prerelease --generate-notes \
-            --title "Apply for macOS ${GITHUB_REF_NAME#macos-v}"
+            --title "Apply for macOS $VERSION"
+
+          # The feed release: newest .dmg under a stable name, and the update feed.
+          cp "$DMG" Apply.dmg
+          if ! gh release view "$FEED_TAG" >/dev/null 2>&1; then
+            gh release create "$FEED_TAG" --prerelease --latest=false \
+              --title "Apply for macOS: latest build" \
+              --notes "Always the newest Apply for macOS. Apply.dmg installs it; latest.json is the update feed the app reads. Versioned releases are tagged macos-vX.Y.Z."
+          fi
+          gh release upload "$FEED_TAG" Apply.dmg latest.json --clobber

@@ -41,6 +41,16 @@ export interface DesktopBridge {
   disconnectBoard?: (boardId: string) => Promise<void>;
   /** Mac app (Tauri) only: boards connected on this device, by board id. */
   getBoardStatuses?: () => Promise<Record<string, boolean>>;
+  /** Mac app (Tauri) release builds only: a newer version already downloaded, or null. */
+  getUpdate?: () => Promise<DesktopUpdate | null>;
+  /** Called when a newer version finishes downloading. Returns an unsubscribe function. */
+  onUpdateReady?: (listener: () => void) => () => void;
+  /** Installs the downloaded version and restarts the app. */
+  installUpdate?: () => Promise<void>;
+}
+
+export interface DesktopUpdate {
+  version: string;
 }
 
 /** Deep link that hands the one-time code back to the desktop app. */
