@@ -8,15 +8,12 @@ import { ALPHA_ANCHOR, joinAlpha, type JoinResult } from '@/site/lib/alpha';
 import { LOOPS_FORM_ID } from '@/site/lib/env';
 import { track } from '@/site/lib/track';
 
-/** Plain strings only: the "joined" sentence is split around the address. */
-export type AlphaLabels = Omit<Ui['alpha'], 'joined'> & { joinedBefore: string; joinedAfter: string };
-
 /**
  * The alpha email field: one pill with its button inside (`.alpha-*` in site.css). The confirmation takes the place of
- * the pill, at the same height, and the line under it holds either the note or the error, so nothing moves.
+ * the pill, at the same height, and an error shows under it without taking any space, so nothing moves.
  * `anchor` marks the hero's field, the target of every "Join the alpha" link: following one puts the cursor in it.
  */
-export function AlphaForm({ labels, privacyHref, placement, anchor = false }: { labels: AlphaLabels; privacyHref: string; placement: 'hero' | 'closing'; anchor?: boolean }) {
+export function AlphaForm({ labels, placement, anchor = false }: { labels: Ui['alpha']; placement: 'hero' | 'closing'; anchor?: boolean }) {
   const id = useId();
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | JoinResult>('idle');
@@ -66,7 +63,7 @@ export function AlphaForm({ labels, privacyHref, placement, anchor = false }: { 
     <div id={anchor ? ALPHA_ANCHOR : undefined} className="alpha-form">
       {state === 'joined' ? (
         <p ref={joinedRef} tabIndex={-1} role="status" className="alpha-joined">
-          {labels.joinedTitle}
+          {labels.joined}
         </p>
       ) : (
         <form onSubmit={onSubmit} noValidate className="alpha-pill">
@@ -87,31 +84,19 @@ export function AlphaForm({ labels, privacyHref, placement, anchor = false }: { 
             }}
             placeholder={labels.emailPlaceholder}
             aria-invalid={state === 'invalid'}
-            aria-describedby={`${id}-note`}
-            className="h-full flex-1 rounded-full border-0 bg-transparent pr-3 pl-[22px] text-base text-stone-950 shadow-none placeholder:text-stone-500 focus-visible:ring-0 aria-invalid:ring-0 md:text-base"
+            aria-describedby={error ? `${id}-error` : undefined}
+            className="h-full flex-1 rounded-full border-0 bg-transparent py-0 pr-3 pl-5 text-base font-medium tracking-[-0.04em] text-stone-950 shadow-none placeholder:text-stone-500 focus-visible:ring-0 aria-invalid:ring-0 md:text-base"
           />
-          <Button type="submit" disabled={state === 'sending'} data-cta={`alpha-${placement}`} className="mr-1.5 h-11 rounded-full bg-stone-950 px-5 text-[15px] font-semibold hover:bg-stone-900">
+          <Button type="submit" disabled={state === 'sending'} data-cta={`alpha-${placement}`} className="mr-[5px] h-[42px] rounded-full bg-stone-950 px-5 text-sm font-semibold tracking-[-0.06em] hover:bg-stone-900">
             {state === 'sending' ? labels.sending : labels.submit}
           </Button>
         </form>
       )}
-      <p id={`${id}-note`} role={error ? 'alert' : undefined} className={error ? 'alpha-note alpha-error' : 'alpha-note'}>
-        {error ??
-          (state === 'joined' ? (
-            <>
-              {labels.joinedBefore}
-              {email.trim()}
-              {labels.joinedAfter}
-            </>
-          ) : (
-            <>
-              {labels.noteBefore}{' '}
-              <a href={privacyHref} className="underline underline-offset-4 hover:no-underline">
-                {labels.noteLink}
-              </a>
-            </>
-          ))}
-      </p>
+      {error && (
+        <p id={`${id}-error`} role="alert" className="alpha-error">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

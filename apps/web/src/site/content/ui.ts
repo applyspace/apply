@@ -72,13 +72,10 @@ export type Ui = {
     emailPlaceholder: string;
     submit: string;
     sending: string;
-    joinedTitle: string;
-    joined: (email: string) => string;
+    joined: string;
     invalid: string;
     tooMany: string;
     failed: string;
-    noteBefore: string;
-    noteLink: string;
   };
   learnMore: string;
   homeLabel: string;
@@ -159,13 +156,10 @@ const en: Ui = {
     emailPlaceholder: 'Enter your email',
     submit: 'Join the alpha',
     sending: 'Joining…',
-    joinedTitle: 'You’re on the list.',
-    joined: (email) => `We’ll write to ${email} when your spot is ready.`,
+    joined: 'You’re on the list.',
     invalid: 'Enter a valid email address.',
     tooMany: 'Too many tries. Wait a minute, then try again.',
     failed: 'Your email could not be saved. Try again in a moment.',
-    noteBefore: 'We only write to you about the alpha.',
-    noteLink: 'Privacy policy',
   },
   learnMore: 'Learn more',
   homeLabel: 'Apply home',

@@ -1,5 +1,6 @@
 import { homeClosing } from '@/site/content/home';
-import { AlphaField } from '@/site/components/alpha/AlphaField';
+import { AlphaForm } from '@/site/components/alpha/AlphaForm';
+import { ui } from '@/site/content/ui';
 import type { Locale } from '@/site/lib/i18n';
 
 /**
@@ -18,7 +19,7 @@ export function Closing({ locale }: { locale: Locale }) {
       </h2>
       <p className="home-lead font-mono">{homeClosing.lead}</p>
       <div className="home-actions">
-        <AlphaField locale={locale} placement="closing" />
+        <AlphaForm labels={ui[locale].alpha} placement="closing" />
       </div>
     </section>
   );

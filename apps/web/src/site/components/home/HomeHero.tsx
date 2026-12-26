@@ -1,7 +1,8 @@
 import { APPLICATIONS } from '@/site/components/demos/data';
 import { HeroBoardScreen } from '@/site/components/demos/HeroBoard';
 import { AppWindow } from '@/site/components/demos/parts';
-import { AlphaField } from '@/site/components/alpha/AlphaField';
+import { AlphaForm } from '@/site/components/alpha/AlphaForm';
+import { ui } from '@/site/content/ui';
 import type { Locale } from '@/site/lib/i18n';
 
 /** The page title, two short lines. */
@@ -35,7 +36,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
         ))}
       </p>
       <div className="home-actions">
-        <AlphaField locale={locale} placement="hero" anchor />
+        <AlphaForm labels={ui[locale].alpha} placement="hero" anchor />
       </div>
       <div id="download" className="home-card">
         {/* A still picture of the product (not interactive), a true 16:9 window from sm on. */}
