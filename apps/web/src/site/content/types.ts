@@ -7,7 +7,7 @@ export type Seo = {
   title: string;
   description: string;
   noindex?: boolean;
-  /** Sanity image URL, when the editor set one. Otherwise the generated card from /og is used. */
+  /** Sanity image URL, when the editor set one. Otherwise the website's share card is used (`lib/socialCard.ts`). */
   ogImageUrl?: string;
 };
 

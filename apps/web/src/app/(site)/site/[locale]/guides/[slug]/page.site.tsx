@@ -53,7 +53,7 @@ export default async function GuidePage({ params }: Props) {
     <>
       <JsonLd
         data={[
-          articleLd(locale, r, ogImage(r.title, r.cover?.url)),
+          articleLd(locale, r, ogImage(r.cover?.url)),
           breadcrumbLd([
             { name: t.breadcrumbHome, url: siteUrl(locale, '/') },
             { name: 'Guides', url: siteUrl(locale, '/guides') },
