@@ -17,5 +17,5 @@ export const settings: SiteSettings = {
   ],
   social: [],
   // Support contact: footer and Help center.
-  contactEmail: 'support@applyspace.app',
+  contactEmail: 'support@get-apply.app',
 };

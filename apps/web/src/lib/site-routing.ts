@@ -1,5 +1,5 @@
 /**
- * Routing between the app and the public website on applyspace.app. Both live in
+ * Routing between the app and the public website on get-apply.app. Both live in
  * this Next app: the website's pages are built under the internal `/site/<locale>`
  * prefix (`app/(site)`, `*.site.tsx` files, left out of the desktop build) and this
  * module decides, per request, which one a visitor sees. Pure function, unit-tested.

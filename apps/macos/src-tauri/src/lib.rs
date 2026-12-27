@@ -1,4 +1,4 @@
-//! Apply for macOS: a native window on the hosted Apply app (applyspace.app).
+//! Apply for macOS: a native window on the hosted Apply app (get-apply.app).
 //!
 //! - The window opens a small local launcher (../launcher) that goes to the app's sign-in screen,
 //!   or says the Mac is offline. The hosted app shows two intro screens on first launch, then the
@@ -31,12 +31,12 @@ use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_opener::OpenerExt;
 
 const MAIN: &str = "main";
-const PROD_URL: &str = "https://applyspace.app";
+const PROD_URL: &str = "https://get-apply.app";
 const DEV_URL: &str = "http://localhost:3000";
 /// Event the page listens to (bridge.js). The page then takes the callback itself.
 const WAKE_JS: &str = "window.dispatchEvent(new Event('apply:auth-callback'))";
 
-/// Base URL of the hosted app: `APPLY_APP_URL` at build time, else localhost in dev and applyspace.app in release.
+/// Base URL of the hosted app: `APPLY_APP_URL` at build time, else localhost in dev and get-apply.app in release.
 fn app_base_url() -> Url {
     let raw = option_env!("APPLY_APP_URL").unwrap_or(if cfg!(debug_assertions) {
         DEV_URL

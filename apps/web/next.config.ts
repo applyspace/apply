@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
     return [
       // PostHog through our own origin (see src/lib/posthogHost.ts).
       ...posthogRoute(process.env.NEXT_PUBLIC_POSTHOG_HOST).rewrites,
-      // The public demo lives on `demo.*` (demo.applyspace.app): `/demo` serves the
+      // The public demo lives on `demo.*` (demo.get-apply.app): `/demo` serves the
       // Offers page there. The main domain and previews have no demo route.
       {
         source: '/demo',

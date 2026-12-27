@@ -21,8 +21,8 @@ Option B, SQL Editor: run each file of `migrations/` in filename order. Simple, 
 
 ## 3. Authentication settings
 
-- Site URL: `https://applyspace.app`.
-- Redirect URLs: `https://applyspace.app/**`, `https://www.applyspace.app/**`, `https://applyspace.app/auth/desktop`, `applyspace://auth/callback`, `http://localhost:3000/**`.
+- Site URL: `https://get-apply.app`.
+- Redirect URLs: `https://get-apply.app/**`, `https://www.get-apply.app/**`, `https://get-apply.app/auth/desktop`, `https://applyspace.app/auth/desktop` (previous domain, for Mac apps built before the move), `applyspace://auth/callback`, `http://localhost:3000/**`.
 - Providers: Google and LinkedIn (OIDC). Client id and secret are typed in the dashboard only. Add `https://<ref>.supabase.co/auth/v1/callback` as an authorized redirect URI in the Google and LinkedIn consoles.
 - Check the identity-linking behavior (same email on two providers) while here.
 

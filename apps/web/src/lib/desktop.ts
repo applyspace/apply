@@ -58,7 +58,18 @@ export const DESKTOP_AUTH_REDIRECT = 'applyspace://auth/callback';
  * allow-list). Browsers refuse to launch an app from a redirect the user did not
  * click, so this page asks for one click and then opens `DESKTOP_AUTH_REDIRECT`.
  */
-export const DESKTOP_AUTH_BRIDGE = 'https://applyspace.app/auth/desktop';
+export const DESKTOP_AUTH_BRIDGE = 'https://get-apply.app/auth/desktop';
+
+/**
+ * Production origins that serve the bridge page. `applyspace.app` is the previous domain: Mac apps built
+ * before the move still load it, so sign-in started there comes back there.
+ */
+const BRIDGE_ORIGINS = ['https://get-apply.app', 'https://applyspace.app'];
+
+/** The bridge page on the current production origin, or on the main domain from anywhere else (local server, previews). */
+export function desktopAuthBridge(origin: string): string {
+  return BRIDGE_ORIGINS.includes(origin) ? `${origin}/auth/desktop` : DESKTOP_AUTH_BRIDGE;
+}
 
 export function getDesktopBridge(): DesktopBridge | null {
   if (typeof window === 'undefined') return null;

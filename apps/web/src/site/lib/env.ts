@@ -4,7 +4,7 @@
  */
 const trimSlash = (s: string) => s.replace(/\/+$/, '');
 
-export const SITE_URL = trimSlash(process.env.NEXT_PUBLIC_SITE_URL || 'https://applyspace.app');
+export const SITE_URL = trimSlash(process.env.NEXT_PUBLIC_SITE_URL || 'https://get-apply.app');
 
 export const SANITY_PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || '';
 export const SANITY_DATASET = process.env.NEXT_PUBLIC_SANITY_DATASET || '';

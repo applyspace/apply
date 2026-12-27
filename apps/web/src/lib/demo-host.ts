@@ -1,5 +1,5 @@
 /**
- * Where the public demo lives: `demo.<domain>` (demo.applyspace.app) serves the
+ * Where the public demo lives: `demo.<domain>` (demo.get-apply.app) serves the
  * fixtures from `lib/demo.ts` with no sign-in. Every other host, previews
  * included, is the real app and requires an account. `APPLY_DEMO=1` turns the
  * demo on for a local run.

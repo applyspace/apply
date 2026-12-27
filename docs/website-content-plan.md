@@ -6,7 +6,7 @@ Titles below are the page part only: the template appends " | applyspace" (Home 
 
 ## Principles
 
-- Product name is **applyspace** in running text; the logo reads "Apply" (never altered). Domain `applyspace.app`.
+- Product name is **applyspace** in running text; the logo reads "Apply" (never altered). Domain `get-apply.app`.
 - Never use "hunt"/"hunting". Tagline to keep: "Find the right offers, track your applications and prepare your interviews."
 - Calm, factual, short sentences. No claim the product does not do today. The site is written as if everything works: no "Soon", "coming soon" or "planned" labels (launch happens once everything is wired).
 - AI features run on the user's own AI accounts (Claude, OpenAI, Gemini). The site never promises "free AI".
@@ -125,7 +125,7 @@ Unique title and description, one H1, logical H2/H3, canonical, Open Graph and T
 
 ## Open items for the founder
 
-- Decided: the app lives on `applyspace.app` itself; the site is what signed-out visitors see. The routing between the two (signed-in vs signed-out on the same origin) is a separate piece of work.
+- Decided: the app lives on `get-apply.app` itself; the site is what signed-out visitors see. The routing between the two (signed-in vs signed-out on the same origin) is a separate piece of work.
 - Privacy policy and terms pages (legal text is not drafted here).
 - Visuals: the homepage has only the empty checker card (art direction v4), so what goes in it, what sits under the hero and whether the sections come back are for the founder to decide. `/product` uses live demos (WEB-13), no screenshots.
 - French copy.

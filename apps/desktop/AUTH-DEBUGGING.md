@@ -1,6 +1,6 @@
 # Desktop sign-in: debugging guide
 
-Flow: system browser -> Supabase -> `https://applyspace.app/auth/desktop` (bridge page) -> `applyspace://auth/callback?code=...` -> main (`authCoordinator`) -> renderer (`DesktopAuthBridge`) -> `exchangeCodeForSession` -> `/`.
+Flow: system browser -> Supabase -> `https://get-apply.app/auth/desktop` (bridge page) -> `applyspace://auth/callback?code=...` -> main (`authCoordinator`) -> renderer (`DesktopAuthBridge`) -> `exchangeCodeForSession` -> `/`.
 
 ## Where to look
 

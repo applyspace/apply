@@ -4,7 +4,7 @@
   "description": "The hosted app may call the desktop bridge (window.apply) and nothing else.",
   "windows": ["main"],
   "remote": {
-    "urls": ["https://applyspace.app/*", "http://localhost:3000/*"]
+    "urls": ["https://get-apply.app/*", "http://localhost:3000/*"]
   },
   "permissions": [
     "allow-open-external",

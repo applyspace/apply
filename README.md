@@ -2,7 +2,7 @@
 
 The calm way to find your next job. Find offers across job boards, track applications and interviews, and write better applications, all in one space.
 
-- Website and web app: [applyspace.app](https://applyspace.app)
+- Website and web app: [get-apply.app](https://get-apply.app)
 - Mac app: [download the latest Apply for macOS](https://github.com/applyspace/apply/releases/download/macos-current/Apply.dmg) (Apple Silicon, macOS 11+). All versions and their source code are on the [Releases](https://github.com/applyspace/apply/releases) page. The app updates itself: when a new version is ready, the sidebar shows **Relaunch to update**.
 
 > The Mac app is not signed with an Apple Developer ID yet. On the first launch, macOS 15 and later block it once: open System Settings > Privacy & Security and click **Open Anyway**.

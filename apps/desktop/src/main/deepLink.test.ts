@@ -18,7 +18,7 @@ test('a callback without a usable code becomes a bare failure flag', () => {
 });
 
 test('ignores anything that is not our callback', () => {
-  assert.equal(parseAuthCallback('https://applyspace.app/auth/callback?code=' + CODE), null);
+  assert.equal(parseAuthCallback('https://get-apply.app/auth/callback?code=' + CODE), null);
   assert.equal(parseAuthCallback(`applyspace://other/callback?code=${CODE}`), null);
   assert.equal(parseAuthCallback(`applyspace://auth/elsewhere?code=${CODE}`), null);
   assert.equal(parseAuthCallback('not a url'), null);

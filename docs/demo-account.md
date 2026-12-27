@@ -6,7 +6,7 @@ Linear: APP-139. A fictional job seeker, **Camille Aubert**, with a full account
 
 | | Public demo | Demo account | Seed |
 |---|---|---|---|
-| Where | `demo.applyspace.app` only (AGENTS.md) | Any preview, local run | Supabase project of the founder |
+| Where | `demo.get-apply.app` only (AGENTS.md) | Any preview, local run | Supabase project of the founder |
 | Data | In-memory fixtures (`lib/demo.ts`), WTTJ snapshot | Real Supabase rows of the demo user | Writes the rows above |
 | Who | Anyone, no sign-in | The founder, with a private link | The founder, from his computer |
 | Writes | Never (read-only) | Yes, as any user (reset with the seed) | n/a |
@@ -69,7 +69,7 @@ Reset or refresh at any time: `pnpm demo:seed --apply --confirm-project <ref> --
 ## Open decisions
 
 1. **Staging project.** Previews and production share one Supabase project today (`supabase/README.md`), so the demo user's rows live next to real users' (isolated by RLS, but they count in any total). Move the demo to the staging project once it exists.
-2. **Public demo data.** Serve this dataset from memory on `demo.applyspace.app` (applications, interviews, profile) instead of the WTTJ snapshot? It needs read fixtures for the hub, interviews and profile; the dataset module is ready for it. Proposed as a follow-up.
+2. **Public demo data.** Serve this dataset from memory on `demo.get-apply.app` (applications, interviews, profile) instead of the WTTJ snapshot? It needs read fixtures for the hub, interviews and profile; the dataset module is ready for it. Proposed as a follow-up.
 3. **A demo user per language?** One French persona for now.
 
 ## Maintaining it

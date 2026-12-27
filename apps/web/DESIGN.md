@@ -20,7 +20,7 @@ Imported by `src/site/site.css` and `src/app/(app)/globals.css`. Change a value 
 
 ## Type
 
-- **Exposure** (`.font-display`, one weight, never bold): the logo, page and section titles on the site, big titles in the app, onboarding step titles. Licence: web licence for applyspace.app only. Never embed it elsewhere (artifacts, desktop builds) without checking the licence.
+- **Exposure** (`.font-display`, one weight, never bold): the logo, page and section titles on the site, big titles in the app, onboarding step titles. Licence: web licence issued for applyspace.app, to be extended to get-apply.app; no other domain. Never embed it elsewhere (artifacts, desktop builds) without checking the licence.
 - **Geist SemiBold** for UI text, buttons and small headings. The app also loads the variable Geist for its Regular body text.
 - **Geist Mono Medium** (`font-mono`, weight 500) for leads under titles, plan descriptions and small labels.
 - Fraunces is gone.

@@ -123,7 +123,7 @@ mod tests {
 
     #[test]
     fn ignores_other_links() {
-        assert_eq!(parse_auth_callback("https://applyspace.app/auth/callback?code=abcdefgh"), None);
+        assert_eq!(parse_auth_callback("https://get-apply.app/auth/callback?code=abcdefgh"), None);
         assert_eq!(parse_auth_callback("applyspace://other/callback?code=abcdefgh"), None);
         assert_eq!(parse_auth_callback("applyspace://auth/elsewhere?code=abcdefgh"), None);
         assert_eq!(parse_auth_callback("not a url"), None);
@@ -170,7 +170,7 @@ mod tests {
     #[test]
     fn opens_only_web_and_mail_links() {
         assert!(is_openable_external("https://accounts.google.com/o/oauth2"));
-        assert!(is_openable_external("mailto:hello@applyspace.app"));
+        assert!(is_openable_external("mailto:hello@get-apply.app"));
         assert!(!is_openable_external("file:///etc/passwd"));
         assert!(!is_openable_external("javascript:alert(1)"));
     }

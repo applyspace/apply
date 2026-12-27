@@ -10,7 +10,7 @@ Start with [README.md](./README.md) (stack, architecture) and [CLAUDE.md](./CLAU
 - Do not touch `feature/APP-37-onboarding-v2`.
 - Never run scrapers or HTTP calls against LinkedIn, Indeed, Welcome to the Jungle or HelloWork from the cloud. Scraper work is tested locally by the founder (and scrapers are parked: APP-135).
 - No local database: records live in Supabase; platform sessions (cookies) stay on the device (ADR-004).
-- The public demo lives only on `demo.applyspace.app`.
+- The public demo lives only on `demo.get-apply.app`.
 - Do not work around a blocked network or a refused permission; report it.
 
 ## How to work

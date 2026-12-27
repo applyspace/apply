@@ -14,7 +14,7 @@ name: macOS release
 # Release secrets live in Bitwarden Secrets Manager. GitHub only holds the machine account token
 # (secret BW_ACCESS_TOKEN) and the ids of the Bitwarden secrets (variables BWS_*_ID): see
 # apps/macos/README.md, "Releases and updates".
-# No web build: the app loads the hosted app (applyspace.app).
+# No web build: the app loads the hosted app (get-apply.app).
 on:
   workflow_dispatch:
   push:

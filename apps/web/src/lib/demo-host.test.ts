@@ -4,11 +4,11 @@ import { isDemoHost, isDemoWriteBlocked } from './demo-host.ts';
 
 test('only demo.* hosts are the public demo (previews and the main domain are not)', () => {
   delete process.env.APPLY_DEMO;
-  assert.equal(isDemoHost('demo.applyspace.app'), true);
-  assert.equal(isDemoHost('DEMO.applyspace.app'), true);
-  assert.equal(isDemoHost('applyspace.app'), false);
+  assert.equal(isDemoHost('demo.get-apply.app'), true);
+  assert.equal(isDemoHost('DEMO.get-apply.app'), true);
+  assert.equal(isDemoHost('get-apply.app'), false);
   assert.equal(isDemoHost('applyspace-git-feature-demo-account.vercel.app'), false);
-  assert.equal(isDemoHost('xdemo.applyspace.app'), false);
+  assert.equal(isDemoHost('xdemo.get-apply.app'), false);
   assert.equal(isDemoHost(null), false);
 });
 
