@@ -186,7 +186,7 @@ function CardBody({ a, compact, lifted, eager }: { a: DemoApplication; compact?:
         <CompanyMark company={a.company} className={compact ? 'size-8' : undefined} eager={eager} />
         <div className="min-w-0">
           <p className="truncate text-[13px] font-medium text-stone-950">{a.title}</p>
-          <p className="truncate text-xs text-stone-500 [font-weight:500]">{a.company.name}</p>
+          <p className="truncate text-xs text-stone-500 [font-weight:500]" translate="no">{a.company.name}</p>
         </div>
       </div>
       <div className="flex items-center gap-2 text-[11.5px] text-stone-500 [font-weight:500]">

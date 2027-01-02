@@ -103,7 +103,7 @@ export function ProfileScreen({ state, onImport, onReset }: { state: ProfileStat
                 <li key={e.company} className="flex h-10 items-center gap-3 rounded-lg border border-stone-200 px-2.5 text-sm">
                   <Value show={show} i={3 + i} className={cn('min-w-0 flex-1', !show && 'max-w-56')}>
                     <span className="font-medium text-stone-950">{e.title}</span>
-                    <span className="text-stone-500"> · {e.company}</span>
+                    <span className="text-stone-500"> · <span translate="no">{e.company}</span></span>
                   </Value>
                   <Value show={show} i={3 + i} className={cn('shrink-0 text-xs text-stone-500', !show && 'w-16')}>
                     {e.dates}

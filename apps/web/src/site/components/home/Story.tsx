@@ -1,3 +1,4 @@
+import { KeepPortfolio } from '@/site/components/ui/KeepPortfolio';
 import type { CSSProperties, ReactNode } from 'react';
 import type { HomePoint, HomeStory } from '@/site/content/home';
 import { cn } from '@/site/lib/cn';
@@ -59,7 +60,7 @@ export function Point({ point, className }: { point: HomePoint; className?: stri
   return (
     <div className={className}>
       <p className="text-[15px] font-medium tracking-tight text-stone-950">{point.title}</p>
-      <p className="mt-1 text-sm leading-[1.5] text-pretty text-stone-600">{point.text}</p>
+      <p className="mt-1 text-sm leading-[1.5] text-pretty text-stone-600"><KeepPortfolio text={point.text} /></p>
     </div>
   );
 }

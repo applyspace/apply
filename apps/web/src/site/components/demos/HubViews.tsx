@@ -58,7 +58,7 @@ export function TableView({ apps, sort, onSort }: { apps: DemoApplication[]; sor
                 <span className="flex min-w-0 items-center gap-2.5">
                   <CompanyMark company={a.company} className="size-8" />
                   <span className="min-w-0">
-                    <span className="block truncate font-medium text-stone-950">{a.company.name}</span>
+                    <span className="block truncate font-medium text-stone-950" translate="no">{a.company.name}</span>
                     <span className="block truncate text-xs text-stone-500 lg:hidden">{a.title}</span>
                   </span>
                 </span>
@@ -143,7 +143,7 @@ export function TimelineView({ apps, pick, onPick }: { apps: DemoApplication[]; 
                 <div className="flex w-48 shrink-0 items-center gap-2.5 px-4 py-2 lg:w-56">
                   <CompanyMark company={a.company} className="size-7 text-xs" />
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium text-stone-950">{a.company.name}</span>
+                    <span className="block truncate text-sm font-medium text-stone-950" translate="no">{a.company.name}</span>
                     <span className="block truncate text-xs text-stone-500">{a.title}</span>
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export function TimelineView({ apps, pick, onPick }: { apps: DemoApplication[]; 
                 <Icon name={MARKER_ICON[e.type]} size={14} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium text-stone-950">{a.company.name}</span>
+                <span className="block truncate text-sm font-medium text-stone-950" translate="no">{a.company.name}</span>
                 <span className="block truncate text-xs text-stone-500">{EVENT_LABEL[e.type]}</span>
               </span>
               <span className="shrink-0 text-xs text-stone-500"><DemoDay iso={e.at} /></span>

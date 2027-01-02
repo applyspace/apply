@@ -1,3 +1,4 @@
+import { KeepPortfolio } from '@/site/components/ui/KeepPortfolio';
 import Link from 'next/link';
 import { MenuArt } from '@/site/components/layout/MenuArt';
 import { ApplyStory } from '@/site/components/home/ApplyStory';
@@ -90,7 +91,7 @@ export function ProductAreaPage({ locale, area }: { locale: Locale; area: Produc
             {area.features.map((f) => (
               <li key={f.title} className="border-t border-stone-200 pt-5">
                 <p className="text-[15px] font-medium tracking-tight text-stone-950">{f.title}</p>
-                <p className="mt-1.5 text-sm leading-[1.55] text-pretty text-stone-600">{f.text}</p>
+                <p className="mt-1.5 text-sm leading-[1.55] text-pretty text-stone-600"><KeepPortfolio text={f.text} /></p>
               </li>
             ))}
           </ul>

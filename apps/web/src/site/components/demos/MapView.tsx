@@ -105,7 +105,7 @@ export function MapView({ apps, place, onPlace }: { apps: DemoApplication[]; pla
             <li key={a.id} className="flex items-center gap-2.5 rounded-lg bg-white p-2 ring-1 ring-stone-900/[0.06]">
               <CompanyMark company={a.company} className="size-7 rounded-md text-xs" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-medium text-stone-950">{a.company.name}</span>
+                <span className="block truncate text-[13px] font-medium text-stone-950" translate="no">{a.company.name}</span>
                 <span className="block truncate text-xs text-stone-500">{a.title}</span>
               </span>
             </li>

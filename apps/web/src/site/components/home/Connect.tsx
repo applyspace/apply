@@ -78,7 +78,7 @@ export function Connect({ bare = false }: { bare?: boolean }) {
                       {r.fresh && <Badge className="h-[18px] shrink-0 px-1.5 text-[10px]">New</Badge>}
                     </p>
                     <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground [font-weight:500]">
-                      {r.company} · {r.meta}
+                      <span translate="no">{r.company}</span> · {r.meta}
                     </p>
                   </div>
                   {/* Sources overlap, the first on top; a hairline drawn over the icon's edge, no white ring. */}
