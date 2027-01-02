@@ -47,6 +47,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   return (
     <AppShell
       searches={searchesWithCount}
+      offersCount={offers.length}
       applications={applications}
       interviews={interviews}
       firstName={settings.firstName}

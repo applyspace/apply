@@ -28,6 +28,7 @@ function isEditable(target: EventTarget | null): boolean {
 export function AppShell({
   children,
   searches,
+  offersCount,
   applications,
   interviews,
   firstName,
@@ -37,6 +38,8 @@ export function AppShell({
 }: {
   children: React.ReactNode;
   searches: SearchWithCount[];
+  /** Every offer of the Offers page, for the count on its sidebar row. */
+  offersCount: number;
   applications: ApplicationWithRelations[];
   interviews: InterviewWithRelations[];
   /** Account name from settings (empty strings when not set). */
@@ -93,6 +96,7 @@ export function AppShell({
 
   const data = {
     searches,
+    offersCount,
     applications,
     interviews,
     firstName,

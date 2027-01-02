@@ -83,6 +83,20 @@ const en = {
   },
   loadError: 'The interviews could not be loaded.',
   retry: 'Try again',
+  form: {
+    open: 'New',
+    title: 'New interview',
+    subtitle: 'Add an interview to one of your applications.',
+    application: 'Application',
+    applicationPlaceholder: 'Pick an application',
+    noApplication: 'Add an application first, then its interviews.',
+    stage: 'Stage',
+    scheduledAt: 'Date and time',
+    notes: 'Notes',
+    cancel: 'Cancel',
+    submit: 'Add interview',
+    saving: 'Adding...',
+  },
 };
 
 const fr: typeof en = {
@@ -162,6 +176,20 @@ const fr: typeof en = {
   },
   loadError: "Les entretiens n'ont pas pu être chargés.",
   retry: 'Réessayer',
+  form: {
+    open: 'Nouveau',
+    title: 'Nouvel entretien',
+    subtitle: "Ajoutez un entretien à l'une de vos candidatures.",
+    application: 'Candidature',
+    applicationPlaceholder: 'Choisir une candidature',
+    noApplication: "Ajoutez d'abord une candidature, puis ses entretiens.",
+    stage: 'Étape',
+    scheduledAt: 'Date et heure',
+    notes: 'Notes',
+    cancel: 'Annuler',
+    submit: "Ajouter l'entretien",
+    saving: 'Ajout...',
+  },
 };
 
 export const interviewsStrings: Record<Locale, typeof en> = { en, fr };
