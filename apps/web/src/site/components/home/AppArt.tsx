@@ -58,7 +58,7 @@ function DesktopArt() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[1.02em] font-semibold tracking-tight text-stone-950">{o.title}</p>
                   <p className="truncate text-[0.88em] text-stone-500">
-                    {o.company.name} · {o.mode}
+                    <span translate="no">{o.company.name}</span> · {o.mode}
                   </p>
                 </div>
                 {i < 2 ? (
@@ -101,7 +101,7 @@ function MobileArt() {
             <div className="min-w-0">
               <p className="truncate text-[1.02em] font-semibold tracking-tight text-stone-950">{round.stage}</p>
               <p className="truncate text-[0.85em] text-stone-600">
-                {round.time} · {PROCESS.company.name}
+                {round.time} · <span translate="no">{PROCESS.company.name}</span>
               </p>
             </div>
           </div>
@@ -168,7 +168,7 @@ function ExtensionArt() {
           <div className="min-w-0">
             <p className="text-[0.9em] leading-[1.2] font-semibold tracking-tight text-stone-950">{offer.title}</p>
             <p className="mt-[0.25em] truncate text-[0.78em] text-stone-500">
-              {offer.company.name} · {offer.salary}
+              <span translate="no">{offer.company.name}</span> · {offer.salary}
             </p>
           </div>
         </div>

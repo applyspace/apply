@@ -1,5 +1,6 @@
 'use client';
 
+import { KeepPortfolio } from '@/site/components/ui/KeepPortfolio';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import { Attachment01Icon, CheckmarkCircle02Icon, Pdf01Icon, PlusSignIcon, SparklesIcon, Tick02Icon } from '@hugeicons/core-free-icons';
@@ -73,7 +74,7 @@ export function OfferArt() {
         <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
           <AirbnbLogo className="row-span-2" />
           <CardTitle className="text-sm font-semibold tracking-tight">Senior Product Designer</CardTitle>
-          <CardDescription className="text-xs">Airbnb · San Francisco · Hybrid</CardDescription>
+          <CardDescription className="text-xs"><span translate="no">Airbnb</span> · San Francisco · Hybrid</CardDescription>
         </CardHeader>
         <CardContent className="relative text-[12.5px] leading-[1.6] text-muted-foreground">
           {/* The reading line, sweeping down the requirements. */}
@@ -91,7 +92,7 @@ export function OfferArt() {
             </li>
             <li>
               A <Mark kind="must" on={t >= 3}>
-                portfolio of mobile work
+                <KeepPortfolio text="portfolio of mobile work" />
               </Mark>
             </li>
             <li>
@@ -155,11 +156,11 @@ export function LetterArt() {
       <Card size="sm" className={cn(card, 'gap-3 data-[size=sm]:gap-3')}>
         <CardHeader>
           <CardTitle className="text-sm font-semibold tracking-tight">Cover letter</CardTitle>
-          <CardDescription className="text-xs">Airbnb · Senior Product Designer</CardDescription>
+          <CardDescription className="text-xs"><span translate="no">Airbnb</span> · Senior Product Designer</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-2 rounded-xl border border-border p-3 text-[12.5px] leading-[1.6] text-foreground/80">
-            <p>Hello Airbnb team,</p>
+            <p>Hello <span translate="no">Airbnb</span> team,</p>
             <p>
               {LETTER.map((p, i) => (
                 <span key={p.text} className={cn('transition-opacity duration-200', t >= p.at ? 'opacity-100' : 'opacity-0')}>
@@ -195,7 +196,7 @@ export function LetterArt() {
                   <span aria-hidden className={cn('size-1.5 rounded-full', g.dot)} />
                   {g.label}
                 </span>
-                <span className="block truncate text-[12px] font-medium text-foreground">{g.text}</span>
+                <span className="block truncate text-[12px] font-medium text-foreground"><KeepPortfolio text={g.text} /></span>
                 <span className={cn('absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-md transition-colors duration-300', added ? 'bg-[#d3ecdc] text-[#1f5f3d]' : 'bg-muted text-muted-foreground')}>
                   <Ico icon={PlusSignIcon} className={cn('absolute size-3 transition-opacity duration-300', added ? 'opacity-0' : 'opacity-100')} />
                   <Ico icon={Tick02Icon} className={cn('absolute size-3 transition-opacity duration-300', added ? 'opacity-100' : 'opacity-0')} />
@@ -228,7 +229,7 @@ export function AutofillArt() {
     <Card ref={ref} size="sm" className={card}>
       <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
         <AirbnbLogo className="row-span-2 size-8 rounded-lg" />
-        <CardTitle className="text-sm font-semibold tracking-tight">Apply to Airbnb</CardTitle>
+        <CardTitle className="text-sm font-semibold tracking-tight">Apply to <span translate="no">Airbnb</span></CardTitle>
         <CardDescription className={cn('flex items-center gap-1 text-xs transition-colors duration-500', t >= 9 ? 'text-[#2f7a4e]' : 'text-muted-foreground')}>
           <Ico icon={CheckmarkCircle02Icon} className="size-3.5" />
           {t >= 9 ? 'Filled from your profile' : 'Filling from your profile'}
@@ -251,7 +252,7 @@ export function AutofillArt() {
                 <Ico icon={d.icon} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[12px] font-medium text-foreground">{d.name}</span>
+                <span className="block truncate text-[12px] font-medium text-foreground" translate="no">{d.name}</span>
                 <span className="block text-[10.5px] text-muted-foreground">{d.meta}</span>
               </span>
             </li>

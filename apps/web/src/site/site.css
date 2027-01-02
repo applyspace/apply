@@ -114,12 +114,12 @@
 }
 
 /*
- * Page rhythm, phone first. --gutter is the side margin of the footer, the home hero and the product pages (the
+ * Page rhythm, phone first. --gutter is the side margin of every page and the footer, the same at every width (the
  * header keeps its own margin); each --section-* is a vertical space between page sections (EDITING.md lists them).
  * From 640px (Tailwind's sm) the values in the next block apply.
  */
 :root {
-  --gutter: 1rem;
+  --gutter: 1.5rem;
   --section-xs: 1.5rem;
   --section-sm: 2.5rem;
   --section-md: 3.5rem;
@@ -130,7 +130,6 @@
 }
 @media (min-width: 40rem) {
   :root {
-    --gutter: 1.5rem;
     --section-xs: 2rem;
     --section-sm: 3rem;
     --section-md: 5rem;
@@ -250,10 +249,10 @@
   padding-bottom: var(--section-xl);
   text-align: center;
 }
-/* A short two-line title in Exposure. */
+/* A short two-line title in Exposure. Under 385px it shrinks with the screen, to keep its two lines inside the gutter. */
 .home-title {
   margin: 0 auto;
-  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-size: clamp(min(2.5rem, 10.4vw), 5.4vw, 4.75rem);
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -300,7 +299,7 @@
 .alpha-form {
   position: relative;
   width: 100%;
-  max-width: min(400px, 100% - 2 * var(--gutter));
+  max-width: 400px;
   scroll-margin-top: 100vh;
 }
 .alpha-pill,
@@ -1086,8 +1085,8 @@ a.site-menu-all.site-menu-quiet {
     --axis: 28px;
     --plume-width: 26px;
     top: 8px;
-    left: 8px;
-    right: 8px;
+    left: 12px;
+    right: 12px;
     --pad-l: 20px;
     height: 56px;
   }

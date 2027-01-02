@@ -21,7 +21,7 @@ import type { Locale } from '@/site/lib/i18n';
 import { internalHref } from '@/site/lib/links';
 import { cn } from '@/site/lib/cn';
 
-const wrap = 'mx-auto max-w-6xl px-4 sm:px-6';
+const wrap = 'mx-auto max-w-6xl px-(--gutter)';
 const h2 = 'font-display text-balance text-3xl text-stone-950 sm:text-4xl';
 
 /** Numbered figures a section shows (live demos with a caption). */

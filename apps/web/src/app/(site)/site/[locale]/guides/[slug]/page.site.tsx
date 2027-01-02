@@ -61,7 +61,7 @@ export default async function GuidePage({ params }: Props) {
           ]),
         ]}
       />
-      <article className="mx-auto max-w-3xl px-4 pt-12 sm:px-6 sm:pt-16">
+      <article className="mx-auto max-w-3xl px-(--gutter) pt-12 sm:pt-16">
         <nav aria-label="Breadcrumb" className="text-sm text-stone-600">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li><Link href={localePath(locale, '/')} className="hover:text-stone-950">{t.breadcrumbHome}</Link></li>

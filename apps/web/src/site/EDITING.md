@@ -55,7 +55,7 @@ Six numbered sections, in this order: colours, fonts, font sizes, spacing, radii
 | `--text-body` | Card text, buttons, menus, tabs, links (15px) |
 | `--radius-card` | 28px, the feature tiles of the product pages |
 | `--container-page` | Content width of the footer and the product pages (1240px); the header spans the full width |
-| `--gutter` | Side margin of the home hero, the product pages and the footer (16px, 24px from 640px) |
+| `--gutter` | Side margin of every page and the footer (24px at every width) |
 | `--section-xs / -sm / -md / -lg / -xl` | Vertical rhythm, mobile then from 640px (see below) |
 | `--bg-base` | Page background (`body` rule): a flat near white. The site uses flat colours, no gradients |
 | `--pink` | Soft accent (menu cards, button hover) |

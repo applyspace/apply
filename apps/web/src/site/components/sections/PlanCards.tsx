@@ -110,7 +110,7 @@ function CapRow({ icon, value, label }: { icon: typeof Tick02Icon; value: string
 function PlanTeaser({ locale, plans }: { locale: Locale; plans: PricingPlan[] }) {
   const t = ui[locale];
   return (
-    <ul className="mx-auto grid max-w-[1248px] list-none gap-4 px-4 sm:px-6 md:grid-cols-3">
+    <ul className="mx-auto grid max-w-[1248px] list-none gap-4 px-(--gutter) md:grid-cols-3">
       {plans.map((p) => (
         <li
           key={p.key}

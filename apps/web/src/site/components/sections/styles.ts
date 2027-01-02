@@ -1,7 +1,7 @@
 /** Shared class names of the website sections (12-column grid, 1200px content, 8px rhythm). */
-export const wrap = 'mx-auto w-full max-w-[1248px] px-4 sm:px-6';
+export const wrap = 'mx-auto w-full max-w-[1248px] px-(--gutter)';
 /** The width of /pricing: the plan cards, "Plans & features" and the FAQ share one left edge. */
-export const wrapPlans = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6';
+export const wrapPlans = 'mx-auto w-full max-w-[1280px] px-(--gutter)';
 /** Plain section: space above only, so consecutive sections never double their padding. */
 export const sectionTop = 'pt-20 sm:pt-32';
 /** Tinted band (stone-100 with 1.6px top and bottom borders). */

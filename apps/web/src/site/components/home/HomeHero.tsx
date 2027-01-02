@@ -19,14 +19,14 @@ const LEAD = ['Offers from all your sources, faster applications,', 'clear track
 export function HomeHero({ locale }: { locale: Locale }) {
   return (
     <section aria-labelledby="home-title" className="home-hero">
-      <h1 id="home-title" className="home-title font-wordmark">
+      <h1 id="home-title" className="home-title px-(--gutter) font-wordmark">
         {TITLE.map((line) => (
           <span key={line} className="block">
             {line}
           </span>
         ))}
       </h1>
-      <p className="home-lead font-mono text-balance">
+      <p className="home-lead px-(--gutter) font-mono text-balance">
         {/* Two set lines from sm on; on phones the lead wraps freely instead of breaking mid-sentence (S11). */}
         {LEAD.map((line, i) => (
           <span key={line} className="sm:block">
@@ -35,7 +35,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
           </span>
         ))}
       </p>
-      <div className="home-actions">
+      <div className="home-actions px-(--gutter)">
         <AlphaForm labels={ui[locale].alpha} placement="hero" anchor />
       </div>
       <div id="download" className="home-card">

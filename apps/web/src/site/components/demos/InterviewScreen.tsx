@@ -54,7 +54,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, wide = 
           <span className="ml-auto inline-flex min-w-0 items-center gap-2.5 text-[13px] text-stone-500">
             <CompanyMark company={PROCESS.company} className="size-6 rounded-md text-[11px]" />
             <span className="truncate">
-              <span className="font-medium text-stone-950">{PROCESS.company.name}</span> · {PROCESS.title}
+              <span className="font-medium text-stone-950" translate="no">{PROCESS.company.name}</span> · {PROCESS.title}
             </span>
           </span>
         </PageHeader>
@@ -169,7 +169,7 @@ export function InterviewScreen({ state, onStep, onStepKeyDown, onCheck, wide = 
                       {step.files.map((f) => (
                         <li key={f.name} className="inline-flex h-8 max-w-full items-center gap-2 rounded-full bg-stone-50 pr-3 pl-2 text-[13px] text-stone-800 ring-1 ring-stone-900/[0.06] ring-inset">
                           <FileMark app={f.app} />
-                          <span className="truncate">{f.name}</span>
+                          <span className="truncate" translate="no">{f.name}</span>
                         </li>
                       ))}
                     </ul>

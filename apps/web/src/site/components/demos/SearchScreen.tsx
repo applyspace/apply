@@ -101,7 +101,7 @@ export function SearchScreen({ state, ...h }: { state: SearchState } & Handlers)
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-stone-950">{o.title}</p>
                     <p className="truncate text-[13px] text-stone-500">
-                      {o.company.name} · {o.city} · {o.mode}
+                      <span translate="no">{o.company.name}</span> · {o.city} · {o.mode}
                     </p>
                     <p className="mt-1.5 hidden flex-wrap gap-1.5 sm:flex">
                       <span className="inline-flex h-6 items-center rounded-full bg-stone-100 px-2 text-xs text-stone-700">{o.contract}</span>
