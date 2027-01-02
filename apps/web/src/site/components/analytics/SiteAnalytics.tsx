@@ -206,7 +206,7 @@ export function SiteAnalytics({ labels, reopen }: { labels: ConsentLabels; reope
   if (!open) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-4 sm:px-6 sm:pb-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-(--gutter) pb-(--gutter)">
       <section
         ref={ref}
         tabIndex={-1}

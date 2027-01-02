@@ -38,12 +38,12 @@ export function Connect({ bare = false }: { bare?: boolean }) {
     <Story id="connect" story={homeStories.connect} bare={bare} eyebrow="Find">
       <div className="relative mx-auto grid max-w-[1120px] items-center gap-10 lg:grid-cols-[var(--col)_minmax(64px,1fr)_580px] lg:gap-0" style={{ ['--col' as string]: `${ROW + SPREAD}px` }}>
         <div>
-          <ul aria-label="Job boards" className="flex flex-wrap gap-2 sm:gap-3 lg:flex-col">
+          <ul aria-label="Job boards" className="grid grid-cols-[repeat(6,minmax(0,52px))] gap-2 sm:flex sm:flex-wrap sm:gap-3 lg:flex-col">
             {boards.map((b, i) => (
-              <li key={b.domain} title={b.name} className="relative w-fit lg:ml-(--x)" style={{ ['--x' as string]: `${OFFSET[i % OFFSET.length]}px` }}>
+              <li key={b.domain} title={b.name} className="relative sm:w-fit lg:ml-(--x)" style={{ ['--x' as string]: `${OFFSET[i % OFFSET.length]}px` }}>
                 <span
                   data-funnel-source
-                  className="block size-[52px] overflow-hidden rounded-[14px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.08),0_6px_16px_rgb(44_13_41/0.08)]"
+                  className="block aspect-square w-full overflow-hidden rounded-[14px] bg-white shadow-[0_0_0_1px_rgb(44_13_41/0.08),0_6px_16px_rgb(44_13_41/0.08)] sm:w-[52px]"
                   style={{ transform: `rotate(${TILT[i % TILT.length]}deg)` }}
                 >
                   <BrandMark src={brandIconUrl(b.domain)} className="size-full object-cover" />
